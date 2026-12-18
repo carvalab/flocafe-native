@@ -253,7 +253,8 @@ func TestGalleryLayoutProbe(t *testing.T) {
 	}
 	expected := map[string]bool{}
 	stale := 0
-	for _, raw := range strings.Split(string(data), "\n") {
+	// The Windows checkout turns the file into CRLF (run 50389200387).
+	for _, raw := range strings.Split(strings.ReplaceAll(string(data), "\r", ""), "\n") {
 		line := strings.TrimPrefix(raw, "- ")
 		if !strings.HasPrefix(raw, "- ") {
 			continue
