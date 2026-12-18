@@ -90,7 +90,7 @@ func TestRawControls(t *testing.T) {
 		}
 		c := rawCountsOf(string(src))
 		if c.total() > 0 {
-			current[file] = c
+			current[filepath.ToSlash(file)] = c // Glob gives screens\x.tsx on Windows
 		}
 	}
 

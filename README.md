@@ -113,7 +113,7 @@ Status comes from the audit verdicts in docs/e2e/*.md (2026-12-18). docs/E2E-REP
 
 | Feature | Status | Audit evidence | Tests |
 |---|---|---|---|
-| Schema and v162 database | partial | [day-diff.md](docs/e2e/day-diff.md): wrong 2 | [app/store/fts5_probe_test.go](app/store/fts5_probe_test.go) (+2) |
+| Schema and v162 database | partial | [day-diff.md](docs/e2e/day-diff.md): wrong 2 | [app/store/db_gate_test.go](app/store/db_gate_test.go) (+3) |
 | Money, tax and charges | partial | [day-diff.md](docs/e2e/day-diff.md): works 1, wrong 1 | [app/money/golden_test.go](app/money/golden_test.go) (+3) |
 | Catalog and products | partial | [backoffice.md](docs/e2e/backoffice.md): works 2, missing 2 | [app/catalog/addons_test.go](app/catalog/addons_test.go) (+2) |
 | POS checkout, discounts and holds | partial | [daily.md](docs/e2e/daily.md), [backoffice.md](docs/e2e/backoffice.md), [day-diff.md](docs/e2e/day-diff.md): works 14, wrong 7, missing 7, polish 1 | [app/pos/actions_golden_test.go](app/pos/actions_golden_test.go) (+26) |
@@ -132,7 +132,7 @@ Status comes from the audit verdicts in docs/e2e/*.md (2026-12-18). docs/E2E-REP
 | Staff, access and roles | partial | [backoffice.md](docs/e2e/backoffice.md), [lan-robust.md](docs/e2e/lan-robust.md): works 5, wrong 2, missing 3 | [app/staff/staff_test.go](app/staff/staff_test.go) (+4) |
 | LAN hub, waiter and kitchen devices | partial | [lan-robust.md](docs/e2e/lan-robust.md): works 14, wrong 6, polish 3 | [app/hub/access_test.go](app/hub/access_test.go) (+6) |
 | WhatsApp and cloud | complete | [backoffice.md](docs/e2e/backoffice.md): works 1 | [app/whatsapp/whatsapp_test.go](app/whatsapp/whatsapp_test.go) |
-| Backup and data | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/data/cloud_test.go](app/data/cloud_test.go) (+1) |
+| Backup and data | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/data/cloud_test.go](app/data/cloud_test.go) (+2) |
 | Auto-update | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/updates/updates_test.go](app/updates/updates_test.go) (+1) |
 | Dashboard and reports | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): wrong 1, missing 2 | [app/dashboard/bench_test.go](app/dashboard/bench_test.go) (+1) |
 <!-- features:end -->
