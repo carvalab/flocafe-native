@@ -1,0 +1,5 @@
+name: Probe
+id: dev.lan.probe
+version: 0.1.0
+plugins:
+  github.com/nsgo-dev/nsgo-tsx/cmd/nsgo-tsx:

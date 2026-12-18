@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloCafe Waiter</title>
+<link rel="stylesheet" href="/ui.css">
+</head>
+<body data-mode="waiter">
+<header><h1>FloCafe Waiter</h1><span id="status">…</span></header>
+<main>
+  <section id="pair" hidden>
+    <h2>Pair this device</h2>
+    <p>Type the 6-digit PIN shown on the host.</p>
+    <form id="pair-form">
+      <input id="pair-name" placeholder="Device name" value="waiter" maxlength="64" required>
+      <input id="pair-pin" placeholder="PIN" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+      <button type="submit">Pair</button>
+    </form>
+    <p class="err" id="pair-err"></p>
+  </section>
+  <section id="app" hidden>
+    <h2>New order</h2>
+    <form id="order-form">
+      <input id="o-item" placeholder="Item" value="Coffee" maxlength="80" required>
+      <input id="o-qty" type="number" value="1" min="1" max="999" required>
+      <input id="o-price" type="number" value="250" min="0" max="1000000" required>
+      <button type="submit">Send order</button>
+    </form>
+    <p class="err" id="order-err"></p>
+    <ul id="sent"></ul>
+  </section>
+</main>
+<script src="/ui.js"></script>
+</body>
+</html>

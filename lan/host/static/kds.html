@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloCafe Kitchen</title>
+<link rel="stylesheet" href="/ui.css">
+</head>
+<body data-mode="kds">
+<header><h1>FloCafe Kitchen</h1><span id="status">…</span></header>
+<main>
+  <section id="pair" hidden>
+    <h2>Pair this device</h2>
+    <p>Type the 6-digit PIN shown on the host.</p>
+    <form id="pair-form">
+      <input id="pair-name" placeholder="Device name" value="kitchen" maxlength="64" required>
+      <input id="pair-pin" placeholder="PIN" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+      <button type="submit">Pair</button>
+    </form>
+    <p class="err" id="pair-err"></p>
+  </section>
+  <section id="app" hidden>
+    <h2>Live orders</h2>
+    <ul id="orders"></ul>
+  </section>
+</main>
+<script src="/ui.js"></script>
+</body>
+</html>
