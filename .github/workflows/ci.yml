@@ -26,6 +26,18 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/gitleaks" git --config .gitleaks.toml --log-opts="--all" --no-banner .
 
+  # UX gate (docs/spec/ux-polish.md): no top task may take more taps or a longer
+  # keystroke-level predicted time than FloCafe (docs/ux/tasks.md).
+  ux-tasks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Task taps and KLM time at or below FloCafe
+        run: |
+          set -euo pipefail
+          python3 scripts/klm.py --check
+          python3 -m unittest scripts/klm_test.py
+
   # The Go tests read app/testdata/flo.db, a FloCafe schema v162 copy. Build it
   # once on ubuntu with FloCafe's own initDatabase and demo seed, then share
   # the file with every build job. FloCafe is cloned only on ubuntu.

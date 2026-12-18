@@ -1,7 +1,8 @@
 // Gallery entry for app/zz-gallery.test.tsx: renders one screen of the app by
 // the name the test sends over the host channel, with the owner signed in.
 // Headless it proves every screen mounts; with -target it saves a PNG.
-import { host, mount, platform, signal, Text, View } from "nsgo";
+import { host, mount, platform, setColorScheme, signal, Text, View } from "nsgo";
+import { kitchenTickets, setFontScale } from "app/gallerytest";
 import { look } from "./ui/look";
 import { setSessionUser } from "./ui/session";
 import { AccountSettingsTab } from "./screens/AccountSettingsTab";
@@ -53,11 +54,27 @@ setSessionUser(owner);
 // file's own platform is the headless host, not the target the app runs on.
 host.post("env", { platform: platform.os, look: look.os });
 
-const screen = signal(String((host.params as any).screen || ""));
+const initial = (host.params || {}) as any;
+const screen = signal(String(initial.screen || ""));
+const state = signal(String(initial.state || "base"));
+const scale = signal(Number(initial.scale || 100));
+const rev = signal(0);
+if (Number(initial.scale || 100) !== 100) setFontScale(Number(initial.scale) / 100);
 // Login clears the session when it mounts, so every switch signs the owner in again.
-host.on("screen", (name: any) => {
+host.on("screen", (data: any) => {
   setSessionUser(owner);
-  screen.set(String(name || ""));
+  if (data && typeof data === "object") {
+    if (data.scheme) setColorScheme(data.scheme === "dark" ? "dark" : "light");
+    if (data.keep) return;
+    screen.set(String(data.name || ""));
+    state.set(String(data.state || "base"));
+    const sc = Number(data.scale || 100);
+    scale.set(sc);
+    rev.set(Number(data.rev || 0));
+    setFontScale(sc / 100);
+  } else {
+    screen.set(String(data || ""));
+  }
 });
 
 const noop = () => {};
@@ -71,19 +88,21 @@ const kitchenHub: any = {
   listStations: () => [{ id: "st-demo-kitchen", name: "Kitchen", isActive: true }],
   display: () => ({
     station: { id: "st-demo-kitchen", name: "Kitchen" },
-    orders: [
-      {
-        id: 1,
-        orderNumber: "ORD-1001",
-        tableName: "Table 1",
-        orderNotes: "",
-        createdAt: "2026-12-18 12:00:00",
-        items: [
-          { id: 1, productName: "Butter Chicken", quantity: 2, status: "cooking", specialInstructions: "" },
-          { id: 2, productName: "Garlic Naan", quantity: 1, status: "pending", specialInstructions: "No butter" },
-        ],
-      },
-    ],
+    orders: state() === "base"
+      ? [
+          {
+            id: 1,
+            orderNumber: "ORD-1001",
+            tableName: "Table 1",
+            orderNotes: "",
+            createdAt: "2026-12-18 12:00:00",
+            items: [
+              { id: 1, productName: "Butter Chicken", quantity: 2, status: "cooking", specialInstructions: "" },
+              { id: 2, productName: "Garlic Naan", quantity: 1, status: "pending", specialInstructions: "No butter" },
+            ],
+          },
+        ]
+      : kitchenTickets(),
   }),
   updateItem: () => null,
   events: () => new Promise(() => {}),
@@ -109,7 +128,7 @@ function Screen(props: { name: string }) {
       <If when={name === "LoyaltySettingsTab"}><LoyaltySettingsTab /></If>
       <If when={name === "MobileAccessSettingsTab"}><MobileAccessSettingsTab /></If>
       <If when={name === "OrderFlowSettingsTab"}><OrderFlowSettingsTab /></If>
-      <If when={name === "Orders"}><Orders /></If>
+      <If when={name === "Orders" || name === "OrderDetail"}><Orders /></If>
       <If when={name === "PaymentMethodsSection"}><PaymentMethodsSection /></If>
       <If when={name === "PosCartLine"}>
         <PosCartLine
@@ -167,7 +186,7 @@ function Screen(props: { name: string }) {
           onTap={noop}
         />
       </If>
-      <If when={name === "Pos"}><Pos /></If>
+      <If when={name === "Pos" || name === "PosPay"}><Pos /></If>
       <If when={name === "PosWorkflowSettingsTab"}><PosWorkflowSettingsTab /></If>
       <If when={name === "PrivacySettingsTab"}><PrivacySettingsTab /></If>
       <If when={name === "ProductOptionsSheet"}>
@@ -212,10 +231,11 @@ function Screen(props: { name: string }) {
 }
 
 function Gallery() {
+  const renderKey = () => screen() + "|" + state() + "|" + scale() + "|" + rev();
   return (
-    <View class={"flex-1 p-6 gap-4 " + look.page}>
-      <Each of={[screen()]} key={(n: string) => n}>
-        {(n: any) => <Screen name={n()} />}
+    <View testID="gallery-root" class={"flex-1 p-6 gap-4 " + look.page}>
+      <Each of={[renderKey()]} key={(k: string) => k}>
+        {(k: any) => <Screen name={screen()} />}
       </Each>
     </View>
   );

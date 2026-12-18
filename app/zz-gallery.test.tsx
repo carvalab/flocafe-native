@@ -2,6 +2,7 @@
 // screenshot("<os>/<scheme>/<screen>") (docs/spec/native-ui.md Proof).
 // Headless the screenshot call only checks its path, so the suite stays fast.
 import { expect, open, test } from "nsgo/test";
+import { cells, seed } from "app/gallerytest";
 import { lookFor, looks } from "./ui/look";
 
 const screens = [
@@ -225,3 +226,62 @@ for (const scheme of ["light", "dark"] as const) {
     await kds.screenshot(os + "/" + scheme + "/Kds");
   });
 }
+
+// A2 gallery matrix (docs/spec/ux-polish.md): every cell of app/gallery_seed.go
+// renders and saves <os>/<scheme>/<Screen>@<WxH>-<scale>-<state>.png. The old
+// stems above stay at the default size for the Pages site comparison.
+test("renders the gallery matrix", async () => {
+  const os = await appOS();
+  const list: any[] = cells();
+  expect(list.length).toBeGreaterThan(0);
+  await seed("dense");
+  let current = "dense";
+  let rev = 0;
+  let prevKey = "";
+  let prevScheme = "";
+  let viewW = 0;
+  let viewH = 0;
+  const first = list[0];
+  const app = await open("zz-gallery.tsx", {
+    width: first.width,
+    height: first.height,
+    colorScheme: first.scheme,
+    host: { params: { screen: first.screen, state: first.state, scale: first.scale } },
+  });
+  try {
+    for (const cell of list) {
+      if (cell.state !== current) {
+        await seed(cell.state);
+        current = cell.state;
+      }
+      if (viewW !== cell.width || viewH !== cell.height) {
+        await app.setViewport(cell.width, cell.height);
+        viewW = cell.width;
+        viewH = cell.height;
+      }
+      const key = cell.screen + "|" + cell.state + "|" + cell.scale + "|" + cell.width + "|" + cell.height;
+      const keep = prevKey === key && prevScheme === "light" && cell.scheme === "dark";
+      if (!keep) rev++;
+      await app.host.send("screen", {
+        name: cell.screen,
+        state: cell.state,
+        scale: cell.scale,
+        scheme: cell.scheme,
+        rev,
+        keep,
+      });
+      expect(app.shows("id:gallery-screen-" + cell.screen)).toBe(true);
+      if (!keep) {
+        for (const action of cell.actions || []) {
+          await app.press(action);
+        }
+      }
+      const stem = cell.screen + "@" + cell.width + "x" + cell.height + "-" + cell.scale + "-" + cell.state;
+      await app.screenshot(os + "/" + cell.scheme + "/" + stem);
+      prevKey = key;
+      prevScheme = cell.scheme;
+    }
+  } finally {
+    await seed("base");
+  }
+});

@@ -8,3 +8,4 @@ bench/data/
 bench/results/*.log
 app/*/testdata/tickets/
 scripts/refs/out/
+__pycache__/

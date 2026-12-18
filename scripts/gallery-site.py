@@ -16,7 +16,7 @@ and a root index.html.
 import datetime, json, pathlib, shutil, sys
 from PIL import Image
 
-KEEP = 30
+KEEP = 10  # about 30 MB per iteration with the A2 matrix; GitHub Pages caps a site at 1 GB
 OSES = ("macos", "windows", "linux")
 SIG = (48, 30)  # small grayscale print of each screenshot, to compare iterations
 COMPARE_SCREENS = ("Settings", "Pos", "Orders")
