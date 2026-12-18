@@ -1,0 +1,160 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks v8.30.1 and check its checksum
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan the full history
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gitleaks" git --config .gitleaks.toml --log-opts="--all" --no-banner .
+
+  # The Go tests read app/testdata/flo.db, a FloCafe schema v162 copy. Build it
+  # once on ubuntu with FloCafe's own initDatabase and demo seed, then share
+  # the file with every build job. FloCafe is cloned only on ubuntu.
+  testdb:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      CGO_ENABLED: "0"
+      FLOCAFE_DIR: ${{ github.workspace }}/../FloCafe
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: app/go.mod
+          cache-dependency-path: |
+            app/go.sum
+            lan/go.sum
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Install sqlite3
+        run: |
+          set -euo pipefail
+          command -v sqlite3 >/dev/null || (sudo apt-get update && sudo apt-get install -y sqlite3)
+      - name: Clone FloCafe at d38df0e8 and install its dependencies
+        run: |
+          set -euo pipefail
+          git clone https://github.com/FreeOpenSourcePOS/FloCafe "$FLOCAFE_DIR"
+          git -C "$FLOCAFE_DIR" checkout d38df0e8
+          (cd "$FLOCAFE_DIR" && npm ci --no-audit --no-fund)
+      - name: Make the v162 test database with FloCafe's initDatabase and demo seed
+        run: |
+          set -euo pipefail
+          (cd "$FLOCAFE_DIR" && FLOCAFE_DIR="$FLOCAFE_DIR" FLO_E2E_DB_PATH="$FLOCAFE_DIR/flo.db" \
+            npx tsx "$GITHUB_WORKSPACE/app/scripts/flocafe-make-db.ts")
+      - name: Copy and migrate the test database
+        run: sh app/scripts/copy-db.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: flo-db
+          path: app/testdata/flo.db
+          if-no-files-found: error
+
+  build:
+    needs: testdb
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: app/go.mod
+          cache-dependency-path: |
+            app/go.sum
+            lan/go.sum
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v6
+        with:
+          name: flo-db
+          path: app/testdata
+      - name: go vet
+        working-directory: app
+        run: go vet ./...
+      - name: go test
+        working-directory: app
+        run: go test -count=1 ./...
+      - name: nsgo check
+        working-directory: app
+        run: go tool nsgo check
+      - name: nsgo test
+        working-directory: app
+        run: go tool nsgo test
+
+  oracle:
+    needs: testdb
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      CGO_ENABLED: "0"
+      FLOCAFE_DIR: ${{ github.workspace }}/../FloCafe
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: app/go.mod
+          cache-dependency-path: |
+            app/go.sum
+            lan/go.sum
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Install sqlite3
+        run: |
+          set -euo pipefail
+          command -v sqlite3 >/dev/null || (sudo apt-get update && sudo apt-get install -y sqlite3)
+      - uses: actions/download-artifact@v6
+        with:
+          name: flo-db
+          path: app/testdata
+      - name: Clone FloCafe at d38df0e8 and install its dependencies
+        run: |
+          set -euo pipefail
+          git clone https://github.com/FreeOpenSourcePOS/FloCafe "$FLOCAFE_DIR"
+          git -C "$FLOCAFE_DIR" checkout d38df0e8
+          (cd "$FLOCAFE_DIR" && npm ci --no-audit --no-fund)
+      - name: Run the oracle scripts and day-diff
+        working-directory: app
+        run: |
+          set -euo pipefail
+          for s in settings-roundtrip access-roundtrip catalog-roundtrip tax-roundtrip \
+            pos-sort-roundtrip tables-roundtrip staff-customers-roundtrip pos-actions-roundtrip \
+            inventory-expenses-roundtrip loyalty-roundtrip backup-roundtrip whatsapp-roundtrip \
+            orders-dashboard-oracle day-diff; do
+            echo "== $s"
+            sh "scripts/$s.sh"
+          done
+      - name: Check the README generated blocks
+        run: python3 scripts/readme-features.py --check

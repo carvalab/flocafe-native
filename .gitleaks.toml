@@ -1,0 +1,12 @@
+title = "flocafe-native gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known non-secret test fixtures (oracle idempotency keys and the bench login password)"
+regexes = [
+  '''^roundtrip-(pay|exp)-1$''',
+  '''^bench-pass-123$''',
+  '''^ceGu6MIKTR3gIlxtJI1BgkLzn0muDaJQthkk71N0HIw=$''',
+]
