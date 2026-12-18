@@ -4,6 +4,8 @@ A native rewrite of [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) in G
 
 It reads and writes FloCafe's SQLite schema v162, so an existing FloCafe database stays the source of truth. One binary serves the POS, the kitchen display, the waiter screen and the LAN hub.
 
+Screens: every push renders all screens on macOS, Windows and Linux, in light and dark, and publishes them at <https://carvalab.github.io/flocafe-native/>, one page per iteration with the screens that changed since the one before.
+
 ## Requirements
 
 - Go 1.27.5, the version in `app/go.mod`.

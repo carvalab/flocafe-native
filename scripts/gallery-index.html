@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloCafe native: gallery iterations</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0 auto;max-width:860px;padding:16px;font:15px -apple-system,system-ui,"Segoe UI",sans-serif}
+a{color:#0a6ad6}
+li{padding:10px 0;border-bottom:1px solid #8884;list-style:none}
+ul{padding:0}
+small{opacity:.75}
+</style></head><body>
+<h1>FloCafe native: screens per iteration</h1>
+<p>Each push to <a href="https://github.com/carvalab/flocafe-native">carvalab/flocafe-native</a> renders every screen on macOS, Windows and Linux, light and dark, in CI. Unofficial; not by the FloCafe team.</p>
+<ul id="l"><li>Loading…</li></ul>
+<script>
+window.onerror=m=>{document.getElementById("l").textContent="Error: "+m};
+fetch("iterations.json").then(r=>r.json()).then(a=>{document.getElementById("l").innerHTML=a.map((i,k)=>
+ `<li><a href="${i.id}/"><b>${i.title}</b></a>${k==0?" (latest)":""}<br><small>${i.date} · ${i.sha.slice(0,7)} · ${i.screens} screens · ${i.changed==null?"first iteration":i.changed+" changed"} · <a href="${i.run}">CI run</a></small></li>`).join("")})
+.catch(e=>{document.getElementById("l").textContent="Could not load: "+e});
+</script></body></html>
