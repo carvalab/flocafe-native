@@ -4,8 +4,74 @@ Known layout failures in the gallery matrix, from `go test -run TestGalleryLayou
 The probe fails on any failure not listed here; each line is:
 screen | cell (WxH-scale-scheme-state) | rule | view | rect.
 
-Matrix cells: 266. Failures: 374.
+Matrix cells: 266. Failures: 502.
 
+- AccountSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- AccountSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- AccountSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- AccountSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- AppearanceSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- AppearanceSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- AppearanceSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- AppearanceSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-100-dark-error | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-100-light-error | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-125-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-125-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-150-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1366x768-150-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Cash | 1920x1080-100-dark-dense | narrow-canvas | content 672 of 1872 px (64% blank) | 24.0,24.0 672.0x1032.0
+- Cash | 1920x1080-100-light-dense | narrow-canvas | content 672 of 1872 px (64% blank) | 24.0,24.0 672.0x1032.0
+- CountersSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- CountersSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- CountersSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- CountersSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Customers | 1366x768-100-dark-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Customers | 1366x768-100-dark-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Customers | 1366x768-100-light-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Customers | 1366x768-100-light-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- DataSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- DataSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- DataSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- DataSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- DiscountsSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- DiscountsSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- DiscountsSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- DiscountsSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Inventory | 1366x768-100-dark-dense | narrow-canvas | content 623 of 1318 px (53% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-dark-empty | narrow-canvas | content 623 of 1318 px (53% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-light-dense | narrow-canvas | content 623 of 1318 px (53% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-light-empty | narrow-canvas | content 623 of 1318 px (53% blank) | 24.0,24.0 1318.0x720.0
+- LoyaltySettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- LoyaltySettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- LoyaltySettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- LoyaltySettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- MobileAccessSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- MobileAccessSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- MobileAccessSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- MobileAccessSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- OrderFlowSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- OrderFlowSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- OrderFlowSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- OrderFlowSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PaymentMethodsSection | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PaymentMethodsSection | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PaymentMethodsSection | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PaymentMethodsSection | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- Pos | 1366x768-100-dark-empty | narrow-canvas | content 356 of 1318 px (73% blank) | 24.0,24.0 356.4x720.0
+- Pos | 1366x768-100-light-empty | narrow-canvas | content 356 of 1318 px (73% blank) | 24.0,24.0 356.4x720.0
+- PosCartLine | 1366x768-100-dark-dense | narrow-canvas | content 310 of 1318 px (76% blank) | 36.0,24.0 1294.0x720.0
+- PosCartLine | 1366x768-100-dark-empty | narrow-canvas | content 310 of 1318 px (76% blank) | 36.0,24.0 1294.0x720.0
+- PosCartLine | 1366x768-100-light-dense | narrow-canvas | content 310 of 1318 px (76% blank) | 36.0,24.0 1294.0x720.0
+- PosCartLine | 1366x768-100-light-empty | narrow-canvas | content 310 of 1318 px (76% blank) | 36.0,24.0 1294.0x720.0
+- PosCustomerPicker | 1366x768-100-dark-dense | narrow-canvas | content 256 of 1318 px (81% blank) | 24.0,24.0 256.0x720.0
+- PosCustomerPicker | 1366x768-100-dark-empty | narrow-canvas | content 256 of 1318 px (81% blank) | 24.0,24.0 256.0x720.0
+- PosCustomerPicker | 1366x768-100-light-dense | narrow-canvas | content 256 of 1318 px (81% blank) | 24.0,24.0 256.0x720.0
+- PosCustomerPicker | 1366x768-100-light-empty | narrow-canvas | content 256 of 1318 px (81% blank) | 24.0,24.0 256.0x720.0
 - PosDiscountSheet | 1366x768-100-dark-dense | pressable-overlap |  <> pos-discount-close | 0.0,0.0 1366.0x768.0 / 878.0,583.0 44.0x44.0
 - PosDiscountSheet | 1366x768-100-dark-dense | pressable-overlap |  <> pos-discount-sheet | 0.0,0.0 1366.0x768.0 / 0.0,541.0 1366.0x227.0
 - PosDiscountSheet | 1366x768-100-dark-dense | pressable-overlap | pos-discount-sheet <> pos-discount-close | 0.0,541.0 1366.0x227.0 / 878.0,583.0 44.0x44.0
@@ -18,12 +84,58 @@ Matrix cells: 266. Failures: 374.
 - PosDiscountSheet | 1366x768-100-light-empty | pressable-overlap |  <> pos-discount-close | 0.0,0.0 1366.0x768.0 / 878.0,583.0 44.0x44.0
 - PosDiscountSheet | 1366x768-100-light-empty | pressable-overlap |  <> pos-discount-sheet | 0.0,0.0 1366.0x768.0 / 0.0,541.0 1366.0x227.0
 - PosDiscountSheet | 1366x768-100-light-empty | pressable-overlap | pos-discount-sheet <> pos-discount-close | 0.0,541.0 1366.0x227.0 / 878.0,583.0 44.0x44.0
+- PosPaid | 1366x768-100-dark-dense | narrow-canvas | content 576 of 1318 px (56% blank) | 24.0,24.0 576.0x720.0
+- PosPaid | 1366x768-100-dark-empty | narrow-canvas | content 576 of 1318 px (56% blank) | 24.0,24.0 576.0x720.0
+- PosPaid | 1366x768-100-light-dense | narrow-canvas | content 576 of 1318 px (56% blank) | 24.0,24.0 576.0x720.0
+- PosPaid | 1366x768-100-light-empty | narrow-canvas | content 576 of 1318 px (56% blank) | 24.0,24.0 576.0x720.0
+- PosPay | 1366x768-100-dark-empty | narrow-canvas | content 356 of 1318 px (73% blank) | 24.0,24.0 356.4x720.0
+- PosPay | 1366x768-100-light-empty | narrow-canvas | content 356 of 1318 px (73% blank) | 24.0,24.0 356.4x720.0
+- PosPay | 1920x1080-100-dark-dense | narrow-canvas | content 830 of 1872 px (56% blank) | 24.0,24.0 856.0x1032.0
+- PosPay | 1920x1080-100-light-dense | narrow-canvas | content 830 of 1872 px (56% blank) | 24.0,24.0 856.0x1032.0
+- PosTablePicker | 1366x768-100-dark-dense | narrow-canvas | content 651 of 1318 px (51% blank) | 24.0,24.0 651.0x720.0
+- PosTablePicker | 1366x768-100-dark-empty | narrow-canvas | content 651 of 1318 px (51% blank) | 24.0,24.0 651.0x720.0
+- PosTablePicker | 1366x768-100-light-dense | narrow-canvas | content 651 of 1318 px (51% blank) | 24.0,24.0 651.0x720.0
+- PosTablePicker | 1366x768-100-light-empty | narrow-canvas | content 651 of 1318 px (51% blank) | 24.0,24.0 651.0x720.0
+- PosWorkflowSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PosWorkflowSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PosWorkflowSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PosWorkflowSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PrivacySettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PrivacySettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PrivacySettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- PrivacySettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - Products | 1366x768-100-dark-dense | pressable-overlap | category-row-cat-12 <> category-new | 25.0,673.0 222.0x64.0 / 24.0,700.0 224.0x44.0
+- Products | 1366x768-100-dark-empty | narrow-canvas | content 426 of 1318 px (68% blank) | 24.0,24.0 441.6x720.0
 - Products | 1366x768-100-light-dense | pressable-overlap | category-row-cat-12 <> category-new | 25.0,673.0 222.0x64.0 / 24.0,700.0 224.0x44.0
+- Products | 1366x768-100-light-empty | narrow-canvas | content 426 of 1318 px (68% blank) | 24.0,24.0 441.6x720.0
+- QrMenuSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- QrMenuSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- QrMenuSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- QrMenuSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- ServerAppSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - ServerAppSettingsTab | 1366x768-100-dark-dense | pressable-outside-window | server-app-refresh | 45.0,766.0 149.5x44.0
+- ServerAppSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - ServerAppSettingsTab | 1366x768-100-dark-empty | pressable-outside-window | server-app-refresh | 45.0,766.0 149.5x44.0
+- ServerAppSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - ServerAppSettingsTab | 1366x768-100-light-dense | pressable-outside-window | server-app-refresh | 45.0,766.0 149.5x44.0
+- ServerAppSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - ServerAppSettingsTab | 1366x768-100-light-empty | pressable-outside-window | server-app-refresh | 45.0,766.0 149.5x44.0
+- Split | 1366x768-100-dark-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-100-dark-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-100-dark-error | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-100-light-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-100-light-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-100-light-error | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-125-dark-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-125-light-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-150-dark-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1366x768-150-light-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Split | 1920x1080-100-dark-dense | narrow-canvas | content 768 of 1872 px (59% blank) | 24.0,24.0 768.0x1032.0
+- Split | 1920x1080-100-light-dense | narrow-canvas | content 768 of 1872 px (59% blank) | 24.0,24.0 768.0x1032.0
+- Staff | 1366x768-100-dark-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Staff | 1366x768-100-dark-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Staff | 1366x768-100-light-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
+- Staff | 1366x768-100-light-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
 - Tables | 1024x768-100-dark-dense | pressable-under-44 | table-status-tbl-01 | 99.5,289.0 200.0x40.0
 - Tables | 1024x768-100-dark-dense | pressable-under-44 | table-status-tbl-02 | 99.5,3175.0 200.0x40.0
 - Tables | 1024x768-100-dark-dense | pressable-under-44 | table-status-tbl-03 | 99.5,6061.0 200.0x40.0
@@ -114,6 +226,7 @@ Matrix cells: 266. Failures: 374.
 - Tables | 1366x768-100-dark-dense | pressable-under-44 | table-status-tbl-28 | 99.5,5623.0 200.0x40.0
 - Tables | 1366x768-100-dark-dense | pressable-under-44 | table-status-tbl-29 | 99.5,5895.0 200.0x40.0
 - Tables | 1366x768-100-dark-dense | pressable-under-44 | table-status-tbl-30 | 99.5,6333.0 200.0x40.0
+- Tables | 1366x768-100-dark-empty | narrow-canvas | content 287 of 1318 px (78% blank) | 24.0,24.0 1318.0x720.0
 - Tables | 1366x768-100-light-dense | pressable-under-44 | table-status-tbl-01 | 99.5,289.0 200.0x40.0
 - Tables | 1366x768-100-light-dense | pressable-under-44 | table-status-tbl-02 | 99.5,3175.0 200.0x40.0
 - Tables | 1366x768-100-light-dense | pressable-under-44 | table-status-tbl-03 | 99.5,6061.0 200.0x40.0
@@ -144,6 +257,7 @@ Matrix cells: 266. Failures: 374.
 - Tables | 1366x768-100-light-dense | pressable-under-44 | table-status-tbl-28 | 99.5,5623.0 200.0x40.0
 - Tables | 1366x768-100-light-dense | pressable-under-44 | table-status-tbl-29 | 99.5,5895.0 200.0x40.0
 - Tables | 1366x768-100-light-dense | pressable-under-44 | table-status-tbl-30 | 99.5,6333.0 200.0x40.0
+- Tables | 1366x768-100-light-empty | narrow-canvas | content 287 of 1318 px (78% blank) | 24.0,24.0 1318.0x720.0
 - Tables | 1366x768-125-dark-dense | pressable-under-44 | table-status-tbl-01 | 112.0,317.0 200.0x40.0
 - Tables | 1366x768-125-dark-dense | pressable-under-44 | table-status-tbl-02 | 112.0,4054.0 200.0x40.0
 - Tables | 1366x768-125-dark-dense | pressable-under-44 | table-status-tbl-03 | 112.0,7791.0 200.0x40.0
@@ -264,6 +378,7 @@ Matrix cells: 266. Failures: 374.
 - Tables | 1366x768-150-light-dense | pressable-under-44 | table-status-tbl-28 | 125.0,7989.0 200.0x40.0
 - Tables | 1366x768-150-light-dense | pressable-under-44 | table-status-tbl-29 | 125.0,8381.0 200.0x40.0
 - Tables | 1366x768-150-light-dense | pressable-under-44 | table-status-tbl-30 | 125.0,8963.0 200.0x40.0
+- Tables | 1920x1080-100-dark-dense | narrow-canvas | content 1023 of 1872 px (45% blank) | 24.0,24.0 1872.0x1032.0
 - Tables | 1920x1080-100-dark-dense | pressable-under-44 | table-status-tbl-01 | 99.5,289.0 200.0x40.0
 - Tables | 1920x1080-100-dark-dense | pressable-under-44 | table-status-tbl-02 | 99.5,3175.0 200.0x40.0
 - Tables | 1920x1080-100-dark-dense | pressable-under-44 | table-status-tbl-03 | 99.5,6061.0 200.0x40.0
@@ -294,6 +409,7 @@ Matrix cells: 266. Failures: 374.
 - Tables | 1920x1080-100-dark-dense | pressable-under-44 | table-status-tbl-28 | 99.5,5623.0 200.0x40.0
 - Tables | 1920x1080-100-dark-dense | pressable-under-44 | table-status-tbl-29 | 99.5,5895.0 200.0x40.0
 - Tables | 1920x1080-100-dark-dense | pressable-under-44 | table-status-tbl-30 | 99.5,6333.0 200.0x40.0
+- Tables | 1920x1080-100-light-dense | narrow-canvas | content 1023 of 1872 px (45% blank) | 24.0,24.0 1872.0x1032.0
 - Tables | 1920x1080-100-light-dense | pressable-under-44 | table-status-tbl-01 | 99.5,289.0 200.0x40.0
 - Tables | 1920x1080-100-light-dense | pressable-under-44 | table-status-tbl-02 | 99.5,3175.0 200.0x40.0
 - Tables | 1920x1080-100-light-dense | pressable-under-44 | table-status-tbl-03 | 99.5,6061.0 200.0x40.0
@@ -324,6 +440,14 @@ Matrix cells: 266. Failures: 374.
 - Tables | 1920x1080-100-light-dense | pressable-under-44 | table-status-tbl-28 | 99.5,5623.0 200.0x40.0
 - Tables | 1920x1080-100-light-dense | pressable-under-44 | table-status-tbl-29 | 99.5,5895.0 200.0x40.0
 - Tables | 1920x1080-100-light-dense | pressable-under-44 | table-status-tbl-30 | 99.5,6333.0 200.0x40.0
+- TaxSection | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- TaxSection | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- TaxSection | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- TaxSection | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- UpdatesSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- UpdatesSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- UpdatesSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- UpdatesSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - Waiter | 1024x768-100-dark-dense | pressable-overlap | waiter-product-prod-009 <> waiter-send | 276.0,595.0 169.0x118.0 / 276.0,676.0 712.0x56.0
 - Waiter | 1024x768-100-dark-dense | pressable-overlap | waiter-product-prod-010 <> waiter-send | 457.0,595.0 169.0x118.0 / 276.0,676.0 712.0x56.0
 - Waiter | 1024x768-100-dark-dense | pressable-overlap | waiter-product-prod-011 <> waiter-send | 638.0,595.0 169.0x118.0 / 276.0,676.0 712.0x56.0
@@ -380,3 +504,7 @@ Matrix cells: 266. Failures: 374.
 - Waiter | 1920x1080-100-light-dense | pressable-overlap | waiter-product-prod-026 <> waiter-send | 681.0,947.0 393.0x96.0 / 276.0,988.0 1608.0x56.0
 - Waiter | 1920x1080-100-light-dense | pressable-overlap | waiter-product-prod-027 <> waiter-send | 1086.0,947.0 393.0x96.0 / 276.0,988.0 1608.0x56.0
 - Waiter | 1920x1080-100-light-dense | pressable-overlap | waiter-product-prod-028 <> waiter-send | 1491.0,947.0 393.0x96.0 / 276.0,988.0 1608.0x56.0
+- WhatsAppSection | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- WhatsAppSection | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- WhatsAppSection | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
+- WhatsAppSection | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0

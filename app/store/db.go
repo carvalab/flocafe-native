@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sync"
 	"time"
 
 	"github.com/ncruces/go-sqlite3"
@@ -28,7 +29,22 @@ func DBPath() string {
 	return filepath.Join("testdata", "flo.db")
 }
 
+// fileGate holds new Open and OpenRead calls while data.RestoreBackup replaces
+// the live file. Windows refuses to remove a file another handle holds open, and
+// an open that starts mid-replace would read a half-written database.
+var fileGate sync.RWMutex
+
+// LockFile makes new Open and OpenRead calls wait until the returned release
+// function is called. The caller then replaces the live database file itself.
+// It must not call Open or OpenRead before it releases.
+func LockFile() (release func()) {
+	fileGate.Lock()
+	return fileGate.Unlock
+}
+
 func Open() (*sql.DB, error) {
+	fileGate.RLock()
+	defer fileGate.RUnlock()
 	p := DBPath()
 	if _, err := os.Stat(p); err != nil {
 		return nil, fmt.Errorf("database not found at %s (run scripts/copy-db.sh): %w", p, err)
@@ -48,6 +64,8 @@ func Open() (*sql.DB, error) {
 
 // OpenRead opens a read-only pool so independent read queries can run together.
 func OpenRead() (*sql.DB, error) {
+	fileGate.RLock()
+	defer fileGate.RUnlock()
 	p := DBPath()
 	if _, err := os.Stat(p); err != nil {
 		return nil, fmt.Errorf("database not found at %s (run scripts/copy-db.sh): %w", p, err)

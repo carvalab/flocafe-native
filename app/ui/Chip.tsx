@@ -1,0 +1,39 @@
+import { colorScheme, Text, View } from "nsgo";
+import { look } from "./look";
+import { kitFocus } from "./Button";
+
+type Props = {
+  selected?: boolean;
+  testID?: string;
+  accessibilityLabel?: string;
+  onPress?: () => void;
+  disabled?: boolean;
+  children?: any;
+};
+
+// A filter or segmented chip: the selected state is its own look on every
+// OS, and its accessible name falls back to its text.
+export function Chip(props: Props) {
+  return (
+    <View
+      role="button"
+      accessible={true}
+      testID={props.testID}
+      accessibilityLabel={props.accessibilityLabel}
+      accessibilityState={{ selected: props.selected === true, disabled: props.disabled === true }}
+      onPress={props.disabled === true ? undefined : props.onPress}
+      class={
+        (props.selected === true ? look.chip.on : look.chip.off) +
+        " min-w-11" +
+        (props.disabled === true ? " opacity-50" : "")
+      }
+      focusStyle={kitFocus(look.os, colorScheme() === "dark")}
+    >
+      {typeof props.children === "string" ? (
+        <Text class={"text-base " + (props.selected === true ? "font-medium " + look.text.onAccent : look.text.primary)}>
+          {props.children}
+        </Text>
+      ) : props.children}
+    </View>
+  );
+}

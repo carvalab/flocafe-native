@@ -405,6 +405,9 @@ func RestoreBackup(backupPath string) (RestoreResult, error) {
 	if err := os.WriteFile(stagedPath, raw, 0o600); err != nil {
 		return result, err
 	}
+	if err := os.Chmod(stagedPath, 0o644); err != nil {
+		return result, err
+	}
 	sdb, err := openReadOnly(stagedPath)
 	if err != nil {
 		result.Error = "Restore source is not a readable Flo database file"
@@ -532,13 +535,12 @@ func RestoreBackup(backupPath string) (RestoreResult, error) {
 	} else {
 		result.SafetyCopy = safety
 	}
-	for _, side := range []string{livePath + "-wal", livePath + "-shm", livePath + "-journal"} {
-		_ = os.Remove(side)
-	}
-	if err := os.Remove(livePath); err != nil && !os.IsNotExist(err) {
-		return result, err
-	}
-	if err := copyFile(stagedPath, livePath); err != nil {
+	// No screen may open the database while its file is replaced. A screen that
+	// already holds it open is handled by the retry inside replaceLiveFile.
+	release := store.LockFile()
+	err = replaceLiveFile(livePath, stagedPath, result.SafetyCopy, os.Remove, restoreRetryWait)
+	release()
+	if err != nil {
 		return result, err
 	}
 	fresh, err := store.Open()
@@ -571,6 +573,40 @@ func pruneSafetyCopies(keep int) {
 		_ = os.Remove(filepath.Join(dir, names[0]))
 		names = names[1:]
 	}
+}
+
+// restoreRetryWait is how long a restore waits for another handle on the live
+// file to close. Windows refuses to remove a file that is still open.
+const restoreRetryWait = 3 * time.Second
+
+// replaceLiveFile removes the live database and moves the validated copy into
+// its place. The remove is retried for wait while a handle another screen has
+// open keeps the file locked. remove is injected so the retry is testable on
+// every OS. On failure the live database is unchanged, or copied back from
+// safetyPath, and the error says which.
+func replaceLiveFile(livePath, stagedPath, safetyPath string, remove func(string) error, wait time.Duration) error {
+	deadline := time.Now().Add(wait)
+	for {
+		for _, side := range []string{livePath + "-wal", livePath + "-shm", livePath + "-journal"} {
+			_ = remove(side)
+		}
+		err := remove(livePath)
+		if err == nil || os.IsNotExist(err) {
+			break
+		}
+		if time.Now().After(deadline) {
+			return fmt.Errorf("could not replace the live database, it is unchanged (%w); the safety copy is at %s", err, safetyPath)
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	if err := os.Rename(stagedPath, livePath); err != nil {
+		// The live file is gone: put the safety copy back so no data is lost.
+		if rec := copyFile(safetyPath, livePath); rec != nil {
+			return fmt.Errorf("could not move the restored database into place (%w) and the safety copy at %s could not be copied back (%v)", err, safetyPath, rec)
+		}
+		return fmt.Errorf("could not move the restored database into place (%w); the live database was copied back from the safety copy at %s", err, safetyPath)
+	}
+	return nil
 }
 
 func copyFile(src, dst string) error {

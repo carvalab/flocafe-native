@@ -1,0 +1,179 @@
+package main
+
+// Kit proof: mount app/zz-kit-sample.tsx (a screen built only from the
+// kit) on macOS, Windows and Linux, then run the nsgo-ui contract helpers,
+// our accessibility walker and our layout probe with an EMPTY known list.
+// The sample's sheet is walked both closed and open.
+
+import (
+	"fmt"
+	"testing"
+	"time"
+
+	"github.com/nsgo-dev/nsgo-tsx/pkg/compiler"
+	"github.com/nsgo-dev/nsgo-ui/pkg/contract"
+	"github.com/nsgo-dev/nsgo/core"
+	"github.com/nsgo-dev/nsgo/nsgotest"
+)
+
+func kitSampleHost(t *testing.T, os core.OS) *nsgotest.App {
+	t.Helper()
+	env := core.Environment{Locale: "en-US", FontScale: 1, PixelRatio: 2, OS: os, Idiom: core.IdiomDesktop}
+	a := nsgotest.Start(t, compiler.App(src, "zz-kit-sample.tsx"), nsgotest.Size(1280, 800), nsgotest.Environment(env))
+	a.WaitFor("id:kit-sample-screen", 10*time.Second)
+	a.Settle()
+	return a
+}
+
+// kitA11yFailures runs the a11y gate rules (role, label, input label, Tab
+// order, focus-ring style change) with no known failures allowed.
+func kitA11yFailures(a *nsgotest.App) []string {
+	var failures []string
+	views := uxAllViews(a)
+	byID := map[uint32]*nsgotest.View{}
+	restStyle := map[uint32]a11yStyle{}
+	var flat []uxView
+	for _, v := range views {
+		u := uxViewOf(v)
+		byID[u.ID] = v
+		flat = append(flat, u)
+		el := a11yElement(u)
+		if u.Pressable && !u.LabelPress {
+			if u.Role == "" {
+				failures = append(failures, el+" | role: pressable with no role")
+			}
+			if u.Label == "" {
+				failures = append(failures, el+" | label: pressable with no accessible name")
+			}
+		}
+		if u.Input && u.Label == "" {
+			failures = append(failures, el+" | input-label: text field with no accessible name")
+		}
+	}
+	for _, u := range a11yStops(flat) {
+		restStyle[u.ID] = a11yStyleOf(a.Animated(fmt.Sprintf("view:%d", u.ID)))
+	}
+	seen := map[uint32]bool{}
+	var prev *uxView
+	prevFrame := uxFrame{}
+	for k := 0; k < 200; k++ {
+		a.Key("Tab")
+		a.Settle()
+		var cur *uxView
+		for _, v := range uxAllViews(a) {
+			if v.Focused {
+				u := uxViewOf(v)
+				cur = &u
+				break
+			}
+		}
+		if cur == nil || seen[cur.ID] {
+			break
+		}
+		seen[cur.ID] = true
+		if rest, ok := restStyle[cur.ID]; ok {
+			now := a11yStyleOf(a.Animated(fmt.Sprintf("view:%d", cur.ID)))
+			if now == rest {
+				failures = append(failures, a11yElement(*cur)+" | focus-ring: focused control has no visible style change")
+			}
+		} else {
+			failures = append(failures, a11yElement(*cur)+" | focus-ring: focused control has no resting style captured")
+		}
+		if prev != nil {
+			if prevView, ok := byID[prev.ID]; ok {
+				if uxViewOf(prevView).Frame == prevFrame {
+					if cur.Frame.Y < prev.Frame.Y-8 {
+						failures = append(failures, a11yElement(*prev)+" -> "+a11yElement(*cur)+" | tab-order")
+					} else if absF(cur.Frame.Y-prev.Frame.Y) <= 8 && cur.Frame.X < prev.Frame.X-0.5 {
+						failures = append(failures, a11yElement(*prev)+" -> "+a11yElement(*cur)+" | tab-order")
+					}
+				}
+			}
+		}
+		prev, prevFrame = cur, cur.Frame
+	}
+	return failures
+}
+
+func absF(v float64) float64 {
+	if v < 0 {
+		return -v
+	}
+	return v
+}
+
+// kitLayoutFailures runs the A2 layout probe with no known failures, plus
+// the 44 px minimum for text inputs (the probe checks pressables).
+func kitLayoutFailures(t *testing.T, a *nsgotest.App) []string {
+	t.Helper()
+	cell := GalleryCell{Screen: "zz-kit-sample", State: "base", Width: 1280, Height: 800, Scale: 100, Scheme: "light"}
+	var out []string
+	for _, f := range probeCell(t, a, cell) {
+		out = append(out, f.Rule+" | "+f.Detail+" | "+f.Rect)
+	}
+	for _, v := range uxAllViews(a) {
+		u := uxViewOf(v)
+		if u.Input && (u.Frame.H < 44-0.5) {
+			out = append(out, "input-under-44 | "+a11yElement(u)+" | "+probeRect(u.Frame.X, u.Frame.Y, u.Frame.W, u.Frame.H))
+		}
+	}
+	return out
+}
+
+func TestKitSampleContract(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		os   core.OS
+	}{
+		{"macos", core.OSMacOS},
+		{"windows", core.OSWindows},
+		{"linux", core.OSLinux},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			a := kitSampleHost(t, tc.os)
+
+			// nsgo-ui contract: focus works on a TSX app; the sheet trigger and
+			// content follow the disclosure pattern (expanded state and show/hide).
+			a.Focus("id:sample-primary")
+			contract.CheckFocus(t, a, "id:sample-primary")
+			contract.CheckPattern(t, a, contract.PatternDisclosure, contract.PatternOptions{
+				Trigger: "id:sample-sheet-open", Content: "id:sample-sheet",
+			})
+			a.Settle()
+
+			// Disabled controls keep their name and disabled state, and hold no
+			// press handler: no tap, key or platform event can run their action.
+			for _, id := range []string{"sample-disabled-button", "sample-disabled-chip", "sample-disabled-row"} {
+				u := uxViewOf(a.Find("id:" + id))
+				if !u.Disabled {
+					t.Errorf("disabled control %s has accessibilityState.disabled false", id)
+				}
+				if u.Label == "" {
+					t.Errorf("disabled control %s lost its accessible name", id)
+				}
+				if u.Pressable {
+					t.Errorf("disabled control %s still holds a press handler", id)
+				}
+			}
+
+			// Closed sample: a11y walker and layout probe with empty known lists.
+			if fails := kitA11yFailures(a); len(fails) > 0 {
+				t.Errorf("closed sample a11y failures:\n%v", fails)
+			}
+			if fails := kitLayoutFailures(t, a); len(fails) > 0 {
+				t.Errorf("closed sample layout failures:\n%v", fails)
+			}
+
+			// Open sheet: same empty known lists.
+			a.Press("id:sample-sheet-open")
+			a.WaitFor("id:sample-sheet", time.Second)
+			a.Settle()
+			if fails := kitA11yFailures(a); len(fails) > 0 {
+				t.Errorf("open sheet a11y failures:\n%v", fails)
+			}
+			if fails := kitLayoutFailures(t, a); len(fails) > 0 {
+				t.Errorf("open sheet layout failures:\n%v", fails)
+			}
+		})
+	}
+}

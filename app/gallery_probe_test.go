@@ -112,6 +112,117 @@ func probeTextCut(v *nsgotest.View, width float64) bool {
 	return full.Height > limited.Height+0.5 || full.Width > core.Points(width)+0.5
 }
 
+// narrowCanvasExceptions are the screens the audit allows to stay narrow
+// (G11: the rule holds outside greeter and dialog screens).
+var narrowCanvasExceptions = map[string]string{
+	// Login: greeter screen; audit S1 says a 320 px card in a 1366 px window
+	// is "acceptable for a greeter".
+	"Login": "greeter (audit S1)",
+	// PosDiscountSheet: dialog sheet; audit S6 describes one dialog card in a
+	// bottom sheet.
+	"PosDiscountSheet": "dialog sheet (audit S6)",
+	// ProductOptionsSheet: dialog sheet; audit S20 describes a sheet with
+	// variant and add-on lists.
+	"ProductOptionsSheet": "dialog sheet (audit S20)",
+}
+
+// probeTextWidth is the single-line ink width of a text view, measured with
+// the same ApproxTextEngine headless layout uses.
+func probeTextWidth(v *nsgotest.View) float64 {
+	at := core.AttributedText{Text: v.Text, Style: v.TextStyle, Spans: v.Spans,
+		MaxLines: 0, Ellipsize: v.Ellipsize, Shadow: v.TextShadow}
+	p := core.ApproxTextEngine{}.Prepare(&at)
+	defer p.Release()
+	return float64(p.Measure(core.Points(1e6)).Width)
+}
+
+// probeTextInk narrows a text view's frame to its drawn glyphs: the frame
+// stretches to the column, so measure the text and place it where its
+// alignment puts it (Align values: 1 start, 2 center, 3 end, 4 justify,
+// 5 left, 6 right; nsgo v0.7.0 internal/driver/style.go).
+func probeTextInk(v *nsgotest.View, fr uxFrame) uxFrame {
+	w := probeTextWidth(v)
+	if w <= 0 || w >= fr.W {
+		return fr
+	}
+	x := fr.X
+	switch int(v.TextStyle.Align) {
+	case 2:
+		x += (fr.W - w) / 2
+	case 3, 6:
+		x += fr.W - w
+	}
+	return uxFrame{X: x, Y: fr.Y, W: w, H: fr.H}
+}
+
+// probeVisible reports whether a view draws something itself: text, an input,
+// an image or media, a pressable, or a surface (fill, border or shadow).
+// Layout-only containers are not content.
+func probeVisible(v *nsgotest.View) bool {
+	switch v.Kind {
+	case nsgotest.KindText:
+		return v.Text != ""
+	case nsgotest.KindInput, nsgotest.KindImage, nsgotest.KindCanvas,
+		nsgotest.KindWeb, nsgotest.KindVideo, nsgotest.KindShader, nsgotest.KindGPU:
+		return true
+	}
+	if uint64(v.Events)&uxPressMask != 0 {
+		return true
+	}
+	return v.Style.Background != 0 || v.Style.BorderWidth > 0 || v.Style.ShadowColor != 0
+}
+
+// probeNarrowCanvas fails when the screen's visible content leaves more than
+// 40% of the content area's width blank (G11). views are the ink frames of
+// the visible views inside the content area. The blank width is the width no
+// visible view covers at any height (the union of the views' x-spans).
+func probeNarrowCanvas(screen string, area uxFrame, views []uxFrame) *probeFailure {
+	if area.W <= 0 {
+		return nil
+	}
+	if _, ok := narrowCanvasExceptions[screen]; ok {
+		return nil
+	}
+	type span struct{ l, r float64 }
+	var spans []span
+	for _, fr := range views {
+		if fr.W <= 0 || fr.H <= 0 {
+			continue
+		}
+		l := max(fr.X, area.X)
+		r := min(fr.X+fr.W, area.X+area.W)
+		if r > l {
+			spans = append(spans, span{l, r})
+		}
+	}
+	sort.Slice(spans, func(i, j int) bool { return spans[i].l < spans[j].l })
+	contentW, left, right := 0.0, area.X, area.X
+	if len(spans) > 0 {
+		left, right = spans[0].l, spans[0].r
+		curL, curR := spans[0].l, spans[0].r
+		for _, s := range spans[1:] {
+			if s.l <= curR {
+				curR = max(curR, s.r)
+			} else {
+				contentW += curR - curL
+				curL, curR = s.l, s.r
+			}
+			right = max(right, s.r)
+		}
+		contentW += curR - curL
+	}
+	blank := 1 - contentW/area.W
+	if blank <= 0.40 {
+		return nil
+	}
+	return &probeFailure{
+		Screen: screen,
+		Rule:   "narrow-canvas",
+		Detail: fmt.Sprintf("content %.0f of %.0f px (%.0f%% blank)", contentW, area.W, blank*100),
+		Rect:   probeRect(left, area.Y, right-left, area.H),
+	}
+}
+
 func probeCell(t *testing.T, a *nsgotest.App, c GalleryCell) []probeFailure {
 	t.Helper()
 	var out []probeFailure
@@ -175,6 +286,36 @@ func probeCell(t *testing.T, a *nsgotest.App, c GalleryCell) []probeFailure {
 			a2 := probeSanitize(probeLabel(pressables[j]))
 			add("pressable-overlap", a1+" <> "+a2, probeRect(pressFrames[i].X, pressFrames[i].Y, pressFrames[i].W, pressFrames[i].H)+" / "+
 				probeRect(pressFrames[j].X, pressFrames[j].Y, pressFrames[j].W, pressFrames[j].H))
+		}
+	}
+	// The narrow-canvas rule (G11) applies at 1366 and 1920 windows.
+	if c.Width == 1366 || c.Width == 1920 {
+		var root *nsgotest.View
+		for _, v := range raw {
+			if v.Props.TestID == "gallery-screen-"+c.Screen {
+				root = v
+				break
+			}
+		}
+		if root != nil {
+			area := probeFrame(root)
+			var frames []uxFrame
+			for _, v := range raw {
+				if v == root || !probeHasAncestor(v, func(p *nsgotest.View) bool { return p == root }) {
+					continue
+				}
+				fr := probeFrame(v)
+				if fr.W <= 0 || fr.H <= 0 || !probeVisible(v) {
+					continue
+				}
+				if v.Kind == nsgotest.KindText {
+					fr = probeTextInk(v, fr)
+				}
+				frames = append(frames, fr)
+			}
+			if f := probeNarrowCanvas(c.Screen, area, frames); f != nil {
+				add(f.Rule, f.Detail, f.Rect)
+			}
 		}
 	}
 	return out
