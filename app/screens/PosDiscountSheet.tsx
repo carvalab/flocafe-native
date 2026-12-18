@@ -2,6 +2,7 @@ import { Text, View } from "nsgo";
 import { Input } from "nsgo/base";
 import { Sheet } from "nsgo/ui";
 import { DialogIn } from "../ui/motion";
+import { look } from "../ui/look";
 
 type Props = {
   open: boolean;
@@ -24,24 +25,24 @@ export function PosDiscountSheet(props: Props) {
       onClose={props.onClose}
     >
       <If when={props.open}>
-        <DialogIn testID="pos-discount-panel" class="w-full max-w-lg gap-3 self-center pb-2">
+        <DialogIn testID="pos-discount-panel" class={"w-full max-w-lg gap-3 self-center p-4 " + look.sheet}>
         <View class="flex-row items-center justify-between">
-          <Text class="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Discount details</Text>
+          <Text class={"text-2xl font-semibold " + look.text.primary}>Discount details</Text>
           <View
             role="button"
             testID="pos-discount-close"
             accessibilityLabel="Close discount details"
             onPress={props.onClose}
-            class="h-11 w-11 items-center justify-center rounded-full bg-zinc-100 active:bg-zinc-200 dark:bg-zinc-800"
+            class={"h-11 w-11 items-center justify-center rounded-full " + look.button.secondary}
           >
-            <Text class="text-xl text-zinc-600 dark:text-zinc-300">×</Text>
+            <Text class={"text-xl " + look.text.secondary}>×</Text>
           </View>
         </View>
         <Input
           testID="pos-discount-reason"
           value={props.reason}
           placeholder="Reason (optional)"
-          class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+          class={"py-3 " + look.input}
           onChange={({ value }: any) => props.onChangeReason(value)}
         />
         <If when={props.approval}>
@@ -50,7 +51,7 @@ export function PosDiscountSheet(props: Props) {
             value={props.pin}
             placeholder="Manager PIN"
             keyboardType="number-pad"
-            class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+            class={"py-3 " + look.input}
             onChange={({ value }: any) => props.onChangePin(value)}
           />
         </If>

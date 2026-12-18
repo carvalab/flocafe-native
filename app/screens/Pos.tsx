@@ -21,6 +21,10 @@ import { PosPaid } from "./PosPaid";
 import { PosTablePicker } from "./PosTablePicker";
 import { posOpenTable } from "../ui/navigation";
 import { heldItemsFromCart, cartFromHeld } from "../ui/held";
+import { look } from "../ui/look";
+
+// A card that answers a press in the same frame: the card surface plus the row's press state.
+const pressCard = look.card + " " + look.row;
 
 type CartAddon = { id: string; name: string; price: number; quantity: number };
 type CartItem = {
@@ -633,16 +637,16 @@ export function Pos() {
               role="button"
               accessibilityLabel="Back to tables"
               onPress={() => screen.set("tables")}
-              class="min-h-11 justify-center rounded-lg px-4 py-3 active:bg-zinc-100 dark:active:bg-zinc-800"
+              class={"min-h-11 justify-center px-4 py-3 " + look.row}
             >
-              <Text class="text-base text-zinc-600 dark:text-zinc-300">Tables</Text>
+              <Text class={"text-base " + look.text.secondary}>Tables</Text>
             </View>
-            <Text class="text-3xl font-semibold text-zinc-900 dark:text-zinc-100">Table {table()?.number}</Text>
+            <Text class={"text-3xl font-semibold " + look.text.primary}>Table {table()?.number}</Text>
             <Input
               testID="pos-search"
               value={search()}
               placeholder="Search products"
-              class={narrow() ? "flex-1 rounded-lg bg-zinc-100 px-4 py-2 text-base dark:bg-zinc-800" : "w-64 rounded-lg bg-zinc-100 px-4 py-2 text-base dark:bg-zinc-800"}
+              class={narrow() ? "flex-1 " + look.input : "w-64 " + look.input}
               onChange={({ value }: any) => search.set(value)}
             />
           </View>
@@ -668,13 +672,9 @@ export function Pos() {
                   testID="category-all"
                   accessibilityLabel="All categories"
                   onPress={() => categoryId.set("")}
-                  class={
-                    categoryId() === ""
-                      ? "rounded-full bg-zinc-900 px-5 py-3 dark:bg-zinc-100"
-                      : "rounded-full bg-zinc-100 px-5 py-3 dark:bg-zinc-800"
-                  }
+                  class={"px-5 py-3 " + (categoryId() === "" ? look.chip.on : look.chip.off)}
                 >
-                  <Text class={categoryId() === "" ? "text-base text-white dark:text-zinc-900" : "text-base text-zinc-700 dark:text-zinc-200"}>
+                  <Text class={"text-base " + (categoryId() === "" ? look.text.onAccent : look.text.primary)}>
                     All
                   </Text>
                 </View>
@@ -684,13 +684,9 @@ export function Pos() {
                       role="button"
                       testID={"category-" + c().id}
                       onPress={() => categoryId.set(c().id)}
-                      class={
-                        categoryId() === c().id
-                          ? "rounded-full bg-zinc-900 px-5 py-3 dark:bg-zinc-100"
-                          : "rounded-full bg-zinc-100 px-5 py-3 dark:bg-zinc-800"
-                      }
+                      class={"px-5 py-3 " + (categoryId() === c().id ? look.chip.on : look.chip.off)}
                     >
-                      <Text class={categoryId() === c().id ? "text-base text-white dark:text-zinc-900" : "text-base text-zinc-700 dark:text-zinc-200"}>
+                      <Text class={"text-base " + (categoryId() === c().id ? look.text.onAccent : look.text.primary)}>
                         {c().name}
                       </Text>
                     </View>
@@ -707,10 +703,10 @@ export function Pos() {
                         testID={"product-" + p().id}
                         accessibilityLabel={"Add " + p().name}
                         onPress={() => productTap(p())}
-                        class="min-h-32 justify-center gap-1 rounded-xl border border-zinc-200 px-5 py-4 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+                        class={"min-h-32 justify-center gap-1 px-5 py-4 " + pressCard}
                       >
-                        <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">{p().name}</Text>
-                        <Text class="text-lg text-zinc-500">{money(p().price, decimals())}</Text>
+                        <Text class={"text-lg font-medium " + look.text.primary}>{p().name}</Text>
+                        <Text class={"text-lg " + look.text.secondary}>{money(p().price, decimals())}</Text>
                       </View>
                     )}
                   </Each>
@@ -718,9 +714,9 @@ export function Pos() {
               </Scroll>
             </View>
 
-          <View class={narrow() ? "w-full gap-2 self-start rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800" : "w-80 min-h-0 gap-2 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800"}>
+          <View class={narrow() ? "w-full gap-2 self-start p-4 " + look.card : "w-80 min-h-0 gap-2 p-4 " + look.card}>
             <If when={cart().length === 0}>
-              <Text class="text-lg text-zinc-500">Tap a product to add it.</Text>
+              <Text class={"text-lg " + look.text.secondary}>Tap a product to add it.</Text>
             </If>
             {/* FloCafe scrolls the cart rows so the totals and checkout stay put
                 (frontend/src/components/pos/CartPanel.tsx:931-938), and the list
@@ -742,22 +738,23 @@ export function Pos() {
               )}
             </List>
             <If when={quote() !== null}>
-              <View class="mt-2 gap-1 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+              <View class="mt-2 gap-1 pt-3">
+                <View class={look.separator + " mb-2"} />
                 <View class="flex-row justify-between">
-                  <Text class="text-base text-zinc-500">Subtotal</Text>
-                  <Text testID="subtotal" class="text-base">{money(quote().subtotal, quote().decimals)}</Text>
+                  <Text class={"text-base " + look.text.secondary}>Subtotal</Text>
+                  <Text testID="subtotal" class={"text-base " + look.text.primary}>{money(quote().subtotal, quote().decimals)}</Text>
                 </View>
                 <View class="flex-row justify-between">
-                  <Text class="text-base text-zinc-500">Tax</Text>
-                  <Text testID="tax" class="text-base">{money(quote().taxAmount, quote().decimals)}</Text>
+                  <Text class={"text-base " + look.text.secondary}>Tax</Text>
+                  <Text testID="tax" class={"text-base " + look.text.primary}>{money(quote().taxAmount, quote().decimals)}</Text>
                 </View>
                 <View class="flex-row justify-between">
-                  <Text class="text-base text-zinc-500">Charges</Text>
-                  <Text testID="charges" class="text-base">{money((quote().serviceCharge + quote().packagingCharge + quote().otherCharges), quote().decimals)}</Text>
+                  <Text class={"text-base " + look.text.secondary}>Charges</Text>
+                  <Text testID="charges" class={"text-base " + look.text.primary}>{money((quote().serviceCharge + quote().packagingCharge + quote().otherCharges), quote().decimals)}</Text>
                 </View>
                 <View class="flex-row items-center justify-between pt-2">
-                  <Text class="text-xl font-semibold">Total</Text>
-                  <Text testID="total" class="text-2xl font-semibold">{money(total(), quote().decimals)}</Text>
+                  <Text class={"text-xl font-semibold " + look.text.primary}>Total</Text>
+                  <Text testID="total" class={"text-2xl font-semibold " + look.text.primary}>{money(total(), quote().decimals)}</Text>
                 </View>
               </View>
             </If>
@@ -777,12 +774,12 @@ export function Pos() {
               onOpen={() => discountOpen.set(true)}
             />
             <If when={kitchenNote() !== ""}>
-              <Text testID="kot-status" class="text-base text-zinc-600 dark:text-zinc-300">
+              <Text testID="kot-status" class={"text-base " + look.accent.text}>
                 {kitchenNote()}
               </Text>
             </If>
             <If when={openOrderNumber() !== ""}>
-              <Text testID="open-order" class="text-sm text-zinc-500">
+              <Text testID="open-order" class={"text-sm " + look.text.secondary}>
                 Open order {openOrderNumber()}
               </Text>
             </If>
@@ -791,22 +788,18 @@ export function Pos() {
               testID="hold-order"
               accessibilityLabel="Hold order"
               onPress={() => quote() && cart().length > 0 && holdOrder()}
-              class="min-h-11 items-center justify-center rounded-xl border border-zinc-300 py-2 active:bg-zinc-100 dark:border-zinc-700 dark:active:bg-zinc-900"
+              class={"min-h-11 py-2 " + look.button.secondary}
             >
-              <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Hold order</Text>
+              <Text class={"text-base font-medium " + look.text.primary}>Hold order</Text>
             </View>
             <View
               role="button"
               testID="send-kitchen"
               accessibilityLabel="Send to kitchen"
               onPress={() => cart().length > 0 && sendKot()}
-              class={
-                cart().length > 0
-                  ? "min-h-11 items-center justify-center rounded-xl border border-zinc-300 py-2 active:bg-zinc-100 dark:border-zinc-700 dark:active:bg-zinc-900"
-                  : "min-h-11 items-center justify-center rounded-xl border border-zinc-200 py-2 dark:border-zinc-800"
-              }
+              class={"min-h-11 py-2 " + (cart().length > 0 ? look.button.secondary : look.button.disabled)}
             >
-              <Text class={cart().length > 0 ? "text-base font-medium text-zinc-900 dark:text-zinc-100" : "text-base text-zinc-400"}>
+              <Text class={"text-base " + (cart().length > 0 ? "font-medium " + look.text.primary : look.text.muted)}>
                 Send to kitchen
               </Text>
 
@@ -817,9 +810,9 @@ export function Pos() {
                 testID="pay-open-order"
                 accessibilityLabel="Pay open order"
                 onPress={() => openPayOrder()}
-                class="mt-1 min-h-12 items-center justify-center rounded-xl bg-zinc-900 py-3 active:opacity-80 dark:bg-zinc-100"
+                class={"mt-1 " + look.button.primary + " min-h-12 py-3"}
               >
-                <Text class="text-center text-lg font-medium text-white dark:text-zinc-900">
+                <Text class={"text-center text-lg font-medium " + look.text.onAccent}>
                   Pay open order {openOrderNumber()} · {money(openBillTotal(), decimals())}
                 </Text>
               </View>
@@ -829,13 +822,9 @@ export function Pos() {
               testID="pay"
               accessibilityLabel="Pay"
               onPress={() => quote() && cart().length > 0 && goPay()}
-              class={
-                quote() && cart().length > 0
-                  ? "mt-1 min-h-12 items-center justify-center rounded-xl bg-zinc-900 py-3 active:opacity-80 dark:bg-zinc-100"
-                  : "mt-1 min-h-12 items-center justify-center rounded-xl bg-zinc-200 py-3 dark:bg-zinc-800"
-              }
+              class={"mt-1 " + (quote() && cart().length > 0 ? look.button.primary : look.button.disabled) + " min-h-12 py-3"}
             >
-              <Text class={quote() && cart().length > 0 ? "text-lg font-medium text-white dark:text-zinc-900" : "text-lg text-zinc-500"}>
+              <Text class={quote() && cart().length > 0 ? "text-lg font-medium " + look.text.onAccent : "text-lg " + look.text.muted}>
                 Pay
               </Text>
             </View>
@@ -847,10 +836,10 @@ export function Pos() {
       <If when={screen() === "pay"}>
         <View class="max-w-4xl flex-1 flex-row gap-6">
           <View class="max-w-lg flex-1 gap-4">
-          <Text class="text-3xl font-semibold text-zinc-900 dark:text-zinc-100">Payment</Text>
+          <Text role="header" class={"text-3xl font-semibold " + look.text.primary}>Payment</Text>
           <View class="gap-1">
-            <Text class="text-lg text-zinc-500">Amount due</Text>
-            <Text testID="due" class="text-4xl font-semibold text-zinc-900 dark:text-zinc-100">
+            <Text class={"text-lg " + look.text.secondary}>Amount due</Text>
+            <Text testID="due" class={"text-4xl font-semibold " + look.text.primary}>
               {money(dueTotal(), decimals())}
             </Text>
           </View>
@@ -862,13 +851,9 @@ export function Pos() {
                   testID={"method-" + m().key}
                   accessibilityLabel={"Pay with " + m().label}
                   onPress={() => methodKey.set(m().key)}
-                  class={
-                    methodKey() === m().key
-                      ? "rounded-full bg-zinc-900 px-5 py-3 dark:bg-zinc-100"
-                      : "rounded-full bg-zinc-100 px-5 py-3 active:opacity-80 dark:bg-zinc-800"
-                  }
+                  class={"px-5 py-3 " + (methodKey() === m().key ? look.chip.on : look.chip.off)}
                 >
-                  <Text class={methodKey() === m().key ? "text-base text-white dark:text-zinc-900" : "text-base text-zinc-700 dark:text-zinc-200"}>
+                  <Text class={"text-base " + (methodKey() === m().key ? look.text.onAccent : look.text.primary)}>
                     {m().label}
                   </Text>
                 </View>
@@ -877,13 +862,13 @@ export function Pos() {
           </View>
           <If when={methodKey() === "cash"}>
             <View class="gap-2">
-              <Text class="text-lg text-zinc-700 dark:text-zinc-200">Cash received</Text>
+              <Text class={"text-lg " + look.text.primary}>Cash received</Text>
               <Input
                 testID="tendered"
                 value={tendered()}
                 keyboardType="decimal-pad"
                 placeholder={amountText(dueTotal())}
-                class="rounded-lg bg-zinc-100 px-3 py-3 text-xl dark:bg-zinc-800"
+                class={"py-3 text-xl " + look.input}
                 onChange={({ value }: any) => {
                   tenderedEdited.set(true);
                   tendered.set(amountInput(value, decimals()));
@@ -892,20 +877,20 @@ export function Pos() {
             </View>
           </If>
           <If when={methodKey() === "cash" && tenderedNumber() > 0}>
-            <View class="flex-row justify-between rounded-xl bg-zinc-100 px-4 py-3 dark:bg-zinc-900">
-              <Text class="text-lg text-zinc-700 dark:text-zinc-200">Change</Text>
-              <Text testID="change" class="text-lg font-medium">
+            <View class={"flex-row justify-between px-4 py-3 " + look.card}>
+              <Text class={"text-lg " + look.text.secondary}>Change</Text>
+              <Text testID="change" class={"text-lg font-medium " + look.text.primary}>
                 {money(Math.max(0, tenderedNumber() - dueTotal()), decimals())}
               </Text>
             </View>
           </If>
           <If when={methodKey() === "wallet"}>
-            <Text testID="wallet-note" class="text-lg text-zinc-700 dark:text-zinc-200">
+            <Text testID="wallet-note" class={"text-lg " + look.text.primary}>
               Pay {money(dueTotal(), decimals())} with {selectedCustomer()?.walletBalance ?? 0} points.
             </Text>
           </If>
           <If when={methodKey() !== "cash" && methodKey() !== "wallet"}>
-            <Text testID="charge-method" class="text-lg text-zinc-700 dark:text-zinc-200">
+            <Text testID="charge-method" class={"text-lg " + look.text.primary}>
               Charge the full amount by {selectedMethod().label}.
             </Text>
           </If>
@@ -914,9 +899,9 @@ export function Pos() {
             testID="complete-payment"
             accessibilityLabel="Complete payment"
             onPress={completePayment}
-            class="min-h-16 items-center justify-center rounded-xl bg-zinc-900 py-5 active:opacity-80 dark:bg-zinc-100"
+            class={look.button.primary + " min-h-16 py-5"}
           >
-            <Text class="text-center text-xl font-medium text-white dark:text-zinc-900">
+            <Text class={"text-center text-xl font-medium " + look.text.onAccent}>
               Complete payment · {money(dueTotal(), decimals())}
             </Text>
           </View>
@@ -926,18 +911,18 @@ export function Pos() {
               testID="split"
               accessibilityLabel="Split check"
               onPress={startSplit}
-              class="min-h-12 items-center justify-center rounded-xl border border-zinc-300 py-3 active:bg-zinc-100 dark:border-zinc-700 dark:active:bg-zinc-900"
+              class={look.button.secondary + " min-h-12 py-3"}
             >
-              <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">Split</Text>
+              <Text class={"text-lg font-medium " + look.text.primary}>Split</Text>
             </View>
           </If>
           <View
             role="button"
             accessibilityLabel="Back to order"
             onPress={() => screen.set("pos")}
-            class="min-h-11 items-center justify-center py-2 active:opacity-60"
+            class={"min-h-11 py-2 " + look.row}
           >
-            <Text class="text-base text-zinc-500">Back to order</Text>
+            <Text class={"text-base " + look.text.secondary}>Back to order</Text>
           </View>
           </View>
           <If when={methodKey() === "cash"}>

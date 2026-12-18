@@ -1,6 +1,7 @@
 import { Text, View } from "nsgo";
 import { Input } from "nsgo/base";
 import { money } from "../ui/money";
+import { look } from "../ui/look";
 
 type Props = {
   type: string;
@@ -19,8 +20,9 @@ type Props = {
 // cart keeps its height.
 export function PosDiscountFields(props: Props) {
   return (
-    <View class="mt-2 gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-      <Text class="text-base text-zinc-500">Discount</Text>
+    <View class="mt-2 gap-2">
+      <View class={look.separator} />
+      <Text class={"text-base " + look.text.secondary}>Discount</Text>
       <View class="flex-row items-center gap-2">
         <View class="flex-row gap-1">
           <View
@@ -28,18 +30,18 @@ export function PosDiscountFields(props: Props) {
             testID="pos-discount-pct"
             accessibilityLabel="Percentage discount"
             onPress={() => props.onType("percentage")}
-            class={props.type === "percentage" ? "rounded-lg bg-zinc-900 px-3 py-2 dark:bg-zinc-100" : "rounded-lg bg-zinc-100 px-3 py-2 dark:bg-zinc-800"}
+            class={"justify-center " + (props.type === "percentage" ? look.chip.on : look.chip.off) + " rounded-lg px-3"}
           >
-            <Text class={props.type === "percentage" ? "text-base text-white dark:text-zinc-900" : "text-base"}>%</Text>
+            <Text class={"text-base " + (props.type === "percentage" ? look.text.onAccent : look.text.primary)}>%</Text>
           </View>
           <View
             role="button"
             testID="pos-discount-amt"
             accessibilityLabel="Amount discount"
             onPress={() => props.onType("amount")}
-            class={props.type === "amount" ? "rounded-lg bg-zinc-900 px-3 py-2 dark:bg-zinc-100" : "rounded-lg bg-zinc-100 px-3 py-2 dark:bg-zinc-800"}
+            class={"justify-center " + (props.type === "amount" ? look.chip.on : look.chip.off) + " rounded-lg px-3"}
           >
-            <Text class={props.type === "amount" ? "text-base text-white dark:text-zinc-900" : "text-base"}>Amt</Text>
+            <Text class={"text-base " + (props.type === "amount" ? look.text.onAccent : look.text.primary)}>Amt</Text>
           </View>
         </View>
         <Input
@@ -47,7 +49,7 @@ export function PosDiscountFields(props: Props) {
           value={props.value}
           keyboardType="decimal-pad"
           placeholder="0"
-          class="flex-1 rounded-lg bg-zinc-100 px-3 py-2 text-base dark:bg-zinc-800"
+          class={"flex-1 " + look.input}
           onChange={({ value }: any) => props.onValue(value)}
         />
         <If when={props.hasValue}>
@@ -56,9 +58,9 @@ export function PosDiscountFields(props: Props) {
             testID="pos-discount-details"
             accessibilityLabel="Discount reason and approval"
             onPress={props.onOpen}
-            class="justify-center rounded-lg bg-zinc-100 px-3 py-2 active:bg-zinc-200 dark:bg-zinc-800"
+            class={"min-h-11 justify-center px-3 py-2 " + look.button.secondary}
           >
-            <Text class="text-base text-zinc-700 dark:text-zinc-200">
+            <Text class={"text-base " + look.text.primary}>
               {props.approval && props.pinEmpty ? "PIN" : "Note"}
             </Text>
           </View>
@@ -66,8 +68,8 @@ export function PosDiscountFields(props: Props) {
       </View>
       <If when={props.discount > 0}>
         <View class="flex-row justify-between">
-          <Text class="text-base text-zinc-500">Discount applied</Text>
-          <Text testID="pos-discount-total" class="text-base">{money(props.discount, props.decimals)}</Text>
+          <Text class={"text-base " + look.text.secondary}>Discount applied</Text>
+          <Text testID="pos-discount-total" class={"text-base " + look.text.primary}>{money(props.discount, props.decimals)}</Text>
         </View>
       </If>
     </View>

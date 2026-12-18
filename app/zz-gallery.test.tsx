@@ -1,0 +1,206 @@
+// Every screen of the app in light and dark, each saved as a PNG by
+// screenshot("<os>/<scheme>/<screen>") (docs/spec/native-ui.md Proof).
+// Headless the screenshot call only checks its path, so the suite stays fast.
+import { expect, open, test } from "nsgo/test";
+import { platform } from "nsgo";
+import { look, lookFor, looks } from "./ui/look";
+
+const screens = [
+  "AccountSettingsTab",
+  "AppearanceSettingsTab",
+  "Cash",
+  "CountersSettingsTab",
+  "Customers",
+  "Dashboard",
+  "DataSettingsTab",
+  "DiscountsSettingsTab",
+  "Expenses",
+  "Inventory",
+  "KitchenCore",
+  "Kitchen",
+  "Login",
+  "LoyaltySettingsTab",
+  "MobileAccessSettingsTab",
+  "OrderFlowSettingsTab",
+  "Orders",
+  "PaymentMethodsSection",
+  "PosCartLine",
+  "PosCustomerPicker",
+  "PosDiscountFields",
+  "PosDiscountSheet",
+  "PosPaid",
+  "PosTablePicker",
+  "Pos",
+  "PosWorkflowSettingsTab",
+  "PrivacySettingsTab",
+  "ProductOptionsSheet",
+  "Products",
+  "QrMenuSettingsTab",
+  "RecipeSection",
+  "Role",
+  "ServerAppSettingsTab",
+  "Settings",
+  "Split",
+  "Staff",
+  "StationsSection",
+  "Tables",
+  "TaxSection",
+  "UpdatesSettingsTab",
+  "Waiter",
+  "WhatsAppSection",
+];
+
+const os = platform.os === "macos" || platform.os === "windows" || platform.os === "linux" ? platform.os : "linux";
+
+function colorClass(util: string): string {
+  if (util === "text-white" || util === "bg-white") return "#ffffff";
+  if (util === "text-black" || util === "bg-black") return "#000000";
+  const m = util.match(/^(?:bg|text)-\[(#[0-9a-fA-F]{6})\]$/);
+  return m ? m[1] : "";
+}
+
+function tokenColor(classes: string, scheme: "light" | "dark", prop: "bg" | "text"): string {
+  let found = "";
+  for (const raw of classes.split(/\s+/)) {
+    const parts = raw.split(":");
+    if (parts.length > 2) continue;
+    if (parts.length === 2 && parts[0] !== "dark") continue;
+    const dark = parts.length === 2;
+    if ((scheme === "dark") !== dark) continue;
+    const util = parts[parts.length - 1];
+    if (!util.startsWith(prop + "-")) continue;
+    const c = colorClass(util);
+    if (c !== "") found = c;
+  }
+  return found;
+}
+
+function channel(v: number): number {
+  const c = v / 255;
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+
+function luminance(hex: string): number {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+function contrast(a: string, b: string): number {
+  const la = luminance(a);
+  const lb = luminance(b);
+  const hi = Math.max(la, lb);
+  const lo = Math.min(la, lb);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+// WCAG 2.1 AA: body text 4.5:1 min; large text (18 px up, or 14 px bold up) 3:1.
+// Every pair below is body-size text in the app, so it needs 4.5:1.
+test("contrast meets WCAG AA for text on accent and secondary text, every OS light and dark", () => {
+  const failures: string[] = [];
+  for (const key of ["macos", "windows", "linux"] as const) {
+    const t = looks[key];
+    for (const scheme of ["light", "dark"] as const) {
+      const pairs: [string, string, string][] = [
+        ["primary button text on accent", tokenColor(t.text.onAccent, scheme, "text"), tokenColor(t.button.primary, scheme, "bg")],
+        ["selected chip text on accent", tokenColor(t.text.onAccent, scheme, "text"), tokenColor(t.chip.on, scheme, "bg")],
+        ["secondary text on page", tokenColor(t.text.secondary, scheme, "text"), tokenColor(t.page, scheme, "bg")],
+        ["secondary text on card", tokenColor(t.text.secondary, scheme, "text"), tokenColor(t.card, scheme, "bg")],
+      ];
+      for (const [name, fg, bg] of pairs) {
+        if (fg === "" || bg === "") {
+          failures.push(key + " " + scheme + " " + name + ": missing color (fg=" + fg + ", bg=" + bg + ")");
+          continue;
+        }
+        const ratio = contrast(fg, bg);
+        if (ratio < 4.5) {
+          failures.push(key + " " + scheme + " " + name + " " + fg + " on " + bg + " = " + ratio.toFixed(2) + " < 4.5");
+        }
+      }
+    }
+  }
+  expect(failures).toEqual([]);
+});
+
+test("look tokens exist for macOS, Windows and Linux with light and dark forms", () => {
+  for (const key of ["macos", "windows", "linux"] as const) {
+    const t = looks[key];
+    expect(t.os).toBe(key);
+    for (const value of [
+      t.page,
+      t.sidebar,
+      t.titleBar,
+      t.card,
+      t.button.primary,
+      t.input,
+      t.chip.off,
+      t.sheet,
+      t.backdrop,
+      t.toast,
+      t.separator,
+      t.separatorBorder,
+      t.well,
+      t.warning.box,
+      t.warning.text,
+      t.pill.neutral,
+      t.pill.success,
+      t.pill.warning,
+      t.pill.info,
+      t.pill.danger,
+      t.dot.neutral,
+      t.dot.success,
+      t.dot.warning,
+      t.dot.info,
+      t.dot.danger,
+      t.text.primary,
+      t.text.success,
+      t.text.warning,
+    ]) {
+      expect(value).toContain("dark:");
+    }
+    if (key === "linux") {
+      expect(typeof t.glassStyle).toBe("object");
+    } else {
+      expect(t.glassStyle.backdropFilter).toContain("blur");
+    }
+    expect(t.motion.duration).toBe(150);
+  }
+  expect(lookFor("macos").os).toBe("macos");
+  expect(lookFor("windows").os).toBe("windows");
+  expect(lookFor("linux").os).toBe("linux");
+  expect(look.os).toBe(lookFor(os).os);
+});
+
+for (const scheme of ["light", "dark"] as const) {
+  test("renders every screen in " + scheme, async () => {
+    const app = await open("zz-gallery.tsx", {
+      width: 1280,
+      height: 800,
+      colorScheme: scheme,
+      host: { params: { screen: screens[0] } },
+    });
+    for (const name of screens) {
+      await app.host.send("screen", name);
+      await app.waitFor("id:gallery-screen-" + name);
+      await app.screenshot(os + "/" + scheme + "/" + name);
+    }
+  });
+
+  test("renders App, Device and Kds in " + scheme, async () => {
+    const app = await open("App.tsx", { width: 1280, height: 800, colorScheme: scheme });
+    await app.press("id:pin-user-f6b9ae83-0e5e-49aa-acf9-d867be72185f");
+    for (const d of "1234") await app.press("id:pin-digit-" + d);
+    await app.press("id:sign-in");
+    await app.waitFor("id:shell");
+    await app.screenshot(os + "/" + scheme + "/App");
+
+    const device = await open("Device.tsx", { width: 1280, height: 800, colorScheme: scheme });
+    await device.waitFor("text:FloCafe");
+    await device.screenshot(os + "/" + scheme + "/Device");
+
+    const kds = await open("Kds.tsx", { width: 1280, height: 800, colorScheme: scheme });
+    await kds.waitFor("id:kds-pin");
+    await kds.screenshot(os + "/" + scheme + "/Kds");
+  });
+}

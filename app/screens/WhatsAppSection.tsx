@@ -16,6 +16,10 @@ import {
 } from "app/whatsapp";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
+
+const switchRow = "min-h-11 flex-row items-center justify-between gap-3 px-3 py-2 " + look.row;
+const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
 
 export function WhatsAppSection() {
   const status = signal<any>({ enabled: false, state: "disconnected", filterGroups: true, hasQr: false });
@@ -150,11 +154,11 @@ export function WhatsAppSection() {
   };
 
   return (
-    <View testID="whatsapp-section" class="gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+    <View testID="whatsapp-section" class={"max-w-2xl gap-4 p-5 " + look.card}>
       <View class="flex-row items-center justify-between">
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">WhatsApp</Text>
+        <Text class={"text-xl font-semibold " + look.text.primary}>WhatsApp</Text>
         <If when={note() !== ""}>
-          <Text testID="whatsapp-note" class="text-base text-zinc-500">
+          <Text testID="whatsapp-note" class={"text-base " + look.text.secondary}>
             {note()}
           </Text>
         </If>
@@ -169,11 +173,11 @@ export function WhatsAppSection() {
           <View class="gap-3">
             <View class="flex-row items-center justify-between gap-3">
               <View class="flex-1 gap-1">
-                <Text testID="whatsapp-state" class="text-base text-zinc-900 dark:text-zinc-100">
+                <Text testID="whatsapp-state" class={"text-base " + look.text.primary}>
                   {stateLabel()}
                 </Text>
                 <If when={status().lastError}>
-                  <Text testID="whatsapp-last-error" class="text-sm text-zinc-500">
+                  <Text testID="whatsapp-last-error" class={"text-sm " + look.text.secondary}>
                     {status().lastError}
                   </Text>
                 </If>
@@ -182,37 +186,40 @@ export function WhatsAppSection() {
                 <If
                   when={status().state !== "connected"}
                   else={
-                    <Button
+                    <View
+                      role="button"
                       testID="whatsapp-disconnect"
-                      text="Disconnect"
-                      variant="secondary"
-                      style={{ height: 48 }}
-                      textStyle={{ fontSize: 16 } as any}
+                      accessibilityLabel="Disconnect"
                       onPress={doDisconnect}
-                    />
+                      class={"min-h-12 px-4 " + look.button.secondary}
+                    >
+                      <Text class={"text-base " + look.text.primary}>Disconnect</Text>
+                    </View>
                   }
                 >
                   <If
                     when={status().state === "waiting_qr" || status().state === "connecting"}
                     else={
-                      <Button
+                      <View
+                        role="button"
                         testID="whatsapp-connect"
-                        text="Connect with QR"
-                        variant="primary"
-                        style={{ height: 48 }}
-                        textStyle={{ fontSize: 16 } as any}
+                        accessibilityLabel="Connect with QR"
                         onPress={doConnect}
-                      />
+                        class={"min-h-12 px-4 " + look.button.primary}
+                      >
+                        <Text class={"text-base font-medium " + look.text.onAccent}>Connect with QR</Text>
+                      </View>
                     }
                   >
-                    <Button
+                    <View
+                      role="button"
                       testID="whatsapp-cancel"
-                      text="Cancel"
-                      variant="secondary"
-                      style={{ height: 48 }}
-                      textStyle={{ fontSize: 16 } as any}
+                      accessibilityLabel="Cancel"
                       onPress={doCancel}
-                    />
+                      class={"min-h-12 px-4 " + look.button.secondary}
+                    >
+                      <Text class={"text-base " + look.text.primary}>Cancel</Text>
+                    </View>
                   </If>
                 </If>
               </View>
@@ -226,7 +233,7 @@ export function WhatsAppSection() {
                 <If when={busy()}>
                   <View class="flex-row items-center gap-2">
                     <Spinner size={16} accessibilityLabel="Generating QR" testID="whatsapp-qr-spinner" />
-                    <Text testID="whatsapp-qr-busy" class="text-sm text-zinc-500">
+                    <Text testID="whatsapp-qr-busy" class={"text-sm " + look.text.secondary}>
                       Generating QR…
                     </Text>
                   </View>
@@ -241,10 +248,10 @@ export function WhatsAppSection() {
                   style={{ width: 240, height: 240 }}
                   accessibilityLabel="WhatsApp QR code"
                 />
-                <Text class="text-sm text-zinc-500">Scan in WhatsApp · Linked devices · Link a device</Text>
+                <Text class={"text-sm " + look.text.secondary}>Scan in WhatsApp · Linked devices · Link a device</Text>
               </View>
             </If>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-sm " + look.text.secondary}>
               Sends receipts and messages from the linked phone. The session is kept in this computer's data folder.
             </Text>
             <View
@@ -252,26 +259,26 @@ export function WhatsAppSection() {
               testID="whatsapp-advanced"
               accessibilityLabel="Advanced WhatsApp options"
               onPress={() => advanced.set(!advanced())}
-              class="min-h-11 justify-center self-start rounded-lg px-2 py-3 active:opacity-60"
+              class={linkRow}
             >
-              <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+              <Text class={"text-base font-medium " + look.accent.text}>
                 {advanced() ? "Hide advanced" : "Advanced"}
               </Text>
             </View>
             <If when={advanced()}>
-              <View class="gap-3 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
+              <View class={"gap-3 p-3 " + look.well}>
                 <View
                   role="button"
                   testID="whatsapp-filter-groups"
                   accessibilityLabel="Toggle group message filter"
                   onPress={toggleFilterGroups}
-                  class="min-h-11 flex-row items-center justify-between gap-3"
+                  class={switchRow}
                 >
                   <View class="flex-1 gap-1">
-                    <Text class="text-base text-zinc-900 dark:text-zinc-100">Ignore group messages</Text>
-                    <Text class="text-sm text-zinc-500">Only direct messages go to the inbox.</Text>
+                    <Text class={"text-base " + look.text.primary}>Ignore group messages</Text>
+                    <Text class={"text-sm " + look.text.secondary}>Only direct messages go to the inbox.</Text>
                   </View>
-                  <Text testID="whatsapp-filter-groups-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+                  <Text testID="whatsapp-filter-groups-state" class={"text-base font-medium " + (status().filterGroups ? look.accent.text : look.text.muted)}>
                     {status().filterGroups ? "On" : "Off"}
                   </Text>
                 </View>
@@ -280,9 +287,9 @@ export function WhatsAppSection() {
                   testID="whatsapp-disable"
                   accessibilityLabel="Turn off WhatsApp"
                   onPress={doDisable}
-                  class="min-h-11 justify-center self-start rounded-lg px-2 py-3 active:opacity-60"
+                  class={linkRow}
                 >
-                  <Text class="text-base text-red-600 dark:text-red-400">Turn off WhatsApp</Text>
+                  <Text class={"text-base font-medium " + look.text.danger}>Turn off WhatsApp</Text>
                 </View>
               </View>
             </If>
@@ -290,11 +297,11 @@ export function WhatsAppSection() {
         }
       >
         <View class="gap-3">
-          <View class="gap-1 rounded-md border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
-            <Text class="text-sm text-zinc-900 dark:text-zinc-100">
+          <View class={"gap-1 border p-3 " + look.separatorBorder + " " + look.well}>
+            <Text class={"text-sm " + look.text.primary}>
               Flo links this computer as a WhatsApp Web device. Messages go out from the store's own phone number.
             </Text>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-sm " + look.text.secondary}>
               Automated sending has the same account-ban risk as any unofficial WhatsApp link. Only message customers who expect it.
             </Text>
           </View>
@@ -303,24 +310,25 @@ export function WhatsAppSection() {
             testID="whatsapp-ack"
             accessibilityLabel="Acknowledge WhatsApp risk"
             onPress={() => ack.set(!ack())}
-            class="min-h-11 flex-row items-center gap-3"
+            class={switchRow}
           >
-            <Text testID="whatsapp-ack-state" class="text-base text-zinc-900 dark:text-zinc-100">
+            <Text testID="whatsapp-ack-state" class={"text-base font-medium " + (ack() ? look.accent.text : look.text.muted)}>
               {ack() ? "[x]" : "[ ]"}
             </Text>
-            <Text class="flex-1 text-base text-zinc-900 dark:text-zinc-100">
+            <Text class={"flex-1 text-base " + look.text.primary}>
               I understand the risk and I will only message customers who expect it.
             </Text>
           </View>
           <View class="flex-row">
-            <Button
+            <View
+              role="button"
               testID="whatsapp-enable"
-              text="Enable WhatsApp"
-              variant="primary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Enable WhatsApp"
               onPress={doEnable}
-            />
+              class={"min-h-12 px-4 " + look.button.primary}
+            >
+              <Text class={"text-base font-medium " + look.text.onAccent}>Enable WhatsApp</Text>
+            </View>
           </View>
         </View>
       </If>

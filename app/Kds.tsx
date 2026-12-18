@@ -5,11 +5,9 @@ import { effect, mount, signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
 import { ErrorBanner, errorText } from "./ui/ErrorBanner";
 import { KitchenCore, KitchenHub, hubBaseFrom } from "./screens/KitchenCore";
+import { look } from "./ui/look";
 
-const field =
-  "min-h-11 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100";
-const btn =
-  "min-h-11 items-center justify-center rounded-xl border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
+const field = "min-h-11 " + look.input;
 
 // hubBase is the hub origin: the page origin (KitchenCore.hubBaseFrom).
 function hubBase(): string {
@@ -137,7 +135,7 @@ function Kds() {
   };
 
   return (
-    <View class="flex-1 bg-zinc-50 dark:bg-zinc-950">
+    <View class={"flex-1 " + look.page}>
       <If
         when={token() === ""}
         else={
@@ -147,8 +145,8 @@ function Kds() {
         }
       >
         <View class="flex-1 items-center justify-center p-6">
-          <View class="w-full max-w-md gap-4 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-            <Text role="header" class="text-3xl font-semibold text-zinc-900 dark:text-zinc-100">
+          <View class={"w-full max-w-md gap-4 p-6 " + look.card}>
+            <Text role="header" class={"text-3xl font-semibold " + look.text.primary}>
               FloCafe Kitchen
             </Text>
             <If when={error() !== ""}>
@@ -156,7 +154,7 @@ function Kds() {
             </If>
             <If when={users().length > 0}>
               <View class="gap-2">
-                <Text class="text-base text-zinc-500">Who are you?</Text>
+                <Text class={"text-base " + look.text.secondary}>Who are you?</Text>
                 {users().map((u) => (
                   <View
                     role="button"
@@ -165,13 +163,11 @@ function Kds() {
                       userID.set(u.id);
                       error.set("");
                     }}
-                    class={userID() === u.id ? btn + " border-zinc-900 bg-zinc-900 dark:border-zinc-100 dark:bg-zinc-100" : btn}
+                    class={"min-h-11 px-4 py-3 " + (userID() === u.id ? look.chip.on : look.chip.off)}
                   >
                     <Text
                       class={
-                        userID() === u.id
-                          ? "text-lg font-medium text-white dark:text-zinc-900"
-                          : "text-lg font-medium text-zinc-900 dark:text-zinc-100"
+                        "text-lg font-medium " + (userID() === u.id ? look.text.onAccent : look.text.primary)
                       }
                     >
                       {u.name}
@@ -181,7 +177,7 @@ function Kds() {
               </View>
             </If>
             <View class="gap-1">
-              <Text class="text-base text-zinc-500">Staff ID</Text>
+              <Text class={"text-base " + look.text.secondary}>Staff ID</Text>
               <Input
                 class={field}
                 testID="kds-user"
@@ -191,7 +187,7 @@ function Kds() {
               />
             </View>
             <View class="gap-1">
-              <Text class="text-base text-zinc-500">PIN</Text>
+              <Text class={"text-base " + look.text.secondary}>PIN</Text>
               <Input
                 class={field}
                 testID="kds-pin"
@@ -200,8 +196,8 @@ function Kds() {
                 onChange={({ value }: any) => pin.set(value)}
               />
             </View>
-            <View role="button" testID="kds-sign-in" onPress={submit} class={btn}>
-              <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">Sign in</Text>
+            <View role="button" testID="kds-sign-in" onPress={submit} class={look.button.primary}>
+              <Text class={"text-lg font-medium " + look.text.onAccent}>Sign in</Text>
             </View>
           </View>
         </View>

@@ -4,6 +4,10 @@ import { Button, Select } from "nsgo/ui";
 import { getOrderFlow, saveOrderFlow } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
+const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
+
+const fieldLabel = "text-sm font-medium " + look.text.secondary;
 
 const resetPeriods = [
   { value: "daily", label: "Every day" },
@@ -12,8 +16,8 @@ const resetPeriods = [
   { value: "never", label: "Never" },
 ];
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const field = "rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800";
+const card = "gap-4 p-5 " + look.card;
+const field = "py-3 " + look.input;
 
 export function OrderFlowSettingsTab() {
   const orderPrefix = signal("ORD");
@@ -97,28 +101,29 @@ export function OrderFlowSettingsTab() {
   };
 
   return (
-    <View testID="orderflow-section" class="gap-4">
+    <View testID="orderflow-section" class="max-w-2xl gap-4">
       <View class="flex-row items-center justify-end gap-3">
         <If when={status() !== ""}>
-          <Text testID="orderflow-status" class="text-base text-zinc-500">{status()}</Text>
+          <Text testID="orderflow-status" class={"text-base " + look.text.secondary}>{status()}</Text>
         </If>
-        <Button
+        <View
+          role="button"
           testID="orderflow-save"
-          text="Save changes"
-          variant="primary"
-          style={{ height: 48 }}
-          textStyle={{ fontSize: 16 } as any}
+          accessibilityLabel="Save changes"
           onPress={save}
-        />
+          class={"min-h-12 px-4 " + look.button.primary}
+        >
+          <Text class={"text-base font-medium " + look.text.onAccent}>Save changes</Text>
+        </View>
       </View>
       <If when={error() !== ""}>
         <ErrorBanner testID="orderflow-error" text={error()} />
       </If>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Order numbers</Text>
-        <View class="gap-1">
-          <Text class="text-base text-zinc-500">Prefix</Text>
+        <Text class={"text-xl font-semibold " + look.text.primary}>Order numbers</Text>
+        <View class="gap-2">
+          <Text class={fieldLabel}>Prefix</Text>
           <Input
             class={field}
             testID="orderflow-order-prefix"
@@ -126,34 +131,36 @@ export function OrderFlowSettingsTab() {
             onChange={({ value }: any) => orderPrefix.set(cleanPrefix(value))}
           />
         </View>
+        <View class={look.separator} />
         <View
           role="button"
           testID="orderflow-reset-daily"
           accessibilityLabel="Restart order numbers every day"
           onPress={() => toggle("daily")}
-          class="min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+          class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
         >
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-900 dark:text-zinc-100">Restart every day</Text>
-            <Text class="text-sm text-zinc-500">Numbering starts again at 1 each day.</Text>
+            <Text class={"text-base " + look.text.primary}>Restart every day</Text>
+            <Text class={"text-sm " + look.text.secondary}>Numbering starts again at 1 each day.</Text>
           </View>
-          <Text testID="orderflow-reset-daily-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+          <Text testID="orderflow-reset-daily-state" class={"text-base font-medium " + (resetDaily() ? look.accent.text : look.text.muted)}>
             {resetDaily() ? "On" : "Off"}
           </Text>
         </View>
         <If when={!resetDaily()}>
+          <View class={look.separator} />
           <View
             role="button"
             testID="orderflow-include-date"
             accessibilityLabel="Put the date in order numbers"
             onPress={() => toggle("date")}
-            class="min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+            class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
           >
             <View class="flex-1 gap-1">
-              <Text class="text-base text-zinc-900 dark:text-zinc-100">Include the date</Text>
-              <Text class="text-sm text-zinc-500">The number carries the day it was made.</Text>
+              <Text class={"text-base " + look.text.primary}>Include the date</Text>
+              <Text class={"text-sm " + look.text.secondary}>The number carries the day it was made.</Text>
             </View>
-            <Text testID="orderflow-include-date-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+            <Text testID="orderflow-include-date-state" class={"text-base font-medium " + (includeDate() ? look.accent.text : look.text.muted)}>
               {includeDate() ? "On" : "Off"}
             </Text>
           </View>
@@ -165,18 +172,18 @@ export function OrderFlowSettingsTab() {
         testID="orderflow-advanced"
         accessibilityLabel="Advanced numbering options"
         onPress={() => advanced.set(!advanced())}
-        class="min-h-11 justify-center self-start rounded-lg px-2 py-3 active:opacity-60"
+        class={linkRow}
       >
-        <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+        <Text class={"text-base font-medium " + look.accent.text}>
           {advanced() ? "Hide advanced" : "Advanced"}
         </Text>
       </View>
 
       <If when={advanced()}>
         <View class={card}>
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Invoice numbers</Text>
-          <View class="gap-1">
-            <Text class="text-base text-zinc-500">Prefix</Text>
+          <Text class={"text-base font-semibold " + look.text.primary}>Invoice numbers</Text>
+          <View class="gap-2">
+            <Text class={fieldLabel}>Prefix</Text>
             <Input
               class={field}
               testID="orderflow-invoice-prefix"
@@ -184,8 +191,8 @@ export function OrderFlowSettingsTab() {
               onChange={({ value }: any) => invoicePrefix.set(cleanPrefix(value))}
             />
           </View>
-          <View class="gap-1">
-            <Text class="text-base text-zinc-500">Restart</Text>
+          <View class="gap-2">
+            <Text class={fieldLabel}>Restart</Text>
             <Select
               style={{ height: 48, fontSize: 16 } as any}
               testID="orderflow-reset-period"
@@ -195,17 +202,18 @@ export function OrderFlowSettingsTab() {
             />
           </View>
           <If when={resetPeriod() === "never"}>
+            <View class={look.separator} />
             <View
               role="button"
               testID="orderflow-include-period"
               accessibilityLabel="Put the period in invoice numbers"
               onPress={() => toggle("period")}
-              class="min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+              class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
             >
               <View class="flex-1 gap-1">
-                <Text class="text-base text-zinc-900 dark:text-zinc-100">Include the period</Text>
+                <Text class={"text-base " + look.text.primary}>Include the period</Text>
               </View>
-              <Text testID="orderflow-include-period-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+              <Text testID="orderflow-include-period-state" class={"text-base font-medium " + (includePeriod() ? look.accent.text : look.text.muted)}>
                 {includePeriod() ? "On" : "Off"}
               </Text>
             </View>
@@ -213,7 +221,7 @@ export function OrderFlowSettingsTab() {
           <If when={resetPeriod() === "financial_year"}>
             <View class="flex-row gap-3">
               <View class="flex-1 gap-1">
-                <Text class="text-base text-zinc-500">Financial year start month</Text>
+                <Text class={fieldLabel}>Financial year start month</Text>
                 <Input
                   class={field}
                   testID="orderflow-fy-month"
@@ -223,7 +231,7 @@ export function OrderFlowSettingsTab() {
                 />
               </View>
               <View class="flex-1 gap-1">
-                <Text class="text-base text-zinc-500">Start day</Text>
+                <Text class={fieldLabel}>Start day</Text>
                 <Input
                   class={field}
                   testID="orderflow-fy-day"
@@ -234,8 +242,9 @@ export function OrderFlowSettingsTab() {
               </View>
             </View>
           </If>
-          <View class="gap-1 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-            <Text class="text-base text-zinc-500">Business day starts at</Text>
+          <View class={look.separator} />
+          <View class="gap-2">
+            <Text class={fieldLabel}>Business day starts at</Text>
             <Input
               class={field}
               testID="orderflow-day-start"
@@ -243,7 +252,7 @@ export function OrderFlowSettingsTab() {
               placeholder="00:00"
               onChange={({ value }: any) => dayStart.set(value)}
             />
-            <Text class="text-sm text-zinc-500">From 00:00 to 11:59. Sales after midnight count to this day.</Text>
+            <Text class={"text-sm " + look.text.secondary}>From 00:00 to 11:59. Sales after midnight count to this day.</Text>
           </View>
         </View>
       </If>

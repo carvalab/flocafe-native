@@ -4,6 +4,7 @@ import { getAppearance, saveAppearance } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { applyTheme } from "../ui/theme";
+import { look } from "../ui/look";
 
 const themes = [
   { value: "light", label: "Light" },
@@ -25,9 +26,12 @@ const itemSorts = [
   { value: "price_desc", label: "Price, high to low" },
 ];
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const chipOn = "flex-1 min-h-12 justify-center rounded-lg border-2 border-zinc-900 bg-zinc-50 px-4 py-3 dark:border-zinc-100 dark:bg-zinc-900";
-const chipOff = "flex-1 min-h-12 justify-center rounded-lg border-2 border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
+const card = "gap-4 p-5 " + look.card;
+const chipOn = "flex-1 min-h-12 " + look.chip.on;
+const chipOff = "flex-1 min-h-12 " + look.chip.off;
+const optOn = "gap-1 px-4 py-3 " + look.row + " " + look.card + " " + look.accent.border + " " + look.accent.soft;
+const optOff = "gap-1 px-4 py-3 " + look.row + " " + look.card;
+const fieldLabel = "text-sm font-medium " + look.text.secondary;
 
 export function AppearanceSettingsTab() {
   const themeMode = signal("system");
@@ -70,15 +74,15 @@ export function AppearanceSettingsTab() {
   });
 
   return (
-    <View testID="appearance-section" class="gap-4">
+    <View testID="appearance-section" class="max-w-2xl gap-4">
       <If when={error() !== ""}>
         <ErrorBanner testID="appearance-error" text={error()} />
       </If>
       <View class={card}>
         <View class="flex-row items-center justify-between">
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Theme</Text>
+          <Text class={"text-xl font-semibold " + look.text.primary}>Theme</Text>
           <If when={status() !== ""}>
-            <Text testID="appearance-status" class="text-base text-zinc-500">{status()}</Text>
+            <Text testID="appearance-status" class={"text-base " + look.text.secondary}>{status()}</Text>
           </If>
         </View>
         <View class="flex-row gap-3">
@@ -91,7 +95,9 @@ export function AppearanceSettingsTab() {
                 onPress={() => themeMode() !== t().value && save({ ...current(), themeMode: t().value })}
                 class={themeMode() === t().value ? chipOn : chipOff}
               >
-                <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">{t().label}</Text>
+                <Text class={"text-base font-medium " + (themeMode() === t().value ? look.text.onAccent : look.text.primary)}>
+                  {t().label}
+                </Text>
               </View>
             )}
           </Each>
@@ -99,7 +105,7 @@ export function AppearanceSettingsTab() {
       </View>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Orders screen</Text>
+        <Text class={"text-base font-semibold " + look.text.primary}>Orders screen</Text>
         <View class="gap-3">
           <Each of={layouts} key={(l: any) => l.value}>
             {(l: any) => (
@@ -108,10 +114,10 @@ export function AppearanceSettingsTab() {
                 testID={"appearance-layout-" + l().value}
                 accessibilityLabel={"Orders layout " + l().label}
                 onPress={() => ordersLayout() !== l().value && save({ ...current(), ordersLayout: l().value })}
-                class={ordersLayout() === l().value ? chipOn : chipOff}
+                class={ordersLayout() === l().value ? optOn : optOff}
               >
-                <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">{l().label}</Text>
-                <Text class="text-sm text-zinc-500">{l().hint}</Text>
+                <Text class={"text-base font-medium " + look.text.primary}>{l().label}</Text>
+                <Text class={"text-sm " + look.text.secondary}>{l().hint}</Text>
               </View>
             )}
           </Each>
@@ -119,10 +125,10 @@ export function AppearanceSettingsTab() {
       </View>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">POS sorting</Text>
+        <Text class={"text-base font-semibold " + look.text.primary}>POS sorting</Text>
         <View class="flex-row gap-3">
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-500">Categories</Text>
+            <Text class={fieldLabel}>Categories</Text>
             <Select
               style={{ height: 48, fontSize: 16 } as any}
               testID="appearance-category-sort"
@@ -132,7 +138,7 @@ export function AppearanceSettingsTab() {
             />
           </View>
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-500">Products</Text>
+            <Text class={fieldLabel}>Products</Text>
             <Select
               style={{ height: 48, fontSize: 16 } as any}
               testID="appearance-item-sort"

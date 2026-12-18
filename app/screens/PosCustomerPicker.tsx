@@ -1,6 +1,7 @@
 import { Text, View } from "nsgo";
 import { Input } from "nsgo/base";
 import { money } from "../ui/money";
+import { look } from "../ui/look";
 
 export function PosCustomerPicker(props: {
   selected: any;
@@ -18,18 +19,14 @@ export function PosCustomerPicker(props: {
           testID="pos-customer-search"
           value={props.query}
           placeholder="Find customer"
-          class={
-            props.narrow
-              ? "flex-1 rounded-lg bg-zinc-100 px-4 py-2 text-base dark:bg-zinc-800"
-              : "w-64 rounded-lg bg-zinc-100 px-4 py-2 text-base dark:bg-zinc-800"
-          }
+          class={(props.narrow ? "flex-1 " : "w-64 ") + look.input}
           onChange={({ value }: any) => props.onSearch(value)}
         />
         <If when={props.selected !== null}>
-          <Text testID="pos-customer-selected" class="text-base font-medium text-zinc-900 dark:text-zinc-100">
+          <Text testID="pos-customer-selected" class={"text-base font-medium " + look.text.primary}>
             {props.selected?.name}
           </Text>
-          <Text testID="pos-customer-points" class="text-base text-zinc-600 dark:text-zinc-300">
+          <Text testID="pos-customer-points" class={"text-base " + look.text.secondary}>
             {props.selected?.walletBalance ?? 0} pts ({money(props.selected?.walletBalance ?? 0)})
           </Text>
           <View
@@ -37,9 +34,9 @@ export function PosCustomerPicker(props: {
             testID="pos-customer-clear"
             accessibilityLabel="Remove customer"
             onPress={() => props.onClear()}
-            class="min-h-11 justify-center rounded-full bg-zinc-100 px-4 py-2 active:bg-zinc-200 dark:bg-zinc-800"
+            class={"min-h-11 justify-center px-4 py-2 " + look.button.secondary}
           >
-            <Text class="text-base text-zinc-700 dark:text-zinc-200">Remove</Text>
+            <Text class={"text-base " + look.text.primary}>Remove</Text>
           </View>
         </If>
       </View>
@@ -52,10 +49,10 @@ export function PosCustomerPicker(props: {
                 testID={"pos-customer-" + c().id}
                 accessibilityLabel={"Select " + c().name}
                 onPress={() => props.onSelect(c())}
-                class="min-h-11 justify-center gap-1 rounded-xl border border-zinc-200 px-4 py-2 active:bg-zinc-100 dark:border-zinc-800"
+                class={look.chip.off + " items-start justify-center gap-0.5 rounded-lg"}
               >
-                <Text class="text-base text-zinc-900 dark:text-zinc-100">{c().name}</Text>
-                <Text class="text-sm text-zinc-500">{c().walletBalance ?? 0} pts</Text>
+                <Text class={"text-base " + look.text.primary}>{c().name}</Text>
+                <Text class={"text-sm " + look.text.secondary}>{c().walletBalance ?? 0} pts</Text>
               </View>
             )}
           </Each>

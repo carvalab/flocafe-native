@@ -1,6 +1,6 @@
 import { Scroll, signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import { deleteCategory, deleteProduct, listCatalog, saveCategory, saveProduct } from "app/catalog";
 import { deleteRecipe, getRecipe, listSupplies, saveRecipe } from "app/inventory";
 import { RecipeSection } from "./RecipeSection";
@@ -8,6 +8,7 @@ import { money, refreshMoneyFormat } from "../ui/money";
 import { plural } from "../ui/plural";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
 const taxBehaviors = [
   { value: "country_default", label: "Country default" },
@@ -16,8 +17,10 @@ const taxBehaviors = [
   { value: "exempt", label: "Exempt" },
 ];
 
-const link = "min-h-11 justify-center rounded-lg px-3 py-3 active:bg-zinc-100 dark:active:bg-zinc-800";
-const chip = "rounded-full bg-zinc-100 px-3 py-1 text-sm text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300";
+const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
+const field = look.input + " min-h-11 py-3";
+const row = look.row + " min-h-16 gap-1 px-4 py-3 rounded-none";
+const action = look.row + " min-h-11 justify-center self-start px-3";
 
 export function Products() {
   refreshMoneyFormat();
@@ -341,18 +344,18 @@ export function Products() {
   return (
     <View testID="products-screen" class="flex-1 gap-4">
       <If when={status() !== ""}>
-        <Text testID="products-status" class="text-base text-zinc-500">{status()}</Text>
+        <Text testID="products-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
       </If>
 
       <If when={error() !== ""}>
         <ErrorBanner testID="products-error" text={error()} />
       </If>
 
-      <View class="flex-1 flex-row gap-3">
+      <View class="flex-1 flex-row gap-4">
         <View class="w-56 gap-2">
-          <Text class="text-base text-zinc-500">Categories</Text>
+          <Text class={"px-1 text-sm font-medium " + look.text.secondary}>Categories</Text>
           <Scroll class="flex-1">
-            <View class="gap-1 pr-1">
+            <View class={"overflow-hidden " + look.card}>
               <View
                 role="button"
                 testID="category-row-all"
@@ -364,136 +367,154 @@ export function Products() {
                 }}
                 class={
                   selectedCategoryID() === "" && mode() === "list"
-                    ? "min-h-11 justify-center rounded-lg bg-zinc-900 px-4 py-3 dark:bg-zinc-100"
-                    : "min-h-11 justify-center rounded-lg px-4 py-3 active:bg-zinc-100 dark:active:bg-zinc-900"
+                    ? look.sidebarRowActive + " rounded-none"
+                    : look.row + " min-h-11 flex-row items-center justify-between gap-2 px-3 py-2 rounded-none"
                 }
               >
-                <Text class={selectedCategoryID() === "" && mode() === "list" ? "text-base text-white dark:text-zinc-900" : "text-base text-zinc-700 dark:text-zinc-200"}>
+                <Text
+                  class={
+                    "flex-1 text-base " +
+                    (selectedCategoryID() === "" && mode() === "list" ? "font-medium " + look.text.primary : look.text.primary)
+                  }
+                >
                   All products
                 </Text>
               </View>
               <Each of={categories()} key={(c: any) => c.id}>
                 {(c: any) => (
-                  <View
-                    role="button"
-                    testID={"category-row-" + c().id}
-                    accessibilityLabel={"Category " + c().name}
-                    onPress={() => {
-                      selectedCategoryID.set(c().id);
-                      mode.set("list");
-                      error.set("");
-                    }}
-                    class={
-                      selectedCategoryID() === c().id && mode() === "list"
-                        ? "min-h-11 flex-row items-center justify-between gap-2 rounded-lg bg-zinc-900 px-4 py-3 dark:bg-zinc-100"
-                        : "min-h-11 flex-row items-center justify-between gap-2 rounded-lg px-4 py-3 active:bg-zinc-100 dark:active:bg-zinc-900"
-                    }
-                  >
-                    <Text class={selectedCategoryID() === c().id && mode() === "list" ? "text-base text-white dark:text-zinc-900" : "text-base text-zinc-700 dark:text-zinc-200"}>
-                      {c().name}
-                    </Text>
-                    <If when={!c().active}>
-                      <Text class={chip}>Hidden</Text>
-                    </If>
+                  <View>
+                    <View class={look.separator} />
+                    <View
+                      role="button"
+                      testID={"category-row-" + c().id}
+                      accessibilityLabel={"Category " + c().name}
+                      onPress={() => {
+                        selectedCategoryID.set(c().id);
+                        mode.set("list");
+                        error.set("");
+                      }}
+                      class={
+                        selectedCategoryID() === c().id && mode() === "list"
+                          ? look.sidebarRowActive + " rounded-none"
+                          : look.row + " min-h-11 flex-row items-center justify-between gap-2 px-3 py-2 rounded-none"
+                      }
+                    >
+                      <Text
+                        class={
+                          "flex-1 text-base " +
+                          (selectedCategoryID() === c().id && mode() === "list" ? "font-medium " + look.text.primary : look.text.primary)
+                        }
+                      >
+                        {c().name}
+                      </Text>
+                      <If when={!c().active}>
+                        <Text class={pill}>Hidden</Text>
+                      </If>
+                    </View>
                   </View>
                 )}
               </Each>
             </View>
           </Scroll>
-          <View
-            role="button"
-            testID="category-new"
-            accessibilityLabel="New category"
-            onPress={startNewCategory}
-            class="min-h-12 items-center justify-center rounded-xl border border-zinc-300 py-3 active:bg-zinc-100 dark:border-zinc-700 dark:active:bg-zinc-900"
-          >
-            <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">New category</Text>
+          <View role="button" testID="category-new" accessibilityLabel="New category" onPress={startNewCategory} class={look.button.secondary}>
+            <Text class={"text-base font-medium " + look.text.primary}>New category</Text>
           </View>
         </View>
 
         <View class="flex-1 gap-3">
           <If when={mode() === "list"}>
-            <View class="gap-2">
-              <Text class="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+            <View class="gap-3">
+              <Text class={"text-xl font-semibold " + look.text.primary}>
                 {selectedCategory() ? selectedCategory().name : "All products"}
               </Text>
               <View class="flex-row flex-wrap items-center gap-2">
                 <If when={selectedCategory() !== undefined}>
-                  <View role="button" testID="category-edit" accessibilityLabel="Edit category" onPress={startEditCategory} class={link}>
-                    <Text class="text-base text-zinc-600 dark:text-zinc-300">Edit category</Text>
+                  <View role="button" testID="category-edit" accessibilityLabel="Edit category" onPress={startEditCategory} class={action}>
+                    <Text class={"text-base font-medium " + look.accent.text}>Edit category</Text>
                   </View>
                 </If>
-                <Button testID="product-new" text="New product" variant="primary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={startNewProduct} />
+                <View role="button" testID="product-new" accessibilityLabel="New product" onPress={startNewProduct} class={look.button.primary}>
+                  <Text class={"text-base font-medium " + look.text.onAccent}>New product</Text>
+                </View>
               </View>
             </View>
             <Scroll class="flex-1">
               <View class="max-w-4xl gap-3 pr-1 pb-4">
                 <If when={productsFor().length === 0}>
-                  <Text testID="products-empty" class="text-base text-zinc-500">
+                  <Text testID="products-empty" class={"text-base " + look.text.secondary}>
                     No products here yet.
                   </Text>
                 </If>
-                <Each of={productsFor()} key={(p: any) => p.id}>
-                  {(p: any) => (
-                    <View
-                      role="button"
-                      testID={"product-row-" + p().id}
-                      accessibilityLabel={"Edit " + p().name}
-                      onPress={() => startEditProduct(p())}
-                      class="min-h-16 gap-1 rounded-xl border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
-                    >
-                      <View class="flex-row items-center justify-between gap-2">
-                        <Text class="flex-1 text-lg text-zinc-900 dark:text-zinc-100">{p().name}</Text>
-                        <Text class="text-lg text-zinc-500">{money(p().price)}</Text>
-                      </View>
-                      <Text class="text-sm text-zinc-500">
-                        {p().taxCategoryID ? "Tax: " + p().taxCategoryID : "Country tax default"}
-                      </Text>
-                      <View class="flex-row flex-wrap items-center gap-2">
-                        <If when={!p().active}>
-                          <Text class={chip}>Hidden</Text>
+                <If when={productsFor().length > 0}>
+                <View class={"overflow-hidden " + look.card}>
+                  <Each of={productsFor()} key={(p: any) => p.id}>
+                    {(p: any, i: any) => (
+                      <View>
+                        <If when={i() > 0}>
+                          <View class={"mx-4 " + look.separator} />
                         </If>
-                        <If when={(p().variants || []).length > 0}>
-                          <Text class={chip}>{p().variants.length === 1 ? "1 variant" : p().variants.length + " variants"}</Text>
-                        </If>
+                        <View
+                          role="button"
+                          testID={"product-row-" + p().id}
+                          accessibilityLabel={"Edit " + p().name}
+                          onPress={() => startEditProduct(p())}
+                          class={row}
+                        >
+                          <View class="flex-row items-center justify-between gap-2">
+                            <Text class={"flex-1 text-base font-medium " + look.text.primary}>{p().name}</Text>
+                            <Text class={"text-base font-medium tabular-nums " + look.text.primary}>{money(p().price)}</Text>
+                          </View>
+                          <Text class={"text-sm " + look.text.secondary}>
+                            {p().taxCategoryID ? "Tax: " + p().taxCategoryID : "Country tax default"}
+                          </Text>
+                          <View class="flex-row flex-wrap items-center gap-2 pt-1">
+                            <If when={!p().active}>
+                              <Text class={pill}>Hidden</Text>
+                            </If>
+                            <If when={(p().variants || []).length > 0}>
+                              <Text class={pill}>{p().variants.length === 1 ? "1 variant" : p().variants.length + " variants"}</Text>
+                            </If>
+                          </View>
+                        </View>
                       </View>
-                    </View>
-                  )}
-                </Each>
+                    )}
+                  </Each>
+                </View>
+                </If>
               </View>
             </Scroll>
           </If>
 
           <If when={mode() === "category"}>
-            <View class="max-w-2xl gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-              <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+            <View class={"max-w-2xl gap-4 p-5 " + look.card}>
+              <Text class={"text-xl font-semibold " + look.text.primary}>
                 {cID() === "" ? "New category" : "Edit category"}
               </Text>
               <View class="gap-1">
-                <Text class="text-base text-zinc-500">Name</Text>
-                <Input class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800" testID="category-name" value={cName()} onChange={({ value }: any) => cName.set(value)} />
+                <Text class={"text-sm font-medium " + look.text.secondary}>Name</Text>
+                <Input class={field} testID="category-name" value={cName()} onChange={({ value }: any) => cName.set(value)} />
               </View>
               <View
                 role="button"
                 testID="category-visible"
                 accessibilityLabel="Toggle category visibility"
                 onPress={() => cActive.set(!cActive())}
-                class="min-h-11 justify-center self-start rounded-full bg-zinc-100 px-4 py-3 active:opacity-70 dark:bg-zinc-800"
+                class={(cActive() ? look.chip.on : look.chip.off) + " self-start"}
               >
-                <Text class="text-base text-zinc-700 dark:text-zinc-200">
+                <Text class={"text-base font-medium " + (cActive() ? look.text.onAccent : look.text.primary)}>
                   {cActive() ? "Visible in POS" : "Hidden from POS"}
                 </Text>
               </View>
               <If when={deleteOpen()}>
-                <View class="gap-3 rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
-                  <Text testID="category-delete-note" class="text-base text-zinc-600 dark:text-zinc-300">
+                <View class={"gap-3 p-4 " + look.card}>
+                  <Text testID="category-delete-note" class={"text-sm " + look.text.secondary}>
                     This category has {String(categoryProductCount())} {plural(Number(categoryProductCount()), "product", "products")}. Move them to another category or delete them too.
                   </Text>
                   <If when={reassignOptions().length > 0}>
                     <View class="gap-1">
-                      <Text class="text-base text-zinc-500">Move products to</Text>
+                      <Text class={"text-sm font-medium " + look.text.secondary}>Move products to</Text>
                       <Select
-                        style={{ height: 48, fontSize: 16 } as any}
+                        style={{ height: 44, fontSize: 16 } as any}
                         testID="category-delete-target"
                         options={reassignOptions()}
                         value={reassignTo()}
@@ -503,40 +524,70 @@ export function Products() {
                   </If>
                   <View class="flex-row flex-wrap items-center gap-2">
                     <If when={reassignOptions().length > 0}>
-                      <Button testID="category-delete-reassign" text="Move products and delete" variant="primary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={() => deleteCategoryNow("reassign", reassignTo())} />
+                      <View
+                        role="button"
+                        testID="category-delete-reassign"
+                        accessibilityLabel="Move products and delete"
+                        onPress={() => deleteCategoryNow("reassign", reassignTo())}
+                        class={look.button.primary}
+                      >
+                        <Text class={"text-base font-medium " + look.text.onAccent}>Move products and delete</Text>
+                      </View>
                     </If>
-                    <Button testID="category-delete-all" text="Delete products too" variant="danger" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={() => deleteCategoryNow("delete_all", "")} />
-                    <Button testID="category-delete-cancel" text="Cancel delete" variant="secondary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={() => deleteOpen.set(false)} />
+                    <View
+                      role="button"
+                      testID="category-delete-all"
+                      accessibilityLabel="Delete products too"
+                      onPress={() => deleteCategoryNow("delete_all", "")}
+                      class={look.button.destructive}
+                    >
+                      <Text class={"text-base font-medium " + look.text.onAccent}>Delete products too</Text>
+                    </View>
+                    <View
+                      role="button"
+                      testID="category-delete-cancel"
+                      accessibilityLabel="Cancel delete"
+                      onPress={() => deleteOpen.set(false)}
+                      class={look.button.secondary}
+                    >
+                      <Text class={"text-base font-medium " + look.text.primary}>Cancel delete</Text>
+                    </View>
                   </View>
                 </View>
               </If>
               <If when={!deleteOpen()}>
                 <View class="flex-row flex-wrap items-center gap-2 pt-2">
                   <If when={cID() !== ""}>
-                    <Button testID="category-delete" text="Delete" variant="danger" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={removeCategory} />
+                    <View role="button" testID="category-delete" accessibilityLabel="Delete" onPress={removeCategory} class={look.button.destructive}>
+                      <Text class={"text-base font-medium " + look.text.onAccent}>Delete</Text>
+                    </View>
                   </If>
-                  <Button testID="category-cancel" text="Cancel" variant="secondary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={() => mode.set("list")} />
-                  <Button testID="category-save" text="Save category" variant="primary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={submitCategory} />
+                  <View role="button" testID="category-cancel" accessibilityLabel="Cancel" onPress={() => mode.set("list")} class={look.button.secondary}>
+                    <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
+                  </View>
+                  <View role="button" testID="category-save" accessibilityLabel="Save category" onPress={submitCategory} class={look.button.primary}>
+                    <Text class={"text-base font-medium " + look.text.onAccent}>Save category</Text>
+                  </View>
                 </View>
               </If>
             </View>
           </If>
 
           <If when={mode() === "product"}>
-            <View class="max-w-2xl flex-1 gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-              <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+            <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
+              <Text class={"text-xl font-semibold " + look.text.primary}>
                 {pID() === "" ? "New product" : "Edit product"}
               </Text>
               <Scroll class="flex-1">
                 <View class="gap-3 pb-3 pr-1">
                   <View class="gap-1">
-                    <Text class="text-base text-zinc-500">Name</Text>
-                    <Input class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800" testID="product-name" value={pName()} onChange={({ value }: any) => pName.set(value)} />
+                    <Text class={"text-sm font-medium " + look.text.secondary}>Name</Text>
+                    <Input class={field} testID="product-name" value={pName()} onChange={({ value }: any) => pName.set(value)} />
                   </View>
                   <View class="w-48 gap-1">
-                    <Text class="text-base text-zinc-500">Price</Text>
+                    <Text class={"text-sm font-medium " + look.text.secondary}>Price</Text>
                     <Input
-                      class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+                      class={field}
                       testID="product-price"
                       value={pPrice()}
                       keyboardType="decimal-pad"
@@ -544,9 +595,9 @@ export function Products() {
                     />
                   </View>
                   <View class="gap-1">
-                    <Text class="text-base text-zinc-500">Category</Text>
+                    <Text class={"text-sm font-medium " + look.text.secondary}>Category</Text>
                     <Select
-                      style={{ height: 48, fontSize: 16 } as any}
+                      style={{ height: 44, fontSize: 16 } as any}
                       testID="product-category"
                       options={categoryOptions()}
                       value={pCategory()}
@@ -554,17 +605,17 @@ export function Products() {
                     />
                   </View>
                   <View class="gap-1">
-                    <Text class="text-base text-zinc-500">Description</Text>
-                    <Input class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800" testID="product-description" value={pDesc()} onChange={({ value }: any) => pDesc.set(value)} />
+                    <Text class={"text-sm font-medium " + look.text.secondary}>Description</Text>
+                    <Input class={field} testID="product-description" value={pDesc()} onChange={({ value }: any) => pDesc.set(value)} />
                   </View>
                   <View
                     role="button"
                     testID="product-visible"
                     accessibilityLabel="Toggle product availability"
                     onPress={() => pActive.set(!pActive())}
-                    class="min-h-11 justify-center self-start rounded-full bg-zinc-100 px-4 py-3 active:opacity-70 dark:bg-zinc-800"
+                    class={(pActive() ? look.chip.on : look.chip.off) + " self-start"}
                   >
-                    <Text class="text-base text-zinc-700 dark:text-zinc-200">
+                    <Text class={"text-base font-medium " + (pActive() ? look.text.onAccent : look.text.primary)}>
                       {pActive() ? "Available in POS" : "Hidden from POS"}
                     </Text>
                   </View>
@@ -574,9 +625,9 @@ export function Products() {
                     testID="product-advanced"
                     accessibilityLabel="Advanced product options"
                     onPress={() => advanced.set(!advanced())}
-                    class="min-h-11 justify-center self-start rounded-lg px-2 py-3 active:opacity-60"
+                    class={action}
                   >
-                    <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+                    <Text class={"text-base font-medium " + look.accent.text}>
                       {advanced() ? "Hide advanced" : "Advanced"}
                     </Text>
                   </View>
@@ -593,15 +644,15 @@ export function Products() {
                   </If>
 
                   <If when={advanced()}>
-                    <View class="gap-3 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
+                    <View class={"gap-3 p-4 " + look.card}>
                       <View class="gap-1">
-                        <Text class="text-base text-zinc-500">SKU</Text>
-                        <Input class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800" testID="product-sku" value={pSKU()} onChange={({ value }: any) => pSKU.set(value)} />
+                        <Text class={"text-sm font-medium " + look.text.secondary}>SKU</Text>
+                        <Input class={field} testID="product-sku" value={pSKU()} onChange={({ value }: any) => pSKU.set(value)} />
                       </View>
                       <View class="gap-1">
-                        <Text class="text-base text-zinc-500">Tax category override</Text>
+                        <Text class={"text-sm font-medium " + look.text.secondary}>Tax category override</Text>
                         <Select
-                          style={{ height: 48, fontSize: 16 } as any}
+                          style={{ height: 44, fontSize: 16 } as any}
                           testID="product-tax-category"
                           options={taxOptions()}
                           value={pTaxCategory()}
@@ -609,9 +660,9 @@ export function Products() {
                         />
                       </View>
                       <View class="gap-1">
-                        <Text class="text-base text-zinc-500">Tax behavior</Text>
+                        <Text class={"text-sm font-medium " + look.text.secondary}>Tax behavior</Text>
                         <Select
-                          style={{ height: 48, fontSize: 16 } as any}
+                          style={{ height: 44, fontSize: 16 } as any}
                           testID="product-tax-behavior"
                           options={taxBehaviors}
                           value={pTaxBehavior()}
@@ -620,25 +671,27 @@ export function Products() {
                       </View>
                       <View class="gap-2">
                         <View class="flex-row items-center justify-between">
-                          <Text class="text-base text-zinc-500">Variants</Text>
-                          <Button testID="variant-add" text="Add variant" variant="secondary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={addVariant} />
+                          <Text class={"text-sm font-medium " + look.text.secondary}>Variants</Text>
+                          <View role="button" testID="variant-add" accessibilityLabel="Add variant" onPress={addVariant} class={look.button.secondary}>
+                            <Text class={"text-base font-medium " + look.text.primary}>Add variant</Text>
+                          </View>
                         </View>
                         <Each of={pVariants()} key={(v: any) => v.key}>
                           {(v: any) => (
-                            <View class="gap-2 rounded-lg border border-zinc-200 p-2 dark:border-zinc-800">
+                            <View class={"gap-3 p-3 " + look.card}>
                               <View class="gap-1">
-                                <Text class="text-base text-zinc-500">Variant name</Text>
+                                <Text class={"text-sm font-medium " + look.text.secondary}>Variant name</Text>
                                 <Input
-                                  class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+                                  class={field}
                                   testID={"variant-name-" + v().key}
                                   value={v().name}
                                   onChange={({ value }: any) => updateVariant(v().key, "name", value)}
                                 />
                               </View>
                               <View class="w-40 gap-1">
-                                <Text class="text-base text-zinc-500">Price</Text>
+                                <Text class={"text-sm font-medium " + look.text.secondary}>Price</Text>
                                 <Input
-                                  class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+                                  class={field}
                                   testID={"variant-price-" + v().key}
                                   value={v().price}
                                   keyboardType="decimal-pad"
@@ -650,27 +703,36 @@ export function Products() {
                                 testID={"variant-remove-" + v().key}
                                 accessibilityLabel="Remove variant"
                                 onPress={() => removeVariant(v().key)}
-                                class="min-h-11 justify-center self-start rounded-lg px-3 py-3 active:bg-zinc-100 dark:active:bg-zinc-800"
+                                class={look.row + " min-h-11 justify-center self-start px-3"}
                               >
-                                <Text class="text-base text-zinc-500">Remove variant</Text>
+                                <Text class={"text-base " + look.text.danger}>Remove variant</Text>
                               </View>
                             </View>
                           )}
                         </Each>
                         <If when={pVariants().length === 0}>
-                          <Text class="text-base text-zinc-500">One price for this product.</Text>
+                          <Text class={"text-base " + look.text.secondary}>One price for this product.</Text>
                         </If>
                       </View>
                     </View>
                   </If>
                 </View>
               </Scroll>
-              <View class="flex-row flex-wrap items-center gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-                <If when={pID() !== ""}>
-                  <Button testID="product-delete" text="Delete" variant="danger" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={removeProduct} />
-                </If>
-                <Button testID="product-cancel" text="Cancel" variant="secondary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={() => mode.set("list")} />
-                <Button testID="product-save" text="Save product" variant="primary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={submitProduct} />
+              <View class="gap-3 pt-1">
+                <View class={look.separator} />
+                <View class="flex-row flex-wrap items-center gap-2">
+                  <If when={pID() !== ""}>
+                    <View role="button" testID="product-delete" accessibilityLabel="Delete" onPress={removeProduct} class={look.button.destructive}>
+                      <Text class={"text-base font-medium " + look.text.onAccent}>Delete</Text>
+                    </View>
+                  </If>
+                  <View role="button" testID="product-cancel" accessibilityLabel="Cancel" onPress={() => mode.set("list")} class={look.button.secondary}>
+                    <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
+                  </View>
+                  <View role="button" testID="product-save" accessibilityLabel="Save product" onPress={submitProduct} class={look.button.primary}>
+                    <Text class={"text-base font-medium " + look.text.onAccent}>Save product</Text>
+                  </View>
+                </View>
               </View>
             </View>
           </If>

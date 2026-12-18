@@ -3,6 +3,7 @@
 // hub object so the native device and the web page share it.
 import { effect, signal, Text, View } from "nsgo";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
 export type KitchenItem = {
   id: number;
@@ -73,10 +74,9 @@ export function elapsedText(createdAt: string, now: number): string {
   return h + "h " + (m < 10 ? "0" + m : "" + m) + "m";
 }
 
-const chip =
-  "min-h-11 items-center justify-center rounded-xl border border-zinc-200 px-4 py-2 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
-const chipOn =
-  "min-h-11 items-center justify-center rounded-xl border border-zinc-900 bg-zinc-900 px-4 py-2 dark:border-zinc-100 dark:bg-zinc-100";
+const chip = "px-4 py-2 " + look.chip.off;
+const chipOn = "px-4 py-2 " + look.chip.on;
+const actionButton = "flex-1 px-4 py-2 " + look.button.secondary;
 const statusText: Record<string, string> = {
   pending: "Pending",
   preparing: "Preparing",
@@ -84,10 +84,10 @@ const statusText: Record<string, string> = {
   served: "Served",
 };
 const statusBadge: Record<string, string> = {
-  pending: "rounded-lg bg-amber-100 px-2 py-1 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-  preparing: "rounded-lg bg-blue-100 px-2 py-1 text-blue-900 dark:bg-blue-950 dark:text-blue-200",
-  ready: "rounded-lg bg-emerald-100 px-2 py-1 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
-  served: "rounded-lg bg-zinc-100 px-2 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
+  pending: "rounded-lg px-2 py-1 " + look.pill.warning,
+  preparing: "rounded-lg px-2 py-1 " + look.pill.info,
+  ready: "rounded-lg px-2 py-1 " + look.pill.success,
+  served: "rounded-lg px-2 py-1 " + look.pill.neutral,
 };
 
 function Ticket(props: {
@@ -101,28 +101,29 @@ function Ticket(props: {
   return (
     <View
       testID={"ticket-" + props.order.id}
-      class="w-full gap-2 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+      class={"w-full gap-2 p-4 " + look.card}
     >
       <View class="flex-row items-center justify-between gap-2">
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <Text class={"text-xl font-semibold " + look.text.primary}>
           {(props.order.tableName || "No table") + " · " + props.order.orderNumber}
         </Text>
         <Text
           testID={"ticket-time-" + props.order.id}
           class={
-            "text-lg font-semibold " + (late ? "text-red-600 dark:text-red-400" : "text-zinc-600 dark:text-zinc-300")
+            "text-lg font-semibold " + (late ? look.text.danger : look.text.secondary)
           }
         >
           {elapsedText(props.order.createdAt, props.now)}
         </Text>
       </View>
       <If when={!!props.order.orderNotes}>
-        <Text class="text-base text-zinc-600 dark:text-zinc-300">{"Note: " + props.order.orderNotes}</Text>
+        <Text class={"text-base " + look.text.secondary}>{"Note: " + props.order.orderNotes}</Text>
       </If>
       {props.order.items.map((it) => (
-        <View class="gap-1 border-t border-zinc-100 pt-2 dark:border-zinc-800">
+        <View class="gap-1 pt-2">
+          <View class={look.separator + " mb-1"} />
           <View class="flex-row items-center justify-between gap-2">
-            <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">
+            <Text class={"text-lg font-medium " + look.text.primary}>
               {it.quantity + "× " + it.productName}
             </Text>
             <View class={statusBadge[it.status] || statusBadge.served}>
@@ -132,12 +133,12 @@ function Ticket(props: {
             </View>
           </View>
           {(it.addons || []).map((a) => (
-            <Text class="text-base text-zinc-600 dark:text-zinc-300">
+            <Text class={"text-base " + look.text.secondary}>
               {"+ " + (a.quantity > 1 ? a.quantity + "× " : "") + a.name}
             </Text>
           ))}
           <If when={!!it.specialInstructions}>
-            <Text class="text-base text-zinc-600 dark:text-zinc-300">{"Note: " + it.specialInstructions}</Text>
+            <Text class={"text-base " + look.text.secondary}>{"Note: " + it.specialInstructions}</Text>
           </If>
           <View class="flex-row gap-2 pt-1">
             <If when={it.status === "pending"}>
@@ -145,9 +146,9 @@ function Ticket(props: {
                 role="button"
                 testID={"item-prepare-" + it.id}
                 onPress={() => props.onMove(it, "preparing")}
-                class={chip + " flex-1"}
+                class={actionButton}
               >
-                <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Preparing</Text>
+                <Text class={"text-base font-medium " + look.text.primary}>Preparing</Text>
               </View>
             </If>
             <If when={it.status === "pending" || it.status === "preparing"}>
@@ -155,9 +156,9 @@ function Ticket(props: {
                 role="button"
                 testID={"item-ready-" + it.id}
                 onPress={() => props.onMove(it, "ready")}
-                class={chip + " flex-1"}
+                class={actionButton}
               >
-                <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Ready</Text>
+                <Text class={"text-base font-medium " + look.text.primary}>Ready</Text>
               </View>
             </If>
             <If when={it.status === "ready"}>
@@ -165,9 +166,9 @@ function Ticket(props: {
                 role="button"
                 testID={"item-served-" + it.id}
                 onPress={() => props.onMove(it, "served")}
-                class={chip + " flex-1"}
+                class={actionButton}
               >
-                <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Served</Text>
+                <Text class={"text-base font-medium " + look.text.primary}>Served</Text>
               </View>
             </If>
           </View>
@@ -268,17 +269,17 @@ export function KitchenCore(props: { hub: KitchenHub }) {
   });
 
   return (
-    <View class="flex-1 gap-4 bg-zinc-50 p-4 dark:bg-zinc-950">
+    <View class={"flex-1 gap-4 p-4 " + look.page}>
       <View class="flex-row items-center justify-between gap-3">
-        <Text role="header" testID="kitchen-title" class="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <Text role="header" testID="kitchen-title" class={"text-2xl font-semibold " + look.text.primary}>
           Kitchen
         </Text>
         <View class="flex-row items-center gap-3">
-          <Text testID="kitchen-user" class="text-base text-zinc-600 dark:text-zinc-300">
+          <Text testID="kitchen-user" class={"text-base " + look.text.secondary}>
             {props.hub.userName()}
           </Text>
-          <View role="button" testID="kitchen-sign-out" onPress={signOut} class={chip}>
-            <Text class="text-base text-zinc-700 dark:text-zinc-200">Sign out</Text>
+          <View role="button" testID="kitchen-sign-out" onPress={signOut} class={look.button.secondary}>
+            <Text class={"text-base " + look.text.primary}>Sign out</Text>
           </View>
         </View>
       </View>
@@ -297,9 +298,7 @@ export function KitchenCore(props: { hub: KitchenHub }) {
           >
             <Text
               class={
-                stationID() === s.id
-                  ? "text-base font-medium text-white dark:text-zinc-900"
-                  : "text-base font-medium text-zinc-900 dark:text-zinc-100"
+                "text-base font-medium " + (stationID() === s.id ? look.text.onAccent : look.text.primary)
               }
             >
               {s.name}
@@ -309,7 +308,7 @@ export function KitchenCore(props: { hub: KitchenHub }) {
       </View>
 
       <If when={loaded() && orders().length === 0}>
-        <Text testID="kitchen-empty" class="py-10 text-center text-lg text-zinc-500">
+        <Text testID="kitchen-empty" class={"py-10 text-center text-lg " + look.text.secondary}>
           No tickets for this station.
         </Text>
       </If>

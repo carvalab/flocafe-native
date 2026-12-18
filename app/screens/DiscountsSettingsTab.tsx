@@ -4,6 +4,10 @@ import { Button, Select } from "nsgo/ui";
 import { getDiscounts, saveDiscounts } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
+const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
+
+const fieldLabel = "text-sm font-medium " + look.text.secondary;
 
 const modes = [
   { value: "percentage", label: "Percentage only" },
@@ -12,8 +16,8 @@ const modes = [
   { value: "none", label: "No discounts" },
 ];
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const field = "rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800";
+const card = "gap-4 p-5 " + look.card;
+const field = "py-3 " + look.input;
 
 export function DiscountsSettingsTab() {
   const mode = signal("percentage");
@@ -55,28 +59,29 @@ export function DiscountsSettingsTab() {
   };
 
   return (
-    <View testID="discounts-section" class="gap-4">
+    <View testID="discounts-section" class="max-w-2xl gap-4">
       <View class="flex-row items-center justify-end gap-3">
         <If when={status() !== ""}>
-          <Text testID="discounts-status" class="text-base text-zinc-500">{status()}</Text>
+          <Text testID="discounts-status" class={"text-base " + look.text.secondary}>{status()}</Text>
         </If>
-        <Button
+        <View
+          role="button"
           testID="discounts-save"
-          text="Save changes"
-          variant="primary"
-          style={{ height: 48 }}
-          textStyle={{ fontSize: 16 } as any}
+          accessibilityLabel="Save changes"
           onPress={() => save(current())}
-        />
+          class={"min-h-12 px-4 " + look.button.primary}
+        >
+          <Text class={"text-base font-medium " + look.text.onAccent}>Save changes</Text>
+        </View>
       </View>
       <If when={error() !== ""}>
         <ErrorBanner testID="discounts-error" text={error()} />
       </If>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Discount limits</Text>
-        <View class="gap-1">
-          <Text class="text-base text-zinc-500">Discount type</Text>
+        <Text class={"text-xl font-semibold " + look.text.primary}>Discount limits</Text>
+        <View class="gap-2">
+          <Text class={fieldLabel}>Discount type</Text>
           <Select
             style={{ height: 48, fontSize: 16 } as any}
             testID="discounts-mode"
@@ -86,8 +91,8 @@ export function DiscountsSettingsTab() {
           />
         </View>
         <If when={mode() === "percentage" || mode() === "both"}>
-          <View class="gap-1">
-            <Text class="text-base text-zinc-500">Maximum percentage</Text>
+          <View class="gap-2">
+            <Text class={fieldLabel}>Maximum percentage</Text>
             <Input
               class={field}
               testID="discounts-max-pct"
@@ -95,12 +100,12 @@ export function DiscountsSettingsTab() {
               keyboardType="decimal-pad"
               onChange={({ value }: any) => maxPct.set(value)}
             />
-            <Text class="text-sm text-zinc-500">From 1% to 100%.</Text>
+            <Text class={"text-sm " + look.text.secondary}>From 1% to 100%.</Text>
           </View>
         </If>
         <If when={mode() === "flat" || mode() === "both"}>
-          <View class="gap-1">
-            <Text class="text-base text-zinc-500">Maximum amount</Text>
+          <View class="gap-2">
+            <Text class={fieldLabel}>Maximum amount</Text>
             <Input
               class={field}
               testID="discounts-max-amount"
@@ -108,22 +113,23 @@ export function DiscountsSettingsTab() {
               keyboardType="decimal-pad"
               onChange={({ value }: any) => maxAmount.set(value)}
             />
-            <Text class="text-sm text-zinc-500">0 means no limit.</Text>
+            <Text class={"text-sm " + look.text.secondary}>0 means no limit.</Text>
           </View>
         </If>
         <If when={mode() !== "none"}>
+          <View class={look.separator} />
           <View
             role="button"
             testID="discounts-approval"
             accessibilityLabel="Discount needs approval"
             onPress={() => approval.set(!approval())}
-            class="min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+            class={switchRow}
           >
             <View class="flex-1 gap-1">
-              <Text class="text-base text-zinc-900 dark:text-zinc-100">Discounts need approval</Text>
-              <Text class="text-sm text-zinc-500">Staff ask a manager before a discount is applied.</Text>
+              <Text class={"text-base " + look.text.primary}>Discounts need approval</Text>
+              <Text class={"text-sm " + look.text.secondary}>Staff ask a manager before a discount is applied.</Text>
             </View>
-            <Text testID="discounts-approval-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+            <Text testID="discounts-approval-state" class={"text-base font-medium " + (approval() ? look.accent.text : look.text.muted)}>
               {approval() ? "On" : "Off"}
             </Text>
           </View>

@@ -19,6 +19,7 @@ import { getAppearance, getPosWorkflow } from "app/settings";
 import { getUpdates } from "app/updates";
 import { setAutomaticChecks, setChannel } from "nsgo/updater";
 import { applyTheme } from "./ui/theme";
+import { look } from "./ui/look";
 
 type Route = { id: string; label: string; icon: string; roles: string[]; perm?: string; screen: () => any };
 
@@ -62,10 +63,7 @@ function App() {
   // The sidebar opens by default on a wide window, collapses to an icon rail
   // on a narrow one, and keeps the user's choice for the session.
   const sidebarOpen = () => (openChoice() === null ? windowSize().width >= 1200 : openChoice());
-  const rowClass = (on: boolean) =>
-    on
-      ? "min-h-11 flex-row items-center gap-3 rounded-lg bg-zinc-100 px-3 py-2 dark:bg-zinc-800"
-      : "min-h-11 flex-row items-center gap-3 rounded-lg px-3 py-2 active:bg-zinc-100 dark:active:bg-zinc-800";
+  const rowClass = (on: boolean) => (on ? look.sidebarRowActive : look.sidebarRow);
   // FloCafe gates surfaces with permissions (shared/permissions.ts); the role
   // list stays as a fallback for routes without a named permission.
   const allowedPerm = (id: string, perm: string) => {
@@ -131,7 +129,7 @@ function App() {
 
   return (
     <View
-      class="flex-1 bg-white dark:bg-zinc-950"
+      class="flex-1"
       onMouseMove={() => armLock()}
       onTouchStartCapture={() => armLock()}
       onPressDown={() => armLock()}
@@ -142,6 +140,7 @@ function App() {
           // The shell stays open in both states: collapsed, its width is the rail's.
           <SidebarShell
             testID="shell"
+            variant={look.os === "linux" ? 0 : 1}
             open={true}
             onOpenChange={() => openChoice.set(!sidebarOpen())}
             toggleAccessibilityLabel="Sidebar"
@@ -157,13 +156,15 @@ function App() {
             minWidth={railWidth}
             maxWidth={320}
             header={[
-              <Text
-                testID="screen-title"
-                role="header"
-                class="text-base font-semibold text-zinc-900 dark:text-zinc-100"
+              <View
+                testID="title-bar"
+                class={"flex-1 self-stretch flex-row items-center " + (look.os === "linux" ? look.titleBarFallback : look.titleBar)}
+                style={look.os === "linux" ? undefined : look.glassStyle}
               >
-                {screenLabel()}
-              </Text>,
+                <Text testID="screen-title" role="header" class={"text-base font-semibold " + look.text.primary}>
+                  {screenLabel()}
+                </Text>
+              </View>,
             ]}
             // The state switch sits in its own If region: a signal read in a
             // shell slot remakes the shell and remounts the screen.
@@ -171,7 +172,7 @@ function App() {
               <If
                 when={sidebarOpen()}
                 else={
-                  <View testID="sidebar" class="items-center gap-1 px-2 pt-2">
+                  <View testID="sidebar" class={"flex-1 items-center gap-1 px-2 pt-2 " + look.sidebar}>
                     {visibleRoutes().map((r) => (
                       <IconButton
                         testID={"nav-" + r.id}
@@ -186,8 +187,8 @@ function App() {
                   </View>
                 }
               >
-                <View testID="sidebar" class="gap-1 px-2 pt-2">
-                  <Text role="header" class="px-2 py-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+                <View testID="sidebar" class={"flex-1 gap-1 px-2 pt-2 " + look.sidebar}>
+                  <Text role="header" class={"px-2 py-1 text-xs font-semibold " + look.text.secondary}>
                     FloCafe
                   </Text>
                   {visibleRoutes().map((r) => (
@@ -200,7 +201,7 @@ function App() {
                       class={rowClass(route() === r.id)}
                     >
                       <Icon name={r.icon} size={18} color={token("accent")} />
-                      <Text class="text-base text-zinc-900 dark:text-zinc-100">{r.label}</Text>
+                      <Text class={"text-base " + look.text.primary}>{r.label}</Text>
                     </View>
                   ))}
                 </View>
@@ -224,7 +225,7 @@ function App() {
               >
                 <>
                   <View class="flex-1">
-                    <Text testID="signed-in-user" class="text-base font-medium text-zinc-900 dark:text-zinc-100">
+                    <Text testID="signed-in-user" class={"text-base font-medium " + look.text.primary}>
                       {user()?.name}
                     </Text>
                   </View>
@@ -233,15 +234,15 @@ function App() {
                     testID="sign-out"
                     accessibilityLabel="Sign out"
                     onPress={signOut}
-                    class="min-h-11 items-center justify-center rounded-md px-3 py-2 active:bg-zinc-200 dark:active:bg-zinc-800"
+                    class={look.sidebarRow}
                   >
-                    <Text class="text-base text-zinc-600 dark:text-zinc-300">Sign out</Text>
+                    <Text class={"text-base " + look.text.secondary}>Sign out</Text>
                   </View>
                 </>
               </If>,
             ]}
             content={[
-              <View class="flex-1 gap-6 p-6">
+              <View class={"flex-1 gap-6 p-6 " + look.page}>
                 <Each of={[route()]} key={(id) => id}>
                   {(id) => {
                     const current = visibleRoutes().find((r) => r.id === id()) ?? routes[0];
@@ -254,7 +255,7 @@ function App() {
           />
         }
       >
-        <View class="flex-1" style={padding()}>
+        <View class={"flex-1 " + look.page} style={padding()}>
           <Login onSignIn={signIn} />
         </View>
       </If>

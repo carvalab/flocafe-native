@@ -5,11 +5,11 @@ import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { Kitchen } from "./Kitchen";
 import { setSessionUser } from "../ui/session";
 import { Waiter } from "./Waiter";
+import { look } from "../ui/look";
 
-const field =
-  "min-h-11 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100";
-const btn =
-  "min-h-11 items-center justify-center rounded-xl border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
+const field = "min-h-11 " + look.input;
+const btn = "min-h-11 px-4 py-3 " + look.button.secondary;
+const primaryBtn = "min-h-11 px-4 py-3 " + look.button.primary;
 
 export function RoleGate(props: { initial: string }) {
   const role = signal(props.initial);
@@ -95,10 +95,10 @@ export function RoleGate(props: { initial: string }) {
     <View
       class={
         role() === "waiter" && user() !== null
-          ? "flex-1 bg-white dark:bg-zinc-950"
+          ? "flex-1 " + look.page
           : loginMode()
-            ? "flex-1 items-center bg-white p-6 dark:bg-zinc-950"
-            : "flex-1 items-center justify-center bg-white p-6 dark:bg-zinc-950"
+            ? "flex-1 items-center p-6 " + look.page
+            : "flex-1 items-center justify-center p-6 " + look.page
       }
     >
       <View
@@ -113,7 +113,7 @@ export function RoleGate(props: { initial: string }) {
         }
       >
         <If when={!(role() === "waiter" && user() !== null)}>
-          <Text role="header" class="text-center text-4xl font-semibold text-zinc-900 dark:text-zinc-100">
+          <Text role="header" class={"text-center text-4xl font-semibold " + look.text.primary}>
             FloCafe
           </Text>
         </If>
@@ -122,24 +122,24 @@ export function RoleGate(props: { initial: string }) {
         </If>
 
         <If when={posSaved()}>
-          <View testID="role-pos-saved" class="gap-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-            <Text class="text-lg text-zinc-700 dark:text-zinc-200">
+          <View testID="role-pos-saved" class={"gap-3 p-5 " + look.card}>
+            <Text class={"text-lg " + look.text.primary}>
               POS hub selected. Restart the app to start the hub.
             </Text>
           </View>
         </If>
 
         <If when={role() === "" && !posSaved()}>
-          <View class="gap-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-            <Text class="text-lg text-zinc-500">Choose this device's role.</Text>
-            <View role="button" testID="role-pick-pos" onPress={() => pick("pos")} class={btn}>
-              <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">POS hub</Text>
+          <View class={"gap-3 p-5 " + look.card}>
+            <Text class={"text-lg " + look.text.secondary}>Choose this device's role.</Text>
+            <View role="button" testID="role-pick-pos" onPress={() => pick("pos")} class={primaryBtn}>
+              <Text class={"text-lg font-medium " + look.text.onAccent}>POS hub</Text>
             </View>
             <View role="button" testID="role-pick-waiter" onPress={() => pick("waiter")} class={btn}>
-              <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">Waiter</Text>
+              <Text class={"text-lg font-medium " + look.text.primary}>Waiter</Text>
             </View>
             <View role="button" testID="role-pick-kitchen" onPress={() => pick("kitchen")} class={btn}>
-              <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">Kitchen</Text>
+              <Text class={"text-lg font-medium " + look.text.primary}>Kitchen</Text>
             </View>
           </View>
         </If>
@@ -151,12 +151,12 @@ export function RoleGate(props: { initial: string }) {
               role() === "waiter" && user() !== null
                 ? "w-full flex-1"
                 : user() === null
-                  ? "w-full flex-1 gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800"
-                  : "gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800"
+                  ? "w-full flex-1 gap-4 p-5 " + look.card
+                  : "gap-4 p-5 " + look.card
             }
           >
             <If when={!(role() === "waiter" && user() !== null)}>
-              <Text testID="role-label" class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+              <Text testID="role-label" class={"text-xl font-semibold " + look.text.primary}>
                 {role() === "waiter" ? "Waiter" : "Kitchen"}
               </Text>
             </If>
@@ -166,7 +166,7 @@ export function RoleGate(props: { initial: string }) {
               <Scroll class="flex-1">
               <View class="gap-4 pb-2 pr-1">
               <View class="gap-1">
-                <Text class="text-base text-zinc-500">Hub address (fallback)</Text>
+                <Text class={"text-base " + look.text.secondary}>Hub address (fallback)</Text>
                 <Input
                   class={field}
                   testID="role-address"
@@ -177,14 +177,14 @@ export function RoleGate(props: { initial: string }) {
               </View>
               <View class="flex-row gap-2">
                 <View role="button" testID="role-save-address" onPress={saveAddress} class={btn + " flex-1"}>
-                  <Text class="text-base text-zinc-700 dark:text-zinc-200">Save address</Text>
+                  <Text class={"text-base " + look.text.primary}>Save address</Text>
                 </View>
                 <View role="button" testID="role-find-hub" onPress={findHub} class={btn + " flex-1"}>
-                  <Text class="text-base text-zinc-700 dark:text-zinc-200">Find hub</Text>
+                  <Text class={"text-base " + look.text.primary}>Find hub</Text>
                 </View>
               </View>
               <If when={hub() !== null}>
-                <Text testID="role-hub-status" class="text-base text-zinc-500">
+                <Text testID="role-hub-status" class={"text-base " + look.text.secondary}>
                   {hub()?.error
                     ? hub()?.error
                     : (hub()?.base || "") + " (" + (hub()?.source || "") + ")"}
@@ -193,7 +193,7 @@ export function RoleGate(props: { initial: string }) {
 
               <If when={users().length > 0}>
                 <View class="gap-2">
-                  <Text class="text-base text-zinc-500">Who are you?</Text>
+                  <Text class={"text-base " + look.text.secondary}>Who are you?</Text>
                   {users().map((u) => (
                     <View
                       role="button"
@@ -202,17 +202,11 @@ export function RoleGate(props: { initial: string }) {
                         userID.set(u.id);
                         error.set("");
                       }}
-                      class={
-                        userID() === u.id
-                          ? btn + " border-zinc-900 bg-zinc-900 dark:border-zinc-100 dark:bg-zinc-100"
-                          : btn
-                      }
+                      class={"min-h-11 px-4 py-3 " + (userID() === u.id ? look.chip.on : look.chip.off)}
                     >
                       <Text
                         class={
-                          userID() === u.id
-                            ? "text-lg font-medium text-white dark:text-zinc-900"
-                            : "text-lg font-medium text-zinc-900 dark:text-zinc-100"
+                          "text-lg font-medium " + (userID() === u.id ? look.text.onAccent : look.text.primary)
                         }
                       >
                         {u.name}
@@ -222,7 +216,7 @@ export function RoleGate(props: { initial: string }) {
                 </View>
               </If>
               <View class="gap-1">
-                <Text class="text-base text-zinc-500">Staff ID</Text>
+                <Text class={"text-base " + look.text.secondary}>Staff ID</Text>
                 <Input
                   class={field}
                   testID="role-user"
@@ -232,7 +226,7 @@ export function RoleGate(props: { initial: string }) {
                 />
               </View>
               <View class="gap-1">
-                <Text class="text-base text-zinc-500">PIN</Text>
+                <Text class={"text-base " + look.text.secondary}>PIN</Text>
                 <Input
                   class={field}
                   testID="role-pin"
@@ -243,8 +237,8 @@ export function RoleGate(props: { initial: string }) {
               </View>
               </View>
               </Scroll>
-              <View role="button" testID="role-sign-in" onPress={submit} class={btn}>
-                <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">Sign in</Text>
+              <View role="button" testID="role-sign-in" onPress={submit} class={primaryBtn}>
+                <Text class={"text-lg font-medium " + look.text.onAccent}>Sign in</Text>
               </View>
               </View>
             </If>
@@ -257,11 +251,11 @@ export function RoleGate(props: { initial: string }) {
                 <Waiter onSignOut={leave} />
               </If>
               <If when={role() !== "kitchen" && role() !== "waiter"}>
-                <Text testID="role-placeholder" class="text-lg text-zinc-700 dark:text-zinc-200">
+                <Text testID="role-placeholder" class={"text-lg " + look.text.primary}>
                   {user()?.name || user()?.id}: the {role()} screen comes in slice 2.
                 </Text>
                 <View role="button" testID="role-sign-out" onPress={leave} class={btn}>
-                  <Text class="text-base text-zinc-700 dark:text-zinc-200">Sign out</Text>
+                  <Text class={"text-base " + look.text.primary}>Sign out</Text>
                 </View>
               </If>
             </If>

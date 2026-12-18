@@ -26,11 +26,17 @@ import {
 } from "app/data";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const field = "rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800";
-const row = "flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 dark:border-zinc-800";
-const link = "min-h-11 justify-center rounded-lg px-3 py-3 active:bg-zinc-100 dark:active:bg-zinc-800";
+const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
+const switchRow = "min-h-11 flex-row items-center justify-between gap-3 px-3 py-2 " + look.row;
+const rule = "border-t " + look.separatorBorder;
+
+const card = "gap-4 p-5 " + look.card;
+const field = "py-3 " + look.input;
+const row = "flex-row items-center justify-between gap-3 px-3 py-3 " + rule + " " + look.row;
+const link = "min-h-11 justify-center px-3 py-3 " + look.row;
 const freqOptions = [
   { value: "daily", label: "Daily" },
   { value: "weekly", label: "Weekly" },
@@ -224,19 +230,19 @@ export function DataSettingsTab() {
   const dropbox = () => cloud().providers?.dropbox || {};
 
   return (
-    <View testID="data-section" class="gap-4">
+    <View testID="data-section" class="max-w-2xl gap-4">
       <If when={error() !== ""}>
         <ErrorBanner testID="data-error" text={error()} />
       </If>
       <If when={status() !== ""}>
-        <Text testID="data-status" class="text-base text-zinc-500">{status()}</Text>
+        <Text testID="data-status" class={"text-base " + look.text.secondary}>{status()}</Text>
       </If>
 
       <View class={card}>
         <View class="flex-row items-center justify-between gap-3">
           <View class="flex-1 gap-1">
-            <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Data</Text>
-            <Text class="text-base text-zinc-500">
+            <Text class={"text-xl font-semibold " + look.text.primary}>Data</Text>
+            <Text class={"text-sm " + look.text.secondary}>
               Keep backups in {local().directory || "Documents/FloCafe/Backups"} (last {local().retention} kept).
             </Text>
           </View>
@@ -247,41 +253,41 @@ export function DataSettingsTab() {
             onPress={() => run(() => setLocalBackup(currentUserID(), !local().enabled), "Saved")}
             class={link}
           >
-            <Text testID="data-local-toggle-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+            <Text testID="data-local-toggle-state" class={"text-base font-medium " + (local().enabled ? look.accent.text : look.text.muted)}>
               {local().enabled ? "On" : "Off"}
             </Text>
           </View>
         </View>
-        <Text testID="data-local-last" class="text-sm text-zinc-500">
+        <Text testID="data-local-last" class={"text-sm " + look.text.secondary}>
           {local().lastBackupAt ? "Last local backup: " + local().lastBackupAt : "No local backups yet."}
         </Text>
-        <Button
+        <View
+          role="button"
           testID="data-local-backup-now"
-          text="Back up now"
-          variant="secondary"
-          style={{ height: 44 }}
-          textStyle={{ fontSize: 15 } as any}
+          accessibilityLabel="Back up now"
           onPress={() => run(() => createLocalBackup(currentUserID()), "Local backup created")}
-        />
+          class={"min-h-12 self-start px-4 " + look.button.secondary}
+        >
+          <Text class={"text-base " + look.text.primary}>Back up now</Text>
+        </View>
       </View>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Backup</Text>
+        <Text class={"text-base font-semibold " + look.text.primary}>Backup</Text>
         <View class="flex-row flex-wrap gap-2">
-          <Button
+          <View
+            role="button"
             testID="data-create-backup"
-            text="Create backup"
-            variant="secondary"
-            style={{ height: 44 }}
-            textStyle={{ fontSize: 15 } as any}
+            accessibilityLabel="Create backup"
             onPress={() => openPrompt("create", "")}
-          />
-          <Button
+            class={"min-h-12 px-4 " + look.button.secondary}
+          >
+            <Text class={"text-base " + look.text.primary}>Create backup</Text>
+          </View>
+          <View
+            role="button"
             testID="data-export"
-            text="Export to JSON"
-            variant="secondary"
-            style={{ height: 44 }}
-            textStyle={{ fontSize: 15 } as any}
+            accessibilityLabel="Export to JSON"
             onPress={() =>
               run(
                 () => {
@@ -291,14 +297,17 @@ export function DataSettingsTab() {
                 "Database exported",
               )
             }
-          />
+            class={"min-h-12 px-4 " + look.button.secondary}
+          >
+            <Text class={"text-base " + look.text.primary}>Export to JSON</Text>
+          </View>
         </View>
         <If when={exportPath() !== ""}>
-          <Text testID="data-export-path" class="text-sm text-zinc-500">{exportPath()}</Text>
+          <Text testID="data-export-path" class={"text-sm " + look.text.secondary}>{exportPath()}</Text>
         </If>
         <If when={promptAction() !== ""}>
-          <View class="gap-2 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
-            <Text testID="data-prompt-title" class="text-base font-medium text-zinc-900 dark:text-zinc-100">
+          <View class={"gap-2 p-3 " + look.well}>
+            <Text testID="data-prompt-title" class={"text-base font-medium " + look.text.primary}>
               {promptAction() === "create"
                 ? "Enter Master PIN to create a backup"
                 : promptAction() === "delete"
@@ -314,35 +323,37 @@ export function DataSettingsTab() {
               onChange={({ value }: any) => promptPin.set(value)}
             />
             <View class="flex-row justify-end gap-2">
-              <Button
+              <View
+                role="button"
                 testID="data-prompt-cancel"
-                text="Cancel"
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel="Cancel"
                 onPress={() => promptAction.set("")}
-              />
-              <Button
+                class={"min-h-12 px-4 " + look.button.secondary}
+              >
+                <Text class={"text-base " + look.text.primary}>Cancel</Text>
+              </View>
+              <View
+                role="button"
                 testID="data-prompt-confirm"
-                text="Confirm"
-                variant="primary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel="Confirm"
                 onPress={confirmPrompt}
-              />
+                class={"min-h-12 px-4 " + look.button.primary}
+              >
+                <Text class={"text-base font-medium " + look.text.onAccent}>Confirm</Text>
+              </View>
             </View>
           </View>
         </If>
 
-        <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Backup history</Text>
+        <Text class={"text-base font-medium " + look.text.primary}>Backup history</Text>
         <If when={backups().length === 0}>
-          <Text testID="data-backups-empty" class="text-base text-zinc-500">No backups yet.</Text>
+          <Text testID="data-backups-empty" class={"text-sm " + look.text.secondary}>No backups yet.</Text>
         </If>
         {backups().map((b: any, i: number) => (
           <View testID={"data-backup-row-" + i} class={row}>
             <View class="flex-1 gap-1">
-              <Text class="text-base text-zinc-900 dark:text-zinc-100">{b.fileName}</Text>
-              <Text class="text-sm text-zinc-500">
+              <Text class={"text-base " + look.text.primary}>{b.fileName}</Text>
+              <Text class={"text-sm " + look.text.secondary}>
                 {formatSize(b.sizeBytes)}
                 {b.schemaVersion != null ? " · Schema v" + b.schemaVersion : ""}
                 {b.kind === "auto" ? " · Automatic" : ""}
@@ -355,7 +366,7 @@ export function DataSettingsTab() {
               onPress={() => openPrompt("restore", b.path)}
               class={link}
             >
-              <Text class="text-base text-zinc-700 dark:text-zinc-200">Restore</Text>
+              <Text class={"text-base " + look.accent.text}>Restore</Text>
             </View>
             <View
               role="button"
@@ -364,21 +375,21 @@ export function DataSettingsTab() {
               onPress={() => openPrompt("delete", b.fileName)}
               class={link}
             >
-              <Text class="text-base text-red-600">Delete</Text>
+              <Text class={"text-base " + look.text.danger}>Delete</Text>
             </View>
           </View>
         ))}
       </View>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Cloud backup</Text>
-        <Text class="text-sm text-zinc-500">
+        <Text class={"text-base font-semibold " + look.text.primary}>Cloud backup</Text>
+        <Text class={"text-sm " + look.text.secondary}>
           Backups are not encrypted before upload. Safety copies stay on this computer.
         </Text>
         <View class={row}>
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-900 dark:text-zinc-100">Google Drive</Text>
-            <Text testID="data-cloud-drive-state" class="text-sm text-zinc-500">
+            <Text class={"text-base " + look.text.primary}>Google Drive</Text>
+            <Text testID="data-cloud-drive-state" class={"text-sm " + look.text.secondary}>
               {!drive().configured
                 ? "Not configured"
                 : drive().connected
@@ -393,7 +404,7 @@ export function DataSettingsTab() {
               onPress={() => cloudAction("google_drive", "connect", false)}
               class={link}
             >
-              <Text class="text-base text-blue-600">Connect</Text>
+              <Text class={"text-base " + look.accent.text}>Connect</Text>
             </View>
           </If>
           <If when={drive().connected}>
@@ -403,7 +414,7 @@ export function DataSettingsTab() {
               onPress={() => cloudAction("google_drive", "backup", false)}
               class={link}
             >
-              <Text class="text-base text-blue-600">Back up now</Text>
+              <Text class={"text-base " + look.accent.text}>Back up now</Text>
             </View>
             <View
               role="button"
@@ -411,14 +422,14 @@ export function DataSettingsTab() {
               onPress={() => cloudAction("google_drive", "disconnect", false)}
               class={link}
             >
-              <Text class="text-base text-zinc-600">Disconnect</Text>
+              <Text class={"text-base " + look.text.secondary}>Disconnect</Text>
             </View>
           </If>
         </View>
         <View class={row}>
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-900 dark:text-zinc-100">Dropbox</Text>
-            <Text testID="data-cloud-dropbox-state" class="text-sm text-zinc-500">
+            <Text class={"text-base " + look.text.primary}>Dropbox</Text>
+            <Text testID="data-cloud-dropbox-state" class={"text-sm " + look.text.secondary}>
               {!dropbox().configured
                 ? "Not configured"
                 : dropbox().connected
@@ -433,7 +444,7 @@ export function DataSettingsTab() {
               onPress={() => cloudAction("dropbox", "connect", dropboxAck())}
               class={link}
             >
-              <Text class="text-base text-blue-600">Connect</Text>
+              <Text class={"text-base " + look.accent.text}>Connect</Text>
             </View>
           </If>
           <If when={dropbox().connected}>
@@ -443,7 +454,7 @@ export function DataSettingsTab() {
               onPress={() => cloudAction("dropbox", "backup", dropboxAck())}
               class={link}
             >
-              <Text class="text-base text-blue-600">Back up now</Text>
+              <Text class={"text-base " + look.accent.text}>Back up now</Text>
             </View>
             <View
               role="button"
@@ -451,21 +462,19 @@ export function DataSettingsTab() {
               onPress={() => cloudAction("dropbox", "disconnect", dropboxAck())}
               class={link}
             >
-              <Text class="text-base text-zinc-600">Disconnect</Text>
+              <Text class={"text-base " + look.text.secondary}>Disconnect</Text>
             </View>
           </If>
         </View>
         <If when={cloudWarn() !== ""}>
-          <View class="gap-2 rounded-xl bg-amber-50 p-3 dark:bg-amber-950">
-            <Text testID="data-cloud-warning" class="text-sm text-amber-800 dark:text-amber-300">
+          <View class={"gap-2 rounded-lg p-4 " + look.warning.box}>
+            <Text testID="data-cloud-warning" class={"text-sm " + look.warning.text}>
               Cloud backups are not encrypted before upload. Continue only if you accept this risk.
             </Text>
-            <Button
+            <View
+              role="button"
               testID="data-cloud-warning-ack"
-              text="Acknowledge and continue"
-              variant="secondary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
+              accessibilityLabel="Acknowledge and continue"
               onPress={() => {
                 const parts = cloudWarn().split(":");
                 const provider = parts[0] || "";
@@ -473,13 +482,16 @@ export function DataSettingsTab() {
                 if (provider === "dropbox") dropboxAck.set(true);
                 cloudAction(provider, action, true);
               }}
-            />
+              class={"min-h-12 self-start px-4 " + look.button.secondary}
+            >
+              <Text class={"text-base " + look.text.primary}>Acknowledge and continue</Text>
+            </View>
           </View>
         </If>
         <If when={drive().connected}>
           <View class="flex-row gap-3">
             <View class="flex-1 gap-1">
-              <Text class="text-base text-zinc-500">Frequency</Text>
+              <Text class={fieldLabel}>Frequency</Text>
               <Select
                 style={{ height: 48, fontSize: 16 } as any}
                 testID="data-cloud-frequency"
@@ -489,7 +501,7 @@ export function DataSettingsTab() {
               />
             </View>
             <View class="w-32 gap-1">
-              <Text class="text-base text-zinc-500">Keep last</Text>
+              <Text class={fieldLabel}>Keep last</Text>
               <Input
                 class={field}
                 testID="data-cloud-retention"
@@ -499,28 +511,29 @@ export function DataSettingsTab() {
               />
             </View>
           </View>
-          <Button
+          <View
+            role="button"
             testID="data-cloud-save-prefs"
-            text="Save cloud preferences"
-            variant="secondary"
-            style={{ height: 44 }}
-            textStyle={{ fontSize: 15 } as any}
+            accessibilityLabel="Save cloud preferences"
             onPress={() =>
               run(
                 () => updateCloudPrefs(currentUserID(), "google_drive", frequency(), retention()),
                 "Saved",
               )
             }
-          />
-          <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Recent Drive backups</Text>
+            class={"min-h-12 self-start px-4 " + look.button.secondary}
+          >
+            <Text class={"text-base " + look.text.primary}>Save cloud preferences</Text>
+          </View>
+          <Text class={"text-base font-medium " + look.text.primary}>Recent Drive backups</Text>
           <If when={remote().length === 0}>
-            <Text testID="data-cloud-remote-empty" class="text-base text-zinc-500">No remote backups.</Text>
+            <Text testID="data-cloud-remote-empty" class={"text-sm " + look.text.secondary}>No remote backups.</Text>
           </If>
           {remote().map((r: any, i: number) => (
             <View testID={"data-cloud-remote-" + i} class={row}>
               <View class="flex-1 gap-1">
-                <Text class="text-base text-zinc-900 dark:text-zinc-100">{r.name}</Text>
-                <Text class="text-sm text-zinc-500">{formatSize(r.bytes)}</Text>
+                <Text class={"text-base " + look.text.primary}>{r.name}</Text>
+                <Text class={"text-sm " + look.text.secondary}>{formatSize(r.bytes)}</Text>
               </View>
               <View
                 role="button"
@@ -528,13 +541,13 @@ export function DataSettingsTab() {
                 onPress={() => cloudRestoreID.set(r.id)}
                 class={link}
               >
-                <Text class="text-base text-zinc-700 dark:text-zinc-200">Restore</Text>
+                <Text class={"text-base " + look.accent.text}>Restore</Text>
               </View>
             </View>
           ))}
           <If when={cloudRestoreID() !== ""}>
-            <View class="gap-2 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
-              <Text class="text-sm text-zinc-600 dark:text-zinc-300">
+            <View class={"gap-2 p-3 " + look.well}>
+              <Text class={"text-sm " + look.text.secondary}>
                 Type RESTORE GOOGLE DRIVE BACKUP to restore this copy.
               </Text>
               <Input
@@ -543,14 +556,15 @@ export function DataSettingsTab() {
                 value={cloudPhrase()}
                 onChange={({ value }: any) => cloudPhrase.set(value)}
               />
-              <Button
+              <View
+                role="button"
                 testID="data-cloud-restore-confirm"
-                text="Restore cloud backup"
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel="Restore cloud backup"
                 onPress={confirmCloudRestore}
-              />
+                class={"min-h-12 self-start px-4 " + look.button.secondary}
+              >
+                <Text class={"text-base " + look.text.primary}>Restore cloud backup</Text>
+              </View>
             </View>
           </If>
         </If>
@@ -559,8 +573,8 @@ export function DataSettingsTab() {
       <View class={card}>
         <View class="flex-row items-center justify-between gap-3">
           <View class="flex-1 gap-1">
-            <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Master PIN</Text>
-            <Text testID="data-pin-status" class="text-sm text-zinc-500">
+            <Text class={"text-base font-semibold " + look.text.primary}>Master PIN</Text>
+            <Text testID="data-pin-status" class={"text-sm " + look.text.secondary}>
               {pin().isSet ? "Master PIN is set" : "Master PIN is not set"}
             </Text>
           </View>
@@ -570,7 +584,7 @@ export function DataSettingsTab() {
             onPress={() => pinOpen.set(!pinOpen())}
             class={link}
           >
-            <Text class="text-base text-zinc-700 dark:text-zinc-200">
+            <Text class={"text-base " + look.accent.text}>
               {pin().isSet ? "Change" : "Set PIN"}
             </Text>
           </View>
@@ -600,14 +614,15 @@ export function DataSettingsTab() {
               placeholder="Confirm new PIN"
               onChange={({ value }: any) => pinConfirm.set(value)}
             />
-            <Button
+            <View
+              role="button"
               testID="data-pin-save"
-              text="Save PIN"
-              variant="primary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
+              accessibilityLabel="Save PIN"
               onPress={savePin}
-            />
+              class={"min-h-12 self-start px-4 " + look.button.primary}
+            >
+              <Text class={"text-base font-medium " + look.text.onAccent}>Save PIN</Text>
+            </View>
           </View>
         </If>
       </View>
@@ -618,15 +633,15 @@ export function DataSettingsTab() {
           testID="data-advanced"
           accessibilityLabel="Advanced data options"
           onPress={() => advanced.set(!advanced())}
-          class="min-h-11 justify-center self-start"
+          class={linkRow}
         >
-          <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+          <Text class={"text-base font-medium " + look.accent.text}>
             {advanced() ? "Hide advanced" : "Advanced"}
           </Text>
         </View>
         <If when={advanced()}>
           <View class="gap-3">
-            <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Restore from file</Text>
+            <Text class={"text-base font-medium " + look.text.primary}>Restore from file</Text>
             <Input
               class={field}
               testID="data-restore-path"
@@ -641,21 +656,22 @@ export function DataSettingsTab() {
               placeholder="Type RESTORE BACKUP"
               onChange={({ value }: any) => restorePhrase.set(value)}
             />
-            <Button
+            <View
+              role="button"
               testID="data-restore-file"
-              text="Restore from file"
-              variant="secondary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
+              accessibilityLabel="Restore from file"
               onPress={() =>
                 run(() => {
                   const r = restoreBackup(currentUserID(), restorePath(), restorePhrase());
                   if (!r.success) throw new Error(r.error || "Restore failed");
                 }, "Backup restored")
               }
-            />
+              class={"min-h-12 self-start px-4 " + look.button.secondary}
+            >
+              <Text class={"text-base " + look.text.primary}>Restore from file</Text>
+            </View>
 
-            <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Import JSON export</Text>
+            <Text class={"text-base font-medium " + look.text.primary}>Import JSON export</Text>
             <Input
               class={field}
               testID="data-import-path"
@@ -667,45 +683,48 @@ export function DataSettingsTab() {
               role="button"
               testID="data-import-overwrite"
               onPress={() => importOverwrite.set(!importOverwrite())}
-              class="min-h-11 flex-row items-center justify-between"
+              class={switchRow}
             >
-              <Text class="text-base text-zinc-900 dark:text-zinc-100">Replace all data</Text>
-              <Text testID="data-import-overwrite-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+              <Text class={"text-base " + look.text.primary}>Replace all data</Text>
+              <Text testID="data-import-overwrite-state" class={"text-base font-medium " + (importOverwrite() ? look.accent.text : look.text.muted)}>
                 {importOverwrite() ? "On" : "Off"}
               </Text>
             </View>
-            <Button
+            <View
+              role="button"
               testID="data-import"
-              text="Import"
-              variant="secondary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
+              accessibilityLabel="Import"
               onPress={() => openPrompt(importOverwrite() ? "import-overwrite" : "import", "")}
-            />
+              class={"min-h-12 self-start px-4 " + look.button.secondary}
+            >
+              <Text class={"text-base " + look.text.primary}>Import</Text>
+            </View>
 
-            <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Database</Text>
+            <Text class={"text-base font-medium " + look.text.primary}>Database</Text>
             <View class="flex-row gap-2">
-              <Button
+              <View
+                role="button"
                 testID="data-tables"
-                text="View table info"
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel="View table info"
                 onPress={() => run(() => tables.set(listTables(currentUserID())), "")}
-              />
-              <Button
+                class={"min-h-12 px-4 " + look.button.secondary}
+              >
+                <Text class={"text-base " + look.text.primary}>View table info</Text>
+              </View>
+              <View
+                role="button"
                 testID="data-health"
-                text="Run health check"
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel="Run health check"
                 onPress={() => run(() => health.set(runHealthCheck(currentUserID())), "")}
-              />
+                class={"min-h-12 px-4 " + look.button.secondary}
+              >
+                <Text class={"text-base " + look.text.primary}>Run health check</Text>
+              </View>
             </View>
             <If when={tables() !== null}>
               <View class="gap-1">
                 {(tables() || []).slice(0, 12).map((t: any, i: number) => (
-                  <Text testID={"data-table-" + i} class="text-sm text-zinc-500">
+                  <Text testID={"data-table-" + i} class={"text-sm " + look.text.secondary}>
                     {t.name}: {t.rows} rows
                   </Text>
                 ))}
@@ -713,7 +732,7 @@ export function DataSettingsTab() {
             </If>
             <If when={health() !== null}>
               <View class="gap-1">
-                <Text testID="data-health-summary" class="text-base text-zinc-700 dark:text-zinc-200">
+                <Text testID="data-health-summary" class={"text-base " + look.text.primary}>
                   {(health().findings || []).length === 0
                     ? "Database schema looks healthy."
                     : (health().summary?.safeCount || 0) +
@@ -722,7 +741,7 @@ export function DataSettingsTab() {
                       " need review."}
                 </Text>
                 {(health().findings || []).map((f: any, i: number) => (
-                  <Text testID={"data-health-finding-" + i} class="text-sm text-zinc-500">
+                  <Text testID={"data-health-finding-" + i} class={"text-sm " + look.text.secondary}>
                     {f.table}
                     {f.column ? "." + f.column : ""}: {f.description}
                   </Text>
@@ -730,18 +749,19 @@ export function DataSettingsTab() {
               </View>
             </If>
 
-            <Text class="text-base font-medium text-red-600">Initialize database</Text>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-base font-semibold " + look.text.danger}>Initialize database</Text>
+            <Text class={"text-sm " + look.text.secondary}>
               Erases all store data after saving a backup. Type INITIALIZE and enter the Master PIN.
             </Text>
-            <Button
+            <View
+              role="button"
               testID="data-init-open"
-              text="Initialize database"
-              variant="secondary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
+              accessibilityLabel="Initialize database"
               onPress={() => initOpen.set(!initOpen())}
-            />
+              class={"min-h-12 self-start px-4 " + look.button.secondary}
+            >
+              <Text class={"text-base " + look.text.primary}>Initialize database</Text>
+            </View>
             <If when={initOpen()}>
               <View class="gap-2">
                 <Input
@@ -758,16 +778,17 @@ export function DataSettingsTab() {
                   placeholder="Master PIN"
                   onChange={({ value }: any) => initPin.set(value)}
                 />
-                <Button
+                <View
+                  role="button"
                   testID="data-init-confirm"
-                  text="Continue"
-                  variant="secondary"
-                  style={{ height: 44 }}
-                  textStyle={{ fontSize: 15 } as any}
+                  accessibilityLabel="Continue"
                   onPress={() =>
                     run(() => initializeDatabase(currentUserID(), initPhrase(), initPin()), "Database initialized")
                   }
-                />
+                  class={"min-h-12 self-start px-4 " + look.button.secondary}
+                >
+                  <Text class={"text-base " + look.text.primary}>Continue</Text>
+                </View>
               </View>
             </If>
           </View>

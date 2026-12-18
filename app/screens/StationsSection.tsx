@@ -1,6 +1,6 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import {
   listStations,
   listStationPrinters,
@@ -13,15 +13,10 @@ import { getKOTLanguage, saveKOTLanguage, listKOTLanguages } from "app/settings"
 import { listCatalog } from "app/catalog";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const actionLink =
-  "min-h-11 justify-center rounded-lg px-3 py-3 active:bg-zinc-100 dark:active:bg-zinc-800";
-const chipOn =
-  "min-h-11 justify-center rounded-full border border-zinc-900 bg-zinc-900 px-4 py-2 dark:border-zinc-100 dark:bg-zinc-100";
-const chipOff =
-  "min-h-11 justify-center rounded-full border border-zinc-200 px-4 py-2 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
-const chipOnText = "text-base text-zinc-50 dark:text-zinc-900";
-const chipOffText = "text-base text-zinc-700 dark:text-zinc-200";
+const field = look.input + " min-h-11 py-3";
+const action = look.row + " min-h-11 justify-center self-start px-3";
 
 function parseCategories(raw: any): string[] {
   if (Array.isArray(raw)) return raw.map(String);
@@ -182,19 +177,16 @@ export function StationsSection() {
   };
 
   return (
-    <View
-      testID="stations-section"
-      class="gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800"
-    >
-      <View class="flex-row items-center justify-between">
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Kitchen stations</Text>
+    <View testID="stations-section" class={"gap-4 p-5 " + look.card}>
+      <View class="flex-row items-center justify-between gap-3">
+        <Text class={"text-xl font-semibold " + look.text.primary}>Kitchen stations</Text>
         <If when={status() !== ""}>
-          <Text testID="stations-status" class="text-base text-zinc-500">
+          <Text testID="stations-status" class={"text-sm " + look.text.secondary}>
             {status()}
           </Text>
         </If>
       </View>
-      <Text class="text-base text-zinc-500">
+      <Text class={"text-sm " + look.text.secondary}>
         Kitchen tickets split by station. Each station prints on its own printer.
       </Text>
 
@@ -203,9 +195,9 @@ export function StationsSection() {
       </If>
 
       <View class="gap-1">
-        <Text class="text-base text-zinc-500">Kitchen ticket language</Text>
+        <Text class={"text-sm font-medium " + look.text.secondary}>Kitchen ticket language</Text>
         <Select
-          style={{ height: 48, fontSize: 16 } as any}
+          style={{ height: 44, fontSize: 16 } as any}
           testID="kot-language"
           options={languageOptions()}
           value={kotLanguage()}
@@ -213,85 +205,72 @@ export function StationsSection() {
         />
       </View>
 
-      <View class="flex-row items-center justify-between border-t border-zinc-200 pt-3 dark:border-zinc-800">
-        <Text class="text-base text-zinc-500">Stations</Text>
-        <Button
-          testID="station-add"
-          text="Add station"
-          variant="secondary"
-          style={{ height: 44 }}
-          textStyle={{ fontSize: 16 } as any}
-          onPress={openAdd}
-        />
+      <View class="gap-3">
+        <View class={look.separator} />
+        <View class="flex-row items-center justify-between gap-3">
+          <Text class={"text-sm font-medium " + look.text.secondary}>Stations</Text>
+          <View role="button" testID="station-add" accessibilityLabel="Add station" onPress={openAdd} class={look.button.secondary}>
+            <Text class={"text-base font-medium " + look.text.primary}>Add station</Text>
+          </View>
+        </View>
       </View>
 
       <If when={stations().length === 0}>
-        <Text testID="stations-empty" class="text-base text-zinc-500">
+        <Text testID="stations-empty" class={"text-base " + look.text.secondary}>
           No stations yet. All kitchen tickets print on the default printer.
         </Text>
       </If>
 
-      <View class="gap-2">
+      <View class="gap-3">
         <Each of={stations()} key={(s: any) => String(s.id)}>
           {(s: any) => (
-            <View class="gap-2 rounded-xl border border-zinc-200 px-4 py-3 dark:border-zinc-800">
-              <View class="flex-row items-center justify-between">
+            <View class={"gap-3 p-4 " + look.card}>
+              <View class="flex-row items-center justify-between gap-3">
                 <View class="flex-1 gap-1">
-                  <Text class="text-lg text-zinc-900 dark:text-zinc-100">{s().name}</Text>
-                  <Text class="text-xs text-zinc-500">{stationSubtitle(s())}</Text>
+                  <Text class={"text-base font-medium " + look.text.primary}>{s().name}</Text>
+                  <Text class={"text-sm " + look.text.secondary}>{stationSubtitle(s())}</Text>
                   <If when={assignedChefNames(s()).length > 0}>
-                    <Text testID={"station-chefs-" + s().id} class="text-xs text-zinc-500">
+                    <Text testID={"station-chefs-" + s().id} class={"text-sm " + look.text.secondary}>
                       {"Chefs: " + assignedChefNames(s()).join(", ")}
                     </Text>
                   </If>
                 </View>
-                <View class="flex-row items-center gap-1">
+                <View class="flex-row items-center gap-2">
                   <View
                     role="button"
                     testID={"station-edit-" + s().id}
                     accessibilityLabel={"Edit " + s().name}
                     onPress={() => openEdit(s())}
-                    class={actionLink}
+                    class={action}
                   >
-                    <Text class="text-base text-zinc-600 dark:text-zinc-300">Edit</Text>
+                    <Text class={"text-base font-medium " + look.accent.text}>Edit</Text>
                   </View>
-                  <Button
+                  <View
+                    role="button"
                     testID={"station-delete-" + s().id}
-                    text="Delete"
-                    variant="danger"
-                    style={{ height: 44 }}
-                    textStyle={{ fontSize: 16 } as any}
+                    accessibilityLabel="Delete"
                     onPress={() => {
                       error.set("");
                       status.set("");
                       deleteID.set(s().id);
                       formOpen.set(false);
                     }}
-                  />
+                    class={look.button.destructive}
+                  >
+                    <Text class={"text-base font-medium " + look.text.onAccent}>Delete</Text>
+                  </View>
                 </View>
               </View>
               <If when={deleteID() === s().id}>
-                <View class="flex-row items-center justify-between rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-900">
-                  <Text class="text-base text-zinc-700 dark:text-zinc-200">
-                    Delete {s().name}?
-                  </Text>
+                <View class={"flex-row items-center justify-between gap-3 rounded-lg border p-3 " + look.danger.soft + " " + look.danger.border}>
+                  <Text class={"text-base " + look.text.primary}>Delete {s().name}?</Text>
                   <View class="flex-row gap-2">
-                    <Button
-                      testID="station-delete-cancel"
-                      text="Cancel"
-                      variant="secondary"
-                      style={{ height: 44 }}
-                      textStyle={{ fontSize: 16 } as any}
-                      onPress={() => deleteID.set("")}
-                    />
-                    <Button
-                      testID="station-delete-confirm"
-                      text="Delete"
-                      variant="danger"
-                      style={{ height: 44 }}
-                      textStyle={{ fontSize: 16 } as any}
-                      onPress={() => remove(s().id)}
-                    />
+                    <View role="button" testID="station-delete-cancel" accessibilityLabel="Cancel" onPress={() => deleteID.set("")} class={look.button.secondary}>
+                      <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
+                    </View>
+                    <View role="button" testID="station-delete-confirm" accessibilityLabel="Delete" onPress={() => remove(s().id)} class={look.button.destructive}>
+                      <Text class={"text-base font-medium " + look.text.onAccent}>Delete</Text>
+                    </View>
                   </View>
                 </View>
               </If>
@@ -301,14 +280,14 @@ export function StationsSection() {
       </View>
 
       <If when={formOpen()}>
-        <View class="gap-3 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
-          <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">
+        <View class={"gap-3 p-4 " + look.card}>
+          <Text class={"text-base font-semibold " + look.text.primary}>
             {editingID() === "" ? "New station" : "Edit station"}
           </Text>
           <View class="gap-1">
-            <Text class="text-base text-zinc-500">Station name</Text>
+            <Text class={"text-sm font-medium " + look.text.secondary}>Station name</Text>
             <Input
-              class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+              class={field}
               testID="station-name"
               value={name()}
               placeholder="e.g. Grill, Bar"
@@ -316,9 +295,9 @@ export function StationsSection() {
             />
           </View>
           <View class="gap-1">
-            <Text class="text-base text-zinc-500">Station printer</Text>
+            <Text class={"text-sm font-medium " + look.text.secondary}>Station printer</Text>
             <Select
-              style={{ height: 48, fontSize: 16 } as any}
+              style={{ height: 44, fontSize: 16 } as any}
               testID="station-printer"
               options={[
                 { value: "", label: "Default printer" },
@@ -332,8 +311,8 @@ export function StationsSection() {
             />
           </View>
           <View class="gap-2">
-            <Text class="text-base text-zinc-500">Categories</Text>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-sm font-medium " + look.text.secondary}>Categories</Text>
+            <Text class={"text-sm " + look.text.muted}>
               Leave all off to catch every item not sent to another station.
             </Text>
             <View class="flex-row flex-wrap gap-2">
@@ -344,9 +323,9 @@ export function StationsSection() {
                     testID={"station-category-" + c().id}
                     accessibilityLabel={"Route " + c().name}
                     onPress={() => toggleCategory(c().id)}
-                    class={categoryIDs().includes(c().id) ? chipOn : chipOff}
+                    class={categoryIDs().includes(c().id) ? look.chip.on : look.chip.off}
                   >
-                    <Text class={categoryIDs().includes(c().id) ? chipOnText : chipOffText}>
+                    <Text class={"text-base font-medium " + (categoryIDs().includes(c().id) ? look.text.onAccent : look.text.primary)}>
                       {c().name}
                       {claimedBy(c().id, editingID()) !== ""
                         ? " · " + claimedBy(c().id, editingID())
@@ -358,12 +337,12 @@ export function StationsSection() {
             </View>
           </View>
           <View class="gap-2">
-            <Text class="text-base text-zinc-500">Chefs</Text>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-sm font-medium " + look.text.secondary}>Chefs</Text>
+            <Text class={"text-sm " + look.text.muted}>
               Chefs see this station's items on the kitchen display.
             </Text>
             <If when={chefs().length === 0}>
-              <Text testID="station-no-chefs" class="text-base text-zinc-500">
+              <Text testID="station-no-chefs" class={"text-base " + look.text.secondary}>
                 No active chef accounts yet. Add a chef under Staff first.
               </Text>
             </If>
@@ -375,9 +354,9 @@ export function StationsSection() {
                     testID={"station-chef-" + m().id}
                     accessibilityLabel={"Assign " + m().name}
                     onPress={() => toggleChef(m().id)}
-                    class={chefIDs().includes(m().id) ? chipOn : chipOff}
+                    class={chefIDs().includes(m().id) ? look.chip.on : look.chip.off}
                   >
-                    <Text class={chefIDs().includes(m().id) ? chipOnText : chipOffText}>
+                    <Text class={"text-base font-medium " + (chefIDs().includes(m().id) ? look.text.onAccent : look.text.primary)}>
                       {m().name}
                     </Text>
                   </View>
@@ -386,22 +365,12 @@ export function StationsSection() {
             </View>
           </View>
           <View class="flex-row justify-end gap-2">
-            <Button
-              testID="station-cancel"
-              text="Cancel"
-              variant="secondary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
-              onPress={() => formOpen.set(false)}
-            />
-            <Button
-              testID="station-save"
-              text="Save station"
-              variant="primary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
-              onPress={saveForm}
-            />
+            <View role="button" testID="station-cancel" accessibilityLabel="Cancel" onPress={() => formOpen.set(false)} class={look.button.secondary}>
+              <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
+            </View>
+            <View role="button" testID="station-save" accessibilityLabel="Save station" onPress={saveForm} class={look.button.primary}>
+              <Text class={"text-base font-medium " + look.text.onAccent}>Save station</Text>
+            </View>
           </View>
         </View>
       </If>

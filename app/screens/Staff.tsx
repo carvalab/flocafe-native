@@ -1,6 +1,6 @@
 import { Scroll, signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import {
   getStaffHistory,
   listStaff,
@@ -13,6 +13,7 @@ import {
 import { allowed, getRoleMatrix, getUserMatrix, setRoleOverrides, setUserOverrides } from "app/perm";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
 const roleOptions = [
   { value: "owner", label: "Owner" },
@@ -22,7 +23,9 @@ const roleOptions = [
   { value: "chef", label: "Chef" },
 ];
 
-const chip = "rounded-full bg-zinc-100 px-3 py-1 text-sm text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300";
+const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
+const row = look.row + " min-h-16 gap-1 px-4 py-3 rounded-none";
+const action = look.row + " min-h-11 justify-center self-start px-3";
 
 function roleLabel(role: string) {
   const found = roleOptions.find((r) => r.value === role);
@@ -260,19 +263,19 @@ export function Staff() {
     }
   };
 
-  const field = "rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800";
+  const field = look.input + " min-h-11 py-3";
 
   return (
     <View testID="staff-screen" class="flex-1 gap-4">
       <If when={status() !== ""}>
-        <Text testID="staff-status" class="text-base text-zinc-500">{status()}</Text>
+        <Text testID="staff-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
       </If>
       <If when={error() !== ""}>
         <ErrorBanner testID="staff-error" text={error()} />
       </If>
 
       <If when={mode() === "list"}>
-        <View class="max-w-3xl gap-3">
+        <View class="max-w-3xl flex-1 gap-3">
           <View class="flex-row items-center gap-3">
             <View class="flex-1">
               <Input
@@ -284,79 +287,76 @@ export function Staff() {
               />
             </View>
             <If when={canRoles()}>
-              <Button
-                testID="staff-roles"
-                text="Roles"
-                variant="secondary"
-                style={{ height: 48 }}
-                textStyle={{ fontSize: 16 } as any}
-                onPress={openRoles}
-              />
+              <View role="button" testID="staff-roles" accessibilityLabel="Roles" onPress={openRoles} class={look.button.secondary}>
+                <Text class={"text-base font-medium " + look.text.primary}>Roles</Text>
+              </View>
             </If>
-            <Button
-              testID="staff-new"
-              text="New staff"
-              variant="primary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
-              onPress={startNew}
-            />
+            <View role="button" testID="staff-new" accessibilityLabel="New staff" onPress={startNew} class={look.button.primary}>
+              <Text class={"text-base font-medium " + look.text.onAccent}>New staff</Text>
+            </View>
           </View>
           <If when={shown().length === 0}>
-            <Text testID="staff-empty" class="text-base text-zinc-500">No staff found.</Text>
+            <Text testID="staff-empty" class={"text-base " + look.text.secondary}>No staff found.</Text>
           </If>
           <Scroll class="flex-1">
-            <View class="gap-2 pb-4 pr-1">
+            <If when={shown().length > 0}>
+            <View class={"overflow-hidden pb-4 " + look.card}>
               <Each of={shown()} key={(m: any) => m.id}>
-                {(m: any) => (
-                  <View
-                    role="button"
-                    testID={"staff-row-" + m().id}
-                    accessibilityLabel={"Edit " + m().name}
-                    onPress={() => startEdit(m())}
-                    class="min-h-16 gap-1 rounded-xl border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
-                  >
-                    <View class="flex-row items-center justify-between gap-2">
-                      <Text class="flex-1 text-lg text-zinc-900 dark:text-zinc-100">{m().name}</Text>
-                      <Text class="text-base text-zinc-500">{roleLabel(m().role)}</Text>
-                    </View>
-                    <Text class="text-sm text-zinc-500">{m().email}</Text>
-                    <View class="flex-row flex-wrap items-center gap-2">
-                      <If when={m().hasPIN}>
-                        <Text class={chip}>PIN set</Text>
-                      </If>
-                      <If when={m().active}>
-                        <Text class={chip}>Active</Text>
-                      </If>
-                      <If when={!m().active}>
-                        <Text class={chip}>Inactive</Text>
-                      </If>
+                {(m: any, i: any) => (
+                  <View>
+                    <If when={i() > 0}>
+                      <View class={"mx-4 " + look.separator} />
+                    </If>
+                    <View
+                      role="button"
+                      testID={"staff-row-" + m().id}
+                      accessibilityLabel={"Edit " + m().name}
+                      onPress={() => startEdit(m())}
+                      class={row}
+                    >
+                      <View class="flex-row items-center justify-between gap-2">
+                        <Text class={"flex-1 text-base font-medium " + look.text.primary}>{m().name}</Text>
+                        <Text class={"text-sm " + look.text.secondary}>{roleLabel(m().role)}</Text>
+                      </View>
+                      <Text class={"text-sm " + look.text.secondary}>{m().email}</Text>
+                      <View class="flex-row flex-wrap items-center gap-2 pt-1">
+                        <If when={m().hasPIN}>
+                          <Text class={pill}>PIN set</Text>
+                        </If>
+                        <If when={m().active}>
+                          <Text class={pill}>Active</Text>
+                        </If>
+                        <If when={!m().active}>
+                          <Text class={pill}>Inactive</Text>
+                        </If>
+                      </View>
                     </View>
                   </View>
                 )}
               </Each>
             </View>
+            </If>
           </Scroll>
         </View>
       </If>
 
       <If when={mode() === "edit"}>
-        <View class="max-w-2xl flex-1 gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
+          <Text class={"text-xl font-semibold " + look.text.primary}>
             {sID() === "" ? "New staff" : "Edit staff"}
           </Text>
           <Scroll class="flex-1">
             <View class="gap-3 pb-3 pr-1">
               <View class="gap-1">
-                <Text class="text-base text-zinc-500">Name</Text>
+                <Text class={"text-sm font-medium " + look.text.secondary}>Name</Text>
                 <Input class={field} testID="staff-name" value={sName()} onChange={({ value }: any) => sName.set(value)} />
               </View>
               <View class="gap-1">
-                <Text class="text-base text-zinc-500">Email</Text>
+                <Text class={"text-sm font-medium " + look.text.secondary}>Email</Text>
                 <Input class={field} testID="staff-email" value={sEmail()} onChange={({ value }: any) => sEmail.set(value)} />
               </View>
               <View class="gap-1">
-                <Text class="text-base text-zinc-500">PIN (4 to 6 digits)</Text>
+                <Text class={"text-sm font-medium " + look.text.secondary}>PIN (4 to 6 digits)</Text>
                 <Input
                   class={field}
                   testID="staff-pin"
@@ -368,7 +368,7 @@ export function Staff() {
               </View>
               <If when={sID() === ""}>
                 <View class="gap-1">
-                  <Text class="text-base text-zinc-500">Password</Text>
+                  <Text class={"text-sm font-medium " + look.text.secondary}>Password</Text>
                   <Input class={field} testID="staff-password" value={sPassword()} onChange={({ value }: any) => sPassword.set(value)} />
                 </View>
               </If>
@@ -378,19 +378,19 @@ export function Staff() {
                 testID="staff-advanced"
                 accessibilityLabel="Advanced staff options"
                 onPress={() => advanced.set(!advanced())}
-                class="min-h-11 justify-center self-start rounded-lg px-2 py-3 active:opacity-60"
+                class={action}
               >
-                <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+                <Text class={"text-base font-medium " + look.accent.text}>
                   {advanced() ? "Hide advanced" : "Advanced"}
                 </Text>
               </View>
 
               <If when={advanced()}>
-                <View class="gap-3 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
+                <View class={"gap-3 p-4 " + look.card}>
                   <View class="gap-1">
-                    <Text class="text-base text-zinc-500">Role</Text>
+                    <Text class={"text-sm font-medium " + look.text.secondary}>Role</Text>
                     <Select
-                      style={{ height: 48, fontSize: 16 } as any}
+                      style={{ height: 44, fontSize: 16 } as any}
                       testID="staff-role"
                       options={roleOptions}
                       value={sRole()}
@@ -399,7 +399,7 @@ export function Staff() {
                   </View>
                   <If when={sID() !== ""}>
                     <View class="gap-1">
-                      <Text class="text-base text-zinc-500">New password (optional)</Text>
+                      <Text class={"text-sm font-medium " + look.text.secondary}>New password (optional)</Text>
                       <Input class={field} testID="staff-password" value={sPassword()} onChange={({ value }: any) => sPassword.set(value)} />
                     </View>
                   </If>
@@ -409,87 +409,82 @@ export function Staff() {
           </Scroll>
           <View class="flex-row flex-wrap items-center gap-2 pt-2">
             <If when={sID() !== ""}>
-              <Button
+              <View
+                role="button"
                 testID="staff-toggle-active"
-                text={sActive() ? "Deactivate" : "Reactivate"}
-                variant="secondary"
-                style={{ height: 48 }}
-                textStyle={{ fontSize: 16 } as any}
+                accessibilityLabel={sActive() ? "Deactivate" : "Reactivate"}
                 onPress={toggleActive}
-              />
+                class={look.button.secondary}
+              >
+                <Text class={"text-base font-medium " + look.text.primary}>{sActive() ? "Deactivate" : "Reactivate"}</Text>
+              </View>
             </If>
             <If when={sID() !== ""}>
-              <Button
+              <View
+                role="button"
                 testID="staff-reset-pin"
-                text="Reset PIN"
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel="Reset PIN"
                 onPress={() => {
                   error.set("");
                   resetValue.set("");
                   mode.set("resetPin");
                 }}
-              />
-              <Button
+                class={look.button.secondary}
+              >
+                <Text class={"text-base font-medium " + look.text.primary}>Reset PIN</Text>
+              </View>
+              <View
+                role="button"
                 testID="staff-reset-password"
-                text="Reset password"
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel="Reset password"
                 onPress={() => {
                   error.set("");
                   resetValue.set("");
                   mode.set("resetPassword");
                 }}
-              />
-              <Button
-                testID="staff-history"
-                text="History"
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
-                onPress={openHistory}
-              />
-              <Button
+                class={look.button.secondary}
+              >
+                <Text class={"text-base font-medium " + look.text.primary}>Reset password</Text>
+              </View>
+              <View role="button" testID="staff-history" accessibilityLabel="History" onPress={openHistory} class={look.button.secondary}>
+                <Text class={"text-base font-medium " + look.text.primary}>History</Text>
+              </View>
+              <View
+                role="button"
                 testID="staff-delete"
-                text={confirmDelete() ? "Confirm delete" : "Delete"}
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel={confirmDelete() ? "Confirm delete" : "Delete"}
                 onPress={doDelete}
-              />
+                class={look.button.secondary}
+              >
+                <Text class={"text-base font-medium " + look.text.primary}>{confirmDelete() ? "Confirm delete" : "Delete"}</Text>
+              </View>
             </If>
-            <Button
+            <View
+              role="button"
               testID="staff-cancel"
-              text="Cancel"
-              variant="secondary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Cancel"
               onPress={() => {
                 error.set("");
                 confirmDelete.set(false);
                 mode.set("list");
               }}
-            />
-            <Button
-              testID="staff-save"
-              text="Save staff"
-              variant="primary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
-              onPress={submit}
-            />
+              class={look.button.secondary}
+            >
+              <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
+            </View>
+            <View role="button" testID="staff-save" accessibilityLabel="Save staff" onPress={submit} class={look.button.primary}>
+              <Text class={"text-base font-medium " + look.text.onAccent}>Save staff</Text>
+            </View>
           </View>
         </View>
       </If>
 
       <If when={mode() === "resetPin" || mode() === "resetPassword"}>
-        <View class="max-w-md gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <View class={"max-w-md gap-4 p-5 " + look.card}>
+          <Text class={"text-xl font-semibold " + look.text.primary}>
             {mode() === "resetPin" ? "Reset PIN" : "Reset password"}
           </Text>
-          <Text class="text-base text-zinc-500">
+          <Text class={"text-sm " + look.text.secondary}>
             {mode() === "resetPin" ? "New PIN (4 to 6 digits)" : "New password (at least 4 characters)"}
           </Text>
           <Input
@@ -499,111 +494,113 @@ export function Staff() {
             onChange={({ value }: any) => resetValue.set(value)}
           />
           <View class="flex-row gap-2 pt-2">
-            <Button
+            <View
+              role="button"
               testID="staff-reset-cancel"
-              text="Cancel"
-              variant="secondary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Cancel"
               onPress={() => {
                 error.set("");
                 resetValue.set("");
                 mode.set("edit");
               }}
-            />
-            <Button
+              class={look.button.secondary}
+            >
+              <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
+            </View>
+            <View
+              role="button"
               testID="staff-reset-save"
-              text={mode() === "resetPin" ? "Set PIN" : "Set password"}
-              variant="primary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel={mode() === "resetPin" ? "Set PIN" : "Set password"}
               onPress={saveReset}
-            />
+              class={look.button.primary}
+            >
+              <Text class={"text-base font-medium " + look.text.onAccent}>
+                {mode() === "resetPin" ? "Set PIN" : "Set password"}
+              </Text>
+            </View>
           </View>
         </View>
       </If>
 
       <If when={mode() === "history"}>
-        <View class="max-w-2xl flex-1 gap-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Staff history</Text>
+        <View class={"max-w-2xl flex-1 gap-3 p-5 " + look.card}>
+          <Text class={"text-xl font-semibold " + look.text.primary}>Staff history</Text>
           <If when={history().length === 0}>
-            <Text testID="staff-history-empty" class="text-base text-zinc-500">No history yet.</Text>
+            <Text testID="staff-history-empty" class={"text-base " + look.text.secondary}>No history yet.</Text>
           </If>
           <Scroll class="flex-1">
-            <View class="gap-2 pb-3 pr-1">
+            <If when={history().length > 0}>
+            <View class={"overflow-hidden pb-3 " + look.card}>
               <Each of={history()} key={(e: any) => e.at + e.action}>
-                {(e: any) => (
-                  <View class="gap-1 rounded-xl border border-zinc-200 px-3 py-2 dark:border-zinc-800">
-                    <Text class="text-base text-zinc-900 dark:text-zinc-100">{e.action}</Text>
-                    <Text class="text-sm text-zinc-500">{e.at + " · " + e.actor}</Text>
-                    <If when={!!e.details}>
-                      <Text class="text-sm text-zinc-500">{e.details}</Text>
+                {(e: any, i: any) => (
+                  <View>
+                    <If when={i() > 0}>
+                      <View class={"mx-4 " + look.separator} />
                     </If>
+                    <View class="gap-1 px-4 py-3">
+                      <Text class={"text-base font-medium " + look.text.primary}>{e.action}</Text>
+                      <Text class={"text-sm " + look.text.secondary}>{e.at + " · " + e.actor}</Text>
+                      <If when={!!e.details}>
+                        <Text class={"text-sm " + look.text.secondary}>{e.details}</Text>
+                      </If>
+                    </View>
                   </View>
                 )}
               </Each>
             </View>
+            </If>
           </Scroll>
-          <Button
-            testID="staff-history-back"
-            text="Back"
-            variant="secondary"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
-            onPress={() => mode.set("edit")}
-          />
+          <View role="button" testID="staff-history-back" accessibilityLabel="Back" onPress={() => mode.set("edit")} class={look.button.secondary}>
+            <Text class={"text-base font-medium " + look.text.primary}>Back</Text>
+          </View>
         </View>
       </If>
 
       <If when={mode() === "roles"}>
         <View testID="staff-roles-view" class="max-w-3xl flex-1 gap-3">
           <View class="flex-row flex-wrap items-center gap-2">
-            <Button
-              testID="staff-roles-back"
-              text="Back"
-              variant="secondary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
-              onPress={() => mode.set("list")}
-            />
-            <Button
+            <View role="button" testID="staff-roles-back" accessibilityLabel="Back" onPress={() => mode.set("list")} class={look.button.secondary}>
+              <Text class={"text-base font-medium " + look.text.primary}>Back</Text>
+            </View>
+            <View
+              role="button"
               testID="staff-matrix-role"
-              text="Role defaults"
-              variant={mMode() === "role" ? "primary" : "secondary"}
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
+              accessibilityLabel="Role defaults"
               onPress={() => {
                 mMode.set("role");
                 loadMatrix();
               }}
-            />
-            <Button
+              class={mMode() === "role" ? look.chip.on : look.chip.off}
+            >
+              <Text class={"text-base font-medium " + (mMode() === "role" ? look.text.onAccent : look.text.primary)}>
+                Role defaults
+              </Text>
+            </View>
+            <View
+              role="button"
               testID="staff-matrix-user"
-              text="Staff exceptions"
-              variant={mMode() === "user" ? "primary" : "secondary"}
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
+              accessibilityLabel="Staff exceptions"
               onPress={() => {
                 mMode.set("user");
                 if (mUser() === "" && members().length > 0) mUser.set(members()[0].id);
                 loadMatrix();
               }}
-            />
+              class={mMode() === "user" ? look.chip.on : look.chip.off}
+            >
+              <Text class={"text-base font-medium " + (mMode() === "user" ? look.text.onAccent : look.text.primary)}>
+                Staff exceptions
+              </Text>
+            </View>
             <If when={mStatus() !== ""}>
-              <Text testID="staff-roles-status" class="text-base text-zinc-500">{mStatus()}</Text>
+              <Text testID="staff-roles-status" class={"text-sm " + look.text.secondary}>{mStatus()}</Text>
             </If>
-            <Button
-              testID="staff-roles-save"
-              text="Save changes"
-              variant="primary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
-              onPress={saveMatrix}
-            />
+            <View role="button" testID="staff-roles-save" accessibilityLabel="Save changes" onPress={saveMatrix} class={look.button.primary}>
+              <Text class={"text-base font-medium " + look.text.onAccent}>Save changes</Text>
+            </View>
           </View>
           <If when={mMode() === "role"}>
             <Select
-              style={{ height: 48, fontSize: 16 } as any}
+              style={{ height: 44, fontSize: 16 } as any}
               testID="staff-matrix-role-select"
               options={roleOptions}
               value={mRole()}
@@ -615,7 +612,7 @@ export function Staff() {
           </If>
           <If when={mMode() === "user"}>
             <Select
-              style={{ height: 48, fontSize: 16 } as any}
+              style={{ height: 44, fontSize: 16 } as any}
               testID="staff-matrix-user-select"
               options={members().map((m: any) => ({ value: m.id, label: m.name + " · " + roleLabel(m.role) }))}
               value={mUser()}
@@ -626,31 +623,38 @@ export function Staff() {
             />
           </If>
           <Scroll class="flex-1">
-            <View class="gap-2 pb-4 pr-1">
+            <If when={(matrix() ? matrix().permissions : []).length > 0}>
+            <View class={"overflow-hidden pb-4 " + look.card}>
               <Each of={matrix() ? matrix().permissions : []} key={(p: any) => p.permissionId}>
-                {(p: any) => (
-                  <View class="flex-row items-center justify-between gap-2 rounded-lg border border-zinc-200 px-3 py-2 dark:border-zinc-800">
-                    <View class="flex-1">
-                      <Text class="text-base text-zinc-900 dark:text-zinc-100">{p().permissionId}</Text>
-                      <Text class="text-xs text-zinc-500">
-                        {p().area + " · " + (p().allowed ? "Allowed" : "Denied") + " · " + p().source}
-                      </Text>
+                {(p: any, i: any) => (
+                  <View>
+                    <If when={i() > 0}>
+                      <View class={"mx-4 " + look.separator} />
+                    </If>
+                    <View class="flex-row items-center justify-between gap-3 px-4 py-3">
+                      <View class="flex-1">
+                        <Text class={"text-base " + look.text.primary}>{p().permissionId}</Text>
+                        <Text class={"text-xs " + look.text.secondary}>
+                          {p().area + " · " + (p().allowed ? "Allowed" : "Denied") + " · " + p().source}
+                        </Text>
+                      </View>
+                      <Select
+                        style={{ height: 40, fontSize: 14 } as any}
+                        testID={"perm-" + p().permissionId}
+                        options={[
+                          { value: "", label: "Default" },
+                          { value: "allow", label: "Allow" },
+                          { value: "deny", label: "Deny" },
+                        ]}
+                        value={overrideMap()[p().permissionId] || ""}
+                        onChange={({ value }: any) => setOverride(p().permissionId, value)}
+                      />
                     </View>
-                    <Select
-                      style={{ height: 40, fontSize: 14 } as any}
-                      testID={"perm-" + p().permissionId}
-                      options={[
-                        { value: "", label: "Default" },
-                        { value: "allow", label: "Allow" },
-                        { value: "deny", label: "Deny" },
-                      ]}
-                      value={overrideMap()[p().permissionId] || ""}
-                      onChange={({ value }: any) => setOverride(p().permissionId, value)}
-                    />
                   </View>
                 )}
               </Each>
             </View>
+            </If>
           </Scroll>
         </View>
       </If>

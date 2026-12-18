@@ -3,9 +3,10 @@ import { Button, Image } from "nsgo/ui";
 import { getServerApp, revokeServerAppDevice, saveServerApp } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const row = "min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
+const card = "gap-4 p-5 " + look.card;
+const row = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
 
 // Server app tab, ported from FloCafe's ServerAppSettingsTab.tsx and
 // SecureNetworkCard.tsx. It wires the hub: on or off, the hub addresses and
@@ -86,14 +87,15 @@ export function ServerAppSettingsTab() {
   };
 
   return (
-    <View testID="server-app-section" class="gap-4">
+    <View testID="server-app-section" class="max-w-2xl gap-4">
       <If when={error() !== ""}>
         <ErrorBanner testID="server-app-error" text={error()} />
       </If>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Server app</Text>
-        <Text class="text-sm text-zinc-500">Let service staff open a mobile order pad for tableside ordering.</Text>
+        <Text class={"text-xl font-semibold " + look.text.primary}>Server app</Text>
+        <Text class={"text-sm " + look.text.secondary}>Let service staff open a mobile order pad for tableside ordering.</Text>
+        <View class={look.separator} />
         <View
           role="button"
           testID="server-app-enabled"
@@ -101,18 +103,18 @@ export function ServerAppSettingsTab() {
           onPress={() => save({ enabled: !enabled(), billPrinting: billPrinting() })}
           class={row}
         >
-          <Text class="flex-1 text-base text-zinc-900 dark:text-zinc-100">Server app</Text>
-          <Text testID="server-app-enabled-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+          <Text class={"flex-1 text-base " + look.text.primary}>Server app</Text>
+          <Text testID="server-app-enabled-state" class={"text-base font-medium " + (enabled() ? look.accent.text : look.text.muted)}>
             {enabled() ? "On" : "Off"}
           </Text>
         </View>
         <If when={status() !== ""}>
-          <Text testID="server-app-status" class="text-sm text-zinc-500">{status()}</Text>
+          <Text testID="server-app-status" class={"text-sm " + look.accent.text}>{status()}</Text>
         </If>
       </View>
 
       <If when={!enabled()}>
-        <Text testID="server-app-hidden-hint" class="text-sm text-zinc-500 italic">
+        <Text testID="server-app-hidden-hint" class={"text-sm italic " + look.text.muted}>
           Pairing is hidden while the Server App is disabled.
         </Text>
       </If>
@@ -124,28 +126,28 @@ export function ServerAppSettingsTab() {
             testID="server-app-bill-printing"
             accessibilityLabel="Server bill printing"
             onPress={() => save({ enabled: enabled(), billPrinting: !billPrinting() })}
-            class="min-h-12 flex-row items-center justify-between gap-3 active:bg-zinc-100 dark:active:bg-zinc-900"
+            class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
           >
             <View class="flex-1 gap-1">
-              <Text class="text-base text-zinc-900 dark:text-zinc-100">Server bill printing</Text>
-              <Text class="text-sm text-zinc-500">Let staff print a customer bill from the tableside terminal.</Text>
+              <Text class={"text-base " + look.text.primary}>Server bill printing</Text>
+              <Text class={"text-sm " + look.text.secondary}>Let staff print a customer bill from the tableside terminal.</Text>
             </View>
-            <Text testID="server-app-bill-printing-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+            <Text testID="server-app-bill-printing-state" class={"text-base font-medium " + (billPrinting() ? look.accent.text : look.text.muted)}>
               {billPrinting() ? "On" : "Off"}
             </Text>
           </View>
         </View>
 
         <View class={card}>
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Tableside ordering</Text>
-          <Text class="text-sm text-zinc-500">Pair servers' phones or tablets on your local network.</Text>
+          <Text class={"text-base font-semibold " + look.text.primary}>Tableside ordering</Text>
+          <Text class={"text-sm " + look.text.secondary}>Pair servers' phones or tablets on your local network.</Text>
           <If when={!hubRunning()}>
-            <Text testID="server-app-hub-off" class="text-sm text-zinc-500">The hub is not running.</Text>
+            <Text testID="server-app-hub-off" class={"text-sm " + look.text.secondary}>The hub is not running.</Text>
           </If>
           <Each of={info().ips || []} key={(entry: any) => entry.ip}>
             {(entry: any) => (
-              <View class="items-center gap-2 rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900">
-                <Text class="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+              <View class={"items-center gap-2 p-3 " + look.well}>
+                <Text class={"text-xs font-semibold " + look.text.muted}>
                   {String(entry().ip).startsWith("100.") ? "VPN / Mesh Network" : "Local Network"}
                 </Text>
                 <If when={entry().qrDataUrl !== ""}>
@@ -157,74 +159,77 @@ export function ServerAppSettingsTab() {
                     accessibilityLabel={"QR code for " + entry().url}
                   />
                 </If>
-                <Text testID={"server-app-ip-url-" + entry().ip} class="text-sm font-mono text-zinc-700 break-all dark:text-zinc-300">
+                <Text testID={"server-app-ip-url-" + entry().ip} class={"text-sm font-mono break-all " + look.text.secondary}>
                   {entry().url}
                 </Text>
               </View>
             )}
           </Each>
           <If when={info().mdnsUrl}>
-            <Text class="text-xs font-semibold uppercase tracking-wide text-zinc-500">Apple Devices (mDNS)</Text>
-            <Text testID="server-app-mdns-url" class="text-sm font-mono text-zinc-700 break-all dark:text-zinc-300">
+            <Text class={"text-xs font-semibold " + look.text.muted}>Apple Devices (mDNS)</Text>
+            <Text testID="server-app-mdns-url" class={"text-sm font-mono break-all " + look.text.secondary}>
               {info().mdnsUrl}
             </Text>
           </If>
-          <Button
+          <View
+            role="button"
             testID="server-app-refresh"
-            text="Refresh URLs"
-            variant="secondary"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
+            accessibilityLabel="Refresh URLs"
             onPress={refresh}
-          />
+            class={"min-h-12 self-start px-4 " + look.button.secondary}
+          >
+            <Text class={"text-base " + look.text.primary}>Refresh URLs</Text>
+          </View>
         </View>
 
         <View class={card}>
           <View class="flex-row items-center justify-between gap-3">
-            <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Paired devices</Text>
+            <Text class={"text-base font-semibold " + look.text.primary}>Paired devices</Text>
             <If when={devices().length > 0}>
-              <Button
+              <View
+                role="button"
                 testID="server-app-revoke-all"
-                text="Revoke all"
-                variant="secondary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
+                accessibilityLabel="Revoke all"
                 onPress={revokeAll}
-              />
+                class={"min-h-12 px-4 " + look.button.secondary}
+              >
+                <Text class={"text-base " + look.text.primary}>Revoke all</Text>
+              </View>
             </If>
           </View>
           <If when={devices().length === 0}>
-            <Text testID="server-app-devices-empty" class="text-sm text-zinc-500">No paired devices.</Text>
+            <Text testID="server-app-devices-empty" class={"text-sm " + look.text.secondary}>No paired devices.</Text>
           </If>
           <Each of={devices()} key={(d: any) => d.id}>
             {(d: any) => (
-              <View testID={"server-app-device-" + d().id} class="flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+              <View testID={"server-app-device-" + d().id} class={"flex-row items-center justify-between gap-3 py-3 " + look.row}>
                 <View class="min-w-0 flex-1">
-                  <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">
+                  <Text class={"text-base font-medium " + look.text.primary}>
                     {(d().device || "Device") + " · " + d().role}
                   </Text>
-                  <Text class="text-sm text-zinc-500">{d().userName}</Text>
+                  <Text class={"text-sm " + look.text.secondary}>{d().userName}</Text>
                 </View>
-                <Button
+                <View
+                  role="button"
                   testID={"server-app-revoke-" + d().id}
-                  text="Revoke"
-                  variant="secondary"
-                  style={{ height: 44 }}
-                  textStyle={{ fontSize: 15 } as any}
+                  accessibilityLabel="Revoke"
                   onPress={() => revoke(d().id)}
-                />
+                  class={"min-h-12 px-4 " + look.button.secondary}
+                >
+                  <Text class={"text-base " + look.text.primary}>Revoke</Text>
+                </View>
               </View>
             )}
           </Each>
         </View>
 
         <View class={card}>
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Secure network</Text>
-          <Text class="text-sm text-zinc-500">
+          <Text class={"text-base font-semibold " + look.text.primary}>Secure network</Text>
+          <Text class={"text-sm " + look.text.secondary}>
             The hub uses HTTPS with its own key. Devices pin the key at first connect.
           </Text>
-          <Text class="text-xs text-zinc-500">Hub key fingerprint (SHA-256)</Text>
-          <Text testID="server-app-fingerprint" class="text-sm font-mono text-zinc-700 break-all dark:text-zinc-300">
+          <Text class={"text-xs " + look.text.muted}>Hub key fingerprint (SHA-256)</Text>
+          <Text testID="server-app-fingerprint" class={"text-sm font-mono break-all " + look.text.secondary}>
             {fingerprint()}
           </Text>
         </View>

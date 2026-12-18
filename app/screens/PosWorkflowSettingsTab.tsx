@@ -3,6 +3,9 @@ import { Select } from "nsgo/ui";
 import { getPosWorkflow, savePosWorkflow } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
+
+const fieldLabel = "text-sm font-medium " + look.text.secondary;
 
 const autoLockOptions = [
   { value: "0", label: "Off" },
@@ -19,8 +22,8 @@ const refundWindows = [
   { value: "same_business_day", label: "Same business day" },
 ];
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const row = "min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
+const card = "gap-4 p-5 " + look.card;
+const row = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
 
 export function PosWorkflowSettingsTab() {
   const autoLock = signal("0");
@@ -62,19 +65,19 @@ export function PosWorkflowSettingsTab() {
   });
 
   return (
-    <View testID="pos-workflow-section" class="gap-4">
+    <View testID="pos-workflow-section" class="max-w-2xl gap-4">
       <If when={error() !== ""}>
         <ErrorBanner testID="pos-workflow-error" text={error()} />
       </If>
       <View class={card}>
         <View class="flex-row items-center justify-between">
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">POS workflow</Text>
+          <Text class={"text-xl font-semibold " + look.text.primary}>POS workflow</Text>
           <If when={status() !== ""}>
-            <Text testID="pos-workflow-status" class="text-base text-zinc-500">{status()}</Text>
+            <Text testID="pos-workflow-status" class={"text-base " + look.text.secondary}>{status()}</Text>
           </If>
         </View>
-        <View class="gap-1">
-          <Text class="text-base text-zinc-500">Lock the screen after</Text>
+        <View class="gap-2">
+          <Text class={fieldLabel}>Lock the screen after</Text>
           <Select
             style={{ height: 48, fontSize: 16 } as any}
             testID="pos-auto-lock"
@@ -83,6 +86,7 @@ export function PosWorkflowSettingsTab() {
             onChange={({ value }: any) => save({ ...current(), autoLockMinutes: value })}
           />
         </View>
+        <View class={look.separator} />
         <View
           role="button"
           testID="pos-scheduled-orders"
@@ -91,18 +95,19 @@ export function PosWorkflowSettingsTab() {
           class={row}
         >
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-900 dark:text-zinc-100">Scheduled orders</Text>
-            <Text class="text-sm text-zinc-500">Take orders for a later time.</Text>
+            <Text class={"text-base " + look.text.primary}>Scheduled orders</Text>
+            <Text class={"text-sm " + look.text.secondary}>Take orders for a later time.</Text>
           </View>
-          <Text testID="pos-scheduled-orders-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+          <Text testID="pos-scheduled-orders-state" class={"text-base font-medium " + (scheduled() ? look.accent.text : look.text.muted)}>
             {scheduled() ? "On" : "Off"}
           </Text>
         </View>
       </View>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Refunds</Text>
-        <Text class="text-base text-zinc-500">The owner can always refund. Staff need a manager inside the window.</Text>
+        <Text class={"text-base font-semibold " + look.text.primary}>Refunds</Text>
+        <Text class={"text-sm " + look.text.secondary}>The owner can always refund. Staff need a manager inside the window.</Text>
+        <View class={look.separator} />
         <View
           role="button"
           testID="pos-refund-manager"
@@ -111,15 +116,15 @@ export function PosWorkflowSettingsTab() {
           class={row}
         >
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-900 dark:text-zinc-100">Manager refunds</Text>
-            <Text class="text-sm text-zinc-500">A manager approves a staff refund.</Text>
+            <Text class={"text-base " + look.text.primary}>Manager refunds</Text>
+            <Text class={"text-sm " + look.text.secondary}>A manager approves a staff refund.</Text>
           </View>
-          <Text testID="pos-refund-manager-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+          <Text testID="pos-refund-manager-state" class={"text-base font-medium " + (refundManager() ? look.accent.text : look.text.muted)}>
             {refundManager() ? "On" : "Off"}
           </Text>
         </View>
-        <View class="gap-1">
-          <Text class="text-base text-zinc-500">Refund window</Text>
+        <View class="gap-2">
+          <Text class={fieldLabel}>Refund window</Text>
           <Select
             style={{ height: 48, fontSize: 16 } as any}
             testID="pos-refund-window"

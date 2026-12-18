@@ -9,9 +9,9 @@ import {
 } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const btn = "min-h-11 items-center justify-center rounded-xl border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
+const card = "gap-4 p-5 " + look.card;
 
 // QR menu tab, ported from FloCafe's QrMenuSettingsTab.tsx. The local part is
 // the hub's public read-only menu page and its QR code; the hosted part goes
@@ -74,13 +74,13 @@ export function QrMenuSettingsTab() {
   };
 
   return (
-    <View testID="qr-menu-section" class="gap-4">
+    <View testID="qr-menu-section" class="max-w-2xl gap-4">
       <If when={error() !== ""}>
         <ErrorBanner testID="qr-menu-error" text={error()} />
       </If>
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">QR menu</Text>
-        <Text class="text-sm text-zinc-500">
+        <Text class={"text-xl font-semibold " + look.text.primary}>QR menu</Text>
+        <Text class={"text-sm " + look.text.secondary}>
           Guests scan this code or open the link. The page is public and read-only, with menu data only.
         </Text>
         <If when={qr() !== ""}>
@@ -94,62 +94,66 @@ export function QrMenuSettingsTab() {
             />
           </View>
         </If>
-        <Text testID="qr-menu-url" class="text-base font-mono text-zinc-700 break-all dark:text-zinc-300">
+        <Text testID="qr-menu-url" class={"text-base font-mono break-all " + look.text.secondary}>
           {url()}
         </Text>
         <If when={!hubRunning()}>
-          <Text testID="qr-menu-hub-off" class="text-sm text-zinc-500">The hub is not running.</Text>
+          <Text testID="qr-menu-hub-off" class={"text-sm " + look.text.secondary}>The hub is not running.</Text>
         </If>
         <View class="flex-row gap-2">
-          <Button
+          <View
+            role="button"
             testID="qr-menu-download"
-            text="Download QR"
-            variant="secondary"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
+            accessibilityLabel="Download QR"
             onPress={() => run(() => downloadQRMenu(currentUserID()), "Saved")}
-          />
-          <Button
+            class={"min-h-12 px-4 " + look.button.secondary}
+          >
+            <Text class={"text-base " + look.text.primary}>Download QR</Text>
+          </View>
+          <View
+            role="button"
             testID="qr-menu-print"
-            text="Print card"
-            variant="secondary"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
+            accessibilityLabel="Print card"
             onPress={() => run(() => printQRMenuCard(currentUserID()), "Saved")}
-          />
+            class={"min-h-12 px-4 " + look.button.secondary}
+          >
+            <Text class={"text-base " + look.text.primary}>Print card</Text>
+          </View>
         </View>
         <If when={status() !== ""}>
-          <Text testID="qr-menu-status" class="text-sm text-zinc-500">{status()}</Text>
+          <Text testID="qr-menu-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
         </If>
       </View>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Hosted menu</Text>
-        <Text class="text-sm text-zinc-500">Publish the menu to the FloCafe cloud so guests can open it from anywhere.</Text>
+        <Text class={"text-base font-semibold " + look.text.primary}>Hosted menu</Text>
+        <Text class={"text-sm " + look.text.secondary}>Publish the menu to the FloCafe cloud so guests can open it from anywhere.</Text>
         <If when={cloud().published}>
-          <Text testID="qr-menu-cloud-state" class="text-base text-zinc-700 dark:text-zinc-300">
+          <Text testID="qr-menu-cloud-state" class={"text-base " + look.text.secondary}>
             {(cloud().fileName || "menu.pdf") + (cloud().sharingEnabled ? " · shared" : " · sharing paused")}
           </Text>
           <View class="flex-row gap-2">
-            <Button
+            <View
+              role="button"
               testID="qr-menu-sharing"
-              text={cloud().sharingEnabled ? "Pause sharing" : "Resume sharing"}
-              variant="secondary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel={cloud().sharingEnabled ? "Pause sharing" : "Resume sharing"}
               onPress={toggleSharing}
-            />
+              class={"min-h-12 self-start px-4 " + look.button.secondary}
+            >
+              <Text class={"text-base " + look.text.primary}>{cloud().sharingEnabled ? "Pause sharing" : "Resume sharing"}</Text>
+            </View>
           </View>
         </If>
         <If when={!cloud().published}>
-          <Button
+          <View
+            role="button"
             testID="qr-menu-publish"
-            text="Publish menu"
-            variant="primary"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
+            accessibilityLabel="Publish menu"
             onPress={publish}
-          />
+            class={"min-h-12 self-start px-4 " + look.button.primary}
+          >
+            <Text class={"text-base font-medium " + look.text.onAccent}>Publish menu</Text>
+          </View>
         </If>
       </View>
     </View>

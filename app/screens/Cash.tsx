@@ -1,11 +1,31 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Sheet } from "nsgo/ui";
+import { Sheet } from "nsgo/ui";
 import { businessToday, closeSession, currentSession, listMovements, openSession, recordMovement, voidMovement } from "app/cashsessions";
 import { currentUserID } from "../ui/session";
 import { money, appDecimals, amountInput, refreshMoneyFormat } from "../ui/money";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { DialogIn } from "../ui/motion";
+import { look } from "../ui/look";
+
+const field = "py-3 " + look.input;
+const chipClass = (on: boolean) => "px-4 py-2 " + (on ? look.chip.on : look.chip.off);
+
+// A token button with the same roles and test IDs as the nsgo Button it replaces.
+function Btn(props: { testID: string; text: string; primary?: boolean; onPress: () => void }) {
+  const on = props.primary === true;
+  return (
+    <View
+      role="button"
+      testID={props.testID}
+      accessibilityLabel={props.text}
+      onPress={props.onPress}
+      class={on ? look.button.primary : look.button.secondary}
+    >
+      <Text class={"text-base font-medium " + (on ? look.text.onAccent : look.text.primary)}>{props.text}</Text>
+    </View>
+  );
+}
 
 export function Cash() {
   refreshMoneyFormat();
@@ -152,97 +172,78 @@ export function Cash() {
 
   return (
     <View testID="cash-screen" class="max-w-2xl flex-1 gap-4">
-      <Text class="text-3xl font-semibold text-zinc-900 dark:text-zinc-100">Cash shift</Text>
+      <Text role="header" class={"text-3xl font-semibold " + look.text.primary}>Cash shift</Text>
       <If when={error() !== ""}>
         <ErrorBanner testID="cash-error" text={error()} />
       </If>
       <If when={status() !== ""}>
-        <Text testID="cash-status" class="text-base text-zinc-600 dark:text-zinc-300">{status()}</Text>
+        <Text testID="cash-status" class={"text-base " + look.accent.text}>{status()}</Text>
       </If>
       <If when={result() !== null}>
-        <View class="gap-1 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-          <Text class="text-base text-zinc-500">Z number {result()?.zNumber}</Text>
+        <View class={"gap-1 p-4 " + look.card}>
+          <Text class={"text-base " + look.text.secondary}>Z number {result()?.zNumber}</Text>
           <View class="flex-row justify-between">
-            <Text class="text-base text-zinc-500">Expected</Text>
-            <Text testID="cash-result-expected" class="text-base">{money(major(result()?.expectedCashCents), dec)}</Text>
+            <Text class={"text-base " + look.text.secondary}>Expected</Text>
+            <Text testID="cash-result-expected" class={"text-base " + look.text.primary}>{money(major(result()?.expectedCashCents), dec)}</Text>
           </View>
           <View class="flex-row justify-between">
-            <Text class="text-base text-zinc-500">Counted</Text>
-            <Text testID="cash-result-counted" class="text-base">{money(major(result()?.countedCashCents), dec)}</Text>
+            <Text class={"text-base " + look.text.secondary}>Counted</Text>
+            <Text testID="cash-result-counted" class={"text-base " + look.text.primary}>{money(major(result()?.countedCashCents), dec)}</Text>
           </View>
           <View class="flex-row justify-between">
-            <Text class="text-base text-zinc-500">Variance</Text>
-            <Text testID="cash-result-variance" class="text-base">{money(major(result()?.varianceCents), dec)}</Text>
+            <Text class={"text-base " + look.text.secondary}>Variance</Text>
+            <Text testID="cash-result-variance" class={"text-base " + look.text.primary}>{money(major(result()?.varianceCents), dec)}</Text>
           </View>
         </View>
       </If>
       <If when={session() === null}>
-        <View class="gap-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-          <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">Open shift</Text>
-          <Text class="text-base text-zinc-500">Opening float in the drawer</Text>
+        <View class={"gap-3 p-5 " + look.card}>
+          <Text class={"text-lg font-semibold " + look.text.primary}>Open shift</Text>
+          <Text class={"text-base " + look.text.secondary}>Opening float in the drawer</Text>
           <Input
             testID="cash-opening-float"
             value={openingFloat()}
             keyboardType="decimal-pad"
             placeholder="0"
-            class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+            class={field}
             onChange={({ value }: any) => openingFloat.set(amountInput(value, dec))}
           />
-          <Button
-            testID="cash-open"
-            text="Open shift"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
-            onPress={open}
-          />
+          <Btn testID="cash-open" text="Open shift" primary onPress={open} />
         </View>
       </If>
       <If when={session() !== null}>
-        <View class="gap-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-          <Text testID="cash-opened-by" class="text-lg font-medium text-zinc-900 dark:text-zinc-100">
+        <View class={"gap-3 p-5 " + look.card}>
+          <Text testID="cash-opened-by" class={"text-lg font-semibold " + look.text.primary}>
             {session()?.openedByName} · opened {String(session()?.openedAt || "").slice(11, 16)}
           </Text>
           <View class="flex-row justify-between">
-            <Text class="text-base text-zinc-500">Opening float</Text>
-            <Text testID="cash-float" class="text-base">{money(major(session()?.openingFloatCents), dec)}</Text>
+            <Text class={"text-base " + look.text.secondary}>Opening float</Text>
+            <Text testID="cash-float" class={"text-base " + look.text.primary}>{money(major(session()?.openingFloatCents), dec)}</Text>
           </View>
           <View class="flex-row justify-between">
-            <Text class="text-base text-zinc-500">Expected cash</Text>
-            <Text testID="cash-expected" class="text-lg font-semibold">
+            <Text class={"text-base " + look.text.secondary}>Expected cash</Text>
+            <Text testID="cash-expected" class={"text-lg font-semibold " + look.text.primary}>
               {money(major(session()?.expectedCashCents), dec)}
             </Text>
           </View>
-          <Text class="text-base text-zinc-500">Counted cash</Text>
+          <Text class={"text-base " + look.text.secondary}>Counted cash</Text>
           <Input
             testID="cash-counted"
             value={counted()}
             keyboardType="decimal-pad"
             placeholder={"Counted cash, expected " + money(major(session()?.expectedCashCents), dec)}
-            class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+            class={field}
             onChange={({ value }: any) => counted.set(amountInput(value, dec))}
           />
           <Input
             testID="cash-notes"
             value={notes()}
             placeholder="Notes (optional)"
-            class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+            class={field}
             onChange={({ value }: any) => notes.set(value)}
           />
-          <Button
-            testID="cash-movements-open"
-            text="Drawer movements"
-            variant="secondary"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
-            onPress={openMovements}
-          />
-          <Button
-            testID="cash-close"
-            text="Close shift"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
-            onPress={close}
-          />
+          <Btn testID="cash-movements-open" text="Drawer movements" onPress={openMovements} />
+          <Btn testID="cash-close" text="Close shift" primary onPress={close} />
         </View>
       </If>
       <Sheet
@@ -252,95 +253,95 @@ export function Cash() {
         onClose={() => moveOpen.set(false)}
       >
         <If when={moveOpen()}>
-          <DialogIn testID="cash-movement-panel" class="w-full max-w-lg gap-3 self-center pb-2">
+          <DialogIn testID="cash-movement-panel" class={"w-full max-w-lg gap-3 self-center p-4 " + look.sheet}>
           <View class="flex-row items-center justify-between">
-            <Text class="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Drawer movements</Text>
+            <Text class={"text-2xl font-semibold " + look.text.primary}>Drawer movements</Text>
             <View
               role="button"
               testID="cash-movement-close"
               accessibilityLabel="Close drawer movements"
               onPress={() => moveOpen.set(false)}
-              class="h-11 w-11 items-center justify-center rounded-full bg-zinc-100 active:bg-zinc-200 dark:bg-zinc-800"
+              class={"h-11 w-11 px-0 " + look.button.secondary}
             >
-              <Text class="text-xl text-zinc-600 dark:text-zinc-300">×</Text>
+              <Text class={"text-xl " + look.text.secondary}>×</Text>
             </View>
           </View>
           <View class="flex-row gap-2">
-            <Button
+            <View
+              role="button"
               testID="cash-move-pay-in"
-              text="Pay in"
-              variant={moveType() === "pay_in" ? "primary" : "secondary"}
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Pay in"
               onPress={() => moveType.set("pay_in")}
-            />
-            <Button
+              class={chipClass(moveType() === "pay_in")}
+            >
+              <Text class={"text-base " + (moveType() === "pay_in" ? look.text.onAccent : look.text.primary)}>Pay in</Text>
+            </View>
+            <View
+              role="button"
               testID="cash-move-pay-out"
-              text="Pay out"
-              variant={moveType() === "pay_out" ? "primary" : "secondary"}
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Pay out"
               onPress={() => moveType.set("pay_out")}
-            />
-            <Button
+              class={chipClass(moveType() === "pay_out")}
+            >
+              <Text class={"text-base " + (moveType() === "pay_out" ? look.text.onAccent : look.text.primary)}>Pay out</Text>
+            </View>
+            <View
+              role="button"
               testID="cash-move-safe-drop"
-              text="Safe drop"
-              variant={moveType() === "safe_drop" ? "primary" : "secondary"}
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Safe drop"
               onPress={() => moveType.set("safe_drop")}
-            />
+              class={chipClass(moveType() === "safe_drop")}
+            >
+              <Text class={"text-base " + (moveType() === "safe_drop" ? look.text.onAccent : look.text.primary)}>Safe drop</Text>
+            </View>
           </View>
           <Input
             testID="cash-move-amount"
             value={moveAmount()}
             keyboardType="decimal-pad"
             placeholder="Amount"
-            class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+            class={field}
             onChange={({ value }: any) => moveAmount.set(amountInput(value, dec))}
           />
           <Input
             testID="cash-move-reason"
             value={moveReason()}
             placeholder="Reason"
-            class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+            class={field}
             onChange={({ value }: any) => moveReason.set(value)}
           />
-          <Button
-            testID="cash-move-record"
-            text="Record movement"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
-            onPress={submitMovement}
-          />
+          <Btn testID="cash-move-record" text="Record movement" primary onPress={submitMovement} />
           <If when={moveStatus() !== ""}>
-            <Text testID="cash-move-status" class="text-base text-zinc-600 dark:text-zinc-300">{moveStatus()}</Text>
+            <Text testID="cash-move-status" class={"text-base " + look.accent.text}>{moveStatus()}</Text>
           </If>
           <If when={error() !== ""}>
             <ErrorBanner testID="cash-move-error" text={error()} />
           </If>
           <Each of={movements()} key={(m: any) => m.id}>
             {(m: any) => (
-              <View testID={"cash-move-row-" + m().id} class="flex-row items-center justify-between gap-2 border-b border-zinc-100 py-2 dark:border-zinc-800">
-                <View class="flex-1">
-                  <Text class="text-base text-zinc-900 dark:text-zinc-100">
-                    {moveLabel(m().movement_type) + " · " + money(major(m().amount_cents), dec)}
-                  </Text>
-                  <Text class="text-sm text-zinc-500">
-                    {(m().reason || "No reason") + " · " + (m().created_by_name || "") + (m().voided_at ? " · voided" : "")}
-                  </Text>
-                </View>
-                <If when={!m().voided_at}>
-                  <View
-                    role="button"
-                    testID={"cash-move-void-" + m().id}
-                    accessibilityLabel="Void movement"
-                    onPress={() => voidTarget.set(m().id)}
-                    class="min-h-11 justify-center rounded-lg px-3 py-2 active:bg-zinc-100 dark:active:bg-zinc-800"
-                  >
-                    <Text class="text-base text-red-600">Void</Text>
+              <View testID={"cash-move-row-" + m().id} class="gap-2">
+                <View class="flex-row items-center justify-between gap-2 py-1">
+                  <View class="flex-1">
+                    <Text class={"text-base " + look.text.primary}>
+                      {moveLabel(m().movement_type) + " · " + money(major(m().amount_cents), dec)}
+                    </Text>
+                    <Text class={"text-sm " + look.text.secondary}>
+                      {(m().reason || "No reason") + " · " + (m().created_by_name || "") + (m().voided_at ? " · voided" : "")}
+                    </Text>
                   </View>
-                </If>
+                  <If when={!m().voided_at}>
+                    <View
+                      role="button"
+                      testID={"cash-move-void-" + m().id}
+                      accessibilityLabel="Void movement"
+                      onPress={() => voidTarget.set(m().id)}
+                      class={"min-h-11 justify-center px-3 py-2 " + look.row}
+                    >
+                      <Text class={"text-base " + look.text.danger}>Void</Text>
+                    </View>
+                  </If>
+                </View>
+                <View class={look.separator} />
               </View>
             )}
           </Each>
@@ -349,16 +350,10 @@ export function Cash() {
               testID="cash-move-void-reason"
               value={voidReason()}
               placeholder="Reason for the void"
-              class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+              class={field}
               onChange={({ value }: any) => voidReason.set(value)}
             />
-            <Button
-              testID="cash-move-void-confirm"
-              text="Void movement"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
-              onPress={submitVoid}
-            />
+            <Btn testID="cash-move-void-confirm" text="Void movement" primary onPress={submitVoid} />
           </If>
         </DialogIn>
         </If>

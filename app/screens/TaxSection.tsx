@@ -4,16 +4,16 @@ import { Button, Select } from "nsgo/ui";
 import { getTaxConfig, saveTaxConfig } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const actionLink =
-  "min-h-11 justify-center rounded-lg px-3 py-3 active:bg-zinc-100 dark:active:bg-zinc-800";
-const chipOn =
-  "min-h-11 justify-center rounded-full border border-zinc-900 bg-zinc-900 px-4 py-2 dark:border-zinc-100 dark:bg-zinc-100";
-const chipOff =
-  "min-h-11 justify-center rounded-full border border-zinc-200 px-4 py-2 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
-const chipOnText = "text-base text-zinc-50 dark:text-zinc-900";
-const chipOffText = "text-base text-zinc-700 dark:text-zinc-200";
-const field = "rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800";
+const actionLink = "min-h-11 justify-center px-3 py-3 " + look.row;
+const chipOn = look.chip.on;
+const chipOff = look.chip.off;
+const chipOnText = "text-base font-medium " + look.text.onAccent;
+const chipOffText = "text-base font-medium " + look.text.primary;
+const optRow = "min-h-12 flex-row items-center justify-between gap-3 px-4 py-3 " + look.row + " " + look.card;
+const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
+const field = "py-3 " + look.input;
 const selectStyle = { height: 44, fontSize: 16 } as any;
 
 const componentTypes = [
@@ -248,24 +248,25 @@ export function TaxSection() {
   };
 
   return (
-    <View testID="tax-section" class="gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+    <View testID="tax-section" class={"max-w-2xl gap-4 p-5 " + look.card}>
       <View class="flex-row items-center justify-between gap-2">
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Tax</Text>
+        <Text class={"text-xl font-semibold " + look.text.primary}>Tax</Text>
         <View class="flex-row items-center gap-3">
           <If when={status() !== ""}>
-            <Text testID="tax-status" class="text-base text-zinc-500">{status()}</Text>
+            <Text testID="tax-status" class={"text-base " + look.text.secondary}>{status()}</Text>
           </If>
-          <Button
+          <View
+            role="button"
             testID="tax-save"
-            text="Save tax"
-            variant="primary"
-            style={{ height: 44 }}
-            textStyle={{ fontSize: 16 } as any}
+            accessibilityLabel="Save tax"
             onPress={() => save(false)}
-          />
+            class={"min-h-12 px-4 " + look.button.primary}
+          >
+            <Text class={"text-base font-medium " + look.text.onAccent}>Save tax</Text>
+          </View>
         </View>
       </View>
-      <Text class="text-base text-zinc-500">
+      <Text class={"text-sm " + look.text.secondary}>
         Rates, groups, overrides and inclusive pricing for this store.
       </Text>
 
@@ -273,27 +274,29 @@ export function TaxSection() {
         <ErrorBanner testID="tax-error" text={error()} />
       </If>
       <If when={confirmReplace()}>
-        <View class="flex-row items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-800 dark:bg-amber-950">
-          <Text class="flex-1 text-base text-amber-800 dark:text-amber-200">
+        <View class={"flex-row items-center justify-between gap-3 rounded-lg px-4 py-3 " + look.warning.box}>
+          <Text class={"flex-1 text-base " + look.warning.text}>
             An official tax pack is active. Replace it with this manual configuration?
           </Text>
           <View class="flex-row gap-2">
-            <Button
+            <View
+              role="button"
               testID="tax-replace-cancel"
-              text="Cancel"
-              variant="secondary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Cancel"
               onPress={() => confirmReplace.set(false)}
-            />
-            <Button
+              class={"min-h-12 px-4 " + look.button.secondary}
+            >
+              <Text class={"text-base " + look.text.primary}>Cancel</Text>
+            </View>
+            <View
+              role="button"
               testID="tax-replace-confirm"
-              text="Replace"
-              variant="primary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Replace"
               onPress={() => save(true)}
-            />
+              class={"min-h-12 px-4 " + look.button.primary}
+            >
+              <Text class={"text-base font-medium " + look.text.onAccent}>Replace</Text>
+            </View>
           </View>
         </View>
       </If>
@@ -327,7 +330,7 @@ export function TaxSection() {
           <Text class={mode() === "manual" ? chipOnText : chipOffText}>Manual</Text>
         </View>
       </View>
-      <Text testID="tax-mode-hint" class="text-sm text-zinc-500">
+      <Text testID="tax-mode-hint" class={"text-sm " + look.text.secondary}>
         {mode() === "off"
           ? "Tax is off. Prices have no tax."
           : mode() === "official"
@@ -339,7 +342,7 @@ export function TaxSection() {
         <View class="gap-3">
           <Each of={groups()} key={(g: any) => (g.id || "g") + "-" + String(g._i)}>
             {(g: any) => (
-              <View testID={"tax-group-" + g()._i} class="gap-2 rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+              <View testID={"tax-group-" + g()._i} class={"gap-3 p-4 " + look.card}>
                 <View class="flex-row items-center gap-2">
                   <View class="flex-1">
                     <Input
@@ -358,7 +361,7 @@ export function TaxSection() {
                       onPress={() => removeGroup(g()._i)}
                       class={actionLink}
                     >
-                      <Text class="text-base text-red-600">Remove</Text>
+                      <Text class={"text-base " + look.text.danger}>Remove</Text>
                     </View>
                   </If>
                 </View>
@@ -400,7 +403,7 @@ export function TaxSection() {
                           onPress={() => removeComponent(g()._i, c()._i)}
                           class={actionLink}
                         >
-                          <Text class="text-base text-red-600">×</Text>
+                          <Text class={"text-base " + look.text.danger}>×</Text>
                         </View>
                       </If>
                     </View>
@@ -411,9 +414,9 @@ export function TaxSection() {
                   testID={"tax-add-component-" + g()._i}
                   accessibilityLabel={"Add rate to " + (g().label || "group")}
                   onPress={() => addComponent(g()._i)}
-                  class="min-h-11 justify-center self-start rounded-lg px-2 py-2 active:opacity-60"
+                  class={linkRow}
                 >
-                  <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">Add rate</Text>
+                  <Text class={"text-base font-medium " + look.accent.text}>Add rate</Text>
                 </View>
               </View>
             )}
@@ -423,9 +426,9 @@ export function TaxSection() {
             testID="tax-add-group"
             accessibilityLabel="Add tax group"
             onPress={addGroup}
-            class="min-h-11 justify-center self-start rounded-lg px-2 py-2 active:opacity-60"
+            class={linkRow}
           >
-            <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">Add group</Text>
+            <Text class={"text-base font-medium " + look.accent.text}>Add group</Text>
           </View>
 
           <View
@@ -433,19 +436,20 @@ export function TaxSection() {
             testID="tax-inclusive-toggle"
             accessibilityLabel="Prices include tax"
             onPress={() => inclusive.set(!inclusive())}
-            class="min-h-12 flex-row items-center justify-between gap-3 rounded-xl border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+            class={optRow}
           >
             <View class="flex-1 gap-1">
-              <Text class="text-base text-zinc-900 dark:text-zinc-100">Prices include tax</Text>
-              <Text class="text-sm text-zinc-500">On: menu prices are tax inclusive. Off: tax is added at checkout.</Text>
+              <Text class={"text-base " + look.text.primary}>Prices include tax</Text>
+              <Text class={"text-sm " + look.text.secondary}>On: menu prices are tax inclusive. Off: tax is added at checkout.</Text>
             </View>
-            <Text testID="tax-inclusive-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+            <Text testID="tax-inclusive-state" class={"text-base font-medium " + (inclusive() ? look.accent.text : look.text.muted)}>
               {inclusive() ? "On" : "Off"}
             </Text>
           </View>
 
-          <View class="gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-            <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Default group</Text>
+          <View class={look.separator} />
+          <View class="gap-2">
+            <Text class={"text-base font-medium " + look.text.primary}>Default group</Text>
             {[
               { key: "product", label: "New products" },
               { key: "packaging", label: "Packaging charges" },
@@ -453,7 +457,7 @@ export function TaxSection() {
               { key: "serviceCharge", label: "Service charges" },
             ].map((d: any) => (
               <View class="flex-row items-center gap-2">
-                <Text class="flex-1 text-base text-zinc-500">{d.label}</Text>
+                <Text class={"flex-1 text-base " + look.text.secondary}>{d.label}</Text>
                 <View class="w-48">
                   <Select
                     style={{ height: 44, fontSize: 16, width: 192 } as any}
@@ -470,11 +474,11 @@ export function TaxSection() {
       </If>
 
       <If when={mode() === "official"}>
-        <View class="gap-1 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
-          <Text testID="tax-pack-info" class="text-base text-zinc-600 dark:text-zinc-300">
+        <View class={"gap-1 p-3 " + look.well}>
+          <Text testID="tax-pack-info" class={"text-base " + look.text.secondary}>
             {packID() ? "Active pack: " + packID() + " v" + packVersion() : "No active tax pack."}
           </Text>
-          <Text testID="tax-rounding-info" class="text-sm text-zinc-500">{rounding()}</Text>
+          <Text testID="tax-rounding-info" class={"text-sm " + look.text.secondary}>{rounding()}</Text>
         </View>
       </If>
 
@@ -483,20 +487,20 @@ export function TaxSection() {
         testID="tax-advanced"
         accessibilityLabel="Advanced tax options"
         onPress={() => advanced.set(!advanced())}
-        class="min-h-11 justify-center self-start rounded-lg px-2 py-3 active:opacity-60"
+        class={linkRow}
       >
-        <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+        <Text class={"text-base font-medium " + look.accent.text}>
           {advanced() ? "Hide advanced" : "Advanced"}
         </Text>
       </View>
 
       <If when={advanced()}>
-        <View class="gap-3 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
-          <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Charge categories</Text>
+        <View class={"gap-3 p-3 " + look.well}>
+          <Text class={"text-base font-medium " + look.text.primary}>Charge categories</Text>
           <Each of={chargeTypes} key={(t: any) => t.key}>
             {(t: any) => (
               <View class="flex-row items-center gap-2">
-                <Text class="flex-1 text-base text-zinc-500">{t().label}</Text>
+                <Text class={"flex-1 text-base " + look.text.secondary}>{t().label}</Text>
                 <View class="w-48">
                   <Select
                     style={{ height: 44, fontSize: 16, width: 192 } as any}
@@ -510,8 +514,8 @@ export function TaxSection() {
             )}
           </Each>
 
-          <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">Overrides</Text>
-          <Text class="text-sm text-zinc-500">
+          <Text class={"text-base font-medium " + look.text.primary}>Overrides</Text>
+          <Text class={"text-sm " + look.text.secondary}>
             Use another tax group for one product, add-on or charge.
           </Text>
           <View class="flex-row flex-wrap items-center gap-2">
@@ -545,26 +549,27 @@ export function TaxSection() {
                 onChange={({ value }: any) => ovCategory.set(value)}
               />
             </View>
-            <Button
+            <View
+              role="button"
               testID="tax-ov-add"
-              text="Add"
-              variant="secondary"
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Add"
               onPress={addOverride}
-            />
+              class={"min-h-12 px-4 " + look.button.secondary}
+            >
+              <Text class={"text-base " + look.text.primary}>Add</Text>
+            </View>
           </View>
           <If when={overrides().length === 0}>
-            <Text testID="tax-overrides-empty" class="text-base text-zinc-500">No overrides yet.</Text>
+            <Text testID="tax-overrides-empty" class={"text-base " + look.text.secondary}>No overrides yet.</Text>
           </If>
           <Each of={overrides()} key={(o: any) => o.entityType + "|" + String(o.entityId || "")}>
             {(o: any) => (
-              <View class="flex-row items-center justify-between gap-2 rounded-lg border border-zinc-200 px-3 py-2 dark:border-zinc-800">
+              <View class={"flex-row items-center justify-between gap-2 px-3 py-2 " + look.row + " " + look.card}>
                 <View class="flex-1">
-                  <Text class="text-base text-zinc-900 dark:text-zinc-100">
+                  <Text class={"text-base " + look.text.primary}>
                     {(o().entityName || o().entityType) + " → " + categoryLabel(o().categoryId)}
                   </Text>
-                  <Text class="text-xs text-zinc-500">{o().entityType}</Text>
+                  <Text class={"text-xs " + look.text.muted}>{o().entityType}</Text>
                 </View>
                 <View
                   role="button"
@@ -573,14 +578,14 @@ export function TaxSection() {
                   onPress={() => removeOverride(o())}
                   class={actionLink}
                 >
-                  <Text class="text-base text-red-600">Remove</Text>
+                  <Text class={"text-base " + look.text.danger}>Remove</Text>
                 </View>
               </View>
             )}
           </Each>
-          <Text testID="tax-rounding-info" class="text-sm text-zinc-500">{rounding()}</Text>
+          <Text testID="tax-rounding-info" class={"text-sm " + look.text.secondary}>{rounding()}</Text>
           <If when={publisher() !== ""}>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-sm " + look.text.secondary}>
               {"Pack: " + packID() + " v" + packVersion() + " (" + publisher() + ")"}
             </Text>
           </If>

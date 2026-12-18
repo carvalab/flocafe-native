@@ -5,9 +5,11 @@ import { deletePaymentMethod, listPaymentMethods, savePaymentMethod } from "app/
 import { setSplitChecksEnabled, splitChecksEnabled } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const actionLink =
-  "min-h-11 justify-center rounded-lg px-3 py-3 active:bg-zinc-100 dark:active:bg-zinc-800";
+const fieldLabel = "text-sm font-medium " + look.text.secondary;
+
+const actionLink = "min-h-11 justify-center px-3 py-3 " + look.row;
 
 export function PaymentMethodsSection() {
   const methods = signal<any[]>([]);
@@ -114,14 +116,14 @@ export function PaymentMethodsSection() {
   };
 
   return (
-    <View testID="payment-methods-section" class="gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+    <View testID="payment-methods-section" class={"max-w-2xl gap-4 p-5 " + look.card}>
       <View class="flex-row items-center justify-between">
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Payment methods</Text>
+        <Text class={"text-xl font-semibold " + look.text.primary}>Payment methods</Text>
         <If when={status() !== ""}>
-          <Text testID="payment-status" class="text-base text-zinc-500">{status()}</Text>
+          <Text testID="payment-status" class={"text-base " + look.text.secondary}>{status()}</Text>
         </If>
       </View>
-      <Text class="text-base text-zinc-500">
+      <Text class={"text-sm " + look.text.secondary}>
         Custom methods appear with Cash and Card in the payment step.
       </Text>
 
@@ -129,23 +131,19 @@ export function PaymentMethodsSection() {
         <ErrorBanner testID="payment-error" text={error()} />
       </If>
 
-      <View class="flex-row items-center justify-between rounded-xl border border-zinc-200 px-4 py-3 dark:border-zinc-800">
+      <View class={"flex-row items-center justify-between gap-3 px-4 py-3 " + look.well}>
         <View class="flex-1 gap-1">
-          <Text class="text-base text-zinc-900 dark:text-zinc-100">Split checks</Text>
-          <Text class="text-sm text-zinc-500">Divide a bill into guest checks by item.</Text>
+          <Text class={"text-base " + look.text.primary}>Split checks</Text>
+          <Text class={"text-sm " + look.text.secondary}>Divide a bill into guest checks by item.</Text>
         </View>
         <View
           role="button"
           testID="split-checks-toggle"
           accessibilityLabel="Toggle split checks"
           onPress={toggleSplitChecks}
-          class={
-            splitChecks()
-              ? "min-h-11 justify-center rounded-full bg-zinc-900 px-4 py-3 active:opacity-80 dark:bg-zinc-100"
-              : "min-h-11 justify-center rounded-full bg-zinc-100 px-4 py-3 active:opacity-80 dark:bg-zinc-800"
-          }
+          class={"min-h-11 px-4 " + (splitChecks() ? look.chip.on : look.chip.off)}
         >
-          <Text testID="split-checks-state" class={splitChecks() ? "text-base text-white dark:text-zinc-900" : "text-base text-zinc-700 dark:text-zinc-200"}>
+          <Text testID="split-checks-state" class={"text-base font-medium " + (splitChecks() ? look.text.onAccent : look.text.primary)}>
             {splitChecks() ? "Enabled" : "Hidden"}
           </Text>
         </View>
@@ -153,20 +151,28 @@ export function PaymentMethodsSection() {
 
       <View class="flex-row items-end gap-2">
         <View class="flex-1 gap-1">
-          <Text class="text-base text-zinc-500">New method</Text>
+          <Text class={fieldLabel}>New method</Text>
           <Input
-            class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+            class={"py-3 " + look.input}
             testID="payment-new-name"
             value={newName()}
             placeholder="e.g. UPI, Voucher"
             onChange={({ value }: any) => newName.set(value)}
           />
         </View>
-        <Button testID="payment-add" text="Add method" variant="secondary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={add} />
+        <View
+          role="button"
+          testID="payment-add"
+          accessibilityLabel="Add method"
+          onPress={add}
+          class={"min-h-12 px-4 " + look.button.secondary}
+        >
+          <Text class={"text-base " + look.text.primary}>Add method</Text>
+        </View>
       </View>
 
       <If when={methods().length === 0}>
-        <Text testID="payment-empty" class="text-base text-zinc-500">
+        <Text testID="payment-empty" class={"text-sm " + look.text.secondary}>
           No custom payment methods yet.
         </Text>
       </If>
@@ -174,36 +180,37 @@ export function PaymentMethodsSection() {
       <View class="gap-2">
         <Each of={methods()} key={(m: any) => String(m.id)}>
           {(m: any) => (
-            <View class="gap-2 rounded-xl border border-zinc-200 px-4 py-3 dark:border-zinc-800">
+            <View class={"gap-2 rounded-lg border border-[#000000]/10 px-4 py-3 dark:border-[#ffffff]/10"}>
               <View class="flex-row items-center justify-between">
                 <View class="flex-1 gap-1">
-                  <Text class="text-lg text-zinc-900 dark:text-zinc-100">{m().name}</Text>
-                  <Text class="text-xs text-zinc-500">
+                  <Text class={"text-lg " + look.text.primary}>{m().name}</Text>
+                  <Text class={"text-xs " + look.text.muted}>
                     {m().active ? "Enabled" : "Hidden"}
                     {m().usageCount > 0 ? " · " + String(m().usageCount) + " payments" : ""}
                   </Text>
                 </View>
                 <View class="flex-row items-center gap-1">
                   <View role="button" testID={"payment-edit-" + m().id} accessibilityLabel={"Edit " + m().name} onPress={() => startEdit(m())} class={actionLink}>
-                    <Text class="text-base text-zinc-600 dark:text-zinc-300">Edit</Text>
+                    <Text class={"text-base " + look.accent.text}>Edit</Text>
                   </View>
                   <View role="button" testID={"payment-toggle-" + m().id} accessibilityLabel={"Toggle " + m().name} onPress={() => toggle(m())} class={actionLink}>
-                    <Text class="text-base text-zinc-600 dark:text-zinc-300">{m().active ? "Hide" : "Show"}</Text>
+                    <Text class={"text-base " + look.text.secondary}>{m().active ? "Hide" : "Show"}</Text>
                   </View>
-                  <Button
+                  <View
+                    role="button"
                     testID={"payment-delete-" + m().id}
-                    text="Delete"
-                    variant="danger"
-                    style={{ height: 44 }}
-                    textStyle={{ fontSize: 16 } as any}
+                    accessibilityLabel="Delete"
                     onPress={() => remove(m())}
-                  />
+                    class={"min-h-11 px-4 " + look.button.destructive}
+                  >
+                    <Text class={"text-base font-medium " + look.text.onAccent}>Delete</Text>
+                  </View>
                 </View>
               </View>
               <If when={editingID() === m().id}>
-                <View class="gap-2 rounded-lg bg-zinc-50 p-2 dark:bg-zinc-900">
+                <View class={"gap-2 p-3 " + look.well}>
                   <Input
-                    class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+                    class={"py-3 " + look.input}
                     testID="payment-edit-name"
                     value={editName()}
                     onChange={({ value }: any) => editName.set(value)}
@@ -214,15 +221,31 @@ export function PaymentMethodsSection() {
                       testID="payment-edit-visible"
                       accessibilityLabel="Toggle method availability"
                       onPress={() => editActive.set(!editActive())}
-                      class="min-h-11 justify-center rounded-full bg-zinc-100 px-4 py-3 active:opacity-70 dark:bg-zinc-800"
+                      class={"min-h-11 px-4 " + (editActive() ? look.chip.on : look.chip.off)}
                     >
-                      <Text class="text-base text-zinc-700 dark:text-zinc-200">
+                      <Text class={"text-base font-medium " + (editActive() ? look.text.onAccent : look.text.primary)}>
                         {editActive() ? "Enabled" : "Hidden"}
                       </Text>
                     </View>
                     <View class="flex-row gap-2">
-                      <Button testID="payment-cancel" text="Cancel" variant="secondary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={() => editingID.set(0)} />
-                      <Button testID="payment-save" text="Save" variant="primary" style={{ height: 48 }} textStyle={{ fontSize: 16 } as any} onPress={() => saveEdit(m())} />
+                      <View
+                        role="button"
+                        testID="payment-cancel"
+                        accessibilityLabel="Cancel"
+                        onPress={() => editingID.set(0)}
+                        class={"min-h-12 px-4 " + look.button.secondary}
+                      >
+                        <Text class={"text-base " + look.text.primary}>Cancel</Text>
+                      </View>
+                      <View
+                        role="button"
+                        testID="payment-save"
+                        accessibilityLabel="Save"
+                        onPress={() => saveEdit(m())}
+                        class={"min-h-12 px-4 " + look.button.primary}
+                      >
+                        <Text class={"text-base font-medium " + look.text.onAccent}>Save</Text>
+                      </View>
                     </View>
                   </View>
                 </View>

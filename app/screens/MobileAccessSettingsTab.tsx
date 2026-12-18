@@ -3,9 +3,10 @@ import { Button, Image } from "nsgo/ui";
 import { getMobileAccess, registerCloud, setCloudSync } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const row = "min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
+const card = "gap-4 p-5 " + look.card;
+const row = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
 
 // Mobile access tab, ported from FloCafe's MobileAccessSettingsTab.tsx. The
 // local part is the hub address and QR code; cloud registration and bill sync
@@ -60,34 +61,35 @@ export function MobileAccessSettingsTab() {
   };
 
   return (
-    <View testID="mobile-access-section" class="gap-4">
+    <View testID="mobile-access-section" class="max-w-2xl gap-4">
       <If when={error() !== ""}>
         <ErrorBanner testID="mobile-access-error" text={error()} />
       </If>
       <If when={!canManage()}>
         <View testID="mobile-no-access" class={card}>
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Mobile access</Text>
-          <Text class="text-base text-zinc-500">You do not have access to mobile access settings.</Text>
+          <Text class={"text-xl font-semibold " + look.text.primary}>Mobile access</Text>
+          <Text class={"text-sm " + look.text.secondary}>You do not have access to mobile access settings.</Text>
         </View>
       </If>
       <If when={canManage()}>
         <View class={card}>
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">FloAdmin — Cloud services</Text>
-          <Text class="text-sm text-zinc-500">Sales reporting and bill sync to the FloCafe cloud.</Text>
+          <Text class={"text-xl font-semibold " + look.text.primary}>FloAdmin — Cloud services</Text>
+          <Text class={"text-sm " + look.text.secondary}>Sales reporting and bill sync to the FloCafe cloud.</Text>
           <If when={cloud().registrationStatus === "unregistered"}>
-            <Text testID="mobile-cloud-state" class="text-base text-zinc-700 dark:text-zinc-300">Not registered</Text>
-            <Text class="text-sm text-zinc-500">Initialize cloud services to register this store.</Text>
-            <Button
+            <Text testID="mobile-cloud-state" class={"text-base font-medium " + look.text.primary}>Not registered</Text>
+            <Text class={"text-sm " + look.text.secondary}>Initialize cloud services to register this store.</Text>
+            <View
+              role="button"
               testID="mobile-cloud-register"
-              text="Initialize cloud services"
-              variant="primary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel="Initialize cloud services"
               onPress={register}
-            />
+              class={"min-h-12 self-start px-4 " + look.button.primary}
+            >
+              <Text class={"text-base font-medium " + look.text.onAccent}>Initialize cloud services</Text>
+            </View>
           </If>
           <If when={cloud().registrationStatus !== "unregistered"}>
-            <Text testID="mobile-cloud-state" class="text-base text-zinc-700 dark:text-zinc-300">
+            <Text testID="mobile-cloud-state" class={"text-base font-medium " + look.text.primary}>
               {cloud().connected ? "Connected to FloAdmin" : "Registered, reconnecting"}
             </Text>
             <View
@@ -98,22 +100,22 @@ export function MobileAccessSettingsTab() {
               class={row}
             >
               <View class="flex-1 gap-1">
-                <Text class="text-base text-zinc-900 dark:text-zinc-100">Enable bill sync</Text>
-                <Text class="text-sm text-zinc-500">Send closed bills to FloAdmin.</Text>
+                <Text class={"text-base " + look.text.primary}>Enable bill sync</Text>
+                <Text class={"text-sm " + look.text.secondary}>Send closed bills to FloAdmin.</Text>
               </View>
-              <Text testID="mobile-cloud-sync-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+              <Text testID="mobile-cloud-sync-state" class={"text-base font-medium " + (cloud().syncEnabled ? look.accent.text : look.text.muted)}>
                 {cloud().syncEnabled ? "On" : "Off"}
               </Text>
             </View>
           </If>
           <If when={status() !== ""}>
-            <Text testID="mobile-access-status" class="text-sm text-zinc-500">{status()}</Text>
+            <Text testID="mobile-access-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
           </If>
         </View>
 
         <View class={card}>
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Phones on your network</Text>
-          <Text class="text-sm text-zinc-500">
+          <Text class={"text-xl font-semibold " + look.text.primary}>Phones on your network</Text>
+          <Text class={"text-sm " + look.text.secondary}>
             Waiter and Kitchen devices join this hub with a staff PIN. Open this address on the device.
           </Text>
           <If when={qr() !== ""}>
@@ -127,7 +129,7 @@ export function MobileAccessSettingsTab() {
               />
             </View>
           </If>
-          <Text testID="mobile-hub-url" class="text-base font-mono text-zinc-700 break-all dark:text-zinc-300">
+          <Text testID="mobile-hub-url" class={"text-base font-mono break-all " + look.text.secondary}>
             {hubURL()}
           </Text>
         </View>

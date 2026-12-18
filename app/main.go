@@ -9,6 +9,7 @@ import (
 	"embed"
 	"fmt"
 	"os"
+	"runtime"
 
 	"app/role"
 
@@ -40,6 +41,7 @@ import (
 	"github.com/nsgo-dev/nsgo-tsx/pkg/compiler"
 	tsxui "github.com/nsgo-dev/nsgo-tsx/pkg/ui"
 	"github.com/nsgo-dev/nsgo/core"
+	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
 	"github.com/nsgo-dev/nsgo/updater"
 )
@@ -107,6 +109,23 @@ func main() {
 	nsgo.Run(root,
 		nsgo.WindowSize(1280, 800),
 		nsgo.WindowMaximized(),
+		nsgo.WindowMaterial(windowMaterial()),
 		nsgo.WindowConstraints(core.WindowConstraints{MinWidth: 960, MinHeight: 640}),
 	)
+}
+
+// windowMaterial picks the system material behind the splash-free frame:
+// macOS sidebar vibrancy, Windows 11 Mica, and NSGo's translucent material
+// on Linux (none where the compositor cannot show it).
+func windowMaterial() core.WindowMaterial {
+	switch runtime.GOOS {
+	case "darwin":
+		return desktop.WindowMaterialSidebar
+	case "windows":
+		return desktop.WindowMaterialMica
+	case "linux":
+		return desktop.WindowMaterialSidebar
+	default:
+		return desktop.WindowMaterialNone
+	}
 }

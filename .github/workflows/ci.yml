@@ -11,7 +11,7 @@ jobs:
   gitleaks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Install gitleaks v8.30.1 and check its checksum
@@ -38,14 +38,14 @@ jobs:
       CGO_ENABLED: "0"
       FLOCAFE_DIR: ${{ github.workspace }}/../FloCafe
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: app/go.mod
           cache-dependency-path: |
             app/go.sum
             lan/go.sum
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Install sqlite3
@@ -65,7 +65,7 @@ jobs:
             npx tsx "$GITHUB_WORKSPACE/app/scripts/flocafe-make-db.ts")
       - name: Copy and migrate the test database
         run: sh app/scripts/copy-db.sh
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: flo-db
           path: app/testdata/flo.db
@@ -84,17 +84,17 @@ jobs:
     env:
       CGO_ENABLED: "0"
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: app/go.mod
           cache-dependency-path: |
             app/go.sum
             lan/go.sum
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v8
         with:
           name: flo-db
           path: app/testdata
@@ -111,6 +111,65 @@ jobs:
         working-directory: app
         run: go tool nsgo test
 
+  # Every screen in light and dark on each desktop OS, as PNGs. The Linux host
+  # runs under Xvfb; macOS and Windows hosted runners have a desktop session.
+  gallery:
+    needs: testdb
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux
+          - os: macos-latest
+            target: macos
+          - os: windows-latest
+            target: windows
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: app/go.mod
+          cache-dependency-path: |
+            app/go.sum
+            lan/go.sum
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install xvfb and GTK 4
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-4-1
+      - uses: actions/download-artifact@v8
+        with:
+          name: flo-db
+          path: app/testdata
+      - name: Run the gallery
+        working-directory: app
+        env:
+          GDK_BACKEND: x11
+          GSK_RENDERER: cairo
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.target }}" = "linux" ]; then
+            xvfb-run -a go tool nsgo test -target linux -run 'TestTSX/zz-gallery'
+          else
+            go tool nsgo test -target "${{ matrix.target }}" -run 'TestTSX/zz-gallery'
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gallery-${{ matrix.target }}
+          path: app/.nsgo/test/screenshots
+          if-no-files-found: error
+
   oracle:
     needs: testdb
     runs-on: ubuntu-latest
@@ -121,21 +180,21 @@ jobs:
       CGO_ENABLED: "0"
       FLOCAFE_DIR: ${{ github.workspace }}/../FloCafe
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: app/go.mod
           cache-dependency-path: |
             app/go.sum
             lan/go.sum
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Install sqlite3
         run: |
           set -euo pipefail
           command -v sqlite3 >/dev/null || (sudo apt-get update && sudo apt-get install -y sqlite3)
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v8
         with:
           name: flo-db
           path: app/testdata

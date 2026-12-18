@@ -2,6 +2,7 @@ import { signal, Text, View } from "nsgo";
 import { getPrivacy, savePrivacy } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
 const levels = [
   { value: "full", label: "Full", hint: "Link usage to your store account." },
@@ -9,9 +10,9 @@ const levels = [
   { value: "off", label: "Off", hint: "Send no usage data." },
 ];
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const chipOn = "min-h-12 justify-center rounded-lg border-2 border-zinc-900 bg-zinc-50 px-4 py-3 dark:border-zinc-100 dark:bg-zinc-900";
-const chipOff = "min-h-12 justify-center rounded-lg border-2 border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900";
+const card = "gap-4 p-5 " + look.card;
+const optOn = "gap-1 px-4 py-3 " + look.row + " " + look.card + " " + look.accent.border + " " + look.accent.soft;
+const optOff = "gap-1 px-4 py-3 " + look.row + " " + look.card;
 
 export function PrivacySettingsTab() {
   const level = signal("anonymous");
@@ -42,15 +43,15 @@ export function PrivacySettingsTab() {
   };
 
   return (
-    <View testID="privacy-section" class="gap-4">
+    <View testID="privacy-section" class="max-w-2xl gap-4">
       <If when={error() !== ""}>
         <ErrorBanner testID="privacy-error" text={error()} />
       </If>
       <View class={card}>
         <View class="flex-row items-center justify-between">
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Usage sharing</Text>
+          <Text class={"text-xl font-semibold " + look.text.primary}>Usage sharing</Text>
           <If when={status() !== ""}>
-            <Text testID="privacy-status" class="text-base text-zinc-500">{status()}</Text>
+            <Text testID="privacy-status" class={"text-base " + look.text.secondary}>{status()}</Text>
           </If>
         </View>
         <View class="gap-2">
@@ -61,26 +62,27 @@ export function PrivacySettingsTab() {
                 testID={"privacy-level-" + l().value}
                 accessibilityLabel={"Usage sharing " + l().label}
                 onPress={() => save({ analyticsLevel: l().value, diagnosticsConsent: diagnostics() })}
-                class={level() === l().value ? chipOn : chipOff}
+                class={level() === l().value ? optOn : optOff}
               >
-                <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">{l().label}</Text>
-                <Text class="text-sm text-zinc-500">{l().hint}</Text>
+                <Text class={"text-base font-medium " + look.text.primary}>{l().label}</Text>
+                <Text class={"text-sm " + look.text.secondary}>{l().hint}</Text>
               </View>
             )}
           </Each>
         </View>
+        <View class={look.separator} />
         <View
           role="button"
           testID="privacy-diagnostics"
           accessibilityLabel="Store diagnostics"
           onPress={() => save({ analyticsLevel: level(), diagnosticsConsent: !diagnostics() })}
-          class="min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+          class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
         >
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-900 dark:text-zinc-100">Store diagnostics</Text>
-            <Text class="text-sm text-zinc-500">Send crash reports so support can fix faults.</Text>
+            <Text class={"text-base " + look.text.primary}>Store diagnostics</Text>
+            <Text class={"text-sm " + look.text.secondary}>Send crash reports so support can fix faults.</Text>
           </View>
-          <Text testID="privacy-diagnostics-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+          <Text testID="privacy-diagnostics-state" class={"text-base font-medium " + (diagnostics() ? look.accent.text : look.text.muted)}>
             {diagnostics() ? "On" : "Off"}
           </Text>
         </View>

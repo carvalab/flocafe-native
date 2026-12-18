@@ -10,6 +10,7 @@ import { currentUserID } from "../ui/session";
 import { money, appDecimals, refreshMoneyFormat } from "../ui/money";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { ProductOptionsSheet } from "./ProductOptionsSheet";
+import { look } from "../ui/look";
 
 type CartAddon = { id: string; name: string; price: number; quantity: number };
 type Line = {
@@ -24,8 +25,9 @@ type Line = {
   note: string;
 };
 
-const field =
-  "min-h-11 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100";
+const field = "min-h-11 " + look.input;
+const pressCard = look.card + " " + look.row;
+const stepper = "h-12 w-12 px-0 " + look.chip.off;
 
 function statusLabel(s: string): string {
   if (s === "preparing") return "Preparing";
@@ -35,10 +37,9 @@ function statusLabel(s: string): string {
 }
 
 function statusClass(s: string): string {
-  if (s === "ready") return "rounded-full bg-emerald-600 px-3 py-1 text-sm font-medium text-white";
-  if (s === "preparing") return "rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800 dark:bg-amber-900 dark:text-amber-100";
-  if (s === "served") return "rounded-full bg-zinc-200 px-3 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-700 dark:text-zinc-100";
-  return "rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200";
+  if (s === "ready") return "rounded-full px-3 py-1 text-sm font-medium " + look.pill.success;
+  if (s === "preparing") return "rounded-full px-3 py-1 text-sm font-medium " + look.pill.warning;
+  return "rounded-full px-3 py-1 text-sm font-medium " + look.pill.neutral;
 }
 
 // Waiter screen for a phone or tablet: tables, menu with options, order items
@@ -297,8 +298,8 @@ export function Waiter(props: { onSignOut: () => void }) {
     wide() ? "grid grid-cols-4 gap-3" : "grid grid-cols-2 gap-3";
 
   return (
-    <View class="flex-1 gap-2 bg-white dark:bg-zinc-950">
-      <View class="flex-row items-center justify-between gap-3 border-b border-zinc-200 px-4 py-2 dark:border-zinc-800">
+    <View class={"flex-1 " + look.page}>
+      <View class="flex-row items-center justify-between gap-3 px-4 py-2">
         <View class="flex-row items-center gap-2">
           <If when={!wide() && selectedTable() !== null}>
             <View
@@ -306,12 +307,12 @@ export function Waiter(props: { onSignOut: () => void }) {
               testID="waiter-tables"
               accessibilityLabel="Back to tables"
               onPress={backToTables}
-              class="min-h-11 justify-center rounded-lg px-3 py-2 active:bg-zinc-100 dark:active:bg-zinc-800"
+              class={"min-h-11 justify-center px-3 py-2 " + look.row}
             >
-              <Text class="text-base text-zinc-600 dark:text-zinc-300">Tables</Text>
+              <Text class={"text-base " + look.text.secondary}>Tables</Text>
             </View>
           </If>
-          <Text role="header" testID="waiter-title" class="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+          <Text role="header" testID="waiter-title" class={"text-2xl font-semibold " + look.text.primary}>
             {selectedTable() !== null && !wide() ? "Table " + selectedTable().number : "Waiter"}
           </Text>
         </View>
@@ -320,11 +321,12 @@ export function Waiter(props: { onSignOut: () => void }) {
           testID="waiter-sign-out"
           accessibilityLabel="Sign out"
           onPress={leave}
-          class="min-h-11 justify-center rounded-lg border border-zinc-200 px-3 py-2 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+          class={look.button.secondary + " min-h-11 px-3 py-2"}
         >
-          <Text class="text-base text-zinc-700 dark:text-zinc-200">Sign out</Text>
+          <Text class={"text-base " + look.text.primary}>Sign out</Text>
         </View>
       </View>
+      <View class={look.separator} />
 
       <If when={error() !== ""}>
         <View class="px-4">
@@ -348,10 +350,10 @@ export function Waiter(props: { onSignOut: () => void }) {
       <If when={optionsSheet() === null}>
         <View class={wide() ? "flex-1 flex-row" : "flex-1"}>
           <If when={wide() || selectedTable() === null}>
-            <Scroll class={wide() ? "w-60 border-r border-zinc-200 dark:border-zinc-800" : "flex-1"}>
+            <Scroll class={wide() ? "w-60" : "flex-1"}>
               <View class="gap-3 p-3">
                 <If when={!wide()}>
-                  <Text class="text-base text-zinc-500">Tap a table to open its order.</Text>
+                  <Text class={"text-base " + look.text.secondary}>Tap a table to open its order.</Text>
                 </If>
                 <View class={tableCols()}>
                   <Each of={tables()} key={(t: any) => t.id}>
@@ -363,20 +365,20 @@ export function Waiter(props: { onSignOut: () => void }) {
                         onPress={() => openTable(t())}
                         class={
                           selectedTable() !== null && selectedTable().id === t().id
-                            ? "min-h-20 justify-center gap-1 rounded-2xl border border-zinc-900 bg-zinc-50 px-4 py-3 active:bg-zinc-100 dark:border-zinc-100 dark:bg-zinc-900"
-                            : "min-h-20 justify-center gap-1 rounded-2xl border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+                            ? "min-h-20 justify-center gap-1 border-2 px-4 py-3 " + look.accent.soft + " " + look.accent.border + " " + look.row
+                            : "min-h-20 justify-center gap-1 px-4 py-3 " + pressCard
                         }
                       >
-                        <Text class="text-xl font-medium text-zinc-900 dark:text-zinc-100">
+                        <Text class={"text-xl font-medium " + look.text.primary}>
                           Table {t().number}
                         </Text>
                         <If when={openForTable(t().id) !== null}>
-                          <Text testID={"waiter-table-state-" + t().number} class="text-base text-amber-700 dark:text-amber-300">
+                          <Text testID={"waiter-table-state-" + t().number} class={"text-base " + look.warning.text}>
                             Open · {statusLabel(openForTable(t().id).status)} · {money(Number(openForTable(t().id).total || 0), decimals)}
                           </Text>
                         </If>
                         <If when={openForTable(t().id) === null}>
-                          <Text testID={"waiter-table-state-" + t().number} class="text-base text-zinc-500">
+                          <Text testID={"waiter-table-state-" + t().number} class={"text-base " + look.text.secondary}>
                             Available
                           </Text>
                         </If>
@@ -393,9 +395,9 @@ export function Waiter(props: { onSignOut: () => void }) {
           <Scroll class="flex-1">
             <View class="gap-3 p-3 pb-6">
               <If when={currentOrder() !== null}>
-                <View testID="waiter-order" class="gap-2 rounded-2xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <View testID="waiter-order" class={"gap-2 p-3 " + look.card}>
                   <View class="flex-row items-center justify-between">
-                    <Text class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                    <Text class={"text-lg font-semibold " + look.text.primary}>
                       Order {currentOrder().orderNumber}
                     </Text>
                     <Text testID="waiter-order-status" class={statusClass(currentOrder().status)}>
@@ -404,9 +406,10 @@ export function Waiter(props: { onSignOut: () => void }) {
                   </View>
                   <Each of={currentOrder().items || []} key={(it: any) => it.id}>
                     {(it: any) => (
-                      <View testID={"waiter-item-" + it().id} class="gap-1 border-t border-zinc-100 pt-2 dark:border-zinc-800">
+                      <View testID={"waiter-item-" + it().id} class="gap-1">
+                        <View class={look.separator} />
                         <View class="flex-row items-center justify-between gap-2">
-                          <Text class="flex-1 text-base font-medium text-zinc-900 dark:text-zinc-100">
+                          <Text class={"flex-1 text-base font-medium " + look.text.primary}>
                             {String(it().quantity)} × {it().productName}
                             {it().variantName ? " (" + it().variantName + ")" : ""}
                           </Text>
@@ -419,17 +422,17 @@ export function Waiter(props: { onSignOut: () => void }) {
                               testID={"waiter-served-" + it().id}
                               accessibilityLabel={"Mark " + it().productName + " served"}
                               onPress={() => markServed(it())}
-                              class="min-h-11 justify-center rounded-xl bg-zinc-900 px-4 py-2 active:opacity-80 dark:bg-zinc-100"
+                              class={look.button.primary + " min-h-11 px-4 py-2"}
                             >
-                              <Text class="text-base font-medium text-white dark:text-zinc-900">Served</Text>
+                              <Text class={"text-base font-medium " + look.text.onAccent}>Served</Text>
                             </View>
                           </If>
                         </View>
                         <Each of={it().addons || []} key={(a: string) => a}>
-                          {(a: any) => <Text class="text-sm text-zinc-500">+ {a()}</Text>}
+                          {(a: any) => <Text class={"text-sm " + look.text.secondary}>+ {a()}</Text>}
                         </Each>
                         <If when={it().specialInstructions}>
-                          <Text testID={"waiter-item-note-" + it().id} class="text-sm italic text-zinc-500">
+                          <Text testID={"waiter-item-note-" + it().id} class={"text-sm italic " + look.text.secondary}>
                             {it().specialInstructions}
                           </Text>
                         </If>
@@ -455,11 +458,11 @@ export function Waiter(props: { onSignOut: () => void }) {
                     onPress={() => categoryID.set("")}
                     class={
                       categoryID() === ""
-                        ? "rounded-full bg-zinc-900 px-4 py-2 dark:bg-zinc-100"
-                        : "rounded-full bg-zinc-100 px-4 py-2 dark:bg-zinc-800"
+                        ? "px-4 py-2 " + look.chip.on
+                        : "px-4 py-2 " + look.chip.off
                     }
                   >
-                    <Text class={categoryID() === "" ? "text-base text-white dark:text-zinc-900" : "text-base text-zinc-700 dark:text-zinc-200"}>
+                    <Text class={categoryID() === "" ? "text-base " + look.text.onAccent : "text-base " + look.text.primary}>
                       All
                     </Text>
                   </View>
@@ -472,11 +475,11 @@ export function Waiter(props: { onSignOut: () => void }) {
                         onPress={() => categoryID.set(c().id)}
                         class={
                           categoryID() === c().id
-                            ? "rounded-full bg-zinc-900 px-4 py-2 dark:bg-zinc-100"
-                            : "rounded-full bg-zinc-100 px-4 py-2 dark:bg-zinc-800"
+                            ? "px-4 py-2 " + look.chip.on
+                            : "px-4 py-2 " + look.chip.off
                         }
                       >
-                        <Text class={categoryID() === c().id ? "text-base text-white dark:text-zinc-900" : "text-base text-zinc-700 dark:text-zinc-200"}>
+                        <Text class={categoryID() === c().id ? "text-base " + look.text.onAccent : "text-base " + look.text.primary}>
                           {c().name}
                         </Text>
                       </View>
@@ -491,10 +494,10 @@ export function Waiter(props: { onSignOut: () => void }) {
                         testID={"waiter-product-" + p().id}
                         accessibilityLabel={"Add " + p().name}
                         onPress={() => productTap(p())}
-                        class="min-h-24 justify-center gap-1 rounded-xl border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+                        class={"min-h-24 justify-center gap-1 px-4 py-3 " + pressCard}
                       >
-                        <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">{p().name}</Text>
-                        <Text class="text-base text-zinc-500">{money(Number(p().price || 0), decimals)}</Text>
+                        <Text class={"text-base font-medium " + look.text.primary}>{p().name}</Text>
+                        <Text class={"text-base " + look.text.secondary}>{money(Number(p().price || 0), decimals)}</Text>
                       </View>
                     )}
                   </Each>
@@ -502,18 +505,19 @@ export function Waiter(props: { onSignOut: () => void }) {
               </View>
 
               <If when={draft().length > 0}>
-                <View class="gap-2 rounded-2xl border border-zinc-200 p-3 dark:border-zinc-800">
-                  <Text class="text-base font-semibold text-zinc-900 dark:text-zinc-100">New items</Text>
+                <View class={"gap-2 p-3 " + look.card}>
+                  <Text class={"text-base font-semibold " + look.text.primary}>New items</Text>
                   <Each of={draft()} key={(c: Line) => c.key}>
                     {(c: any) => (
-                      <View class="gap-2 border-t border-zinc-100 pt-2 dark:border-zinc-800">
-                        <Text class="text-base text-zinc-900 dark:text-zinc-100">
+                      <View class="gap-2">
+                        <View class={look.separator} />
+                        <Text class={"text-base " + look.text.primary}>
                           {c().name}
                           {c().variantName ? " (" + c().variantName + ")" : ""}
                         </Text>
                         <Each of={c().addons || []} key={(a: CartAddon) => a.id}>
                           {(a: any) => (
-                            <Text class="text-sm text-zinc-500">
+                            <Text class={"text-sm " + look.text.secondary}>
                               + {a().name}
                               {a().quantity > 1 ? " x" + a().quantity : ""}
                             </Text>
@@ -533,11 +537,11 @@ export function Waiter(props: { onSignOut: () => void }) {
                               testID={"waiter-minus-" + c().key}
                               accessibilityLabel="Decrease quantity"
                               onPress={() => changeQty(c().key, -1)}
-                              class="h-12 w-12 items-center justify-center rounded-full bg-zinc-100 active:bg-zinc-200 dark:bg-zinc-800"
+                              class={stepper}
                             >
-                              <Text class="text-2xl text-zinc-900 dark:text-zinc-100">−</Text>
+                              <Text class={"text-2xl " + look.text.primary}>−</Text>
                             </View>
-                            <Text testID={"waiter-qty-" + c().key} class="w-8 text-center text-lg text-zinc-900 dark:text-zinc-100">
+                            <Text testID={"waiter-qty-" + c().key} class={"w-8 text-center text-lg " + look.text.primary}>
                               {c().quantity}
                             </Text>
                             <View
@@ -545,12 +549,12 @@ export function Waiter(props: { onSignOut: () => void }) {
                               testID={"waiter-plus-" + c().key}
                               accessibilityLabel="Increase quantity"
                               onPress={() => changeQty(c().key, 1)}
-                              class="h-12 w-12 items-center justify-center rounded-full bg-zinc-100 active:bg-zinc-200 dark:bg-zinc-800"
+                              class={stepper}
                             >
-                              <Text class="text-2xl text-zinc-900 dark:text-zinc-100">+</Text>
+                              <Text class={"text-2xl " + look.text.primary}>+</Text>
                             </View>
                           </View>
-                          <Text class="text-base font-medium text-zinc-900 dark:text-zinc-100">
+                          <Text class={"text-base font-medium " + look.text.primary}>
                             {money(lineTotal(c()), decimals)}
                           </Text>
                           <View
@@ -558,9 +562,9 @@ export function Waiter(props: { onSignOut: () => void }) {
                             testID={"waiter-remove-" + c().key}
                             accessibilityLabel={"Remove " + c().name}
                             onPress={() => removeLine(c().key)}
-                            class="min-h-11 justify-center rounded-lg px-3 py-2 active:bg-zinc-100 dark:active:bg-zinc-800"
+                            class={"min-h-11 justify-center px-3 py-2 " + look.row}
                           >
-                            <Text class="text-base text-red-600">Remove</Text>
+                            <Text class={"text-base " + look.text.danger}>Remove</Text>
                           </View>
                         </View>
                       </View>
@@ -570,30 +574,27 @@ export function Waiter(props: { onSignOut: () => void }) {
               </If>
 
               <If when={note() !== ""}>
-                <Text testID="waiter-status" class="text-base text-zinc-600 dark:text-zinc-300">
+                <Text testID="waiter-status" class={"text-base " + look.accent.text}>
                   {note()}
                 </Text>
               </If>
             </View>
           </Scroll>
 
-          <View class="gap-2 border-t border-zinc-200 px-3 py-3 dark:border-zinc-800">
+          <View class={look.separator} />
+          <View class="gap-2 px-3 py-3">
             <View class="flex-row items-center justify-between">
-              <Text class="text-base text-zinc-500">New items · {money(draftTotal(), decimals)}</Text>
-              <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">Pay at the counter</Text>
+              <Text class={"text-base " + look.text.secondary}>New items · {money(draftTotal(), decimals)}</Text>
+              <Text class={"text-base font-medium " + look.text.secondary}>Pay at the counter</Text>
             </View>
             <View
               role="button"
               testID="waiter-send"
               accessibilityLabel="Send to kitchen"
               onPress={send}
-              class={
-                draft().length > 0
-                  ? "min-h-14 items-center justify-center rounded-xl bg-zinc-900 py-3 active:opacity-80 dark:bg-zinc-100"
-                  : "min-h-14 items-center justify-center rounded-xl bg-zinc-200 py-3 dark:bg-zinc-800"
-              }
+              class={(draft().length > 0 ? look.button.primary : look.button.disabled) + " min-h-14 py-3"}
             >
-              <Text class={draft().length > 0 ? "text-lg font-medium text-white dark:text-zinc-900" : "text-lg text-zinc-500"}>
+              <Text class={"text-lg " + (draft().length > 0 ? "font-medium " + look.text.onAccent : look.text.muted)}>
                 Send to kitchen
               </Text>
             </View>

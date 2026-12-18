@@ -4,9 +4,12 @@ import { Button } from "nsgo/ui";
 import { applyGlobalRate, getLoyalty, globalRateCandidates, saveLoyalty } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
-const field = "rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800";
+const fieldLabel = "text-sm font-medium " + look.text.secondary;
+
+const card = "gap-4 p-5 " + look.card;
+const field = "py-3 " + look.input;
 
 export function LoyaltySettingsTab() {
   const enabled = signal(true);
@@ -64,46 +67,48 @@ export function LoyaltySettingsTab() {
   };
 
   return (
-    <View testID="loyalty-section" class="gap-4">
+    <View testID="loyalty-section" class="max-w-2xl gap-4">
       <View class="flex-row items-center justify-end gap-3">
         <If when={status() !== ""}>
-          <Text testID="loyalty-status" class="text-base text-zinc-500">{status()}</Text>
+          <Text testID="loyalty-status" class={"text-base " + look.text.secondary}>{status()}</Text>
         </If>
-        <Button
+        <View
+          role="button"
           testID="loyalty-save"
-          text="Save changes"
-          variant="primary"
-          style={{ height: 48 }}
-          textStyle={{ fontSize: 16 } as any}
+          accessibilityLabel="Save changes"
           onPress={() => save(current())}
-        />
+          class={"min-h-12 px-4 " + look.button.primary}
+        >
+          <Text class={"text-base font-medium " + look.text.onAccent}>Save changes</Text>
+        </View>
       </View>
       <If when={error() !== ""}>
         <ErrorBanner testID="loyalty-error" text={error()} />
       </If>
 
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Loyalty Program</Text>
+        <Text class={"text-xl font-semibold " + look.text.primary}>Loyalty Program</Text>
         <View
           role="button"
           testID="loyalty-enabled"
           accessibilityLabel="Enable loyalty"
           onPress={() => save({ ...current(), loyaltyEnabled: !enabled() })}
-          class="min-h-12 flex-row items-center justify-between gap-3 active:bg-zinc-100 dark:active:bg-zinc-900"
+          class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
         >
           <View class="flex-1 gap-1">
-            <Text class="text-base text-zinc-900 dark:text-zinc-100">Enable loyalty</Text>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-base " + look.text.primary}>Enable loyalty</Text>
+            <Text class={"text-sm " + look.text.secondary}>
               Customers earn points based on the loyalty earning rate of each item in the cart.
             </Text>
           </View>
-          <Text testID="loyalty-enabled-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+          <Text testID="loyalty-enabled-state" class={"text-base font-medium " + (enabled() ? look.accent.text : look.text.muted)}>
             {enabled() ? "On" : "Off"}
           </Text>
         </View>
         <If when={enabled()}>
-          <View class="gap-1 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-            <Text class="text-base text-zinc-500">Global earning rate</Text>
+          <View class={look.separator} />
+          <View class="gap-2">
+            <Text class={fieldLabel}>Global earning rate</Text>
             <View class="flex-row items-center gap-2">
               <Input
                 class={field + " w-28"}
@@ -113,29 +118,31 @@ export function LoyaltySettingsTab() {
                 placeholder="0"
                 onChange={({ value }: any) => percent.set(value)}
               />
-              <Text class="text-base text-zinc-500">%</Text>
+              <Text class={"text-base " + look.text.muted}>%</Text>
             </View>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-sm " + look.text.secondary}>
               Default rate applied to products that don't have a custom rate set.
             </Text>
           </View>
         </If>
         <If when={enabled() && candidates() > 0}>
-          <View class="gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-            <Text testID="loyalty-candidates-title" class="text-base font-medium text-zinc-900 dark:text-zinc-100">
+          <View class={look.separator} />
+          <View class="gap-2">
+            <Text testID="loyalty-candidates-title" class={"text-base font-medium " + look.text.primary}>
               Products that currently earn nothing
             </Text>
-            <Text class="text-sm text-zinc-500">
+            <Text class={"text-sm " + look.text.secondary}>
               {candidates()} products are set to earn no loyalty, so the global rate won't apply to them. Switch them to the global rate if that wasn't deliberate. Products with a custom rate are not affected.
             </Text>
-            <Button
+            <View
+              role="button"
               testID="loyalty-apply"
-              text={"Use global rate for these " + candidates() + " products"}
-              variant="secondary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
+              accessibilityLabel={"Use global rate for these " + candidates() + " products"}
               onPress={applyRate}
-            />
+              class={"min-h-12 self-start px-4 " + look.button.secondary}
+            >
+              <Text class={"text-base " + look.text.primary}>{"Use global rate for these " + candidates() + " products"}</Text>
+            </View>
           </View>
         </If>
       </View>

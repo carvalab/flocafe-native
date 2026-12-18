@@ -1,4 +1,5 @@
 import { Text, View } from "nsgo";
+import { look } from "./look";
 
 // One error style for every screen: the Go refusal message, never a raw code.
 export function errorText(e: any): string {
@@ -14,9 +15,9 @@ export function ErrorBanner(props: { text: string; testID?: string }) {
   return (
     <View
       role="alert"
-      class="w-full rounded-lg border border-red-200 bg-red-50 px-4 py-3 dark:border-red-900 dark:bg-red-950"
+      class={"w-full rounded-lg border px-4 py-3 " + look.danger.soft + " " + look.danger.border}
     >
-      <Text testID={props.testID || "error-banner"} class="text-base text-red-700 dark:text-red-300">
+      <Text testID={props.testID || "error-banner"} class={"text-base " + look.text.danger}>
         {props.text}
       </Text>
     </View>

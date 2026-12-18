@@ -31,6 +31,13 @@ import { MobileAccessSettingsTab } from "./MobileAccessSettingsTab";
 import { ServerAppSettingsTab } from "./ServerAppSettingsTab";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
+
+const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
+const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
+const optOn = "min-h-12 flex-row items-center px-4 py-3 " + look.row + " " + look.card + " " + look.accent.border + " " + look.accent.soft;
+const optOff = "min-h-12 flex-row items-center px-4 py-3 " + look.row + " " + look.card;
 
 const paperWidths = ["cols-32", "cols-36", "cols-40", "cols-42", "cols-44", "cols-48"].map((v) => ({
   value: v,
@@ -220,29 +227,12 @@ export function Settings() {
   const savesHere = () =>
     (section() === "business" || section() === "kitchen" || section() === "printer") &&
     (!narrow() || narrowOpen());
-  const navOn = "min-h-11 justify-center rounded-lg bg-zinc-100 px-3 py-2 dark:bg-zinc-800";
-  const navOff = "min-h-11 justify-center rounded-lg px-3 py-2 active:bg-zinc-100 dark:active:bg-zinc-800";
+  const navOn = look.sidebarRowActive;
+  const navOff = look.sidebarRow;
+  const navText = (on: boolean) => (on ? "text-base font-medium " : "text-base ") + look.text.primary;
 
   return (
     <View class="flex-1 gap-4">
-      <If when={savesHere()}>
-        <View class="flex-row items-center justify-end gap-3">
-          <If when={status() !== ""}>
-            <Text testID="settings-status" class="text-base text-zinc-500">
-              {status()}
-            </Text>
-          </If>
-          <Button
-            testID="settings-save"
-            text="Save changes"
-            variant="primary"
-            style={{ height: 48 }}
-            textStyle={{ fontSize: 16 } as any}
-            onPress={save}
-          />
-        </View>
-      </If>
-
       <If when={error() !== ""}>
         <ErrorBanner testID="settings-error" text={error()} />
       </If>
@@ -251,7 +241,7 @@ export function Settings() {
         <If when={!narrow() || !narrowOpen()}>
           <View testID="settings-nav" class={narrow() ? "flex-1 gap-3" : "w-56 gap-1"}>
             <Scroll class="flex-1">
-              <View class="gap-1 pb-6">
+              <View class={"gap-0.5 p-2 " + look.card}>
                 <Each of={sections} key={(s: any) => s.id}>
                   {(s: any) => (
                     <View
@@ -262,7 +252,7 @@ export function Settings() {
                       onPress={() => pickSection(s().id)}
                       class={!narrow() && section() === s().id ? navOn : navOff}
                     >
-                      <Text class="text-base text-zinc-900 dark:text-zinc-100">{s().label}</Text>
+                      <Text class={navText(!narrow() && section() === s().id)}>{s().label}</Text>
                     </View>
                   )}
                 </Each>
@@ -280,30 +270,48 @@ export function Settings() {
                   testID="settings-nav-back"
                   accessibilityLabel="Back to settings sections"
                   onPress={() => narrowOpen.set(false)}
-                  class="min-h-11 justify-center self-start rounded-lg px-2 py-3 active:opacity-60"
+                  class={linkRow}
                 >
-                  <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">‹ Settings</Text>
+                  <Text class={"text-base font-medium " + look.accent.text}>‹ Settings</Text>
+                </View>
+              </If>
+              <If when={savesHere()}>
+                <View class="flex-row items-center justify-end gap-3">
+                  <If when={status() !== ""}>
+                    <Text testID="settings-status" class={"text-base " + look.text.secondary}>
+                      {status()}
+                    </Text>
+                  </If>
+                  <View
+                    role="button"
+                    testID="settings-save"
+                    accessibilityLabel="Save changes"
+                    onPress={save}
+                    class={"min-h-12 px-4 " + look.button.primary}
+                  >
+                    <Text class={"text-base font-medium " + look.text.onAccent}>Save changes</Text>
+                  </View>
                 </View>
               </If>
               <If when={section() === "business"}>
-          <View class="gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
-            <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Business</Text>
-            <View class="gap-1">
-              <Text class="text-base text-zinc-500">Business name</Text>
-              <Input class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800" testID="settings-name" value={name()} onChange={({ value }: any) => name.set(value)} />
+          <View class={"gap-4 p-5 " + look.card}>
+            <Text class={"text-xl font-semibold " + look.text.primary}>Business</Text>
+            <View class="gap-2">
+              <Text class={fieldLabel}>Business name</Text>
+              <Input class={"py-3 " + look.input} testID="settings-name" value={name()} onChange={({ value }: any) => name.set(value)} />
             </View>
-            <View class="gap-1">
-              <Text class="text-base text-zinc-500">Address</Text>
-              <Input class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800" testID="settings-address" value={address()} onChange={({ value }: any) => address.set(value)} />
+            <View class="gap-2">
+              <Text class={fieldLabel}>Address</Text>
+              <Input class={"py-3 " + look.input} testID="settings-address" value={address()} onChange={({ value }: any) => address.set(value)} />
             </View>
             <View class="flex-row gap-3">
               <View class="flex-1 gap-1">
-                <Text class="text-base text-zinc-500">Phone</Text>
-                <Input class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800" testID="settings-phone" value={phone()} onChange={({ value }: any) => phone.set(value)} />
+                <Text class={fieldLabel}>Phone</Text>
+                <Input class={"py-3 " + look.input} testID="settings-phone" value={phone()} onChange={({ value }: any) => phone.set(value)} />
               </View>
               <View class="w-20 gap-1">
-                <Text class="text-base text-zinc-500">Currency</Text>
-                <Input class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800" testID="settings-currency" value={currency()} onChange={({ value }: any) => currency.set(value)} />
+                <Text class={fieldLabel}>Currency</Text>
+                <Input class={"py-3 " + look.input} testID="settings-currency" value={currency()} onChange={({ value }: any) => currency.set(value)} />
               </View>
             </View>
           </View>
@@ -312,83 +320,88 @@ export function Settings() {
                 <TaxSection />
               </If>
               <If when={section() === "kitchen"}>
-          <View class="gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
-            <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Kitchen</Text>
+          <View class={"gap-4 p-5 " + look.card}>
+            <Text class={"text-xl font-semibold " + look.text.primary}>Kitchen</Text>
             <View
               role="button"
               testID="settings-kds-enabled"
               accessibilityLabel="Kitchen display"
               onPress={() => kdsEnabled.set(!kdsEnabled())}
-              class="min-h-12 flex-row items-center justify-between gap-3 rounded-lg active:bg-zinc-100 dark:active:bg-zinc-900"
+              class={switchRow}
             >
               <View class="flex-1 gap-1">
-                <Text class="text-base text-zinc-900 dark:text-zinc-100">Kitchen display (KDS)</Text>
-                <Text class="text-sm text-zinc-500">Show orders on the kitchen screen.</Text>
+                <Text class={"text-base " + look.text.primary}>Kitchen display (KDS)</Text>
+                <Text class={"text-sm " + look.text.secondary}>Show orders on the kitchen screen.</Text>
               </View>
-              <Text testID="settings-kds-enabled-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+              <Text testID="settings-kds-enabled-state" class={"text-base font-medium " + (kdsEnabled() ? look.accent.text : look.text.muted)}>
                 {kdsEnabled() ? "On" : "Off"}
               </Text>
             </View>
+            <View class={look.separator} />
             <View
               role="button"
               testID="settings-kot-enabled"
               accessibilityLabel="Kitchen tickets"
               onPress={() => kotEnabled.set(!kotEnabled())}
-              class="min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+              class={switchRow}
             >
               <View class="flex-1 gap-1">
-                <Text class="text-base text-zinc-900 dark:text-zinc-100">Kitchen tickets (KOT)</Text>
-                <Text class="text-sm text-zinc-500">Print a ticket for the kitchen when items are sent.</Text>
+                <Text class={"text-base " + look.text.primary}>Kitchen tickets (KOT)</Text>
+                <Text class={"text-sm " + look.text.secondary}>Print a ticket for the kitchen when items are sent.</Text>
               </View>
-              <Text testID="settings-kot-enabled-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+              <Text testID="settings-kot-enabled-state" class={"text-base font-medium " + (kotEnabled() ? look.accent.text : look.text.muted)}>
                 {kotEnabled() ? "On" : "Off"}
               </Text>
             </View>
+            <View class={look.separator} />
             <View
               role="button"
               testID="settings-kot-auto"
               accessibilityLabel="Auto-print kitchen tickets"
               onPress={() => autoPrintKot.set(!autoPrintKot())}
-              class="min-h-12 flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
+              class={switchRow}
             >
               <View class="flex-1 gap-1">
-                <Text class={kotEnabled() ? "text-base text-zinc-900 dark:text-zinc-100" : "text-base text-zinc-400"}>
+                <Text class={kotEnabled() ? ("text-base " + look.text.primary) : ("text-base " + look.text.muted)}>
                   Auto-print tickets
                 </Text>
-                <Text class="text-sm text-zinc-500">Print a KOT when an order is placed or items are added.</Text>
+                <Text class={"text-sm " + look.text.secondary}>Print a KOT when an order is placed or items are added.</Text>
               </View>
-              <Text testID="settings-kot-auto-state" class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+              <Text testID="settings-kot-auto-state" class={"text-base font-medium " + (autoPrintKot() && kotEnabled() ? look.accent.text : look.text.muted)}>
                 {autoPrintKot() && kotEnabled() ? "On" : "Off"}
               </Text>
             </View>
-            <View class="gap-1 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-              <Text class="text-base text-zinc-500">Kitchen printer</Text>
+            <View class={look.separator} />
+            <View class="gap-2">
+              <Text class={fieldLabel}>Kitchen printer</Text>
               <Input
-                class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+                class={"py-3 " + look.input}
                 testID="settings-kot-printer"
                 value={target()}
                 placeholder="tcp://192.0.2.50:9100 or queue://EPSON TM-T20III"
                 onChange={({ value }: any) => target.set(value)}
               />
-              <Text class="text-sm text-zinc-500">Kitchen tickets use the default printer row.</Text>
+              <Text class={"text-sm " + look.text.secondary}>Kitchen tickets use the default printer row.</Text>
             </View>
-            <View class="flex-row items-center justify-between gap-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+            <View class={look.separator} />
+            <View class={"flex-row items-center justify-between gap-3 py-3 " + look.row}>
               <View class="flex-1">
-                <Text class="text-base text-zinc-900 dark:text-zinc-100">Kitchen ticket preview</Text>
+                <Text class={"text-base " + look.text.primary}>Kitchen ticket preview</Text>
                 <If when={kotNote() !== ""}>
-                  <Text testID="kot-preview-note" class="text-sm text-zinc-500">
+                  <Text testID="kot-preview-note" class={"text-sm " + look.text.secondary}>
                     {kotNote()}
                   </Text>
                 </If>
               </View>
-              <Button
+              <View
+                role="button"
                 testID="settings-kot-preview-button"
-                text="Preview"
-                variant="secondary"
-                style={{ height: 48 }}
-                textStyle={{ fontSize: 16 } as any}
+                accessibilityLabel="Preview"
                 onPress={previewKitchenTicket}
-              />
+                class={"min-h-12 px-4 " + look.button.secondary}
+              >
+                <Text class={"text-base " + look.text.primary}>Preview</Text>
+              </View>
             </View>
             <If when={kotImage() !== ""}>
               <View class="items-center gap-1">
@@ -400,7 +413,7 @@ export function Settings() {
                   style={{ width: 220 }}
                   accessibilityLabel="Kitchen ticket preview"
                 />
-                <Text class="text-sm text-zinc-500">Kitchen order ticket · {paperWidth().slice(5)} columns</Text>
+                <Text class={"text-sm " + look.text.muted}>Kitchen order ticket · {paperWidth().slice(5)} columns</Text>
               </View>
             </If>
           </View>
@@ -409,21 +422,22 @@ export function Settings() {
           <StationsSection />
               </If>
               <If when={section() === "printer"}>
-          <View class="gap-2 rounded-2xl border border-zinc-200 p-3 dark:border-zinc-800">
+          <View class={"gap-4 p-5 " + look.card}>
             <View class="flex-row items-center justify-between">
-              <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Receipt printer</Text>
-              <Button
+              <Text class={"text-xl font-semibold " + look.text.primary}>Receipt printer</Text>
+              <View
+                role="button"
                 testID="settings-test-print"
-                text="Test print"
-                variant="secondary"
-                style={{ height: 48 }}
-                textStyle={{ fontSize: 16 } as any}
+                accessibilityLabel="Test print"
                 onPress={sendTestPrint}
-              />
+                class={"min-h-12 px-4 " + look.button.secondary}
+              >
+                <Text class={"text-base " + look.text.primary}>Test print</Text>
+              </View>
             </View>
-            <Text class="text-base text-zinc-500">Printers found on this computer</Text>
+            <Text class={fieldLabel}>Printers found on this computer</Text>
             <If when={printers().length === 0}>
-              <Text testID="settings-no-printers" class="text-base text-zinc-500">
+              <Text testID="settings-no-printers" class={"text-base " + look.text.secondary}>
                 {printersNote() || "No OS print queues found. Set a target under Advanced."}
               </Text>
             </If>
@@ -435,24 +449,20 @@ export function Settings() {
                     testID={"settings-printer-" + p()}
                     accessibilityLabel={"Use printer " + p()}
                     onPress={() => target.set("queue://" + p())}
-                    class={
-                      target() === "queue://" + p()
-                        ? "min-h-12 justify-center rounded-lg border border-zinc-900 bg-zinc-50 px-4 py-3 dark:border-zinc-100 dark:bg-zinc-900"
-                        : "min-h-12 justify-center rounded-lg border border-zinc-200 px-4 py-3 active:bg-zinc-100 dark:border-zinc-800 dark:active:bg-zinc-900"
-                    }
+                    class={target() === "queue://" + p() ? optOn : optOff}
                   >
-                    <Text class="text-lg text-zinc-900 dark:text-zinc-100">{p()}</Text>
+                    <Text class={"text-base " + look.text.primary}>{p()}</Text>
                   </View>
                 )}
               </Each>
             </View>
             <If when={printerNote() !== ""}>
-              <Text testID="printer-note" class="text-base text-zinc-600 dark:text-zinc-300">
+              <Text testID="printer-note" class={"text-base " + look.text.secondary}>
                 {printerNote()}
               </Text>
             </If>
             <If when={printerState() !== ""}>
-              <Text testID="printer-status" class="text-base text-zinc-500">
+              <Text testID="printer-status" class={"text-base " + look.text.secondary}>
                 {printerState()}
               </Text>
             </If>
@@ -461,17 +471,17 @@ export function Settings() {
               testID="settings-advanced"
               accessibilityLabel="Advanced printer options"
               onPress={() => advanced.set(!advanced())}
-              class="min-h-11 justify-center self-start rounded-lg px-2 py-3 active:opacity-60"
+              class={linkRow}
             >
-              <Text class="text-base font-medium text-zinc-600 dark:text-zinc-300">
+              <Text class={"text-base font-medium " + look.accent.text}>
                 {advanced() ? "Hide advanced" : "Advanced"}
               </Text>
             </View>
             <If when={advanced()}>
-              <View class="gap-3 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
+              <View class={"gap-3 p-4 " + look.well}>
                 <View class="flex-row gap-3">
                   <View class="flex-1 gap-1">
-                    <Text class="text-base text-zinc-500">Printer model ({codePage().toUpperCase()})</Text>
+                    <Text class={fieldLabel}>Printer model ({codePage().toUpperCase()})</Text>
                     <Select
                       style={{ height: 48, fontSize: 16 } as any}
                       testID="settings-profile"
@@ -481,7 +491,7 @@ export function Settings() {
                     />
                   </View>
                   <View class="w-48 gap-1">
-                    <Text class="text-base text-zinc-500">Paper width</Text>
+                    <Text class={fieldLabel}>Paper width</Text>
                     <Select
                       style={{ height: 48, fontSize: 16, width: 192 } as any}
                       testID="settings-paper-width"
@@ -491,10 +501,10 @@ export function Settings() {
                     />
                   </View>
                 </View>
-                <View class="gap-1">
-                  <Text class="text-base text-zinc-500">Printer target</Text>
+                <View class="gap-2">
+                  <Text class={fieldLabel}>Printer target</Text>
                   <Input
-                    class="rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800"
+                    class={"py-3 " + look.input}
                     testID="settings-target"
                     value={target()}
                     placeholder="tcp://192.0.2.50:9100 or queue://EPSON TM-T20III"
@@ -503,9 +513,10 @@ export function Settings() {
                 </View>
               </View>
             </If>
-            <View class="items-center gap-1 border-t border-zinc-200 pt-2 dark:border-zinc-800">
+            <View class={look.separator} />
+            <View class="items-center gap-1">
               <If when={preview() !== ""}>
-                <Text testID="preview-ready" class="text-sm text-zinc-500">
+                <Text testID="preview-ready" class={"text-sm " + look.text.secondary}>
                   Ticket preview · {paperWidth().slice(5)} columns · {codePage().toUpperCase()}
                 </Text>
                 <Image
@@ -518,7 +529,7 @@ export function Settings() {
                 />
               </If>
               <If when={preview() === ""}>
-                <Text class="text-base text-zinc-500">Ticket preview loads after settings are read.</Text>
+                <Text class={"text-base " + look.text.secondary}>Ticket preview loads after settings are read.</Text>
               </If>
             </View>
           </View>

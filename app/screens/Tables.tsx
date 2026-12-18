@@ -1,6 +1,6 @@
 import { Scroll, signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import {
   createTable,
   deactivateTable,
@@ -15,6 +15,7 @@ import { currentUserID } from "../ui/session";
 import { money, refreshMoneyFormat } from "../ui/money";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { openTableInPOS } from "../ui/navigation";
+import { look } from "../ui/look";
 
 const statusLabels: Record<string, string> = {
   available: "Available",
@@ -25,19 +26,11 @@ const statusLabels: Record<string, string> = {
 };
 
 const statusDots: Record<string, string> = {
-  available: "bg-emerald-500",
-  occupied: "bg-red-500",
-  reserved: "bg-amber-500",
-  cleaning: "bg-zinc-500",
-  held: "bg-sky-500",
-};
-
-const statusChips: Record<string, string> = {
-  available: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
-  occupied: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200",
-  reserved: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200",
-  cleaning: "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
-  held: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200",
+  available: look.dot.success,
+  occupied: look.dot.danger,
+  reserved: look.dot.warning,
+  cleaning: look.dot.neutral,
+  held: look.dot.info,
 };
 
 const statusOptions = ["available", "occupied", "reserved", "cleaning", "held"].map((v) => ({
@@ -45,12 +38,28 @@ const statusOptions = ["available", "occupied", "reserved", "cleaning", "held"].
   label: statusLabels[v],
 }));
 
-const field = "rounded-lg bg-zinc-100 px-3 py-3 text-base dark:bg-zinc-800";
-const card =
-  "gap-2 rounded-2xl border border-zinc-200 px-4 py-3 dark:border-zinc-800";
+const field = "py-3 " + look.input;
+const card = "gap-2 px-4 py-3 " + look.card;
 
 function statusLabel(s: string) {
   return statusLabels[s] || s;
+}
+
+// A token button with the same roles and test IDs as the nsgo Button it replaces.
+function Btn(props: { testID: string; text: string; primary?: boolean; chip?: boolean; onPress: () => void }) {
+  const on = props.primary === true;
+  const cls = props.chip ? (on ? look.chip.on : look.chip.off) : on ? look.button.primary : look.button.secondary;
+  return (
+    <View
+      role="button"
+      testID={props.testID}
+      accessibilityLabel={props.text}
+      onPress={props.onPress}
+      class={cls}
+    >
+      <Text class={"text-base " + (on ? "font-medium " + look.text.onAccent : look.text.primary)}>{props.text}</Text>
+    </View>
+  );
 }
 
 export function Tables() {
@@ -227,65 +236,38 @@ export function Tables() {
   };
 
   const renderStatusBadge = (t: any) => (
-    <View class="flex-row items-center gap-1 rounded-full bg-zinc-100 px-2 py-1 dark:bg-zinc-800">
-      <View class={`h-2 w-2 rounded-full ${statusDots[t.status] || "bg-zinc-400"}`} />
-      <Text class="text-xs font-medium text-zinc-700 dark:text-zinc-200">{statusLabel(t.status)}</Text>
+    <View class={"flex-row items-center gap-1 rounded-full px-2 py-1 " + look.pill.neutral}>
+      <View class={`h-2 w-2 rounded-full ${statusDots[t.status] || statusDots.cleaning}`} />
+      <Text class={"text-xs font-medium " + look.text.secondary}>{statusLabel(t.status)}</Text>
     </View>
   );
 
   const renderActions = (t: any) => (
     <View class="gap-2">
       <View class="flex-row flex-wrap items-center gap-2">
-        <Button
+        <Btn
           testID={"table-open-" + t.id}
           text={t.activeOrder ? "View order" : "Open in POS"}
-          variant="secondary"
-          style={{ height: 40 }}
-          textStyle={{ fontSize: 14 } as any}
           onPress={() => openTableInPOS(t)}
         />
         <If when={canMove && t.activeOrder && t.status === "occupied"}>
-          <Button
-            testID={"table-move-" + t.id}
-            text="Move order"
-            variant="secondary"
-            style={{ height: 40 }}
-            textStyle={{ fontSize: 14 } as any}
-            onPress={() => startMove(t)}
-          />
+          <Btn testID={"table-move-" + t.id} text="Move order" onPress={() => startMove(t)} />
         </If>
         <If when={canManage && (t.status === "occupied" || t.status === "reserved" || t.status === "cleaning")}>
-          <Button
-            testID={"table-available-" + t.id}
-            text="Mark available"
-            variant="secondary"
-            style={{ height: 40 }}
-            textStyle={{ fontSize: 14 } as any}
-            onPress={() => changeStatus(t, "available")}
-          />
+          <Btn testID={"table-available-" + t.id} text="Mark available" onPress={() => changeStatus(t, "available")} />
         </If>
         <If when={canManage}>
-          <Button
-            testID={"table-edit-" + t.id}
-            text="Edit"
-            variant="secondary"
-            style={{ height: 40 }}
-            textStyle={{ fontSize: 14 } as any}
-            onPress={() => startEdit(t)}
-          />
-          <Button
+          <Btn testID={"table-edit-" + t.id} text="Edit" onPress={() => startEdit(t)} />
+          <Btn
             testID={"table-archive-" + t.id}
             text={t.active ? "Archive" : "Reactivate"}
-            variant="secondary"
-            style={{ height: 40 }}
-            textStyle={{ fontSize: 14 } as any}
             onPress={() => toggleArchive(t)}
           />
         </If>
       </View>
       <If when={canManage && t.active}>
         <View class="flex-row items-center gap-2">
-          <Text class="text-sm text-zinc-500">Status</Text>
+          <Text class={"text-sm " + look.text.secondary}>Status</Text>
           <View class="w-40">
             <Select
               style={{ height: 40, fontSize: 14 } as any}
@@ -302,26 +284,26 @@ export function Tables() {
 
   const renderOrder = (t: any) => (
     <If when={t.activeOrder !== null && t.activeOrder !== undefined}>
-      <View class="gap-1 rounded-xl bg-zinc-50 p-2 dark:bg-zinc-900">
+      <View class={"gap-1 p-2 " + look.card}>
         <View class="flex-row items-center justify-between">
-          <Text class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <Text class={"text-sm font-semibold " + look.text.primary}>
             #{t.activeOrder.orderNumber}
           </Text>
-          <Text class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <Text class={"text-sm font-semibold " + look.text.primary}>
             {money(Number(t.activeOrder.total || 0))}
           </Text>
         </View>
-        <Text class="text-xs text-zinc-500">{t.activeOrder.status}</Text>
+        <Text class={"text-xs " + look.text.secondary}>{t.activeOrder.status}</Text>
         <Each of={(t.activeOrder.items || []).slice(0, 3)} key={(it: any) => String(it.id)}>
           {(it: any) => (
             <View class="flex-row items-center justify-between">
-              <Text class="text-xs text-zinc-700 dark:text-zinc-200">{it().productName}</Text>
-              <Text class="text-xs text-zinc-500">×{it().quantity}</Text>
+              <Text class={"text-xs " + look.text.primary}>{it().productName}</Text>
+              <Text class={"text-xs " + look.text.secondary}>×{it().quantity}</Text>
             </View>
           )}
         </Each>
         <If when={(t.activeOrder.items || []).length > 3}>
-          <Text class="text-xs text-zinc-500">+{(t.activeOrder.items || []).length - 3} more</Text>
+          <Text class={"text-xs " + look.text.secondary}>+{(t.activeOrder.items || []).length - 3} more</Text>
         </If>
       </View>
     </If>
@@ -329,81 +311,58 @@ export function Tables() {
 
   return (
     <View testID="tables-screen" class="flex-1 gap-4">
+      <Text role="header" class={"text-3xl font-semibold " + look.text.primary}>Tables</Text>
       <If when={error() !== ""}>
         <ErrorBanner testID="tables-error" text={error()} />
       </If>
       <If when={status() !== ""}>
-        <Text testID="tables-status" class="text-base text-zinc-500">{status()}</Text>
+        <Text testID="tables-status" class={"text-base " + look.text.secondary}>{status()}</Text>
       </If>
 
       <If when={mode() === "list"}>
         <View class="flex-1 gap-3">
           <View class="flex-row flex-wrap items-center gap-2">
-            <Button
-              testID="tables-view-list"
-              text="List"
-              variant={view() === "list" ? "primary" : "secondary"}
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
-              onPress={() => view.set("list")}
-            />
-            <Button
-              testID="tables-view-floor"
-              text="Floor"
-              variant={view() === "floor" ? "primary" : "secondary"}
-              style={{ height: 44 }}
-              textStyle={{ fontSize: 15 } as any}
-              onPress={() => view.set("floor")}
-            />
+            <Btn testID="tables-view-list" text="List" chip primary={view() === "list"} onPress={() => view.set("list")} />
+            <Btn testID="tables-view-floor" text="Floor" chip primary={view() === "floor"} onPress={() => view.set("floor")} />
             <View class="flex-1" />
             <If when={canManage}>
-              <Button
-                testID="tables-add"
-                text="Add table"
-                variant="primary"
-                style={{ height: 44 }}
-                textStyle={{ fontSize: 15 } as any}
-                onPress={startNew}
-              />
+              <Btn testID="tables-add" text="Add table" primary onPress={startNew} />
             </If>
           </View>
 
           <View class="flex-row flex-wrap items-center gap-2">
-            <Button
+            <Btn
               testID="tables-floor-all"
               text={"All floors (" + tables().length + ")"}
-              variant={activeFloor() === "all" ? "primary" : "secondary"}
-              style={{ height: 40 }}
-              textStyle={{ fontSize: 14 } as any}
+              chip
+              primary={activeFloor() === "all"}
               onPress={() => floorFilter.set("all")}
             />
             <Each of={floors()} key={(f: string) => f}>
               {(f: any) => (
-                <Button
+                <Btn
                   testID={"tables-floor-" + f()}
                   text={f() + " (" + tables().filter((t: any) => floorOf(t) === f()).length + ")"}
-                  variant={activeFloor() === f() ? "primary" : "secondary"}
-                  style={{ height: 40 }}
-                  textStyle={{ fontSize: 14 } as any}
+                  chip
+                  primary={activeFloor() === f()}
                   onPress={() => floorFilter.set(f())}
                 />
               )}
             </Each>
             <If when={unassignedCount() > 0}>
-              <Button
+              <Btn
                 testID="tables-floor-unassigned"
                 text={"Unassigned (" + unassignedCount() + ")"}
-                variant={activeFloor() === "__unassigned__" ? "primary" : "secondary"}
-                style={{ height: 40 }}
-                textStyle={{ fontSize: 14 } as any}
+                chip
+                primary={activeFloor() === "__unassigned__"}
                 onPress={() => floorFilter.set("__unassigned__")}
               />
             </If>
           </View>
 
           <If when={moving() !== null}>
-            <View testID="tables-move-form" class="max-w-xl gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
-              <Text class="text-lg font-medium text-zinc-900 dark:text-zinc-100">
+            <View testID="tables-move-form" class={"max-w-xl gap-3 p-4 " + look.card}>
+              <Text class={"text-lg font-medium " + look.text.primary}>
                 Move order from table {moving()?.number}
               </Text>
               <Select
@@ -417,28 +376,14 @@ export function Tables() {
                 onChange={({ value }: any) => moveTarget.set(value)}
               />
               <View class="flex-row gap-2">
-                <Button
-                  testID="tables-move-confirm"
-                  text="Move order"
-                  variant="primary"
-                  style={{ height: 44 }}
-                  textStyle={{ fontSize: 15 } as any}
-                  onPress={confirmMove}
-                />
-                <Button
-                  testID="tables-move-cancel"
-                  text="Cancel"
-                  variant="secondary"
-                  style={{ height: 44 }}
-                  textStyle={{ fontSize: 15 } as any}
-                  onPress={() => moving.set(null)}
-                />
+                <Btn testID="tables-move-confirm" text="Move order" primary onPress={confirmMove} />
+                <Btn testID="tables-move-cancel" text="Cancel" onPress={() => moving.set(null)} />
               </View>
             </View>
           </If>
 
           <If when={shownTables().length === 0}>
-            <Text testID="tables-empty" class="text-base text-zinc-500">No tables yet.</Text>
+            <Text testID="tables-empty" class={"text-base " + look.text.secondary}>No tables yet.</Text>
           </If>
 
           <Scroll class="flex-1">
@@ -450,30 +395,27 @@ export function Tables() {
                     class={view() === "floor" ? card + " w-56" : card + " max-w-3xl"}
                   >
                     <View class="flex-row flex-wrap items-center gap-2">
-                      <Text class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                      <Text class={"text-lg font-semibold " + look.text.primary}>
                         Table {t().number}
                       </Text>
-                      <Text class="text-sm text-zinc-500">· {t().capacity} seats</Text>
+                      <Text class={"text-sm " + look.text.secondary}>· {t().capacity} seats</Text>
                       <If when={floorOf(t()) !== "" || String(t().section || "") !== ""}>
-                        <Text class="text-xs text-zinc-500">
+                        <Text class={"text-xs " + look.text.secondary}>
                           {[floorOf(t()), String(t().section || "")].filter(Boolean).join(" · ")}
                         </Text>
                       </If>
                       {renderStatusBadge(t())}
                       <If when={!t().active}>
-                        <Text class="text-xs text-zinc-500">Archived</Text>
+                        <Text class={"text-xs " + look.text.muted}>Archived</Text>
                       </If>
                     </View>
                     {view() === "list" ? renderOrder(t()) : null}
                     {view() === "floor" ? renderOrder(t()) : null}
                     {view() === "list" ? renderActions(t()) : null}
                     <If when={view() === "floor"}>
-                      <Button
+                      <Btn
                         testID={"table-floor-open-" + t().id}
                         text={t().activeOrder ? "View order" : "Open in POS"}
-                        variant="secondary"
-                        style={{ height: 40 }}
-                        textStyle={{ fontSize: 14 } as any}
                         onPress={() => openTableInPOS(t())}
                       />
                     </If>
@@ -486,16 +428,16 @@ export function Tables() {
       </If>
 
       <If when={mode() === "form"}>
-        <View class="max-w-xl flex-1 gap-4 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-          <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <View class={"max-w-xl flex-1 gap-4 p-5 " + look.card}>
+          <Text class={"text-xl font-semibold " + look.text.primary}>
             {tID() === "" ? "Add table" : "Edit table"}
           </Text>
           <View class="gap-1">
-            <Text class="text-base text-zinc-500">Name</Text>
+            <Text class={"text-base " + look.text.secondary}>Name</Text>
             <Input class={field} testID="table-form-name" value={tName()} onChange={({ value }: any) => tName.set(value)} />
           </View>
           <View class="gap-1">
-            <Text class="text-base text-zinc-500">Capacity</Text>
+            <Text class={"text-base " + look.text.secondary}>Capacity</Text>
             <Input
               class={field}
               testID="table-form-capacity"
@@ -505,7 +447,7 @@ export function Tables() {
             />
           </View>
           <View class="gap-1">
-            <Text class="text-base text-zinc-500">Floor</Text>
+            <Text class={"text-base " + look.text.secondary}>Floor</Text>
             <Input
               class={field}
               testID="table-form-floor"
@@ -515,29 +457,19 @@ export function Tables() {
             />
           </View>
           <View class="gap-1">
-            <Text class="text-base text-zinc-500">Section</Text>
+            <Text class={"text-base " + look.text.secondary}>Section</Text>
             <Input class={field} testID="table-form-section" value={tSection()} onChange={({ value }: any) => tSection.set(value)} />
           </View>
           <View class="flex-row gap-2 pt-2">
-            <Button
+            <Btn
               testID="table-form-cancel"
               text="Cancel"
-              variant="secondary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
               onPress={() => {
                 error.set("");
                 mode.set("list");
               }}
             />
-            <Button
-              testID="table-form-save"
-              text={tID() === "" ? "Add table" : "Save table"}
-              variant="primary"
-              style={{ height: 48 }}
-              textStyle={{ fontSize: 16 } as any}
-              onPress={submit}
-            />
+            <Btn testID="table-form-save" text={tID() === "" ? "Add table" : "Save table"} primary onPress={submit} />
           </View>
         </View>
       </If>

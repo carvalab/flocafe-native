@@ -28,9 +28,8 @@ echo "== export tree from $REF =="
 git -C "$ROOT" archive "$REF" | tar -x -C "$OUT"
 
 # Excluded paths: raw PostHog and scc CSV exports, DB files, old binaries.
-rm -f "$OUT"/docs/data/*.csv
-find "$OUT" -type f \( -name '*.db' -o -name '*.db-wal' -o -name '*.db-shm' \) -delete
-rm -f "$OUT/app/day-diff-write"
+. "$ROOT/scripts/public-excludes.sh"
+exclude_public_tree "$OUT"
 
 git -C "$OUT" init -q -b main
 git -C "$OUT" config user.name "$AUTHOR_NAME"

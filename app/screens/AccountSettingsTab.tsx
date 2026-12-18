@@ -2,8 +2,10 @@ import { signal, Text, View } from "nsgo";
 import { listStaff } from "app/staff";
 import { currentUser, currentUserID } from "../ui/session";
 import { errorText } from "../ui/ErrorBanner";
+import { look } from "../ui/look";
 
-const card = "gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800";
+const card = "gap-4 p-5 " + look.card;
+const kvRow = "min-h-11 flex-row items-center justify-between gap-3 py-2 " + look.row;
 
 // AccountSettingsTab.tsx shows the signed-in user; its other cards are FloCafe
 // cloud account controls, which have no part in the MVP.
@@ -24,23 +26,27 @@ export function AccountSettingsTab() {
   }
 
   return (
-    <View testID="account-section" class="gap-4">
+    <View testID="account-section" class="max-w-2xl gap-4">
       <View class={card}>
-        <Text class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Account</Text>
+        <Text class={"text-xl font-semibold " + look.text.primary}>Account</Text>
         <If when={error() !== ""}>
-          <Text testID="account-error" class="text-base text-red-600">{error()}</Text>
+          <Text testID="account-error" class={"text-base " + look.text.danger}>{error()}</Text>
         </If>
-        <View class="gap-1">
-          <Text class="text-base text-zinc-500">Name</Text>
-          <Text testID="account-name" class="text-base text-zinc-900 dark:text-zinc-100">{name()}</Text>
-        </View>
-        <View class="gap-1">
-          <Text class="text-base text-zinc-500">Email</Text>
-          <Text testID="account-email" class="text-base text-zinc-900 dark:text-zinc-100">{email()}</Text>
-        </View>
-        <View class="gap-1">
-          <Text class="text-base text-zinc-500">Role</Text>
-          <Text testID="account-role" class="text-base capitalize text-zinc-900 dark:text-zinc-100">{role() || "—"}</Text>
+        <View>
+          <View class={kvRow}>
+            <Text class={"text-base " + look.text.secondary}>Name</Text>
+            <Text testID="account-name" class={"text-base " + look.text.primary}>{name()}</Text>
+          </View>
+          <View class={look.separator} />
+          <View class={kvRow}>
+            <Text class={"text-base " + look.text.secondary}>Email</Text>
+            <Text testID="account-email" class={"text-base " + look.text.primary}>{email()}</Text>
+          </View>
+          <View class={look.separator} />
+          <View class={kvRow}>
+            <Text class={"text-base " + look.text.secondary}>Role</Text>
+            <Text testID="account-role" class={"text-base capitalize " + look.text.primary}>{role() || "—"}</Text>
+          </View>
         </View>
       </View>
     </View>
