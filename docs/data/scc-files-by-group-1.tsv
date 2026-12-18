@@ -1,0 +1,600 @@
+group	path	code	lines
+AI & MCP	main/services/ai-mcp-server.ts	805	880
+AI & MCP	main/services/ai-provider.ts	801	812
+AI & MCP	main/services/ai-tools-reports.ts	624	669
+AI & MCP	main/routes/ai.ts	617	664
+AI & MCP	main/services/ai-proposals.ts	593	625
+AI & MCP	main/services/ai/chat-turn.ts	572	624
+AI & MCP	frontend/src/components/ai/AiConfirmationCards.tsx	561	579
+AI & MCP	main/services/ai-chat-loop.ts	555	616
+AI & MCP	main/services/ai-tools-inventory.ts	545	569
+AI & MCP	main/services/ai-tools-catalog.ts	493	526
+AI & MCP	frontend/src/components/ai/recipes.ts	493	542
+AI & MCP	main/services/ai/usage.ts	482	549
+AI & MCP	main/services/ai/image-service.ts	476	516
+AI & MCP	main/ai-mcp-http-server.ts	453	499
+AI & MCP	main/services/ai/ui-spec.ts	440	494
+AI & MCP	frontend/src/components/ai/AiAssistantPanel.tsx	436	471
+AI & MCP	shared/ai.ts	413	461
+AI & MCP	main/services/ai/image-providers.ts	394	443
+AI & MCP	main/services/ai/reads/orders.ts	380	402
+AI & MCP	frontend/src/components/ai/useAiChat.ts	368	397
+AI & MCP	frontend/src/components/ai/AiImageStudio.tsx	349	366
+AI & MCP	frontend/src/components/ai/AiComposer.tsx	334	354
+AI & MCP	main/services/ai/proposals/product.ts	325	340
+AI & MCP	main/services/ai/registry.ts	322	357
+AI & MCP	main/services/ai/daily-summary.ts	319	368
+AI & MCP	main/services/ai/confirmations/operations.ts	303	314
+AI & MCP	main/services/ai-attachments.ts	273	284
+AI & MCP	main/services/ai/credits/client.ts	272	297
+AI & MCP	main/services/ai/reads/insights.ts	271	281
+AI & MCP	main/services/ai/tools/definitions/operations.ts	261	267
+AI & MCP	main/services/ai-tools-shared.ts	259	287
+AI & MCP	main/services/ai/tools/executor.ts	259	281
+AI & MCP	frontend/src/lib/ai-markdown.ts	257	271
+AI & MCP	main/services/ai-credentials.ts	254	283
+AI & MCP	main/services/ai-tools.ts	249	272
+AI & MCP	main/services/ai/proposals/customer.ts	243	259
+AI & MCP	frontend/src/components/ai/useAiImageStudio.ts	237	266
+AI & MCP	main/services/ai/grounding.ts	235	243
+AI & MCP	main/services/ai/page-context.ts	230	262
+AI & MCP	main/services/ai/credits/provider.ts	226	238
+AI & MCP	main/services/ai/confirmations/store.ts	222	247
+AI & MCP	main/routes/ai-credits.ts	221	236
+AI & MCP	main/services/ai/proposals/charge.ts	221	239
+AI & MCP	main/services/ai/reads/customers.ts	216	228
+AI & MCP	main/services/ai/proposals/category.ts	215	223
+AI & MCP	main/services/ai/reads/sales.ts	214	228
+AI & MCP	main/services/ai/tools/definitions/read-sales.ts	200	203
+AI & MCP	main/services/ai/confirmations/inventory-propose.ts	199	210
+AI & MCP	frontend/src/components/ai/rich/AiRichAnswer.tsx	198	215
+AI & MCP	main/services/ai/confirmations/service.ts	196	217
+AI & MCP	frontend/src/components/ai/AiConversationList.tsx	191	197
+AI & MCP	main/routes/ai-images.ts	183	204
+AI & MCP	main/services/ai/proposals/tools.ts	182	198
+AI & MCP	main/services/ai-provider-stream.ts	181	187
+AI & MCP	main/services/ai/errors.ts	180	186
+AI & MCP	main/services/ai/reads/guidance.ts	177	195
+AI & MCP	frontend/src/components/ai/AiMessageBubble.tsx	175	183
+AI & MCP	shared/ai-confirmations.ts	174	209
+AI & MCP	main/services/ai-tools-audit.ts	172	184
+AI & MCP	main/services/ai/reads/business.ts	164	172
+AI & MCP	frontend/src/components/ai/ProposalChangeRow.tsx	163	182
+AI & MCP	main/services/ai/confirmations/prepared.ts	163	176
+AI & MCP	frontend/src/lib/ai-sse.ts	162	184
+AI & MCP	main/services/ai/credits/service.ts	162	180
+AI & MCP	main/services/ai/assignments.ts	157	173
+AI & MCP	main/services/ai/tools/definitions/catalog-writes.ts	157	160
+AI & MCP	main/services/ai/reads/margins.ts	152	168
+AI & MCP	main/services/ai/confirmations/order-quote.ts	147	156
+AI & MCP	frontend/src/components/ai/useAiVoice.ts	147	157
+AI & MCP	main/routes/ai-providers.ts	142	159
+AI & MCP	main/services/ai/reads/restock.ts	142	151
+AI & MCP	main/services/ai/models.ts	141	158
+AI & MCP	main/services/ai/chat-support.ts	136	154
+AI & MCP	frontend/src/components/ai/AiMarkdown.tsx	131	139
+AI & MCP	main/services/ai/tools/definitions/catalog.ts	130	131
+AI & MCP	main/services/ai/reads/common.ts	129	151
+AI & MCP	frontend/src/components/ai/panel-helpers.ts	128	152
+AI & MCP	main/services/ai/vault.ts	128	130
+AI & MCP	main/services/ai/image-assets.ts	126	136
+AI & MCP	main/services/ai/tools/definitions/reports.ts	125	128
+AI & MCP	main/services/ai/discovery.ts	124	134
+AI & MCP	main/services/ai/resilient-chat.ts	122	151
+AI & MCP	frontend/src/components/ai/AiImageAttach.tsx	119	128
+AI & MCP	main/services/ai/reads/catalog.ts	119	122
+AI & MCP	main/services/ai/proposals/setting.ts	115	117
+AI & MCP	main/services/ai/reads/performance.ts	113	120
+AI & MCP	frontend/src/components/ai/AiToolChips.tsx	110	115
+AI & MCP	frontend/src/components/ai/AiAnswerTrace.tsx	108	115
+AI & MCP	main/services/ai/tools/definitions/read-catalog.ts	105	106
+AI & MCP	frontend/src/lib/ai-credits.ts	104	126
+AI & MCP	frontend/src/components/ai/AiImageCard.tsx	103	110
+AI & MCP	frontend/src/components/ai/AiProposalSection.tsx	103	108
+AI & MCP	main/services/ai/confirmations/menu-import.ts	101	113
+AI & MCP	frontend/src/components/ai/rich/AiRichChart.tsx	99	103
+AI & MCP	frontend/src/lib/ai-ui-spec.ts	97	112
+AI & MCP	main/services/ai/tools/definitions/customer-writes.ts	96	100
+AI & MCP	main/routes/ai-confirmations.ts	95	106
+AI & MCP	main/services/ai/reads/privacy.ts	95	113
+AI & MCP	frontend/src/components/ai/useAiProposals.ts	95	104
+AI & MCP	main/services/ai/chat-target.ts	91	109
+AI & MCP	frontend/src/lib/ai-stream-client.ts	90	101
+AI & MCP	main/services/ai/tools/types.ts	90	120
+AI & MCP	main/routes/ai-stream.ts	89	98
+AI & MCP	main/routes/ai-conversations.ts	88	101
+AI & MCP	main/services/ai/turn-usage.ts	88	105
+AI & MCP	main/services/ai/tools/definitions/read-customers.ts	85	87
+AI & MCP	main/services/ai/document-text.ts	84	95
+AI & MCP	main/routes/ai-usage.ts	83	92
+AI & MCP	frontend/src/components/ai/AiInventoryProposal.tsx	81	86
+AI & MCP	frontend/src/components/ai/SlashRecipePopover.tsx	81	87
+AI & MCP	main/services/ai/tools/definitions/setup.ts	80	81
+AI & MCP	main/services/ai/proposals/setup.ts	80	90
+AI & MCP	main/services/ai/proposals/shared.ts	78	88
+AI & MCP	main/services/ai/tools/definitions/images.ts	77	82
+AI & MCP	frontend/src/store/ai-page-context.ts	74	88
+AI & MCP	shared/ai-usage.ts	74	92
+AI & MCP	main/services/ai/tools/settings.ts	74	87
+AI & MCP	frontend/src/components/ai/useAiConfirmations.ts	73	86
+AI & MCP	main/services/ai/credits/voice.ts	72	80
+AI & MCP	main/routes/ai-mcp.ts	71	82
+AI & MCP	frontend/src/components/ai/image-helpers.ts	71	87
+AI & MCP	main/services/ai/ui-spec-demo.ts	69	74
+AI & MCP	main/services/ai/confirmations/partner-mapping.ts	68	71
+AI & MCP	main/services/ai/tools/definitions/read-support.ts	68	82
+AI & MCP	main/services/ai/tools/registry.ts	68	76
+AI & MCP	shared/ai-ui.ts	66	84
+AI & MCP	frontend/src/components/ai/AiContextBar.tsx	65	70
+AI & MCP	frontend/src/components/settings/ai-model-catalogue.ts	65	80
+AI & MCP	main/services/ai/tools/definitions/prepared-actions.ts	65	73
+AI & MCP	frontend/src/components/ai/AiErrorNotice.tsx	63	66
+AI & MCP	main/services/ai/credits/availability.ts	63	82
+AI & MCP	main/services/ai/tools/definitions/menu-import.ts	63	65
+AI & MCP	main/routes/ai-daily-summary.ts	61	69
+AI & MCP	main/services/ai/tools/schema.ts	60	67
+AI & MCP	main/services/ai/credits/state.ts	60	79
+AI & MCP	main/services/ai/tools/definitions/read-business.ts	58	59
+AI & MCP	main/services/ai/tools/definitions/audit.ts	56	57
+AI & MCP	frontend/src/components/ai/ai-errors.ts	55	66
+AI & MCP	main/services/ai/reads/inventory.ts	55	59
+AI & MCP	frontend/src/components/ai/rich/AiRichActions.tsx	54	57
+AI & MCP	shared/ai-images.ts	51	74
+AI & MCP	main/services/ai/confirmations/images.ts	49	54
+AI & MCP	main/services/ai/tools/definitions/partner-mapping.ts	49	51
+AI & MCP	main/services/ai/test-message.ts	49	55
+AI & MCP	main/services/ai/confirmations/invoices.ts	48	56
+AI & MCP	main/ai-media-permission.ts	45	49
+AI & MCP	main/services/ai/proposals/types.ts	45	59
+AI & MCP	frontend/src/components/ai/useAssetImage.ts	45	53
+AI & MCP	main/services/ai/tools/audit.ts	44	50
+AI & MCP	main/services/ai/tools/definitions/read-insights.ts	44	46
+AI & MCP	main/services/ai/tools/definitions/inventory.ts	41	42
+AI & MCP	frontend/src/components/ai/RouteStarterChips.tsx	40	45
+AI & MCP	main/services/ai/confirmations/dispatch.ts	39	50
+AI & MCP	main/services/ai/proposals/erase.ts	39	47
+AI & MCP	main/services/ai/history-budget.ts	39	55
+AI & MCP	frontend/src/components/ai/useAiLowCredits.ts	39	46
+AI & MCP	main/services/ai-error.ts	38	44
+AI & MCP	main/services/ai/tools/definitions/read-guidance.ts	36	37
+AI & MCP	main/services/ai/sample-catalogue.ts	36	39
+AI & MCP	main/services/ai/context-recovery.ts	34	38
+AI & MCP	frontend/src/components/ai/ProposalDiscernmentCue.tsx	33	38
+AI & MCP	main/services/ai/usage-payload.ts	32	43
+AI & MCP	main/services/ai/credits/models.ts	31	34
+AI & MCP	main/services/ai/tools/rate-limit.ts	31	40
+AI & MCP	frontend/src/components/ai/rich/useFigureFormat.ts	30	35
+AI & MCP	main/services/ai/tools/definitions/settings.ts	29	30
+AI & MCP	main/services/ai-provider-errors.ts	27	32
+AI & MCP	frontend/src/components/ai/useAiOffline.ts	22	25
+AI & MCP	main/services/ai/proposals/index.ts	20	23
+AI & MCP	main/services/ai/tools/definitions/read-daily-summary.ts	20	21
+AI & MCP	main/services/ai/tools/turn-limit.ts	18	23
+AI & MCP	frontend/src/components/ai/invoice-download.ts	17	21
+AI & MCP	shared/ai-trace.ts	16	28
+AI & MCP	main/services/ai/reads/partners.ts	15	17
+AI & MCP	frontend/src/components/ai/SearchParamSync.tsx	13	17
+AI & MCP	main/services/ai/confirmations/erase.ts	10	12
+Auth, Security, Staff & Permissions	main/routes/auth.ts	1752	2008
+Auth, Security, Staff & Permissions	shared/permissions.ts	701	735
+Auth, Security, Staff & Permissions	frontend/src/components/auth/AccountCredentialsDialog.tsx	652	706
+Auth, Security, Staff & Permissions	main/routes/staff.ts	650	743
+Auth, Security, Staff & Permissions	main/middleware/security.ts	568	699
+Auth, Security, Staff & Permissions	main/routes/authorization.ts	380	422
+Auth, Security, Staff & Permissions	shared/role-permissions.ts	334	359
+Auth, Security, Staff & Permissions	main/services/authorization.ts	310	386
+Auth, Security, Staff & Permissions	main/services/master-pin.ts	141	168
+Auth, Security, Staff & Permissions	main/security/jwt-secret.ts	139	181
+Auth, Security, Staff & Permissions	frontend/src/components/ApproverSelect.tsx	94	102
+Auth, Security, Staff & Permissions	main/usb-device-permissions.ts	94	108
+Auth, Security, Staff & Permissions	main/security/ipc-auth.ts	84	95
+Auth, Security, Staff & Permissions	main/security/outbound-url.ts	55	66
+Auth, Security, Staff & Permissions	main/security/url-allowlist.ts	48	55
+Auth, Security, Staff & Permissions	main/services/login-audit.ts	22	27
+Auth, Security, Staff & Permissions	main/middleware/master-pin.ts	18	20
+Auth, Security, Staff & Permissions	main/middleware/async-handler.ts	10	12
+Backup, DB, Diagnostics, Support & Recovery	main/db.ts	12058	13006
+Backup, DB, Diagnostics, Support & Recovery	main/setup/seed-data.ts	2410	2433
+Backup, DB, Diagnostics, Support & Recovery	main/lib/operation-failure.ts	1575	1596
+Backup, DB, Diagnostics, Support & Recovery	main/routes/database.ts	1002	1097
+Backup, DB, Diagnostics, Support & Recovery	main/services/store-doctor-probes.ts	800	838
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/lib/operation-failure.ts	690	704
+Backup, DB, Diagnostics, Support & Recovery	main/shutdown.ts	632	708
+Backup, DB, Diagnostics, Support & Recovery	shared/error-recovery.ts	615	700
+Backup, DB, Diagnostics, Support & Recovery	main/services/store-doctor-network-probes.ts	574	595
+Backup, DB, Diagnostics, Support & Recovery	main/db-extra-migrations.ts	531	589
+Backup, DB, Diagnostics, Support & Recovery	main/services/store-doctor.ts	530	577
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/store/store-health.ts	525	576
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/components/diagnostics/StoreDoctorDialog.tsx	513	545
+Backup, DB, Diagnostics, Support & Recovery	main/hang-watchdog.ts	485	545
+Backup, DB, Diagnostics, Support & Recovery	main/services/schema-health.ts	462	523
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/components/support/DiagnosticsPanel.tsx	443	493
+Backup, DB, Diagnostics, Support & Recovery	main/downgrade-recovery.ts	440	480
+Backup, DB, Diagnostics, Support & Recovery	main/recovery-messages.ts	439	452
+Backup, DB, Diagnostics, Support & Recovery	main/lib/diagnostic-signature.ts	386	391
+Backup, DB, Diagnostics, Support & Recovery	main/window-recovery.ts	386	449
+Backup, DB, Diagnostics, Support & Recovery	main/window-options.ts	383	447
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/components/support/SupportTicketForm.tsx	380	397
+Backup, DB, Diagnostics, Support & Recovery	main/status-messages.ts	378	386
+Backup, DB, Diagnostics, Support & Recovery	main/routes/diagnostics.ts	367	407
+Backup, DB, Diagnostics, Support & Recovery	main/services/local-backup.ts	360	418
+Backup, DB, Diagnostics, Support & Recovery	main/routes/database-tools.ts	345	368
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/lib/error-recovery-ui.ts	336	390
+Backup, DB, Diagnostics, Support & Recovery	main/routes/support-ticket.ts	276	307
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/components/support/SupportFloCafe.tsx	242	261
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/components/settings/CloudBackupCard.tsx	228	242
+Backup, DB, Diagnostics, Support & Recovery	main/updater-shutdown.ts	224	241
+Backup, DB, Diagnostics, Support & Recovery	main/services/cloud-backup.ts	222	244
+Backup, DB, Diagnostics, Support & Recovery	main/status-window.ts	187	189
+Backup, DB, Diagnostics, Support & Recovery	main/services/html-to-pdf.ts	182	201
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/components/support/DiagnosticsPromptCard.tsx	152	173
+Backup, DB, Diagnostics, Support & Recovery	main/window-load-retry.ts	145	166
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/components/settings/HealthCheckDialog.tsx	131	141
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/components/settings/LocalBackupCard.tsx	112	121
+Backup, DB, Diagnostics, Support & Recovery	main/services/db-timing.ts	111	143
+Backup, DB, Diagnostics, Support & Recovery	shared/store-doctor.ts	102	127
+Backup, DB, Diagnostics, Support & Recovery	main/window-readiness.ts	98	119
+Backup, DB, Diagnostics, Support & Recovery	main/lib/electron-operation-failures.ts	97	100
+Backup, DB, Diagnostics, Support & Recovery	main/lib/watchdog-runtime.ts	76	86
+Backup, DB, Diagnostics, Support & Recovery	main/services/build-identity.ts	68	80
+Backup, DB, Diagnostics, Support & Recovery	main/services/diagnostics-prompt.ts	65	76
+Backup, DB, Diagnostics, Support & Recovery	main/services/offline-mode.ts	62	77
+Backup, DB, Diagnostics, Support & Recovery	main/routes/diagnostics-prompt.ts	60	66
+Backup, DB, Diagnostics, Support & Recovery	main/demo/startup.ts	57	72
+Backup, DB, Diagnostics, Support & Recovery	main/startup-cache.ts	56	71
+Backup, DB, Diagnostics, Support & Recovery	main/runtime-recovery.ts	54	63
+Backup, DB, Diagnostics, Support & Recovery	main/services/partners/status-push.ts	53	56
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/hooks/useSupportTicketStatus.ts	46	60
+Backup, DB, Diagnostics, Support & Recovery	main/lib/log-sanitizer.ts	45	56
+Backup, DB, Diagnostics, Support & Recovery	main/standalone-startup.ts	37	39
+Backup, DB, Diagnostics, Support & Recovery	shared/operation-failure.ts	33	45
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/lib/menu-import-errors.ts	32	41
+Backup, DB, Diagnostics, Support & Recovery	main/services/approval-audit.ts	31	37
+Backup, DB, Diagnostics, Support & Recovery	main/errors.ts	30	35
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/hooks/useSupportDiagnosticsPreview.ts	29	36
+Backup, DB, Diagnostics, Support & Recovery	main/services/restore-file-selection.ts	28	43
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/lib/login-errors.ts	27	32
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/lib/server-health.ts	26	33
+Backup, DB, Diagnostics, Support & Recovery	main/early-startup.ts	25	35
+Backup, DB, Diagnostics, Support & Recovery	main/services/route-audit.ts	25	33
+Backup, DB, Diagnostics, Support & Recovery	main/demo/runtime.ts	25	40
+Backup, DB, Diagnostics, Support & Recovery	shared/diagnostics-prompt.ts	22	37
+Backup, DB, Diagnostics, Support & Recovery	main/backend-health.ts	20	23
+Backup, DB, Diagnostics, Support & Recovery	main/services/integrations/errors.ts	11	12
+Backup, DB, Diagnostics, Support & Recovery	main/services/milestone-time.ts	9	11
+Backup, DB, Diagnostics, Support & Recovery	main/services/install-age.ts	7	10
+Backup, DB, Diagnostics, Support & Recovery	frontend/src/hooks/update-status-sync.ts	3	3
+Customers & Loyalty	main/routes/customers.ts	559	599
+Customers & Loyalty	main/services/customer-writes.ts	263	302
+Customers & Loyalty	main/services/customer-sales-export.ts	261	290
+Customers & Loyalty	main/services/customer-profile.ts	209	237
+Customers & Loyalty	main/routes/customer-profile.ts	120	132
+Customers & Loyalty	main/services/customer-list.ts	99	111
+Customers & Loyalty	frontend/src/components/customers/BirthdayPerkSetting.tsx	52	59
+Customers & Loyalty	shared/phone.ts	46	55
+Customers & Loyalty	frontend/src/components/customers/BirthdaysThisWeek.tsx	39	44
+Customers & Loyalty	main/services/birthday-perk.ts	34	39
+Demo mode	main/demo/seed.ts	337	366
+Demo mode	main/demo/control.ts	210	234
+Demo mode	main/routes/demo.ts	157	179
+Demo mode	main/demo/network-guard.ts	87	103
+Demo mode	main/demo/marker.ts	85	106
+Demo mode	main/demo/guard.ts	63	74
+Demo mode	shared/demo.ts	28	38
+Demo mode	main/demo/watermark.ts	10	13
+Desktop Shell, IPC, Servers & Updates	main/index.ts	1904	2136
+Desktop Shell, IPC, Servers & Updates	main/ipc.ts	844	965
+Desktop Shell, IPC, Servers & Updates	main/server-app.ts	767	829
+Desktop Shell, IPC, Servers & Updates	main/server.ts	448	552
+Desktop Shell, IPC, Servers & Updates	main/services/sounds.ts	300	329
+Desktop Shell, IPC, Servers & Updates	main/routes/index.ts	290	320
+Desktop Shell, IPC, Servers & Updates	main/update-ipc.ts	261	276
+Desktop Shell, IPC, Servers & Updates	main/update-state.ts	176	232
+Desktop Shell, IPC, Servers & Updates	main/preload.ts	142	167
+Desktop Shell, IPC, Servers & Updates	main/server-state.ts	123	156
+Desktop Shell, IPC, Servers & Updates	main/application-menu.ts	113	157
+Desktop Shell, IPC, Servers & Updates	main/routes/sounds.ts	112	129
+Desktop Shell, IPC, Servers & Updates	main/lib/audio-inspect.ts	109	124
+Desktop Shell, IPC, Servers & Updates	main/services/change-context.ts	109	137
+Desktop Shell, IPC, Servers & Updates	main/title-bar-theme.ts	76	100
+Desktop Shell, IPC, Servers & Updates	main/routes/more-apps.ts	68	79
+Desktop Shell, IPC, Servers & Updates	main/services/units.ts	67	83
+Desktop Shell, IPC, Servers & Updates	main/routes/server-app-info.ts	46	54
+Desktop Shell, IPC, Servers & Updates	main/routes/pos-info.ts	41	49
+Desktop Shell, IPC, Servers & Updates	main/lib/phone.ts	39	46
+Desktop Shell, IPC, Servers & Updates	main/server-app-state.ts	35	44
+Desktop Shell, IPC, Servers & Updates	main/lib/pos-sort.ts	27	30
+Desktop Shell, IPC, Servers & Updates	main/update-channel.ts	26	40
+Desktop Shell, IPC, Servers & Updates	main/csp.ts	19	23
+Desktop Shell, IPC, Servers & Updates	main/services/service-model.ts	19	29
+Desktop Shell, IPC, Servers & Updates	main/lib/path-containment.ts	18	22
+Desktop Shell, IPC, Servers & Updates	main/raster-preload.ts	15	17
+Desktop Shell, IPC, Servers & Updates	main/build-flavor.ts	7	7
+Desktop Shell, IPC, Servers & Updates	main/http-limits.ts	1	1
+Integrations, LAN, Sync, Gateway, Partners	main/services/google-drive.ts	4061	4157
+Integrations, LAN, Sync, Gateway, Partners	main/services/cloud-sync.ts	3205	3422
+Integrations, LAN, Sync, Gateway, Partners	main/services/dropbox.ts	1654	1751
+Integrations, LAN, Sync, Gateway, Partners	gateway/site/order.js	1007	1081
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/public.ts	933	1003
+Integrations, LAN, Sync, Gateway, Partners	main/services/connect/connector.ts	915	996
+Integrations, LAN, Sync, Gateway, Partners	main/security/lan-tls/secure-network.ts	700	783
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/webhooks.ts	679	741
+Integrations, LAN, Sync, Gateway, Partners	main/services/gateway/connector.ts	670	733
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/server.ts	669	722
+Integrations, LAN, Sync, Gateway, Partners	main/routes/integration-api.ts	582	611
+Integrations, LAN, Sync, Gateway, Partners	shared/credits-protocol.ts	514	606
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/menu-sync.ts	489	527
+Integrations, LAN, Sync, Gateway, Partners	shared/connect-protocol.ts	484	649
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/read.ts	458	497
+Integrations, LAN, Sync, Gateway, Partners	main/services/gateway/service.ts	367	388
+Integrations, LAN, Sync, Gateway, Partners	shared/gateway-protocol.ts	355	456
+Integrations, LAN, Sync, Gateway, Partners	main/security/lan-tls/x509.ts	344	408
+Integrations, LAN, Sync, Gateway, Partners	shared/credits-fixtures.ts	322	343
+Integrations, LAN, Sync, Gateway, Partners	main/routes/partners.ts	318	346
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/custom-api.ts	297	321
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/hub.ts	275	304
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/keys.ts	252	283
+Integrations, LAN, Sync, Gateway, Partners	main/services/connect/enroll.ts	249	267
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/inbound.ts	214	228
+Integrations, LAN, Sync, Gateway, Partners	main/services/connect/pairing.ts	211	243
+Integrations, LAN, Sync, Gateway, Partners	main/services/gateway/menu.ts	210	227
+Integrations, LAN, Sync, Gateway, Partners	main/routes/secure-network.ts	202	231
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/dispatch.ts	184	198
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/push-queue.ts	179	199
+Integrations, LAN, Sync, Gateway, Partners	main/security/lan-tls/ca-store.ts	176	211
+Integrations, LAN, Sync, Gateway, Partners	main/services/connect/service.ts	175	192
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/invoke.ts	165	177
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/store.ts	161	190
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/webhooks.ts	159	188
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/money.ts	147	161
+Integrations, LAN, Sync, Gateway, Partners	main/routes/integrations.ts	146	166
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/mock-adapter.ts	142	154
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/domain-check.ts	138	157
+Integrations, LAN, Sync, Gateway, Partners	main/security/lan-tls/https-front.ts	136	165
+Integrations, LAN, Sync, Gateway, Partners	main/services/gateway/api-forward.ts	127	139
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/mapping-suggestions.ts	118	136
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/connections.ts	117	130
+Integrations, LAN, Sync, Gateway, Partners	shared/partners/index.ts	115	133
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/types.ts	113	135
+Integrations, LAN, Sync, Gateway, Partners	main/routes/connect.ts	110	128
+Integrations, LAN, Sync, Gateway, Partners	shared/integrations.ts	105	135
+Integrations, LAN, Sync, Gateway, Partners	main/security/lan-tls/windows-firewall.ts	98	123
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/idempotency.ts	96	109
+Integrations, LAN, Sync, Gateway, Partners	main/services/connect/crypto.ts	89	105
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/credentials.ts	87	100
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/config.ts	84	101
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/openapi.ts	83	88
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/menu-sync.ts	78	94
+Integrations, LAN, Sync, Gateway, Partners	main/services/cloud-signer.ts	77	86
+Integrations, LAN, Sync, Gateway, Partners	main/services/gateway/quote.ts	74	83
+Integrations, LAN, Sync, Gateway, Partners	main/routes/gateway.ts	70	80
+Integrations, LAN, Sync, Gateway, Partners	main/services/secure-network-wiring.ts	69	76
+Integrations, LAN, Sync, Gateway, Partners	main/services/connect/credential.ts	66	91
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/events.ts	65	76
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/menu-snapshot.ts	56	58
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/menu-push.ts	55	61
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/availability.ts	47	50
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/http.ts	46	50
+Integrations, LAN, Sync, Gateway, Partners	main/services/mdns-ip-watch.ts	46	56
+Integrations, LAN, Sync, Gateway, Partners	main/services/cloud-deletion-status.ts	44	48
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/limits.ts	43	59
+Integrations, LAN, Sync, Gateway, Partners	main/services/gateway/credential.ts	40	52
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/webhooks.ts	39	45
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/ticket.ts	36	46
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/stock-sync.ts	35	43
+Integrations, LAN, Sync, Gateway, Partners	main/services/integrations/input.ts	30	35
+Integrations, LAN, Sync, Gateway, Partners	main/services/cloud-sync-error-log.ts	25	36
+Integrations, LAN, Sync, Gateway, Partners	main/routes/partner-report.ts	25	29
+Integrations, LAN, Sync, Gateway, Partners	shared/instagram.ts	13	21
+Integrations, LAN, Sync, Gateway, Partners	gateway/src/main.ts	12	15
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/meta.ts	12	14
+Integrations, LAN, Sync, Gateway, Partners	main/services/partners/adapters.ts	10	13
+KDS & Kitchen	main/kds-server.ts	1172	1297
+KDS & Kitchen	frontend/src/hooks/useKdsConnection.ts	1028	1113
+KDS & Kitchen	main/services/kds.ts	926	1036
+KDS & Kitchen	main/routes/kds.ts	671	726
+KDS & Kitchen	frontend/src/components/settings/KitchenStationsSettingsTab.tsx	537	566
+KDS & Kitchen	main/routes/kitchen-stations.ts	501	542
+KDS & Kitchen	frontend/src/components/settings/KdsSettingsTab.tsx	398	420
+KDS & Kitchen	frontend/src/components/kds/KdsKanbanBoard.tsx	385	417
+KDS & Kitchen	frontend/src/components/kds/KdsLoginForm.tsx	335	359
+KDS & Kitchen	frontend/src/components/kds/KdsTabsView.tsx	210	224
+KDS & Kitchen	frontend/src/components/kds/KdsHeader.tsx	173	186
+KDS & Kitchen	frontend/src/components/kds/KdsItemModal.tsx	173	182
+KDS & Kitchen	main/routes/kitchen.ts	166	186
+KDS & Kitchen	frontend/src/app/(dashboard)/kds/page.tsx	152	172
+KDS & Kitchen	frontend/src/app/kds-standalone/page.tsx	124	140
+KDS & Kitchen	frontend/src/components/kds/KdsWorkspace.tsx	79	84
+KDS & Kitchen	frontend/src/lib/sound/kds-diff.ts	65	78
+KDS & Kitchen	main/routes/kds-info.ts	57	69
+KDS & Kitchen	frontend/src/components/kds/KdsColumn.tsx	49	54
+KDS & Kitchen	frontend/src/hooks/useKdsView.ts	35	44
+KDS & Kitchen	frontend/src/hooks/useServerKdsInfo.ts	32	39
+KDS & Kitchen	frontend/src/components/kds/KdsPartnerBadge.tsx	27	31
+KDS & Kitchen	frontend/src/components/kds/KdsHtmlLang.tsx	25	30
+KDS & Kitchen	frontend/src/components/kds/ElapsedTime.tsx	22	28
+KDS & Kitchen	frontend/src/components/kds/KdsDriveThroughBadge.tsx	22	26
+KDS & Kitchen	frontend/src/app/kds-standalone/layout.tsx	16	19
+KDS & Kitchen	main/services/partners/kds.ts	14	16
+KDS & Kitchen	main/services/kds-order-extras.ts	12	16
+Menu, Products, Inventory, Supplies, Recipes	main/routes/products.ts	2252	2501
+Menu, Products, Inventory, Supplies, Recipes	main/routes/menu-csv.ts	1901	2047
+Menu, Products, Inventory, Supplies, Recipes	main/routes/addon-groups.ts	1125	1200
+Menu, Products, Inventory, Supplies, Recipes	main/services/removal/catalog.ts	814	864
+Menu, Products, Inventory, Supplies, Recipes	main/services/supplies.ts	625	667
+Menu, Products, Inventory, Supplies, Recipes	main/services/inventory-csv.ts	612	656
+Menu, Products, Inventory, Supplies, Recipes	frontend/src/components/products/PrintMenuModal.tsx	560	605
+Menu, Products, Inventory, Supplies, Recipes	main/routes/categories.ts	535	583
+Menu, Products, Inventory, Supplies, Recipes	main/services/recipes.ts	472	520
+Menu, Products, Inventory, Supplies, Recipes	main/services/inventory.ts	431	475
+Menu, Products, Inventory, Supplies, Recipes	main/services/category-writes.ts	413	453
+Menu, Products, Inventory, Supplies, Recipes	frontend/src/components/inventory/InventoryCsvDialog.tsx	404	432
+Menu, Products, Inventory, Supplies, Recipes	main/services/removal/store.ts	342	371
+Menu, Products, Inventory, Supplies, Recipes	main/services/removal/people.ts	327	347
+Menu, Products, Inventory, Supplies, Recipes	shared/menu-csv-validation.ts	313	344
+Menu, Products, Inventory, Supplies, Recipes	frontend/src/components/products/ImageUploader.tsx	310	349
+Menu, Products, Inventory, Supplies, Recipes	main/routes/removal.ts	289	313
+Menu, Products, Inventory, Supplies, Recipes	main/services/removal/engine.ts	281	312
+Menu, Products, Inventory, Supplies, Recipes	main/routes/supplies.ts	281	300
+Menu, Products, Inventory, Supplies, Recipes	main/lib/menu-import-categories.ts	212	229
+Menu, Products, Inventory, Supplies, Recipes	frontend/src/components/products/MenuImportReview.tsx	188	193
+Menu, Products, Inventory, Supplies, Recipes	main/lib/csv.ts	176	183
+Menu, Products, Inventory, Supplies, Recipes	frontend/src/components/products/MenuCsvFilePicker.tsx	161	172
+Menu, Products, Inventory, Supplies, Recipes	shared/removal.ts	151	182
+Menu, Products, Inventory, Supplies, Recipes	main/routes/inventory-csv.ts	139	150
+Menu, Products, Inventory, Supplies, Recipes	main/routes/recipes.ts	118	128
+Menu, Products, Inventory, Supplies, Recipes	main/services/removal/catalog-clear.ts	98	109
+Menu, Products, Inventory, Supplies, Recipes	main/routes/inventory.ts	88	97
+Menu, Products, Inventory, Supplies, Recipes	main/services/top-products-query.ts	83	97
+Menu, Products, Inventory, Supplies, Recipes	main/services/product-variants.ts	72	86
+Menu, Products, Inventory, Supplies, Recipes	main/services/removal/held-carts.ts	57	63
+Menu, Products, Inventory, Supplies, Recipes	main/lib/customer-csv.ts	55	59
+Menu, Products, Inventory, Supplies, Recipes	frontend/src/components/inventory/InventoryHeader.tsx	54	58
+Menu, Products, Inventory, Supplies, Recipes	main/lib/product-validation-capture.ts	42	46
+Menu, Products, Inventory, Supplies, Recipes	shared/menu-import.ts	33	37
+Menu, Products, Inventory, Supplies, Recipes	frontend/src/components/products/useAiMenuDraft.ts	33	40
+Menu, Products, Inventory, Supplies, Recipes	main/lib/csv-import-failure.ts	6	11
+Menu, Products, Inventory, Supplies, Recipes	shared/customer-csv.ts	6	7
+Menu, Products, Inventory, Supplies, Recipes	main/services/removal/index.ts	5	7
+Orders, Bills, Payments, Cash	main/routes/orders.ts	7513	7590
+Orders, Bills, Payments, Cash	main/routes/bills.ts	6027	6375
+Orders, Bills, Payments, Cash	frontend/src/components/pos/PaymentModal.tsx	3914	4122
+Orders, Bills, Payments, Cash	frontend/src/components/pos/PrepaidCheckoutModal.tsx	2103	2199
+Orders, Bills, Payments, Cash	main/routes/cash-closures.ts	1585	1827
+Orders, Bills, Payments, Cash	frontend/src/components/pos/CartPanel.tsx	1398	1442
+Orders, Bills, Payments, Cash	main/services/expenses.ts	1263	1410
+Orders, Bills, Payments, Cash	frontend/src/components/expenses/ExpenseWorkflow.tsx	1215	1279
+Orders, Bills, Payments, Cash	frontend/src/components/orders/OrderDetailPanel.tsx	1137	1171
+Orders, Bills, Payments, Cash	frontend/src/components/orders/OrderCard.tsx	1046	1110
+Orders, Bills, Payments, Cash	main/services/scheduled-orders.ts	1016	1129
+Orders, Bills, Payments, Cash	main/services/channel-orders.ts	1009	1084
+Orders, Bills, Payments, Cash	frontend/src/components/pos/PaymentQueueDrawer.tsx	823	861
+Orders, Bills, Payments, Cash	main/services/online-payments/lifecycle.ts	815	875
+Orders, Bills, Payments, Cash	frontend/src/components/pos/ScheduledOrdersDrawer.tsx	786	824
+Orders, Bills, Payments, Cash	frontend/src/components/pos/TableCheckoutModal.tsx	763	789
+Orders, Bills, Payments, Cash	main/services/refund.ts	757	826
+Orders, Bills, Payments, Cash	frontend/src/components/pos/SplitCheckModal.tsx	753	801
+Orders, Bills, Payments, Cash	frontend/src/components/orders/RefundModal.tsx	679	743
+Orders, Bills, Payments, Cash	main/services/online-payments/manual.ts	662	710
+Orders, Bills, Payments, Cash	frontend/src/components/pos/AddonModal.tsx	638	682
+Orders, Bills, Payments, Cash	frontend/src/components/pos/ProductGrid.tsx	631	667
+Orders, Bills, Payments, Cash	main/services/bill-item-projection.ts	622	655
+Orders, Bills, Payments, Cash	main/services/cash-close-export.ts	616	628
+Orders, Bills, Payments, Cash	frontend/src/components/orders/EditOrderItemModal.tsx	583	631
+Orders, Bills, Payments, Cash	frontend/src/components/orders/OrderHistoryGrid.tsx	557	580
+Orders, Bills, Payments, Cash	frontend/src/components/pos/CustomerSearch.tsx	548	598
+Orders, Bills, Payments, Cash	main/routes/cash-sessions.ts	517	574
+Orders, Bills, Payments, Cash	main/routes/order-items.ts	510	531
+Orders, Bills, Payments, Cash	frontend/src/components/orders/PendingOrderItemEdits.tsx	487	547
+Orders, Bills, Payments, Cash	frontend/src/components/orders/CorrectPaymentMethodModal.tsx	472	499
+Orders, Bills, Payments, Cash	main/services/orders.ts	466	528
+Orders, Bills, Payments, Cash	main/services/online-payments/adapters/global.ts	453	463
+Orders, Bills, Payments, Cash	main/routes/refunds.ts	434	471
+Orders, Bills, Payments, Cash	frontend/src/components/pos/TableFloorView.tsx	433	453
+Orders, Bills, Payments, Cash	main/services/customer-display-tokens.ts	424	467
+Orders, Bills, Payments, Cash	main/routes/held-orders.ts	404	440
+Orders, Bills, Payments, Cash	main/services/online-payments/adapters/regional.ts	377	387
+Orders, Bills, Payments, Cash	main/routes/expenses.ts	367	405
+Orders, Bills, Payments, Cash	frontend/src/components/pos/OrderDetailsDrawer.tsx	364	382
+Orders, Bills, Payments, Cash	frontend/src/components/channel-orders/ChannelOrderCard.tsx	361	374
+Orders, Bills, Payments, Cash	main/services/integrations/orders.ts	355	382
+Orders, Bills, Payments, Cash	frontend/src/components/orders/BillRetentionDialog.tsx	343	353
+Orders, Bills, Payments, Cash	shared/charges.ts	324	422
+Orders, Bills, Payments, Cash	main/routes/bill-retention.ts	319	342
+Orders, Bills, Payments, Cash	frontend/src/components/pos/CheckoutPaymentStation.tsx	303	322
+Orders, Bills, Payments, Cash	frontend/src/components/pos/PosTopbar.tsx	302	314
+Orders, Bills, Payments, Cash	frontend/src/components/pos/CollapsiblePosChoices.tsx	296	379
+Orders, Bills, Payments, Cash	main/routes/payment-methods.ts	247	258
+Orders, Bills, Payments, Cash	frontend/src/components/pos/EditCustomerModal.tsx	200	211
+Orders, Bills, Payments, Cash	frontend/src/components/pos/CreateCustomerModal.tsx	195	209
+Orders, Bills, Payments, Cash	frontend/src/components/pos/DriveThroughPanel.tsx	194	204
+Orders, Bills, Payments, Cash	frontend/src/components/pos/CustomerProfileSection.tsx	192	205
+Orders, Bills, Payments, Cash	main/routes/orders-validation.ts	192	223
+Orders, Bills, Payments, Cash	shared/payment-providers/index.ts	191	197
+Orders, Bills, Payments, Cash	frontend/src/components/pos/TablePickerModal.tsx	182	194
+Orders, Bills, Payments, Cash	frontend/src/components/pos/checkout-ui.tsx	171	184
+Orders, Bills, Payments, Cash	frontend/src/components/pos/TouchNumberPad.tsx	161	170
+Orders, Bills, Payments, Cash	main/services/charges.ts	155	205
+Orders, Bills, Payments, Cash	main/services/domain-events.ts	151	169
+Orders, Bills, Payments, Cash	frontend/src/components/pos/DietaryBadge.tsx	145	167
+Orders, Bills, Payments, Cash	main/routes/channel-orders.ts	144	164
+Orders, Bills, Payments, Cash	main/services/cash-report-extras.ts	141	168
+Orders, Bills, Payments, Cash	shared/channel-orders.ts	134	166
+Orders, Bills, Payments, Cash	frontend/src/components/pos/PaymentTicketConfirmationModal.tsx	133	144
+Orders, Bills, Payments, Cash	frontend/src/components/pos/KeyboardShortcutsModal.tsx	131	140
+Orders, Bills, Payments, Cash	frontend/src/components/pos/CustomerTopItems.tsx	129	144
+Orders, Bills, Payments, Cash	main/services/cash-day-close-guards.ts	129	148
+Orders, Bills, Payments, Cash	main/services/item-price-override.ts	128	147
+Orders, Bills, Payments, Cash	frontend/src/components/orders/OrdersMasterList.tsx	120	127
+Orders, Bills, Payments, Cash	shared/payment-qr.ts	105	124
+Orders, Bills, Payments, Cash	frontend/src/components/orders/PartnerDispatchButton.tsx	103	113
+Orders, Bills, Payments, Cash	main/services/payment-method-breakdown.ts	101	118
+Orders, Bills, Payments, Cash	frontend/src/components/orders/PriceOverrideDialog.tsx	100	109
+Orders, Bills, Payments, Cash	frontend/src/components/orders/DriveThroughOrderChip.tsx	97	105
+Orders, Bills, Payments, Cash	shared/domain-events.ts	92	101
+Orders, Bills, Payments, Cash	frontend/src/components/pos/TaxBreakdown.tsx	91	98
+Orders, Bills, Payments, Cash	main/services/online-payments/conformance.ts	86	96
+Orders, Bills, Payments, Cash	shared/order-item-status.ts	86	111
+Orders, Bills, Payments, Cash	main/services/shift-session-gate.ts	85	119
+Orders, Bills, Payments, Cash	main/services/customer-display-config.ts	83	90
+Orders, Bills, Payments, Cash	main/services/online-payments/adapters/shared.ts	78	90
+Orders, Bills, Payments, Cash	frontend/src/components/orders/ItemRemovalActions.tsx	73	80
+Orders, Bills, Payments, Cash	main/services/online-payments/credentials.ts	73	84
+Orders, Bills, Payments, Cash	main/routes/online-payments.ts	61	63
+Orders, Bills, Payments, Cash	frontend/src/components/orders/PartnerOrderChip.tsx	56	62
+Orders, Bills, Payments, Cash	main/services/online-payments/simulator.ts	54	61
+Orders, Bills, Payments, Cash	main/services/cash-drawer-movements.ts	52	79
+Orders, Bills, Payments, Cash	main/routes/customer-display-feed.ts	44	50
+Orders, Bills, Payments, Cash	main/services/cash-session-lookup.ts	43	45
+Orders, Bills, Payments, Cash	frontend/src/components/orders/PriceOverrideModal.tsx	42	48
+Orders, Bills, Payments, Cash	main/services/order-events.ts	41	49
+Orders, Bills, Payments, Cash	main/services/online-payments/money.ts	39	43
+Orders, Bills, Payments, Cash	main/services/online-payments/types.ts	39	43
+Orders, Bills, Payments, Cash	main/lib/order-create-display-codes.ts	36	42
+Orders, Bills, Payments, Cash	frontend/src/components/pos/CartPriceOverrideModal.tsx	33	37
+Orders, Bills, Payments, Cash	shared/order-create-display-codes.ts	33	35
+Orders, Bills, Payments, Cash	frontend/src/components/pos/BirthdayBadge.tsx	32	37
+Orders, Bills, Payments, Cash	main/services/online-payments/adapters/index.ts	29	32
+Orders, Bills, Payments, Cash	main/services/receipt.ts	29	40
+Orders, Bills, Payments, Cash	frontend/src/components/orders/OrderChannelExtras.tsx	22	25
+Orders, Bills, Payments, Cash	main/services/order-type-report.ts	21	24
+Orders, Bills, Payments, Cash	main/routes/order-type-report.ts	20	24
+Orders, Bills, Payments, Cash	shared/bill-retention.ts	18	19
+Orders, Bills, Payments, Cash	shared/order-types.ts	16	20
+Orders, Bills, Payments, Cash	main/services/order-item-removal.ts	12	15
+Orders, Bills, Payments, Cash	main/services/online-payments/providers.ts	12	19
+Printing	main/printers/thermal.ts	5314	5752
+Printing	main/print/print-labels.generated.ts	5231	5247
+Printing	main/routes/printers.ts	1888	2087
+Printing	frontend/src/lib/printer/receipt-encoder.ts	1789	1941
+Printing	shared/print/document.ts	1603	2020
+Printing	frontend/src/components/settings/PrintersSettingsTab.tsx	1480	1528
+Printing	frontend/src/hooks/usePrinter.ts	1318	1409
+Printing	main/printers/document-classic.ts	1286	1352
+Printing	main/printers/document-compact.ts	914	961
+Printing	main/printers/formatting-helpers.ts	821	899
+Printing	frontend/src/lib/printer/web-print.ts	801	808
+Printing	main/printers/raster-renderer.ts	795	834
+Printing	main/printers/document-delivery-slip.ts	740	804
+Printing	main/printers/document-kot.ts	588	629
+Printing	frontend/src/lib/printer/PrinterService.ts	565	652
+Printing	main/printers/ipp-client.ts	481	546
+Printing	frontend/src/lib/printer/kot-encoder.ts	475	531
+Printing	shared/print/merchant-template.ts	462	659
+Printing	frontend/src/app/(dashboard)/print-test/page.tsx	459	488
+Printing	main/printers/lan-discovery.ts	440	499
+Printing	main/services/merchant-print-templates.ts	439	489
+Printing	frontend/src/lib/printer/warnings.ts	403	453
+Printing	frontend/src/lib/printer/menu-web-print.ts	379	388
+Printing	frontend/src/lib/printer/print-document.ts	375	420
+Printing	shared/print/raster.ts	372	424
+Printing	shared/print/z-report.ts	358	387
+Printing	frontend/src/lib/printer/delivery-slip-encoder.ts	331	362
+Printing	shared/print/raster-canvas.ts	315	330
+Printing	main/printers/document-menu.ts	313	330
+Printing	shared/print/image-raster.ts	301	388
+Printing	main/printers/profiles.ts	289	311
+Printing	shared/print/width.ts	272	323
+Printing	frontend/src/components/pos/PrinterStatus.tsx	261	285
+Printing	main/printers/escpos-status.ts	247	294
+Printing	frontend/src/lib/printer/logo-processor.ts	233	268

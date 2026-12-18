@@ -1,0 +1,19 @@
+scc v3.7.0, FLOCAFE_DIR at c71c7e10, dirs main shared gateway frontend/src, TS/JS files only
+Group	Files	Code	Lines
+Settings, i18n, Shell & UI	305	78814	85137
+Orders, Bills, Payments, Cash	107	53372	56937
+Printing	85	36908	40504
+Backup, DB, Diagnostics, Support & Recovery	71	31616	34193
+AI & MCP	176	28921	31506
+Integrations, LAN, Sync, Gateway, Partners	78	24999	27361
+Menu, Products, Inventory, Supplies, Recipes	39	14064	15293
+Reports, Audit, Analytics	33	12715	13985
+Tax	13	8640	9377
+WhatsApp	9	7828	8394
+KDS & Kitchen	28	7406	8100
+Desktop Shell, IPC, Servers & Updates	29	6202	7133
+Auth, Security, Staff & Permissions	18	6052	6892
+Tables, Floor, QR, Drive-through	13	4429	4847
+Customers & Loyalty	10	1682	1868
+Demo mode	8	977	1113
+TOTAL	1022	324625	352640

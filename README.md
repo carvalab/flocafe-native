@@ -1,0 +1,127 @@
+# flocafe-native
+
+A native rewrite of [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) in Go and NSGo TSX. FloCafe is an offline-first point of sale for cafés, restaurants and small kitchens. This project is unofficial. It is not affiliated with or endorsed by the FloCafe maintainers. The public repository is `carvalab/flocafe-native`.
+
+It reads and writes FloCafe's SQLite schema v162, so an existing FloCafe database stays the source of truth. One binary serves the POS, the kitchen display, the waiter screen and the LAN hub.
+
+## Requirements
+
+- Go 1.27.5, the version in `app/go.mod`.
+- Node.js 22 or later and npm, for FloCafe and its oracle scripts.
+- `sqlite3` on the PATH, for `app/scripts/copy-db.sh`.
+- A FloCafe checkout at commit `d38df0e8`. Point `FLOCAFE_DIR` at it. The scripts default to `../FloCafe` next to this repository.
+
+## Database
+
+The app needs a FloCafe database at schema **v162**. It refuses any other schema version at start. It never migrates a database; FloCafe does.
+
+The test database is FloCafe's demo database, upgraded with FloCafe's own migration code:
+
+```sh
+# 1. Get FloCafe and its dependencies into FLOCAFE_DIR.
+git clone https://github.com/FreeOpenSourcePOS/FloCafe "$FLOCAFE_DIR"
+git -C "$FLOCAFE_DIR" checkout d38df0e8
+(cd "$FLOCAFE_DIR" && npm ci)
+
+# 2. Make a v162 test database if the checkout has no flo.db yet.
+#    This uses FloCafe's initDatabase and its demo seed.
+(cd "$FLOCAFE_DIR" && FLOCAFE_DIR="$FLOCAFE_DIR" FLO_E2E_DB_PATH="$FLOCAFE_DIR/flo.db" \
+  npx tsx "$(git rev-parse --show-toplevel)/app/scripts/flocafe-make-db.ts")
+
+# 3. Copy it into app/testdata/flo.db with Demo Owner PIN 1234.
+sh app/scripts/copy-db.sh
+```
+
+To use a real store database, set `FLO_DB` to its path. It must be at v162.
+
+## Build and run
+
+```sh
+cd app
+CGO_ENABLED=0 go build ./...
+go vet ./...
+CGO_ENABLED=0 go test ./...
+go tool nsgo check
+go tool nsgo test
+```
+
+Build a binary with `cd app && go tool nsgo build -target linux_x64` (or another target from `app/nsgo.yaml`). Run it from `app/` so it finds `testdata/flo.db`, or set `FLO_DB`. The app opens on the PIN screen. The test database gives Demo Owner PIN 1234.
+
+For a hidden development run with automation: `cd app && xvfb-run -a go tool nsgo mcp`.
+
+## Oracle checks
+
+The oracle scripts run the Go packages and FloCafe's own routes on the same database copy and compare the results. They need `FLOCAFE_DIR`:
+
+```sh
+sh app/scripts/settings-roundtrip.sh
+sh app/scripts/day-diff.sh
+sh app/scripts/access-roundtrip.sh
+```
+
+`docs/E2E-REPORT.md` lists the audit and `docs/e2e/` has the per-area details.
+
+## Features
+
+<!-- features:start -->
+Status comes from the audit verdicts in docs/e2e/*.md (2026-12-18). docs/E2E-REPORT.md records the fixes that landed after that audit.
+
+| Feature | Status | Audit evidence | Tests |
+|---|---|---|---|
+| Schema and v162 database | partial | [day-diff.md](docs/e2e/day-diff.md): wrong 2 | [app/store/fts5_probe_test.go](app/store/fts5_probe_test.go) (+2) |
+| Money, tax and charges | partial | [day-diff.md](docs/e2e/day-diff.md): works 1, wrong 1 | [app/money/golden_test.go](app/money/golden_test.go) (+3) |
+| Catalog and products | partial | [backoffice.md](docs/e2e/backoffice.md): works 2, missing 2 | [app/catalog/addons_test.go](app/catalog/addons_test.go) (+2) |
+| POS checkout, discounts and holds | partial | [daily.md](docs/e2e/daily.md), [backoffice.md](docs/e2e/backoffice.md), [day-diff.md](docs/e2e/day-diff.md): works 14, wrong 7, missing 7, polish 1 | [app/pos/actions_golden_test.go](app/pos/actions_golden_test.go) (+26) |
+| Orders and bills | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): works 3, wrong 5, missing 2, polish 2 | [app/orders/bench_test.go](app/orders/bench_test.go) (+3) |
+| Split checks | partial | [day-diff.md](docs/e2e/day-diff.md): wrong 2 | [app/split/golden_test.go](app/split/golden_test.go) (+5) |
+| Cash sessions and shift close | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): works 3, wrong 2, missing 3 | [app/cashsessions/cashsessions_test.go](app/cashsessions/cashsessions_test.go) (+4) |
+| Refunds | complete | [day-diff.md](docs/e2e/day-diff.md): works 1 | [app/refunds/reconcile_test.go](app/refunds/reconcile_test.go) (+2) |
+| Expenses | complete | [backoffice.md](docs/e2e/backoffice.md), [day-diff.md](docs/e2e/day-diff.md): works 2, polish 1 | [app/expenses/bench_test.go](app/expenses/bench_test.go) (+2) |
+| Receipts, kitchen tickets and printer | partial | [day-diff.md](docs/e2e/day-diff.md), [backoffice.md](docs/e2e/backoffice.md): works 2, wrong 6, missing 2 | [app/receipt/addons_golden_test.go](app/receipt/addons_golden_test.go) (+8) |
+| Kitchen display and stations | partial | [backoffice.md](docs/e2e/backoffice.md): works 2, missing 3 | [app/kitchen/completion_internal_test.go](app/kitchen/completion_internal_test.go) (+5) |
+| Tables | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): works 3, missing 3 | [app/tables/tables_test.go](app/tables/tables_test.go) |
+| Customers and loyalty | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md), [backoffice.md](docs/e2e/backoffice.md): works 3, missing 1, polish 3 | [app/customers/bench_test.go](app/customers/bench_test.go) (+4) |
+| Inventory and recipes | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/inventory/bench_test.go](app/inventory/bench_test.go) (+3) |
+| Payment methods | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/payments/payments_test.go](app/payments/payments_test.go) |
+| Settings and appearance | partial | [backoffice.md](docs/e2e/backoffice.md): works 11, wrong 2, missing 5, polish 4 | [app/settings/kot_language_options_test.go](app/settings/kot_language_options_test.go) (+6) |
+| Staff, access and roles | partial | [backoffice.md](docs/e2e/backoffice.md), [lan-robust.md](docs/e2e/lan-robust.md): works 5, wrong 2, missing 3 | [app/staff/staff_test.go](app/staff/staff_test.go) (+4) |
+| LAN hub, waiter and kitchen devices | partial | [lan-robust.md](docs/e2e/lan-robust.md): works 14, wrong 6, polish 3 | [app/hub/access_test.go](app/hub/access_test.go) (+6) |
+| WhatsApp and cloud | complete | [backoffice.md](docs/e2e/backoffice.md): works 1 | [app/whatsapp/whatsapp_test.go](app/whatsapp/whatsapp_test.go) |
+| Backup and data | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/data/cloud_test.go](app/data/cloud_test.go) (+1) |
+| Auto-update | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/updates/updates_test.go](app/updates/updates_test.go) (+1) |
+| Dashboard and reports | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): wrong 1, missing 2 | [app/dashboard/bench_test.go](app/dashboard/bench_test.go) (+1) |
+<!-- features:end -->
+
+Auto-update is partial: it is wired and proven on Linux with a test key (`docs/intent/updates.md`). There is no release key and no release workflow yet; the first real release needs `nsgo keygen` and a signed release on `carvalab/flocafe-native`.
+
+## Not tested
+
+<!-- not-tested:start -->
+- Windows, macOS, real printers, touch screens, two real devices, a real store DB, a real WhatsApp link, any cloud call.
+- Tablet (820x1180) and phone (390x844) layouts, dark mode screenshots.
+- Screen timings on the 1-year DB; bad inputs on FloCafe forms.
+- The PC rebooted at about 09:53 (memory): part of W2 and W4 evidence was lost; W2 checked postpaid, split and card completion from the source and the TSX tests only.
+- APK on a phone (the APK was built, not installed on a device).
+<!-- not-tested:end -->
+
+## Licensing
+
+The project is MIT. `LICENSE` keeps FloCafe's notice ("Copyright (c) 2025-2026 FloCafe Contributors") for the ported code and strings and adds "Copyright (c) 2026 Pablo Carvajal".
+
+`THIRD_PARTY_NOTICES.txt` and the files in `licenses/` carry the notices generated by `go tool nsgo licenses` in `app/`. `docs/licenses.md` lists the modules by license.
+
+WhatsApp uses `go.mau.fi/whatsmeow`, which pulls in `go.mau.fi/libsignal` under GPL-3.0. A binary that links it is a GPL-3.0 work as a whole, so share the matching source under GPL-3.0 terms when you distribute such a binary. FloCafe has the same dependency through `@whiskeysockets/baileys`. See `docs/licenses.md` for the options.
+
+## Name and receipt line
+
+FloCafe's LICENSE (lines 1-21) is the MIT license with "Copyright (c) 2025-2026 FloCafe Contributors". It grants rights to use, copy, modify and distribute the code with the notice kept, and it has no clause about names or logos. FloCafe's README.md (lines 1-28) presents the name "FloCafe" and the website flopos.com, and its CONTRIBUTING.md (lines 1-3 and 58-64) welcomes outside contributions and forks without saying anything about the project name or the "Powered by FloPOS (flopos.com)" receipt line (FloCafe `main/printers/formatting-helpers.ts:38`; this port at `app/receipt/receipt.go:753`). On those texts alone, using the FloCafe name for this repository and printing the FloPOS line on receipts likely needs the maintainers' consent, because a copyright license does not give permission to use a project's name or branding. Ask them before the public release, or use a different name and drop or change the receipt line.
+
+## Docs
+
+- `docs/E2E-REPORT.md` and `docs/e2e/*.md`: the audit against FloCafe.
+- `docs/contract.md`: schema, routes and behaviour contract.
+- `docs/publish/history-audit.md`: what was scrubbed or removed for the public export.
+- `docs/publish/publish.md`: publish steps and the post-push gitleaks check.
+- `docs/licenses.md` and `docs/usage.md`: dependency licenses and the feature usage data.
+
+The public repository has a new, clean history made by `scripts/export-public.sh`. It excludes the raw PostHog CSV exports (`docs/data/*.csv`), database files and old compiled binaries.

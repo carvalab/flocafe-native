@@ -1,0 +1,5 @@
+Area	Code
+main	174153
+shared	13596
+frontend	133349
+gateway	3527

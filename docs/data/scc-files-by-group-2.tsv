@@ -1,0 +1,424 @@
+group	path	code	lines
+Printing	main/routes/print-templates.ts	225	248
+Printing	shared/print/thermal-capabilities.ts	223	256
+Printing	frontend/src/lib/printer/kot-web-print.ts	216	258
+Printing	main/routes/printer-diagnostics.ts	214	250
+Printing	main/printers/print-failure-facts.ts	208	249
+Printing	main/printers/z-report-layout.ts	205	215
+Printing	main/printers/network-target.ts	191	207
+Printing	shared/print/policy.ts	168	211
+Printing	shared/print/concepts.ts	163	170
+Printing	frontend/src/lib/printer/test-data.ts	149	162
+Printing	frontend/src/components/settings/LanPrinterDiscovery.tsx	144	155
+Printing	main/printers/document-merchant.ts	140	156
+Printing	frontend/src/lib/printer/delivery-slip-web-print.ts	130	143
+Printing	shared/print/currency.ts	122	148
+Printing	main/services/print-templates.ts	114	141
+Printing	main/demo/virtual-printer.ts	114	126
+Printing	main/printers/capability-db.ts	111	130
+Printing	frontend/src/lib/printer/order-slip-web-print.ts	106	118
+Printing	main/print/template-labels.ts	101	130
+Printing	main/printers/windows-queue-bypass.ts	97	123
+Printing	main/printers/print-job-log.ts	96	118
+Printing	main/printers/escpos-preview.ts	92	103
+Printing	frontend/src/lib/printer/unicode.ts	89	105
+Printing	main/printers/document-table-qr.ts	86	93
+Printing	main/services/x-report-print.ts	86	91
+Printing	shared/print/layout.ts	80	96
+Printing	shared/print/text-size.ts	77	101
+Printing	frontend/src/components/settings/PrinterStatusBadge.tsx	74	85
+Printing	main/printers/network-port-lock.ts	73	86
+Printing	frontend/src/lib/printer/print-failure-help.ts	67	92
+Printing	shared/print/direction.ts	63	106
+Printing	shared/printer-error-text.ts	60	69
+Printing	frontend/src/lib/printer/ai-help.ts	54	64
+Printing	frontend/src/lib/printer/warnings-toast.ts	54	67
+Printing	main/printers/receipt-logo-lines.ts	45	52
+Printing	frontend/src/lib/printer/format-date.ts	40	42
+Printing	main/printers/item-table-layout.ts	38	43
+Printing	shared/print/printer-facts.ts	37	39
+Printing	shared/print/receipt-logo.ts	28	35
+Printing	shared/print/bilingual.ts	27	68
+Printing	shared/print/warnings.ts	26	33
+Printing	main/printers/document-detail-lines.ts	25	30
+Printing	frontend/src/lib/printer/item-heading.ts	24	36
+Printing	frontend/src/types/receipt-printer-encoder.d.ts	22	24
+Printing	shared/print/types.ts	22	74
+Printing	shared/print/index.ts	15	22
+Printing	main/printers/raster-output.ts	10	12
+Printing	frontend/src/lib/printer/raster-encoder.ts	9	11
+Printing	shared/print/document-numbers.ts	8	11
+Printing	frontend/src/lib/printer/branding.ts	2	2
+Reports, Audit, Analytics	main/services/daily-sales-export.ts	2414	2554
+Reports, Audit, Analytics	main/routes/reports.ts	1967	2173
+Reports, Audit, Analytics	main/services/daily-invoices-export.ts	1713	1728
+Reports, Audit, Analytics	main/services/audit-query.ts	828	896
+Reports, Audit, Analytics	main/services/posthog.ts	810	988
+Reports, Audit, Analytics	shared/posthog-scrub.ts	780	833
+Reports, Audit, Analytics	main/services/live-reports.ts	679	680
+Reports, Audit, Analytics	main/services/telemetry.ts	437	500
+Reports, Audit, Analytics	shared/audit.ts	393	445
+Reports, Audit, Analytics	main/services/daily-sales-export-files.ts	349	374
+Reports, Audit, Analytics	frontend/src/components/audit/AuditFilterPanel.tsx	210	220
+Reports, Audit, Analytics	frontend/src/components/analytics/PostHogBootstrap.tsx	202	240
+Reports, Audit, Analytics	main/services/audit-export.ts	181	202
+Reports, Audit, Analytics	frontend/src/components/analytics/ProductAnalyticsDialog.tsx	178	199
+Reports, Audit, Analytics	main/services/audit-log.ts	175	203
+Reports, Audit, Analytics	main/services/usage-feature-counts.ts	167	221
+Reports, Audit, Analytics	frontend/src/components/audit/AuditEntryDrawer.tsx	149	157
+Reports, Audit, Analytics	main/routes/audit.ts	135	153
+Reports, Audit, Analytics	frontend/src/components/audit/EntityHistory.tsx	110	115
+Reports, Audit, Analytics	frontend/src/components/audit/AuditPruneDialog.tsx	98	103
+Reports, Audit, Analytics	main/services/usage-counters.ts	98	153
+Reports, Audit, Analytics	main/services/posthog-identity.ts	96	134
+Reports, Audit, Analytics	main/services/audit-schema.ts	87	95
+Reports, Audit, Analytics	main/lib/audit-redaction.ts	81	105
+Reports, Audit, Analytics	frontend/src/components/audit/useAuditEntries.ts	78	88
+Reports, Audit, Analytics	frontend/src/components/audit/useAuditLabels.ts	73	87
+Reports, Audit, Analytics	main/services/posthog-config.ts	58	78
+Reports, Audit, Analytics	main/services/product-analytics-choice.ts	58	79
+Reports, Audit, Analytics	main/services/usage-first-use.ts	39	66
+Reports, Audit, Analytics	shared/posthog-screen-views.ts	27	37
+Reports, Audit, Analytics	main/services/posthog-ping-wait.ts	20	33
+Reports, Audit, Analytics	main/services/product-analytics-reask.ts	18	34
+Reports, Audit, Analytics	main/services/audit-amount.ts	7	12
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/pos/page.tsx	5035	5286
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/settings/page.tsx	4752	5031
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/products/page.tsx	3164	3261
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/orders/page.tsx	3163	3369
+Settings, i18n, Shell & UI	main/routes/settings.ts	2711	2944
+Settings, i18n, Shell & UI	frontend/src/lib/settings-search.ts	2261	2319
+Settings, i18n, Shell & UI	frontend/src/app/server-standalone/page.tsx	1995	2088
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/tables/page.tsx	1517	1587
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/dashboard/page.tsx	1448	1527
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/inventory/page.tsx	1221	1270
+Settings, i18n, Shell & UI	frontend/src/app/setup/page.tsx	1166	1255
+Settings, i18n, Shell & UI	frontend/src/components/settings/GeneralSettingsTab.tsx	1090	1118
+Settings, i18n, Shell & UI	frontend/src/components/settings/DatabaseSettingsTab.tsx	1081	1125
+Settings, i18n, Shell & UI	frontend/src/app/customer-display/page.tsx	1064	1120
+Settings, i18n, Shell & UI	frontend/src/lib/tour/tours.ts	989	1013
+Settings, i18n, Shell & UI	frontend/src/lib/order-attempt.ts	945	1005
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/customers/page.tsx	810	836
+Settings, i18n, Shell & UI	frontend/src/lib/append-attempt.ts	803	857
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/CashCloseModal.tsx	781	804
+Settings, i18n, Shell & UI	frontend/src/components/command-palette/CommandPalette.tsx	761	822
+Settings, i18n, Shell & UI	frontend/src/components/ui/sidebar.tsx	742	825
+Settings, i18n, Shell & UI	frontend/src/components/layout/StatusBar.tsx	729	789
+Settings, i18n, Shell & UI	frontend/src/components/tour/TourHost.tsx	711	767
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/staff/page.tsx	692	724
+Settings, i18n, Shell & UI	frontend/src/components/settings/CustomerDisplayCard.tsx	622	664
+Settings, i18n, Shell & UI	frontend/src/components/command-palette/catalog.ts	611	650
+Settings, i18n, Shell & UI	frontend/src/components/onboarding/GettingStartedHost.tsx	607	674
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/expenses/page.tsx	607	643
+Settings, i18n, Shell & UI	frontend/src/app/auth/login/page.tsx	605	639
+Settings, i18n, Shell & UI	frontend/src/components/settings/online-ordering/TableQrCard.tsx	578	609
+Settings, i18n, Shell & UI	frontend/src/hooks/useCashClose.ts	571	706
+Settings, i18n, Shell & UI	frontend/src/components/layout/Sidebar.tsx	496	515
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/audit/page.tsx	486	507
+Settings, i18n, Shell & UI	frontend/src/components/settings/PermissionMatrix.tsx	480	524
+Settings, i18n, Shell & UI	frontend/src/components/settings/QrMenuSettingsTab.tsx	480	503
+Settings, i18n, Shell & UI	frontend/src/store/pos-settings.ts	463	499
+Settings, i18n, Shell & UI	frontend/src/components/settings/SecureNetworkCard.tsx	456	484
+Settings, i18n, Shell & UI	frontend/src/components/settings/ChargesSettingsCard.tsx	453	476
+Settings, i18n, Shell & UI	frontend/src/lib/types.ts	440	490
+Settings, i18n, Shell & UI	frontend/src/components/settings/PaymentMethodsSettings.tsx	435	454
+Settings, i18n, Shell & UI	frontend/src/lib/order-item-edit-attempt.ts	433	520
+Settings, i18n, Shell & UI	frontend/src/store/auth.ts	427	467
+Settings, i18n, Shell & UI	frontend/src/components/settings/PosWorkflowSettingsTab.tsx	417	436
+Settings, i18n, Shell & UI	frontend/src/components/settings/SoundsSettingsTab.tsx	414	438
+Settings, i18n, Shell & UI	frontend/src/components/settings/CountersSettingsTab.tsx	409	435
+Settings, i18n, Shell & UI	frontend/src/store/cart.ts	390	427
+Settings, i18n, Shell & UI	frontend/src/lib/onboarding.ts	384	427
+Settings, i18n, Shell & UI	frontend/src/components/settings/InvoiceDesigner.tsx	383	401
+Settings, i18n, Shell & UI	frontend/src/app/auth/recover/page.tsx	375	402
+Settings, i18n, Shell & UI	frontend/src/components/settings/online-ordering/GatewayCard.tsx	370	389
+Settings, i18n, Shell & UI	frontend/src/app/global-error.tsx	354	371
+Settings, i18n, Shell & UI	frontend/src/components/settings/ConnectCard.tsx	350	374
+Settings, i18n, Shell & UI	frontend/src/components/settings/AppearanceSettingsTab.tsx	333	353
+Settings, i18n, Shell & UI	frontend/src/components/removal/RemovalDialog.tsx	323	334
+Settings, i18n, Shell & UI	frontend/src/components/layout/MenuActionHandler.tsx	319	347
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiMcpSettingsCard.tsx	311	335
+Settings, i18n, Shell & UI	frontend/src/components/settings/MobileAccessSettingsTab.tsx	310	326
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiUsageCard.tsx	306	321
+Settings, i18n, Shell & UI	frontend/src/components/feature-tips/WhatsNewCard.tsx	306	336
+Settings, i18n, Shell & UI	frontend/src/components/settings/integrations/WebhooksCard.tsx	299	315
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiProvidersCard.tsx	297	315
+Settings, i18n, Shell & UI	frontend/src/lib/feature-tips.ts	295	328
+Settings, i18n, Shell & UI	shared/scheduled-time.ts	287	345
+Settings, i18n, Shell & UI	frontend/src/hooks/useCashSession.ts	285	330
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/support/page.tsx	280	307
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/CashCloseTicketPreview.tsx	274	313
+Settings, i18n, Shell & UI	frontend/src/lib/error-boundary.ts	267	304
+Settings, i18n, Shell & UI	frontend/src/components/command-palette/CommandPaletteResults.tsx	263	273
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/CashDrawerMovementModal.tsx	262	271
+Settings, i18n, Shell & UI	frontend/src/components/settings/ServerAppSettingsTab.tsx	262	275
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/dashboard/product-sales/page.tsx	261	278
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiSettingsTab.tsx	259	284
+Settings, i18n, Shell & UI	frontend/src/components/command-palette/shortcuts.ts	258	308
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiCreditsCard.tsx	252	270
+Settings, i18n, Shell & UI	frontend/src/lib/i18n/languages.ts	251	270
+Settings, i18n, Shell & UI	frontend/src/components/sound/SoundAlertCenter.tsx	248	274
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/ShiftCloseModal.tsx	247	254
+Settings, i18n, Shell & UI	frontend/src/lib/cart-price.ts	245	269
+Settings, i18n, Shell & UI	frontend/src/components/layout/AuthGuard.tsx	243	278
+Settings, i18n, Shell & UI	frontend/src/store/cloud-attention.ts	240	272
+Settings, i18n, Shell & UI	frontend/src/components/settings/online-ordering/ManualPaymentMethodsCard.tsx	232	246
+Settings, i18n, Shell & UI	frontend/src/components/layout/StatusBarServicesCard.tsx	220	233
+Settings, i18n, Shell & UI	frontend/src/types/electron.d.ts	219	283
+Settings, i18n, Shell & UI	frontend/src/components/ui/dropdown-menu.tsx	217	235
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiChatModelSection.tsx	212	226
+Settings, i18n, Shell & UI	frontend/src/components/settings/UpdatesSettingsTab.tsx	210	219
+Settings, i18n, Shell & UI	frontend/src/lib/customer-display.ts	208	230
+Settings, i18n, Shell & UI	frontend/src/components/removal/BulkRemovalDialog.tsx	207	215
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/error.tsx	201	217
+Settings, i18n, Shell & UI	frontend/src/components/demo/DemoBanner.tsx	192	209
+Settings, i18n, Shell & UI	main/services/online-payments/settings.ts	190	197
+Settings, i18n, Shell & UI	frontend/src/components/settings/DemoSettingsTab.tsx	188	201
+Settings, i18n, Shell & UI	frontend/src/lib/order-payment-state.ts	186	206
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/channel-orders/page.tsx	186	195
+Settings, i18n, Shell & UI	frontend/src/lib/product-variants.ts	186	263
+Settings, i18n, Shell & UI	frontend/src/hooks/useReceiptSettingsSync.ts	186	215
+Settings, i18n, Shell & UI	frontend/src/components/settings/PrivacySettingsTab.tsx	185	193
+Settings, i18n, Shell & UI	frontend/src/lib/pos-home-view.ts	185	216
+Settings, i18n, Shell & UI	frontend/src/components/settings/integrations/PartnersCard.tsx	184	193
+Settings, i18n, Shell & UI	frontend/src/components/settings/AccountSettingsTab.tsx	183	189
+Settings, i18n, Shell & UI	frontend/src/components/layout/ApplicationMenuRow.tsx	183	211
+Settings, i18n, Shell & UI	frontend/src/components/layout/GlobalNotifications.tsx	182	196
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiPriceEditor.tsx	180	190
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiDailySummaryCard.tsx	178	186
+Settings, i18n, Shell & UI	frontend/src/components/settings/integrations/ApiKeysCard.tsx	176	184
+Settings, i18n, Shell & UI	frontend/src/store/held-orders.ts	173	191
+Settings, i18n, Shell & UI	frontend/src/components/settings/AboutSettingsTab.tsx	172	181
+Settings, i18n, Shell & UI	frontend/src/components/layout/ThemeSync.tsx	170	207
+Settings, i18n, Shell & UI	frontend/src/hooks/usePosKeyboardShortcuts.ts	169	205
+Settings, i18n, Shell & UI	frontend/src/lib/sound/engine.ts	168	201
+Settings, i18n, Shell & UI	frontend/src/components/settings/PermissionAuditLog.tsx	167	180
+Settings, i18n, Shell & UI	frontend/src/lib/i18n/enums.ts	167	227
+Settings, i18n, Shell & UI	frontend/src/lib/expense-attempt.ts	167	204
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiModelPicker.tsx	166	171
+Settings, i18n, Shell & UI	frontend/src/hooks/usePosSort.ts	166	180
+Settings, i18n, Shell & UI	frontend/src/hooks/useCashDrawerMovements.ts	164	175
+Settings, i18n, Shell & UI	frontend/src/hooks/use-tax-preview.ts	160	187
+Settings, i18n, Shell & UI	frontend/src/components/settings/MasterPinPrompt.tsx	156	172
+Settings, i18n, Shell & UI	frontend/src/components/onboarding/TrainingTourCard.tsx	153	170
+Settings, i18n, Shell & UI	frontend/src/components/settings/IntegrationsSettingsTab.tsx	150	159
+Settings, i18n, Shell & UI	frontend/src/components/settings/CurrencyResetDialog.tsx	146	157
+Settings, i18n, Shell & UI	frontend/src/components/settings/useSettingsSectionHighlight.ts	146	166
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/PriceExceptionsCard.tsx	143	152
+Settings, i18n, Shell & UI	frontend/src/components/settings/online-ordering/OnlinePaymentsCard.tsx	142	145
+Settings, i18n, Shell & UI	frontend/src/lib/i18n/server-language.ts	142	158
+Settings, i18n, Shell & UI	frontend/src/components/removal/ArchivedButton.tsx	141	150
+Settings, i18n, Shell & UI	frontend/src/components/settings/OnlineOrderingSettingsTab.tsx	140	147
+Settings, i18n, Shell & UI	frontend/src/lib/api.ts	139	157
+Settings, i18n, Shell & UI	frontend/src/components/ui/dialog.tsx	138	151
+Settings, i18n, Shell & UI	frontend/src/types/webusb.d.ts	138	159
+Settings, i18n, Shell & UI	frontend/src/hooks/use-order-item-removal.tsx	135	146
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/layout.tsx	134	151
+Settings, i18n, Shell & UI	shared/business-date.ts	131	191
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiToolsCard.tsx	129	137
+Settings, i18n, Shell & UI	frontend/src/components/settings/DiscountsSettingsTab.tsx	125	133
+Settings, i18n, Shell & UI	frontend/src/components/updates/UpdateInstallGuardDialog.tsx	125	142
+Settings, i18n, Shell & UI	frontend/src/lib/print-policy-bootstrap.ts	125	145
+Settings, i18n, Shell & UI	frontend/src/components/settings/LocalePreferencesPanel.tsx	123	136
+Settings, i18n, Shell & UI	frontend/src/components/removal/ClearCatalogButton.tsx	121	129
+Settings, i18n, Shell & UI	frontend/src/components/settings/integrations/PartnerMappingList.tsx	121	130
+Settings, i18n, Shell & UI	frontend/src/components/ui/sheet.tsx	121	136
+Settings, i18n, Shell & UI	frontend/src/components/settings/SettingsSectionCard.tsx	119	126
+Settings, i18n, Shell & UI	frontend/src/lib/tour/engine.ts	118	141
+Settings, i18n, Shell & UI	shared/sound-alerts.ts	117	140
+Settings, i18n, Shell & UI	frontend/src/components/layout/UpdateBadge.tsx	116	132
+Settings, i18n, Shell & UI	shared/public-address.ts	116	130
+Settings, i18n, Shell & UI	frontend/src/app/trust/page.tsx	115	134
+Settings, i18n, Shell & UI	frontend/src/components/settings/ConnectPairingPrompt.tsx	114	125
+Settings, i18n, Shell & UI	frontend/src/components/ui/drawer.tsx	111	126
+Settings, i18n, Shell & UI	frontend/src/components/settings/LoyaltySettingsTab.tsx	107	112
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/CashReportExtras.tsx	106	115
+Settings, i18n, Shell & UI	frontend/src/components/settings/InitializeDatabaseDialog.tsx	106	117
+Settings, i18n, Shell & UI	frontend/src/lib/checkout-quick-tender.ts	105	124
+Settings, i18n, Shell & UI	frontend/src/components/settings/CustomersSettingsTab.tsx	104	108
+Settings, i18n, Shell & UI	frontend/src/lib/sound/controller.ts	102	121
+Settings, i18n, Shell & UI	frontend/src/components/settings/online-ordering/OrderingPageCard.tsx	101	109
+Settings, i18n, Shell & UI	frontend/src/hooks/use-confirm.tsx	101	113
+Settings, i18n, Shell & UI	frontend/src/lib/audit.ts	100	114
+Settings, i18n, Shell & UI	frontend/src/lib/demo.ts	99	126
+Settings, i18n, Shell & UI	frontend/src/app/layout.tsx	99	107
+Settings, i18n, Shell & UI	frontend/src/components/CurrencySelect.tsx	98	105
+Settings, i18n, Shell & UI	frontend/src/lib/cart-identity.ts	97	112
+Settings, i18n, Shell & UI	frontend/src/components/layout/AccentTheme.tsx	96	104
+Settings, i18n, Shell & UI	frontend/src/components/ui/date-picker-input.tsx	96	109
+Settings, i18n, Shell & UI	frontend/src/types/electron-api-contract.ts	95	104
+Settings, i18n, Shell & UI	frontend/src/components/layout/WindowControls.tsx	94	109
+Settings, i18n, Shell & UI	frontend/src/components/layout/TitleBar.tsx	92	103
+Settings, i18n, Shell & UI	frontend/src/lib/countries.ts	91	109
+Settings, i18n, Shell & UI	main/services/birthday-messages.ts	90	104
+Settings, i18n, Shell & UI	frontend/src/components/updates/UpdateAvailableDialog.tsx	88	100
+Settings, i18n, Shell & UI	frontend/src/lib/scale-barcode.ts	87	98
+Settings, i18n, Shell & UI	frontend/src/components/settings/BetaChannelToggle.tsx	85	97
+Settings, i18n, Shell & UI	frontend/src/components/settings/OfflineModeCard.tsx	85	92
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/ShiftOpenModal.tsx	85	89
+Settings, i18n, Shell & UI	frontend/src/components/removal/ImportBatchesButton.tsx	84	89
+Settings, i18n, Shell & UI	frontend/src/lib/export-pdf.ts	82	89
+Settings, i18n, Shell & UI	frontend/src/components/ui/table.tsx	81	92
+Settings, i18n, Shell & UI	frontend/src/lib/currency-input.ts	80	97
+Settings, i18n, Shell & UI	frontend/src/components/providers/I18nProvider.tsx	79	97
+Settings, i18n, Shell & UI	frontend/src/components/ui/tabs.tsx	79	89
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiCreditsCharges.tsx	78	85
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/TopProductRow.tsx	78	82
+Settings, i18n, Shell & UI	frontend/src/lib/partners.ts	78	89
+Settings, i18n, Shell & UI	frontend/src/hooks/useUpdateStatus.ts	77	92
+Settings, i18n, Shell & UI	main/services/connect/settings.ts	75	92
+Settings, i18n, Shell & UI	frontend/src/lib/updates/beta-channel.ts	74	91
+Settings, i18n, Shell & UI	main/lib/print-language-settings.ts	71	85
+Settings, i18n, Shell & UI	frontend/src/components/removal/ExpenseCategoriesButton.tsx	68	72
+Settings, i18n, Shell & UI	frontend/src/lib/table-qr-output.ts	68	73
+Settings, i18n, Shell & UI	frontend/src/components/onboarding/OnboardingReplayCard.tsx	67	73
+Settings, i18n, Shell & UI	frontend/src/components/ui/CurrencyAmountInput.tsx	66	89
+Settings, i18n, Shell & UI	frontend/src/components/ui/card.tsx	66	75
+Settings, i18n, Shell & UI	main/services/gateway/settings.ts	66	77
+Settings, i18n, Shell & UI	frontend/src/components/settings/integrations/PartnerQueueLine.tsx	62	67
+Settings, i18n, Shell & UI	frontend/src/components/settings/AutoUpdateCheckToggle.tsx	61	68
+Settings, i18n, Shell & UI	frontend/src/lib/customer-top-items.ts	61	78
+Settings, i18n, Shell & UI	frontend/src/components/command-palette/types.ts	60	67
+Settings, i18n, Shell & UI	frontend/src/hooks/useManagerApprovers.ts	60	72
+Settings, i18n, Shell & UI	main/services/integrations/settings.ts	59	64
+Settings, i18n, Shell & UI	frontend/src/hooks/useFormatDate.ts	59	69
+Settings, i18n, Shell & UI	frontend/src/components/ui/button.tsx	57	62
+Settings, i18n, Shell & UI	frontend/src/lib/sound/client.ts	57	66
+Settings, i18n, Shell & UI	frontend/src/hooks/useOrdersLayout.ts	57	67
+Settings, i18n, Shell & UI	frontend/src/components/settings/DriveThroughSettingsCard.tsx	56	64
+Settings, i18n, Shell & UI	frontend/src/lib/phone.ts	56	65
+Settings, i18n, Shell & UI	frontend/src/lib/cash-closure-print.ts	55	63
+Settings, i18n, Shell & UI	main/services/settings-audit.ts	55	64
+Settings, i18n, Shell & UI	frontend/src/hooks/use-customer-profile-form.ts	55	63
+Settings, i18n, Shell & UI	frontend/src/lib/api-error.ts	53	64
+Settings, i18n, Shell & UI	frontend/src/components/TimeZoneSelect.tsx	52	58
+Settings, i18n, Shell & UI	frontend/src/components/layout/DirectionalToaster.tsx	51	56
+Settings, i18n, Shell & UI	frontend/src/components/settings/SettingsTabErrorBoundary.tsx	51	59
+Settings, i18n, Shell & UI	frontend/src/lib/secure-network.ts	51	53
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/OrderTypesCard.tsx	50	57
+Settings, i18n, Shell & UI	frontend/src/lib/i18n/browser-language.ts	50	66
+Settings, i18n, Shell & UI	frontend/src/store/charges.ts	50	60
+Settings, i18n, Shell & UI	shared/secret-redaction.ts	49	61
+Settings, i18n, Shell & UI	frontend/src/components/layout/titlebar-sync.ts	49	57
+Settings, i18n, Shell & UI	frontend/src/components/ui/tooltip.tsx	48	55
+Settings, i18n, Shell & UI	frontend/src/hooks/useBarcodeScanner.ts	48	64
+Settings, i18n, Shell & UI	frontend/src/components/layout/DesktopDragSurface.tsx	47	55
+Settings, i18n, Shell & UI	frontend/src/components/settings/AiModelTest.tsx	46	53
+Settings, i18n, Shell & UI	frontend/src/lib/cart-order-item.ts	45	59
+Settings, i18n, Shell & UI	frontend/src/lib/utils.ts	45	61
+Settings, i18n, Shell & UI	frontend/src/lib/updates/auto-update-check.ts	43	49
+Settings, i18n, Shell & UI	frontend/src/hooks/useThemeModeToggle.ts	43	51
+Settings, i18n, Shell & UI	frontend/src/store/channel-orders.ts	42	49
+Settings, i18n, Shell & UI	frontend/src/components/ui/badge.tsx	41	46
+Settings, i18n, Shell & UI	frontend/src/components/settings/SettingsTabSkeleton.tsx	40	45
+Settings, i18n, Shell & UI	frontend/src/lib/tour/types.ts	40	62
+Settings, i18n, Shell & UI	shared/currencies.ts	39	45
+Settings, i18n, Shell & UI	frontend/src/components/ui/select.tsx	39	48
+Settings, i18n, Shell & UI	frontend/src/components/settings/integrations/shared.tsx	39	44
+Settings, i18n, Shell & UI	frontend/src/lib/drive-through.ts	37	43
+Settings, i18n, Shell & UI	frontend/src/components/dashboard/ShiftQuickAction.tsx	36	44
+Settings, i18n, Shell & UI	frontend/src/lib/image-utils.ts	36	48
+Settings, i18n, Shell & UI	frontend/src/lib/orders-search.ts	36	44
+Settings, i18n, Shell & UI	frontend/src/lib/theme-palette.mjs	36	39
+Settings, i18n, Shell & UI	frontend/src/lib/pos-order-types.ts	34	44
+Settings, i18n, Shell & UI	shared/support-links.ts	34	37
+Settings, i18n, Shell & UI	frontend/src/store/connect.ts	33	39
+Settings, i18n, Shell & UI	frontend/src/lib/idle-auto-lock.ts	33	40
+Settings, i18n, Shell & UI	frontend/src/lib/order-item-removal.ts	33	46
+Settings, i18n, Shell & UI	frontend/src/components/tour/TourHelpButton.tsx	32	36
+Settings, i18n, Shell & UI	frontend/src/lib/pos-sort.ts	32	37
+Settings, i18n, Shell & UI	frontend/src/lib/posthog-client.ts	32	41
+Settings, i18n, Shell & UI	frontend/src/hooks/useAutoUpdateCheck.ts	32	37
+Settings, i18n, Shell & UI	frontend/src/components/settings/Toggle.tsx	31	32
+Settings, i18n, Shell & UI	frontend/src/lib/i18n/loader.ts	30	45
+Settings, i18n, Shell & UI	frontend/src/lib/print-language-policies.ts	29	33
+Settings, i18n, Shell & UI	frontend/src/lib/report-renderer-error.ts	27	31
+Settings, i18n, Shell & UI	frontend/src/components/settings/SettingsTabShell.tsx	26	30
+Settings, i18n, Shell & UI	frontend/src/lib/customer-display-token.ts	26	32
+Settings, i18n, Shell & UI	frontend/src/lib/i18n/permission-labels.ts	26	40
+Settings, i18n, Shell & UI	frontend/src/lib/charges.ts	25	33
+Settings, i18n, Shell & UI	frontend/src/lib/i18n.ts	24	30
+Settings, i18n, Shell & UI	frontend/src/lib/updates/restart-install.ts	24	34
+Settings, i18n, Shell & UI	frontend/src/components/ui/separator.tsx	24	28
+Settings, i18n, Shell & UI	frontend/src/lib/transport-failure.ts	24	28
+Settings, i18n, Shell & UI	frontend/src/lib/customer-disambiguation.ts	22	33
+Settings, i18n, Shell & UI	frontend/src/app/server-standalone/layout.tsx	22	26
+Settings, i18n, Shell & UI	frontend/src/store/session-events.ts	22	28
+Settings, i18n, Shell & UI	frontend/src/store/theme.ts	21	28
+Settings, i18n, Shell & UI	frontend/src/components/layout/Ltr.tsx	20	24
+Settings, i18n, Shell & UI	frontend/src/lib/table-timing.ts	20	28
+Settings, i18n, Shell & UI	frontend/src/components/ui/input.tsx	18	21
+Settings, i18n, Shell & UI	frontend/src/lib/payment-idempotency.ts	18	21
+Settings, i18n, Shell & UI	frontend/src/components/ui/label.tsx	17	21
+Settings, i18n, Shell & UI	frontend/src/store/orders-layout.ts	17	24
+Settings, i18n, Shell & UI	frontend/src/lib/quick-search.ts	17	22
+Settings, i18n, Shell & UI	frontend/src/lib/money.ts	16	34
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/addon-groups/page.tsx	16	20
+Settings, i18n, Shell & UI	frontend/src/lib/quantity-search.ts	16	21
+Settings, i18n, Shell & UI	frontend/src/lib/support-visibility.ts	16	19
+Settings, i18n, Shell & UI	frontend/src/hooks/use-mobile.ts	16	23
+Settings, i18n, Shell & UI	frontend/src/components/layout/HtmlLangSync.tsx	15	19
+Settings, i18n, Shell & UI	frontend/src/lib/bill-template-picker.ts	15	18
+Settings, i18n, Shell & UI	frontend/src/lib/birthdays.ts	15	19
+Settings, i18n, Shell & UI	frontend/src/lib/discount-settings.ts	15	18
+Settings, i18n, Shell & UI	frontend/src/components/layout/NumberInputWheelGuard.tsx	14	17
+Settings, i18n, Shell & UI	frontend/src/lib/prepared-search.ts	14	19
+Settings, i18n, Shell & UI	frontend/src/lib/support-frequency.ts	14	16
+Settings, i18n, Shell & UI	frontend/src/lib/cash-session-failure.ts	13	16
+Settings, i18n, Shell & UI	frontend/src/lib/download.ts	13	14
+Settings, i18n, Shell & UI	frontend/src/lib/addon-inventory.ts	12	33
+Settings, i18n, Shell & UI	frontend/src/lib/payment-methods.ts	12	14
+Settings, i18n, Shell & UI	frontend/src/hooks/useAmountFormat.ts	12	15
+Settings, i18n, Shell & UI	frontend/src/hooks/useCurrencyUnitAdapter.ts	12	13
+Settings, i18n, Shell & UI	frontend/src/hooks/useFormatCurrency.ts	12	13
+Settings, i18n, Shell & UI	frontend/src/lib/order-types.ts	11	16
+Settings, i18n, Shell & UI	frontend/src/lib/scheduled-time.ts	11	14
+Settings, i18n, Shell & UI	frontend/src/components/ui/skeleton.tsx	11	13
+Settings, i18n, Shell & UI	frontend/src/app/auth/register/page.tsx	10	15
+Settings, i18n, Shell & UI	shared/pos-sort.ts	10	13
+Settings, i18n, Shell & UI	frontend/src/lib/i18n/messages.d.ts	9	11
+Settings, i18n, Shell & UI	frontend/src/lib/csv-import-error.ts	8	11
+Settings, i18n, Shell & UI	frontend/src/lib/permissions.ts	8	10
+Settings, i18n, Shell & UI	frontend/src/hooks/useFormatNumber.ts	7	10
+Settings, i18n, Shell & UI	frontend/src/lib/iso-date.ts	5	6
+Settings, i18n, Shell & UI	shared/password-policy.ts	5	7
+Settings, i18n, Shell & UI	frontend/src/app/(dashboard)/order-history-demo/page.tsx	4	5
+Settings, i18n, Shell & UI	frontend/src/app/page.tsx	4	5
+Settings, i18n, Shell & UI	frontend/src/lib/theme-palette.d.mts	3	3
+Settings, i18n, Shell & UI	frontend/src/lib/i18n-enums.ts	1	2
+Settings, i18n, Shell & UI	frontend/src/lib/privacy-events.ts	1	2
+Tables, Floor, QR, Drive-through	frontend/src/components/tables/FloorplanEditor.tsx	1574	1663
+Tables, Floor, QR, Drive-through	main/routes/tables.ts	862	945
+Tables, Floor, QR, Drive-through	frontend/src/components/tables/MoveTableModal.tsx	342	365
+Tables, Floor, QR, Drive-through	main/services/drive-through.ts	335	374
+Tables, Floor, QR, Drive-through	main/services/table-qr.ts	279	315
+Tables, Floor, QR, Drive-through	main/routes/counters.ts	231	268
+Tables, Floor, QR, Drive-through	main/routes/table-qr.ts	224	244
+Tables, Floor, QR, Drive-through	main/services/table-qr-render.ts	163	172
+Tables, Floor, QR, Drive-through	shared/table-qr.ts	142	183
+Tables, Floor, QR, Drive-through	main/services/table-assist.ts	120	131
+Tables, Floor, QR, Drive-through	frontend/src/components/tables/floorplan-geometry.ts	70	84
+Tables, Floor, QR, Drive-through	main/routes/drive-through.ts	59	68
+Tables, Floor, QR, Drive-through	frontend/src/components/tables/TableTurnoverBadge.tsx	28	35
+Tax	main/routes/tax-packs.ts	2015	2105
+Tax	frontend/src/components/settings/TaxConfigurationPanel.tsx	1765	1863
+Tax	main/services/tax.ts	1567	1727
+Tax	main/countries.ts	857	1010
+Tax	frontend/src/lib/printer/tax-bill-encoder.ts	653	724
+Tax	main/services/tax-engine.ts	504	548
+Tax	main/tax-packs/catalog.ts	457	494
+Tax	frontend/src/lib/printer/tax-components.ts	351	373
+Tax	main/services/tax-components.ts	311	338
+Tax	main/tax-packs/types.ts	87	98
+Tax	main/services/country-provenance.ts	58	78
+Tax	main/tax-packs/bundled.ts	12	15
+Tax	main/tax-packs/trusted-signing-key.ts	3	4
+WhatsApp	main/services/whatsapp.ts	4153	4422
+WhatsApp	frontend/src/app/(dashboard)/whatsapp/page.tsx	1923	2041
+WhatsApp	shared/whatsapp-automation.ts	579	645
+WhatsApp	main/routes/whatsapp.ts	549	580
+WhatsApp	frontend/src/lib/whatsapp-share.ts	368	426
+WhatsApp	frontend/src/components/dashboard/SendWhatsAppReportModal.tsx	151	160
+WhatsApp	frontend/src/components/settings/WhatsAppEnableCard.tsx	71	77
+WhatsApp	frontend/src/hooks/useWhatsAppReady.ts	32	37
+WhatsApp	main/baileys-loader.cjs	2	6
