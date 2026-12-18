@@ -37,6 +37,8 @@ test("data tab toggles local backup, sets Master PIN, makes and restores a backu
   await app.press("id:data-restore-0");
   await app.type("id:data-prompt-pin", "1234");
   await app.press("id:data-prompt-confirm");
+  // Shows the restore error itself when it fails (Windows CI run 50394980932).
+  expect(app.value("id:data-error")).toBe(null);
   expect(app.value("id:data-status")).toBe("Backup restored");
 
   await app.press("id:data-export");
