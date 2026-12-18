@@ -581,6 +581,7 @@ export function DataSettingsTab() {
           <View
             role="button"
             testID="data-pin-open"
+            accessibilityLabel={pin().isSet ? "Change Master PIN" : "Set Master PIN"}
             onPress={() => pinOpen.set(!pinOpen())}
             class={link}
           >

@@ -57,35 +57,56 @@ func copyFile(src, dst string) error {
 	return out.Close()
 }
 
-// seedGallery sets the per-test DB to state: "base" restores the copy the
-// tests started with, "dense" seeds the A2 dense data, "empty" removes
-// products and orders, and "error" points FLO_DB at a missing file so the
-// screens show their own error banner.
+// seedGallery points FLO_DB at a fresh gallery copy for state: "base" restores
+// the DB the tests started with, "dense" seeds the A2 dense data, "empty"
+// removes products and orders, and "error" points FLO_DB at a missing file so
+// the screens show their own error banner. Every seed writes a new file and
+// never touches the shared test DB: on Windows the copy over an open DB failed
+// silently and left the later TSX tests with no tables (run 50391799241).
 func seedGallery(state string) error {
 	if galleryBasePath == "" {
 		galleryBasePath = galleryDBPath()
-	}
-	_ = os.Setenv("FLO_DB", galleryBasePath)
-	base := galleryBasePath + ".gallerybase.db"
-	if _, err := os.Stat(base); err != nil {
-		if err := copyFile(galleryBasePath, base); err != nil {
+		dir, err := os.MkdirTemp("", "flo-gallery-")
+		if err != nil {
+			return err
+		}
+		galleryDir = dir
+		galleryPristine = filepath.Join(dir, "pristine.db")
+		// VACUUM INTO also takes the rows still in the WAL of the shared DB.
+		src, err := sql.Open("sqlite3", "file:"+galleryBasePath+"?_pragma=busy_timeout(5000)")
+		if err != nil {
+			return err
+		}
+		_, err = src.Exec("VACUUM INTO ?", galleryPristine)
+		src.Close()
+		if err != nil {
 			return err
 		}
 	}
-	os.Remove(galleryBasePath + "-wal")
-	os.Remove(galleryBasePath + "-shm")
-	if err := copyFile(base, galleryBasePath); err != nil {
-		return err
-	}
 	if state == "base" || state == "" {
-		return nil
+		return os.Setenv("FLO_DB", galleryBasePath)
 	}
 	if state == "error" {
-		missing := filepath.Join(filepath.Dir(galleryBasePath), "gallery-missing.db")
-		os.Remove(missing)
-		return os.Setenv("FLO_DB", missing)
+		return os.Setenv("FLO_DB", filepath.Join(galleryDir, "gallery-missing.db"))
 	}
-	db, err := sql.Open("sqlite3", "file:"+galleryBasePath+"?_pragma=busy_timeout(5000)")
+	gallerySeq++
+	path := filepath.Join(galleryDir, fmt.Sprintf("gallery-%d.db", gallerySeq))
+	if err := copyFile(galleryPristine, path); err != nil {
+		return err
+	}
+	if err := seedGalleryFile(path, state); err != nil {
+		return err
+	}
+	return os.Setenv("FLO_DB", path)
+}
+
+var (
+	galleryDir, galleryPristine string
+	gallerySeq                  int
+)
+
+func seedGalleryFile(path, state string) error {
+	db, err := sql.Open("sqlite3", "file:"+path+"?_pragma=busy_timeout(5000)")
 	if err != nil {
 		return err
 	}
