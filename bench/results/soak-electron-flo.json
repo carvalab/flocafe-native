@@ -1,0 +1,31 @@
+{
+  "app": "electron",
+  "minutes": 3,
+  "started_at": "2026-12-16T21:50:03.384Z",
+  "started_epoch": 1797457803384,
+  "loops": 58,
+  "errors": 0,
+  "error_samples": [],
+  "done": true,
+  "elapsed_s": 182,
+  "ended_at": "2026-12-16T21:53:05.281Z",
+  "ended_epoch": 1797457985281,
+  "db": "$FLOCAFE_DIR/flo.db",
+  "db_label": "flo",
+  "minutes_planned": 3.0,
+  "csv": "bench/results/soak-electron-flo.csv",
+  "free_before_mb": {
+    "total": 13812,
+    "used": 6860,
+    "available": 6951,
+    "swap_used": 3869
+  },
+  "free_after_mb": {
+    "total": 13812,
+    "used": 6964,
+    "available": 6847,
+    "swap_used": 3979
+  },
+  "scope_alive_at_end": true,
+  "capped": false
+}

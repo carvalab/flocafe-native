@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-16T17:13:28.413Z",
+  "shipping_folder": {
+    "method": "sum of file bytes: dist + frontend/out + assets + package.json + production node_modules (npm ls --omit=dev) + node_modules/electron/dist",
+    "total_bytes": 490670875,
+    "total_mb": 467.94,
+    "parts_bytes": {
+      "dist": 15189599,
+      "frontend_out": 20193160,
+      "assets": 249609,
+      "prod_node_modules": 167184878,
+      "electron_dist": 287763272,
+      "package_json": 90357
+    },
+    "parts_mb": {
+      "dist": 14.49,
+      "frontend_out": 19.26,
+      "assets": 0.24,
+      "prod_node_modules": 159.44,
+      "electron_dist": 274.43,
+      "package_json": 0.09
+    }
+  },
+  "electron_builder_dir": {
+    "command": "electron-builder --linux dir --publish never",
+    "timeout_ms": 420000,
+    "status": "ok",
+    "exit_code": 0,
+    "signal": null,
+    "elapsed_ms": 6011,
+    "log_tail": "• @electron/rebuild already used by electron-builder, please consider to remove excess dependency from devDependencies\n\nTo ensure your native dependencies are always matched electron version, simply add script `\"postinstall\": \"electron-builder install-app-deps\" to your `package.json`\n  • executing @electron/rebuild  electronVersion=45.6.1 arch=x64 buildFromSource=false workspaceRoot=~/flocafe-bench projectDir=./ appDir=./\n  • installing native dependencies  arch=x64\n  • preparing       moduleName=better-sqlite3 arch=x64\n  • finished        moduleName=better-sqlite3 arch=x64\n  • completed installing native dependencies\n  • packaging       platform=linux arch=x64 electron=45.6.1 appOutDir=release/linux-unpacked\n  • using cached artifact  label=electron\n  • downloaded electron zip extracted successfully  output=~/flocafe-bench/release/linux-unpacked\n  • searching for node modules  pm=npm searchDir=~/flocafe-bench\n  • duplicate dependency references  dependencies=[\"debug@4.4.3\",\"fetch-blob@3.2.0\",\"gaxios@7.3.1\",\"gaxios@7.3.1\",\"jws@4.0.1\",\"qs@6.17.1\",\"@cacheable/utils@2.5.0\",\"hashery@1.5.1\",\"keyv@5.6.0\",\"protobufjs@7.6.6\",\"debug@4.4.3\",\"debug@4.4.3\",\"token-types@6.1.2\",\"strtok3@10.3.5\",\"token-types@6.1.2\",\"builder-util-runtime@9.7.0\",\"minimatch@11.0.10\",\"readable-stream@3.6.2\",\"readable-stream@3.6.2\",\"once@1.4.0\",\"readable-stream@3.6.2\",\"glob@14.0.8\",\"lazystream@1.0.1\",\"readable-stream@3.6.2\",\"readable-stream@3.6.2\",\"readable-stream@3.6.2\",\"readable-stream@3.6.2\",\"jsonfile@6.2.1\",\"debug@4.4.3\",\"express@5.3.0\",\"debug@4.4.3\",\"http-errors@2.0.1\",\"on-finished@2.4.1\",\"qs@6.17.1\",\"http-errors@2.0.1\",\"type-is@2.1.0\",\"debug@4.4.3\",\"debug@4.4.3\",\"on-finished@2.4.1\",\"get-intrinsic@1.3.0\",\"call-bind-apply-helpers@1.0.2\",\"call-bind-apply-helpers@1.0.2\",\"es-object-atoms@1.1.1\",\"call-bound@1.0.4\",\"get-intrinsic@1.3.0\",\"side-channel-map@1.0.1\",\"debug@4.4.3\",\"debug@4.4.3\",\"http-errors@2.0.1\",\"on-finished@2.4.1\",\"send@1.2.1\",\"ecdsa-sig-formatter@1.0.11\",\"string-width@4.2.3\",\"string-width@4.2.3\",\"strip-ansi@6.0.1\",\"strip-ansi@6.0.1\"]\n→ afterPack: ✓ copied AppStream metainfo.xml",
+    "output_dir": "release/linux-unpacked",
+    "total_bytes": 386937500,
+    "total_mb": 369.01,
+    "top_level_mb": {
+      "LICENSE.electron.txt": 0,
+      "LICENSES.chromium.html": 5.34,
+      "chrome-sandbox": 0.01,
+      "chrome_100_percent.pak": 0.54,
+      "chrome_200_percent.pak": 0.88,
+      "chrome_crashpad_handler": 1.61,
+      "flocafe": 224.54,
+      "icudtl.dat": 10.32,
+      "libffmpeg.so": 2.66,
+      "libvk_swiftshader.so": 4.36,
+      "libvulkan.so.1": 2.39,
+      "locales": 7.64,
+      "resources": 94.66,
+      "resources.pak": 12.94,
+      "share": 0,
+      "snapshot_blob.bin": 0.36,
+      "usr": 0.02,
+      "v8_context_snapshot.bin": 0.72,
+      "vk_swiftshader_icd.json": 0
+    }
+  }
+}

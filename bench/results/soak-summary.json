@@ -1,0 +1,68 @@
+{
+  "db_label": "flo-1y",
+  "minutes": 30.0,
+  "apps": {
+    "mvp": {
+      "csv": "bench/results/soak-mvp-flo-1y.csv",
+      "samples": 61,
+      "processes_start": 1,
+      "processes_end": 1,
+      "scope_procs_end": 6,
+      "loops": 751,
+      "errors": 0,
+      "capped": false,
+      "minutes_planned": 30.0,
+      "free_before_mb": {
+        "total": 13812,
+        "used": 6677,
+        "available": 7135,
+        "swap_used": 3928
+      },
+      "free_after_mb": {
+        "total": 13812,
+        "used": 6731,
+        "available": 7081,
+        "swap_used": 3890
+      },
+      "start_mb": 240.9,
+      "at_5min_mb": 253.5,
+      "end_mb": 275.6,
+      "peak_mb": 275.6,
+      "peak_at_min": 30.0,
+      "slope_mb_per_10min": 9.88,
+      "duration_min": 30.0,
+      "scope_peak_mb": 1532.43359375
+    },
+    "electron": {
+      "csv": "bench/results/soak-electron-flo-1y.csv",
+      "samples": 62,
+      "processes_start": 7,
+      "processes_end": 7,
+      "scope_procs_end": 7,
+      "loops": 341,
+      "errors": 0,
+      "capped": false,
+      "minutes_planned": 30.0,
+      "free_before_mb": {
+        "total": 13812,
+        "used": 6642,
+        "available": 7169,
+        "swap_used": 4025
+      },
+      "free_after_mb": {
+        "total": 13812,
+        "used": 7548,
+        "available": 6264,
+        "swap_used": 3929
+      },
+      "start_mb": 450.0,
+      "at_5min_mb": 758.2,
+      "end_mb": 1034.1,
+      "peak_mb": 1075.8,
+      "peak_at_min": 28.5,
+      "slope_mb_per_10min": 134.1,
+      "duration_min": 30.09,
+      "scope_peak_mb": 1804.921875
+    }
+  }
+}

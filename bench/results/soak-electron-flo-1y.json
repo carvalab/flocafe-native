@@ -1,0 +1,32 @@
+{
+  "app": "electron",
+  "minutes": 30,
+  "started_at": "2026-12-16T23:16:49.467Z",
+  "started_epoch": 1797463009467,
+  "loops": 341,
+  "errors": 0,
+  "error_samples": [],
+  "done": true,
+  "elapsed_s": 1805,
+  "ended_at": "2026-12-16T23:46:54.273Z",
+  "ended_epoch": 1797464814273,
+  "db": "<repo>/bench/data/flo-1y.db",
+  "db_adjustment": "settings.billing_type set to prepaid on the copy (the DB stored postpaid)",
+  "db_label": "flo-1y",
+  "minutes_planned": 30.0,
+  "csv": "bench/results/soak-electron-flo-1y.csv",
+  "free_before_mb": {
+    "total": 13812,
+    "used": 6642,
+    "available": 7169,
+    "swap_used": 4025
+  },
+  "free_after_mb": {
+    "total": 13812,
+    "used": 7548,
+    "available": 6264,
+    "swap_used": 3929
+  },
+  "scope_alive_at_end": true,
+  "capped": false
+}

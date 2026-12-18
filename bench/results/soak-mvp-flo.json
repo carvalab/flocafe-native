@@ -1,0 +1,32 @@
+{
+  "app": "mvp",
+  "minutes": 3.0,
+  "started_at": "2026-12-16T18:46:51-0300",
+  "started_epoch": 1797457611211,
+  "loops": 85,
+  "errors": 0,
+  "error_samples": [],
+  "done": true,
+  "ready_epoch": 1797457614442,
+  "elapsed_s": 184,
+  "ended_at": "2026-12-16T18:49:55-0300",
+  "ended_epoch": 1797457795440,
+  "db": "$FLOCAFE_DIR/flo.db",
+  "db_label": "flo",
+  "minutes_planned": 3.0,
+  "csv": "bench/results/soak-mvp-flo.csv",
+  "free_before_mb": {
+    "total": 13812,
+    "used": 6949,
+    "available": 6863,
+    "swap_used": 3898
+  },
+  "free_after_mb": {
+    "total": 13812,
+    "used": 6900,
+    "available": 6912,
+    "swap_used": 3869
+  },
+  "scope_alive_at_end": false,
+  "capped": false
+}

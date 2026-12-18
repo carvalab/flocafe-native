@@ -1,0 +1,33 @@
+{
+  "app": "mvp",
+  "minutes": 30.0,
+  "started_at": "2026-12-16T20:47:23-0300",
+  "started_epoch": 1797464843861,
+  "loops": 751,
+  "errors": 0,
+  "error_samples": [],
+  "done": true,
+  "ready_epoch": 1797464848718,
+  "elapsed_s": 1807,
+  "ended_at": "2026-12-16T21:17:30-0300",
+  "ended_epoch": 1797466650986,
+  "db": "<repo>/bench/data/flo-1y.db",
+  "db_adjustment": "dropped 8 FTS triggers on the copy (Go sqlite driver has no fts5)",
+  "db_label": "flo-1y",
+  "minutes_planned": 30.0,
+  "csv": "bench/results/soak-mvp-flo-1y.csv",
+  "free_before_mb": {
+    "total": 13812,
+    "used": 6677,
+    "available": 7135,
+    "swap_used": 3928
+  },
+  "free_after_mb": {
+    "total": 13812,
+    "used": 6731,
+    "available": 7081,
+    "swap_used": 3890
+  },
+  "scope_alive_at_end": false,
+  "capped": false
+}

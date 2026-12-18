@@ -1,0 +1,112 @@
+{
+  "timestamp": "2026-12-16T18:02:22.808Z",
+  "release_binary": {
+    "path": "<worktree>/bench/data/mvp-build/app/dist/app-0.1.0-linux_x64/app",
+    "bytes": 50045191,
+    "mb": 47.73
+  },
+  "dist_folder": {
+    "path": "<worktree>/bench/data/mvp-build/app/dist",
+    "bytes": 50175072,
+    "mb": 47.85,
+    "files": [
+      {
+        "name": "app-0.1.0-linux_x64/THIRD_PARTY_NOTICES.txt",
+        "bytes": 129761
+      },
+      {
+        "name": "app-0.1.0-linux_x64/app",
+        "bytes": 50045191
+      },
+      {
+        "name": "app-0.1.0-linux_x64/dev.nsgo.app.desktop",
+        "bytes": 114
+      },
+      {
+        "name": "releases/.version",
+        "bytes": 6
+      }
+    ]
+  },
+  "linux_package": {
+    "command": "CGO_ENABLED=0 go tool nsgo build -target linux_x64",
+    "status": "ok",
+    "exit_code": 0,
+    "error": null,
+    "elapsed_ms": 14680,
+    "timeout_ms": 600000,
+    "release_files": [
+      {
+        "name": ".version",
+        "bytes": 6,
+        "mb": 0
+      },
+      {
+        "name": "app-0.1.0-linux-x64.AppImage",
+        "bytes": 21219832,
+        "mb": 20.24
+      },
+      {
+        "name": "app-0.1.0-linux-x64.AppImage.sha256",
+        "bytes": 95,
+        "mb": 0
+      },
+      {
+        "name": "app-0.1.0-linux-x64.AppImage.zsync",
+        "bytes": 207468,
+        "mb": 0.2
+      },
+      {
+        "name": "app-0.1.0-linux-x64.AppImage.zsync.sha256",
+        "bytes": 101,
+        "mb": 0
+      },
+      {
+        "name": "app-0.1.0-linux-x64.deb",
+        "bytes": 20072944,
+        "mb": 19.14
+      },
+      {
+        "name": "app-0.1.0-linux-x64.deb.sha256",
+        "bytes": 90,
+        "mb": 0
+      },
+      {
+        "name": "app-0.1.0-linux-x64.pkg.tar.gz",
+        "bytes": 20072736,
+        "mb": 19.14
+      },
+      {
+        "name": "app-0.1.0-linux-x64.pkg.tar.gz.sha256",
+        "bytes": 97,
+        "mb": 0
+      }
+    ],
+    "log": "bench/results/mvp-package.log",
+    "log_tail": "NSGo v0.6.1-nightly.20261215.0.20261216011704-1c9ca1f5b325 · app 0.1.0 · linux_x64\n\n  building linux_x64…\n  warn flocafe-nsgo/printer has no recognized license text\n  ✓ built linux_x64 (14.4s, 47.9 MB)\n    → dist/app-0.1.0-linux_x64\n    → dist/releases/app-0.1.0-linux-x64.deb\n    → dist/releases/app-0.1.0-linux-x64.pkg.tar.gz\n    → dist/releases/app-0.1.0-linux-x64.AppImage\n    → dist/releases/app-0.1.0-linux-x64.AppImage.zsync\n  warn no install scripts: set release.github in nsgo.yaml to the repository whose releases they install from"
+  },
+  "cross_builds": {
+    "windows_amd64": {
+      "goos": "windows",
+      "goarch": "amd64",
+      "cgo_enabled": "0",
+      "command": "GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o bench/data/mvp-build/cross-windows-amd64.exe .",
+      "status": "ok",
+      "exit_code": 0,
+      "error": null,
+      "bytes": 58156544,
+      "mb": 55.46
+    },
+    "darwin_arm64": {
+      "goos": "darwin",
+      "goarch": "arm64",
+      "cgo_enabled": "0",
+      "command": "GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o bench/data/mvp-build/cross-darwin-arm64 .",
+      "status": "ok",
+      "exit_code": 0,
+      "error": null,
+      "bytes": 52451202,
+      "mb": 50.02
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "name": "electron-baseline",
+  "timestamp": "2026-12-16T17:01:19.179Z",
+  "machine": {
+    "platform": "linux",
+    "kernel": "7.3.6-15-omarchy",
+    "arch": "x64",
+    "cpu_model": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "cpu_count": 12,
+    "total_mem_kb": 14144352,
+    "node_version": "v26.13.0"
+  },
+  "meta": {
+    "app": "FloCafe",
+    "commit": "c71c7e10eba5e0b0419cae5522a54d1878cc589d",
+    "app_version": "3.18.0",
+    "electron_version": "45.6.1",
+    "node_version": "v26.13.0",
+    "build": "production (npm run build:frontend && npm run build)",
+    "worktree_dirty": false
+  },
+  "config": {
+    "runs": 7,
+    "ready_timeout_ms": 90000,
+    "settle_ms": 10000,
+    "idle_ms": 30000,
+    "clk_tick": 100,
+    "start_command": "exec bash \"<worktree>/bench/electron/launch.sh\"",
+    "probe_command": "node \"<worktree>/bench/electron/probe.mjs\"",
+    "prepare_command": "bash \"<worktree>/bench/electron/prepare.sh\"",
+    "flow_command": "node \"<worktree>/bench/electron/flow.mjs\""
+  },
+  "runs": [
+    {
+      "run": 1,
+      "ready_ms": 1724,
+      "pss_ready_kb": 488881,
+      "processes_ready": 6,
+      "pss_settled_kb": 519868,
+      "processes_settled": 6,
+      "idle_cpu_pct": 4.17,
+      "idle_wakeups": 1942,
+      "idle_wakeups_per_s": 64.72,
+      "idle_seconds": 30,
+      "processes_idle_start": 6,
+      "processes_idle_end": 6,
+      "flow": {
+        "ok": true,
+        "wall_ms": 897,
+        "steps": {
+          "open_table_ms": 14,
+          "add_10_items_ms": 51,
+          "pay_open_modal_ms": 19,
+          "pay_select_cash_ms": 313,
+          "pay_confirm_ms": 140,
+          "pay_ms": 473,
+          "total_ms": 621
+        },
+        "total_ms": 621
+      },
+      "pss_after_flow_kb": 479622,
+      "processes_after_flow": 6
+    },
+    {
+      "run": 2,
+      "ready_ms": 1991,
+      "pss_ready_kb": 484462,
+      "processes_ready": 6,
+      "pss_settled_kb": 517915,
+      "processes_settled": 6,
+      "idle_cpu_pct": 4.2,
+      "idle_wakeups": 1966,
+      "idle_wakeups_per_s": 65.53,
+      "idle_seconds": 30,
+      "processes_idle_start": 6,
+      "processes_idle_end": 6,
+      "flow": {
+        "ok": true,
+        "wall_ms": 879,
+        "steps": {
+          "open_table_ms": 14,
+          "add_10_items_ms": 51,
+          "pay_open_modal_ms": 19,
+          "pay_select_cash_ms": 312,
+          "pay_confirm_ms": 129,
+          "pay_ms": 460,
+          "total_ms": 612
+        },
+        "total_ms": 612
+      },
+      "pss_after_flow_kb": 477639,
+      "processes_after_flow": 6
+    },
+    {
+      "run": 3,
+      "ready_ms": 1695,
+      "pss_ready_kb": 488152,
+      "processes_ready": 6,
+      "pss_settled_kb": 520117,
+      "processes_settled": 6,
+      "idle_cpu_pct": 4.27,
+      "idle_wakeups": 1963,
+      "idle_wakeups_per_s": 65.42,
+      "idle_seconds": 30,
+      "processes_idle_start": 6,
+      "processes_idle_end": 6,
+      "flow": {
+        "ok": true,
+        "wall_ms": 842,
+        "steps": {
+          "open_table_ms": 14,
+          "add_10_items_ms": 53,
+          "pay_open_modal_ms": 18,
+          "pay_select_cash_ms": 312,
+          "pay_confirm_ms": 103,
+          "pay_ms": 433,
+          "total_ms": 585
+        },
+        "total_ms": 585
+      },
+      "pss_after_flow_kb": 475386,
+      "processes_after_flow": 6
+    },
+    {
+      "run": 4,
+      "ready_ms": 1727,
+      "pss_ready_kb": 486634,
+      "processes_ready": 6,
+      "pss_settled_kb": 516192,
+      "processes_settled": 6,
+      "idle_cpu_pct": 4.27,
+      "idle_wakeups": 1971,
+      "idle_wakeups_per_s": 65.7,
+      "idle_seconds": 30,
+      "processes_idle_start": 6,
+      "processes_idle_end": 6,
+      "flow": {
+        "ok": true,
+        "wall_ms": 853,
+        "steps": {
+          "open_table_ms": 14,
+          "add_10_items_ms": 54,
+          "pay_open_modal_ms": 19,
+          "pay_select_cash_ms": 309,
+          "pay_confirm_ms": 114,
+          "pay_ms": 442,
+          "total_ms": 596
+        },
+        "total_ms": 596
+      },
+      "pss_after_flow_kb": 475510,
+      "processes_after_flow": 6
+    },
+    {
+      "run": 5,
+      "ready_ms": 1765,
+      "pss_ready_kb": 483588,
+      "processes_ready": 6,
+      "pss_settled_kb": 514873,
+      "processes_settled": 6,
+      "idle_cpu_pct": 4.27,
+      "idle_wakeups": 1987,
+      "idle_wakeups_per_s": 66.22,
+      "idle_seconds": 30.01,
+      "processes_idle_start": 6,
+      "processes_idle_end": 6,
+      "flow": {
+        "ok": true,
+        "wall_ms": 895,
+        "steps": {
+          "open_table_ms": 14,
+          "add_10_items_ms": 53,
+          "pay_open_modal_ms": 21,
+          "pay_select_cash_ms": 310,
+          "pay_confirm_ms": 145,
+          "pay_ms": 476,
+          "total_ms": 627
+        },
+        "total_ms": 627
+      },
+      "pss_after_flow_kb": 477127,
+      "processes_after_flow": 6
+    },
+    {
+      "run": 6,
+      "ready_ms": 1904,
+      "pss_ready_kb": 486420,
+      "processes_ready": 6,
+      "pss_settled_kb": 516555,
+      "processes_settled": 6,
+      "idle_cpu_pct": 4.2,
+      "idle_wakeups": 2049,
+      "idle_wakeups_per_s": 68.3,
+      "idle_seconds": 30,
+      "processes_idle_start": 6,
+      "processes_idle_end": 6,
+      "flow": {
+        "ok": true,
+        "wall_ms": 936,
+        "steps": {
+          "open_table_ms": 14,
+          "add_10_items_ms": 70,
+          "pay_open_modal_ms": 22,
+          "pay_select_cash_ms": 304,
+          "pay_confirm_ms": 117,
+          "pay_ms": 443,
+          "total_ms": 626
+        },
+        "total_ms": 626
+      },
+      "pss_after_flow_kb": 474492,
+      "processes_after_flow": 6
+    },
+    {
+      "run": 7,
+      "ready_ms": 1944,
+      "pss_ready_kb": 488615,
+      "processes_ready": 6,
+      "pss_settled_kb": 521012,
+      "processes_settled": 6,
+      "idle_cpu_pct": 4.23,
+      "idle_wakeups": 1930,
+      "idle_wakeups_per_s": 64.32,
+      "idle_seconds": 30.01,
+      "processes_idle_start": 6,
+      "processes_idle_end": 6,
+      "flow": {
+        "ok": true,
+        "wall_ms": 868,
+        "steps": {
+          "open_table_ms": 14,
+          "add_10_items_ms": 53,
+          "pay_open_modal_ms": 19,
+          "pay_select_cash_ms": 311,
+          "pay_confirm_ms": 131,
+          "pay_ms": 461,
+          "total_ms": 612
+        },
+        "total_ms": 612
+      },
+      "pss_after_flow_kb": 478383,
+      "processes_after_flow": 6
+    }
+  ],
+  "summary": {
+    "ready_ms": {
+      "n": 7,
+      "median": 1765,
+      "min": 1695,
+      "max": 1991,
+      "mean": 1821.43
+    },
+    "pss_ready_kb": {
+      "n": 7,
+      "median": 486634,
+      "min": 483588,
+      "max": 488881,
+      "mean": 486678.86
+    },
+    "pss_settled_kb": {
+      "n": 7,
+      "median": 517915,
+      "min": 514873,
+      "max": 521012,
+      "mean": 518076
+    },
+    "processes_ready": {
+      "n": 7,
+      "median": 6,
+      "min": 6,
+      "max": 6,
+      "mean": 6
+    },
+    "processes_settled": {
+      "n": 7,
+      "median": 6,
+      "min": 6,
+      "max": 6,
+      "mean": 6
+    },
+    "idle_cpu_pct": {
+      "n": 7,
+      "median": 4.23,
+      "min": 4.17,
+      "max": 4.27,
+      "mean": 4.23
+    },
+    "idle_wakeups": {
+      "n": 7,
+      "median": 1966,
+      "min": 1930,
+      "max": 2049,
+      "mean": 1972.57
+    },
+    "idle_wakeups_per_s": {
+      "n": 7,
+      "median": 65.53,
+      "min": 64.32,
+      "max": 68.3,
+      "mean": 65.74
+    },
+    "pss_after_flow_kb": {
+      "n": 7,
+      "median": 477127,
+      "min": 474492,
+      "max": 479622,
+      "mean": 476879.86
+    },
+    "processes_after_flow": {
+      "n": 7,
+      "median": 6,
+      "min": 6,
+      "max": 6,
+      "mean": 6
+    },
+    "flow_steps": {
+      "add_10_items_ms": {
+        "n": 7,
+        "median": 53,
+        "min": 51,
+        "max": 70,
+        "mean": 55
+      },
+      "open_table_ms": {
+        "n": 7,
+        "median": 14,
+        "min": 14,
+        "max": 14,
+        "mean": 14
+      },
+      "pay_confirm_ms": {
+        "n": 7,
+        "median": 129,
+        "min": 103,
+        "max": 145,
+        "mean": 125.57
+      },
+      "pay_ms": {
+        "n": 7,
+        "median": 460,
+        "min": 433,
+        "max": 476,
+        "mean": 455.43
+      },
+      "pay_open_modal_ms": {
+        "n": 7,
+        "median": 19,
+        "min": 18,
+        "max": 22,
+        "mean": 19.57
+      },
+      "pay_select_cash_ms": {
+        "n": 7,
+        "median": 311,
+        "min": 304,
+        "max": 313,
+        "mean": 310.14
+      },
+      "total_ms": {
+        "n": 7,
+        "median": 612,
+        "min": 585,
+        "max": 627,
+        "mean": 611.29
+      }
+    }
+  }
+}

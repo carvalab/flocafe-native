@@ -1,0 +1,194 @@
+{
+  "name": "mvp-baseline",
+  "timestamp": "2026-12-16T17:57:38.283Z",
+  "machine": {
+    "platform": "linux",
+    "kernel": "7.3.6-15-omarchy",
+    "arch": "x64",
+    "cpu_model": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "cpu_count": 12,
+    "total_mem_kb": 14144352,
+    "node_version": "v26.13.0"
+  },
+  "meta": {
+    "app": "FloCafe POS MVP (NSGo TSX)",
+    "commit": "e3a5519110f9f69cf2f82a1311f12700d11e55a5",
+    "app_version": "0.1.0",
+    "app_name": "app",
+    "app_id": "dev.nsgo.app",
+    "build": "nsgo build -target linux_x64 -installers=false, run on a scratch copy of app/ and printer/ with licenses.unknown: warn (flocafe-nsgo/printer is a local module with no license text)",
+    "worktree_dirty": true,
+    "window": "Xvfb 1280x1024x24, no window manager, GDK_BACKEND=x11 (software GL, MESA llvmpipe)",
+    "readiness": "bench/mvp/probe.py: Xvfb framebuffer shows the Tables heading and the first table row",
+    "flow": "not measured: the release binary has no automation agent (nsgo dev -automation is dev-only)"
+  },
+  "config": {
+    "runs": 7,
+    "ready_timeout_ms": 90000,
+    "settle_ms": 10000,
+    "idle_ms": 30000,
+    "clk_tick": 100,
+    "start_command": "exec bash \"<worktree>/bench/mvp/launch.sh\"",
+    "probe_command": "python3 \"<worktree>/bench/mvp/probe.py\"",
+    "prepare_command": "bash \"<worktree>/bench/mvp/prepare.sh\"",
+    "flow_command": null
+  },
+  "runs": [
+    {
+      "run": 1,
+      "ready_ms": 319,
+      "pss_ready_kb": 188600,
+      "processes_ready": 1,
+      "pss_settled_kb": 188284,
+      "processes_settled": 1,
+      "idle_cpu_pct": 0,
+      "idle_wakeups": 0,
+      "idle_wakeups_per_s": 0,
+      "idle_seconds": 30,
+      "processes_idle_start": 1,
+      "processes_idle_end": 1
+    },
+    {
+      "run": 2,
+      "ready_ms": 310,
+      "pss_ready_kb": 189305,
+      "processes_ready": 1,
+      "pss_settled_kb": 189309,
+      "processes_settled": 1,
+      "idle_cpu_pct": 0,
+      "idle_wakeups": 0,
+      "idle_wakeups_per_s": 0,
+      "idle_seconds": 30,
+      "processes_idle_start": 1,
+      "processes_idle_end": 1
+    },
+    {
+      "run": 3,
+      "ready_ms": 311,
+      "pss_ready_kb": 188492,
+      "processes_ready": 1,
+      "pss_settled_kb": 188480,
+      "processes_settled": 1,
+      "idle_cpu_pct": 0.03,
+      "idle_wakeups": 0,
+      "idle_wakeups_per_s": 0,
+      "idle_seconds": 30,
+      "processes_idle_start": 1,
+      "processes_idle_end": 1
+    },
+    {
+      "run": 4,
+      "ready_ms": 388,
+      "pss_ready_kb": 189140,
+      "processes_ready": 1,
+      "pss_settled_kb": 189156,
+      "processes_settled": 1,
+      "idle_cpu_pct": 0,
+      "idle_wakeups": 2,
+      "idle_wakeups_per_s": 0.07,
+      "idle_seconds": 30,
+      "processes_idle_start": 1,
+      "processes_idle_end": 1
+    },
+    {
+      "run": 5,
+      "ready_ms": 376,
+      "pss_ready_kb": 188532,
+      "processes_ready": 1,
+      "pss_settled_kb": 188550,
+      "processes_settled": 1,
+      "idle_cpu_pct": 0,
+      "idle_wakeups": 0,
+      "idle_wakeups_per_s": 0,
+      "idle_seconds": 30,
+      "processes_idle_start": 1,
+      "processes_idle_end": 1
+    },
+    {
+      "run": 6,
+      "ready_ms": 399,
+      "pss_ready_kb": 188420,
+      "processes_ready": 1,
+      "pss_settled_kb": 188318,
+      "processes_settled": 1,
+      "idle_cpu_pct": 0,
+      "idle_wakeups": 0,
+      "idle_wakeups_per_s": 0,
+      "idle_seconds": 30,
+      "processes_idle_start": 1,
+      "processes_idle_end": 1
+    },
+    {
+      "run": 7,
+      "ready_ms": 384,
+      "pss_ready_kb": 188465,
+      "processes_ready": 1,
+      "pss_settled_kb": 188477,
+      "processes_settled": 1,
+      "idle_cpu_pct": 0,
+      "idle_wakeups": 0,
+      "idle_wakeups_per_s": 0,
+      "idle_seconds": 30,
+      "processes_idle_start": 1,
+      "processes_idle_end": 1
+    }
+  ],
+  "summary": {
+    "ready_ms": {
+      "n": 7,
+      "median": 376,
+      "min": 310,
+      "max": 399,
+      "mean": 355.29
+    },
+    "pss_ready_kb": {
+      "n": 7,
+      "median": 188532,
+      "min": 188420,
+      "max": 189305,
+      "mean": 188707.71
+    },
+    "pss_settled_kb": {
+      "n": 7,
+      "median": 188480,
+      "min": 188284,
+      "max": 189309,
+      "mean": 188653.43
+    },
+    "processes_ready": {
+      "n": 7,
+      "median": 1,
+      "min": 1,
+      "max": 1,
+      "mean": 1
+    },
+    "processes_settled": {
+      "n": 7,
+      "median": 1,
+      "min": 1,
+      "max": 1,
+      "mean": 1
+    },
+    "idle_cpu_pct": {
+      "n": 7,
+      "median": 0,
+      "min": 0,
+      "max": 0.03,
+      "mean": 0
+    },
+    "idle_wakeups": {
+      "n": 7,
+      "median": 0,
+      "min": 0,
+      "max": 2,
+      "mean": 0.29
+    },
+    "idle_wakeups_per_s": {
+      "n": 7,
+      "median": 0,
+      "min": 0,
+      "max": 0.07,
+      "mean": 0.01
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "name": "mvp-dev-flow",
+  "timestamp": "2026-12-16T18:05:01Z",
+  "method": {
+    "build": "nsgo dev -automation (via go tool nsgo mcp), dev build, not the release binary",
+    "driver": "bench/mvp/flow-dev.py over MCP stdio: press/type/wait on nsgotest selectors",
+    "display": "Xvfb 1280x1024x24, GDK_BACKEND=x11 (software GL)",
+    "data": "fresh copy of $FLOCAFE_DIR/flo.db per run",
+    "note": "each automation call waits for the app to settle (~100 ms), so step times include settle wait and are not directly comparable to the Electron CDP flow"
+  },
+  "runs": [
+    {
+      "ok": true,
+      "steps": {
+        "open_table_ms": 165.0,
+        "add_10_items_ms": 1141.21,
+        "pay_open_ms": 136.76,
+        "pay_fill_ms": 395.03,
+        "pay_confirm_ms": 132.95,
+        "pay_ms": 664.74,
+        "total_ms": 1978.35
+      },
+      "total_ms": 1978.35,
+      "error": null,
+      "display": ":82",
+      "run": 1
+    },
+    {
+      "ok": true,
+      "steps": {
+        "open_table_ms": 154.38,
+        "add_10_items_ms": 1119.9,
+        "pay_open_ms": 121.74,
+        "pay_fill_ms": 388.49,
+        "pay_confirm_ms": 140.13,
+        "pay_ms": 650.37,
+        "total_ms": 1925.65
+      },
+      "total_ms": 1925.65,
+      "error": null,
+      "display": ":82",
+      "run": 2
+    },
+    {
+      "ok": true,
+      "steps": {
+        "open_table_ms": 151.12,
+        "add_10_items_ms": 1120.72,
+        "pay_open_ms": 121.34,
+        "pay_fill_ms": 381.82,
+        "pay_confirm_ms": 140.13,
+        "pay_ms": 643.3,
+        "total_ms": 1916.05
+      },
+      "total_ms": 1916.05,
+      "error": null,
+      "display": ":82",
+      "run": 3
+    },
+    {
+      "ok": true,
+      "steps": {
+        "open_table_ms": 149.54,
+        "add_10_items_ms": 1121.78,
+        "pay_open_ms": 122.86,
+        "pay_fill_ms": 388.45,
+        "pay_confirm_ms": 142.52,
+        "pay_ms": 653.84,
+        "total_ms": 1926.22
+      },
+      "total_ms": 1926.22,
+      "error": null,
+      "display": ":82",
+      "run": 4
+    },
+    {
+      "ok": true,
+      "steps": {
+        "open_table_ms": 149.31,
+        "add_10_items_ms": 1126.0,
+        "pay_open_ms": 121.82,
+        "pay_fill_ms": 382.68,
+        "pay_confirm_ms": 150.26,
+        "pay_ms": 654.77,
+        "total_ms": 1931.39
+      },
+      "total_ms": 1931.39,
+      "error": null,
+      "display": ":82",
+      "run": 5
+    },
+    {
+      "ok": true,
+      "steps": {
+        "open_table_ms": 160.77,
+        "add_10_items_ms": 1119.74,
+        "pay_open_ms": 122.15,
+        "pay_fill_ms": 388.76,
+        "pay_confirm_ms": 151.21,
+        "pay_ms": 662.13,
+        "total_ms": 1943.58
+      },
+      "total_ms": 1943.58,
+      "error": null,
+      "display": ":82",
+      "run": 6
+    },
+    {
+      "ok": true,
+      "steps": {
+        "open_table_ms": 147.39,
+        "add_10_items_ms": 1120.77,
+        "pay_open_ms": 121.69,
+        "pay_fill_ms": 381.89,
+        "pay_confirm_ms": 139.81,
+        "pay_ms": 643.4,
+        "total_ms": 1912.48
+      },
+      "total_ms": 1912.48,
+      "error": null,
+      "display": ":82",
+      "run": 7
+    }
+  ],
+  "summary": {
+    "open_table_ms": {
+      "n": 7,
+      "median": 151.12,
+      "min": 147.39,
+      "max": 165.0
+    },
+    "add_10_items_ms": {
+      "n": 7,
+      "median": 1120.77,
+      "min": 1119.74,
+      "max": 1141.21
+    },
+    "pay_open_ms": {
+      "n": 7,
+      "median": 121.82,
+      "min": 121.34,
+      "max": 136.76
+    },
+    "pay_fill_ms": {
+      "n": 7,
+      "median": 388.45,
+      "min": 381.82,
+      "max": 395.03
+    },
+    "pay_confirm_ms": {
+      "n": 7,
+      "median": 140.13,
+      "min": 132.95,
+      "max": 151.21
+    },
+    "pay_ms": {
+      "n": 7,
+      "median": 653.84,
+      "min": 643.3,
+      "max": 664.74
+    },
+    "total_ms": {
+      "n": 7,
+      "median": 1926.22,
+      "min": 1912.48,
+      "max": 1978.35
+    }
+  }
+}
