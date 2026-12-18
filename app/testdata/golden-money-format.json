@@ -1,0 +1,159 @@
+{
+  "source": "FloCafe main/printers/formatting-helpers.ts formatCurrency and main/countries.ts formatMoney via app/scripts/golden-money-format-from-flocafe.ts",
+  "cases": [
+    {
+      "id": "in-lakh",
+      "amount": 100000,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": false,
+      "locale": "en-IN",
+      "thermal": "₹1,00,000.00",
+      "ui": "₹1,00,000.00"
+    },
+    {
+      "id": "in-crore",
+      "amount": 1234567.89,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": false,
+      "locale": "en-IN",
+      "thermal": "₹12,34,567.89",
+      "ui": "₹12,34,567.89"
+    },
+    {
+      "id": "in-two-lakh",
+      "amount": 123456.78,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": false,
+      "locale": "en-IN",
+      "thermal": "₹1,23,456.78",
+      "ui": "₹1,23,456.78"
+    },
+    {
+      "id": "in-ten-thousand",
+      "amount": 12345,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": false,
+      "locale": "en-IN",
+      "thermal": "₹12,345.00",
+      "ui": "₹12,345.00"
+    },
+    {
+      "id": "in-thousand",
+      "amount": 1000,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": false,
+      "locale": "en-IN",
+      "thermal": "₹1,000.00",
+      "ui": "₹1,000.00"
+    },
+    {
+      "id": "in-zero",
+      "amount": 0,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": false,
+      "locale": "en-IN",
+      "thermal": "₹0.00",
+      "ui": "₹0.00"
+    },
+    {
+      "id": "in-negative",
+      "amount": -123456.5,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": false,
+      "locale": "en-IN",
+      "thermal": "₹-1,23,456.50",
+      "ui": "-₹1,23,456.50"
+    },
+    {
+      "id": "in-trim-whole",
+      "amount": 100000,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": true,
+      "locale": "en-IN",
+      "thermal": "₹1,00,000",
+      "ui": "₹1,00,000.00"
+    },
+    {
+      "id": "in-trim-half",
+      "amount": 100000.5,
+      "country": "IN",
+      "currency": "INR",
+      "symbol": "₹",
+      "trimDecimals": true,
+      "locale": "en-IN",
+      "thermal": "₹1,00,000.50",
+      "ui": "₹1,00,000.50"
+    },
+    {
+      "id": "us-hundred-thousand",
+      "amount": 100000,
+      "country": "US",
+      "currency": "USD",
+      "symbol": "$",
+      "trimDecimals": false,
+      "locale": "en-US",
+      "thermal": "$100,000.00",
+      "ui": "$100,000.00"
+    },
+    {
+      "id": "us-millions",
+      "amount": 1234567.89,
+      "country": "US",
+      "currency": "USD",
+      "symbol": "$",
+      "trimDecimals": false,
+      "locale": "en-US",
+      "thermal": "$1,234,567.89",
+      "ui": "$1,234,567.89"
+    },
+    {
+      "id": "us-negative",
+      "amount": -1234.5,
+      "country": "US",
+      "currency": "USD",
+      "symbol": "$",
+      "trimDecimals": false,
+      "locale": "en-US",
+      "thermal": "$-1,234.50",
+      "ui": "-$1,234.50"
+    },
+    {
+      "id": "jp-zero-decimals",
+      "amount": 1234567.89,
+      "country": "JP",
+      "currency": "JPY",
+      "symbol": "¥",
+      "trimDecimals": false,
+      "locale": "ja-JP",
+      "thermal": "¥1,234,568",
+      "ui": "￥1,234,568"
+    },
+    {
+      "id": "gb-thousand",
+      "amount": 1000,
+      "country": "GB",
+      "currency": "GBP",
+      "symbol": "£",
+      "trimDecimals": false,
+      "locale": "en-GB",
+      "thermal": "£1,000.00",
+      "ui": "£1,000.00"
+    }
+  ]
+}

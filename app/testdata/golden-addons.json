@@ -1,0 +1,1164 @@
+{
+  "cases": [
+    {
+      "id": "variant-only-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "products": [
+        {
+          "id": "prod-addons-1",
+          "name": "Latte",
+          "price": 180,
+          "categoryId": "cat-addons",
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var-addons-1-large",
+          "productId": "prod-addons-1",
+          "name": "Large",
+          "sku": "LAT-L",
+          "price": 220,
+          "active": true,
+          "sortOrder": 1
+        }
+      ],
+      "addonGroups": [],
+      "addons": [],
+      "links": [],
+      "items": [
+        {
+          "productId": "prod-addons-1",
+          "quantity": 1,
+          "variantId": "var-addons-1-large",
+          "addons": []
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 220,
+          "taxAmount": 16.5,
+          "discountAmount": 0,
+          "total": 236.5,
+          "roundOff": 0,
+          "status": "pending"
+        },
+        "bill": {
+          "subtotal": 220,
+          "taxAmount": 16.5,
+          "discountAmount": 0,
+          "total": 236.5,
+          "balance": 236.5,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "productId": "prod-addons-1",
+            "variantId": "var-addons-1-large",
+            "variantSelection": {
+              "id": "var-addons-1-large",
+              "name": "Large",
+              "price": 220,
+              "sku": "LAT-L"
+            },
+            "unitPrice": 220,
+            "quantity": 1,
+            "subtotal": 220,
+            "taxAmount": 16.5,
+            "discountAmount": 0,
+            "total": 236.5,
+            "addons": []
+          }
+        ],
+        "inventory": {
+          "itemInventory": [
+            {
+              "inventoryDeductedQuantity": 0,
+              "inventoryProductId": null,
+              "inventoryVariantId": null,
+              "movements": []
+            }
+          ],
+          "variantStocks": [
+            {
+              "id": "var-addons-1-large",
+              "stockQuantity": 0
+            }
+          ],
+          "addonStocks": [],
+          "addonDeducted": []
+        }
+      }
+    },
+    {
+      "id": "addons-only-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "products": [
+        {
+          "id": "prod-addons-2",
+          "name": "Fries",
+          "price": 100,
+          "categoryId": "cat-addons",
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "variants": [],
+      "addonGroups": [
+        {
+          "id": "ag-addons-2",
+          "name": "Toppings",
+          "required": false,
+          "minSelection": 0,
+          "maxSelection": 2,
+          "allowMultiple": true,
+          "sortOrder": 1,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "ad-addons-2-cheese",
+          "groupId": "ag-addons-2",
+          "name": "Cheese",
+          "price": 25,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 1,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": false,
+          "stockQuantity": 0
+        },
+        {
+          "id": "ad-addons-2-bacon",
+          "groupId": "ag-addons-2",
+          "name": "Bacon",
+          "price": 40,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 2,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": false,
+          "stockQuantity": 0
+        }
+      ],
+      "links": [
+        {
+          "productId": "prod-addons-2",
+          "groupId": "ag-addons-2"
+        }
+      ],
+      "items": [
+        {
+          "productId": "prod-addons-2",
+          "quantity": 1,
+          "version": 1,
+          "addons": [
+            {
+              "id": "ad-addons-2-cheese",
+              "quantity": 1
+            },
+            {
+              "id": "ad-addons-2-bacon",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 165,
+          "taxAmount": 12.38,
+          "discountAmount": 0,
+          "total": 177.38,
+          "roundOff": 0,
+          "status": "pending"
+        },
+        "bill": {
+          "subtotal": 165,
+          "taxAmount": 12.38,
+          "discountAmount": 0,
+          "total": 177.38,
+          "balance": 177.38,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "productId": "prod-addons-2",
+            "variantId": null,
+            "variantSelection": null,
+            "unitPrice": 100,
+            "quantity": 1,
+            "subtotal": 165,
+            "taxAmount": 12.38,
+            "discountAmount": 0,
+            "total": 177.38,
+            "addons": [
+              {
+                "addonId": "ad-addons-2-cheese",
+                "name": "Cheese",
+                "price": 25,
+                "quantity": 1,
+                "inventoryDeductedQuantity": 0
+              },
+              {
+                "addonId": "ad-addons-2-bacon",
+                "name": "Bacon",
+                "price": 40,
+                "quantity": 1,
+                "inventoryDeductedQuantity": 0
+              }
+            ]
+          }
+        ],
+        "inventory": {
+          "itemInventory": [
+            {
+              "inventoryDeductedQuantity": 0,
+              "inventoryProductId": null,
+              "inventoryVariantId": null,
+              "movements": []
+            }
+          ],
+          "variantStocks": [],
+          "addonStocks": [
+            {
+              "id": "ad-addons-2-cheese",
+              "stockQuantity": 0
+            },
+            {
+              "id": "ad-addons-2-bacon",
+              "stockQuantity": 0
+            }
+          ],
+          "addonDeducted": [
+            {
+              "addonId": "ad-addons-2-cheese",
+              "inventoryDeductedQuantity": 0
+            },
+            {
+              "addonId": "ad-addons-2-bacon",
+              "inventoryDeductedQuantity": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "variant-and-addons-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "dine_in",
+      "products": [
+        {
+          "id": "prod-addons-3",
+          "name": "Coffee",
+          "price": 150,
+          "categoryId": "cat-addons",
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var-addons-3-small",
+          "productId": "prod-addons-3",
+          "name": "Small",
+          "sku": null,
+          "price": 150,
+          "active": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "var-addons-3-large",
+          "productId": "prod-addons-3",
+          "name": "Large",
+          "sku": "COF-L",
+          "price": 200,
+          "active": true,
+          "sortOrder": 2
+        }
+      ],
+      "addonGroups": [
+        {
+          "id": "ag-addons-3-milk",
+          "name": "Milk",
+          "required": false,
+          "minSelection": 0,
+          "maxSelection": 1,
+          "allowMultiple": false,
+          "sortOrder": 1,
+          "active": true
+        },
+        {
+          "id": "ag-addons-3-extras",
+          "name": "Extras",
+          "required": false,
+          "minSelection": 0,
+          "maxSelection": 3,
+          "allowMultiple": true,
+          "sortOrder": 2,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "ad-addons-3-oat",
+          "groupId": "ag-addons-3-milk",
+          "name": "Oat milk",
+          "price": 30,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 1,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": false,
+          "stockQuantity": 0
+        },
+        {
+          "id": "ad-addons-3-shot",
+          "groupId": "ag-addons-3-extras",
+          "name": "Extra shot",
+          "price": 40,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 1,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": false,
+          "stockQuantity": 0
+        }
+      ],
+      "links": [
+        {
+          "productId": "prod-addons-3",
+          "groupId": "ag-addons-3-milk"
+        },
+        {
+          "productId": "prod-addons-3",
+          "groupId": "ag-addons-3-extras"
+        }
+      ],
+      "items": [
+        {
+          "productId": "prod-addons-3",
+          "quantity": 1,
+          "variantId": "var-addons-3-large",
+          "addons": [
+            {
+              "id": "ad-addons-3-oat",
+              "quantity": 1
+            },
+            {
+              "id": "ad-addons-3-shot",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 270,
+          "taxAmount": 20.25,
+          "discountAmount": 0,
+          "total": 290.25,
+          "roundOff": 0,
+          "status": "pending"
+        },
+        "bill": {
+          "subtotal": 270,
+          "taxAmount": 20.25,
+          "discountAmount": 0,
+          "total": 290.25,
+          "balance": 290.25,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "productId": "prod-addons-3",
+            "variantId": "var-addons-3-large",
+            "variantSelection": {
+              "id": "var-addons-3-large",
+              "name": "Large",
+              "price": 200,
+              "sku": "COF-L"
+            },
+            "unitPrice": 200,
+            "quantity": 1,
+            "subtotal": 270,
+            "taxAmount": 20.25,
+            "discountAmount": 0,
+            "total": 290.25,
+            "addons": [
+              {
+                "addonId": "ad-addons-3-oat",
+                "name": "Oat milk",
+                "price": 30,
+                "quantity": 1,
+                "inventoryDeductedQuantity": 0
+              },
+              {
+                "addonId": "ad-addons-3-shot",
+                "name": "Extra shot",
+                "price": 40,
+                "quantity": 1,
+                "inventoryDeductedQuantity": 0
+              }
+            ]
+          }
+        ],
+        "inventory": {
+          "itemInventory": [
+            {
+              "inventoryDeductedQuantity": 0,
+              "inventoryProductId": null,
+              "inventoryVariantId": null,
+              "movements": []
+            }
+          ],
+          "variantStocks": [
+            {
+              "id": "var-addons-3-small",
+              "stockQuantity": 0
+            },
+            {
+              "id": "var-addons-3-large",
+              "stockQuantity": 0
+            }
+          ],
+          "addonStocks": [
+            {
+              "id": "ad-addons-3-oat",
+              "stockQuantity": 0
+            },
+            {
+              "id": "ad-addons-3-shot",
+              "stockQuantity": 0
+            }
+          ],
+          "addonDeducted": [
+            {
+              "addonId": "ad-addons-3-oat",
+              "inventoryDeductedQuantity": 0
+            },
+            {
+              "addonId": "ad-addons-3-shot",
+              "inventoryDeductedQuantity": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "priced-addon-qty2-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "products": [
+        {
+          "id": "prod-addons-4",
+          "name": "Cold Brew",
+          "price": 160,
+          "categoryId": "cat-addons",
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var-addons-4-reg",
+          "productId": "prod-addons-4",
+          "name": "Regular",
+          "sku": "CB-R",
+          "price": 190,
+          "active": true,
+          "sortOrder": 1
+        }
+      ],
+      "addonGroups": [
+        {
+          "id": "ag-addons-4",
+          "name": "Extras",
+          "required": false,
+          "minSelection": 0,
+          "maxSelection": 4,
+          "allowMultiple": true,
+          "sortOrder": 1,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "ad-addons-4-shot",
+          "groupId": "ag-addons-4",
+          "name": "Extra shot",
+          "price": 40,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 1,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": false,
+          "stockQuantity": 0
+        }
+      ],
+      "links": [
+        {
+          "productId": "prod-addons-4",
+          "groupId": "ag-addons-4"
+        }
+      ],
+      "items": [
+        {
+          "productId": "prod-addons-4",
+          "quantity": 1,
+          "variantId": "var-addons-4-reg",
+          "addons": [
+            {
+              "id": "ad-addons-4-shot",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 270,
+          "taxAmount": 20.25,
+          "discountAmount": 0,
+          "total": 290.25,
+          "roundOff": 0,
+          "status": "pending"
+        },
+        "bill": {
+          "subtotal": 270,
+          "taxAmount": 20.25,
+          "discountAmount": 0,
+          "total": 290.25,
+          "balance": 290.25,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "productId": "prod-addons-4",
+            "variantId": "var-addons-4-reg",
+            "variantSelection": {
+              "id": "var-addons-4-reg",
+              "name": "Regular",
+              "price": 190,
+              "sku": "CB-R"
+            },
+            "unitPrice": 190,
+            "quantity": 1,
+            "subtotal": 270,
+            "taxAmount": 20.25,
+            "discountAmount": 0,
+            "total": 290.25,
+            "addons": [
+              {
+                "addonId": "ad-addons-4-shot",
+                "name": "Extra shot",
+                "price": 40,
+                "quantity": 2,
+                "inventoryDeductedQuantity": 0
+              }
+            ]
+          }
+        ],
+        "inventory": {
+          "itemInventory": [
+            {
+              "inventoryDeductedQuantity": 0,
+              "inventoryProductId": null,
+              "inventoryVariantId": null,
+              "movements": []
+            }
+          ],
+          "variantStocks": [
+            {
+              "id": "var-addons-4-reg",
+              "stockQuantity": 0
+            }
+          ],
+          "addonStocks": [
+            {
+              "id": "ad-addons-4-shot",
+              "stockQuantity": 0
+            }
+          ],
+          "addonDeducted": [
+            {
+              "addonId": "ad-addons-4-shot",
+              "inventoryDeductedQuantity": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "quantity-three-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "products": [
+        {
+          "id": "prod-addons-5",
+          "name": "Mocha",
+          "price": 175,
+          "categoryId": "cat-addons",
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var-addons-5-large",
+          "productId": "prod-addons-5",
+          "name": "Large",
+          "sku": "MOC-L",
+          "price": 220,
+          "active": true,
+          "sortOrder": 1
+        }
+      ],
+      "addonGroups": [
+        {
+          "id": "ag-addons-5-milk",
+          "name": "Milk",
+          "required": false,
+          "minSelection": 0,
+          "maxSelection": 1,
+          "allowMultiple": false,
+          "sortOrder": 1,
+          "active": true
+        },
+        {
+          "id": "ag-addons-5-extras",
+          "name": "Extras",
+          "required": false,
+          "minSelection": 0,
+          "maxSelection": 2,
+          "allowMultiple": true,
+          "sortOrder": 2,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "ad-addons-5-almond",
+          "groupId": "ag-addons-5-milk",
+          "name": "Almond milk",
+          "price": 30,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 1,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": false,
+          "stockQuantity": 0
+        },
+        {
+          "id": "ad-addons-5-shot",
+          "groupId": "ag-addons-5-extras",
+          "name": "Extra shot",
+          "price": 40,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 1,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": false,
+          "stockQuantity": 0
+        }
+      ],
+      "links": [
+        {
+          "productId": "prod-addons-5",
+          "groupId": "ag-addons-5-milk"
+        },
+        {
+          "productId": "prod-addons-5",
+          "groupId": "ag-addons-5-extras"
+        }
+      ],
+      "items": [
+        {
+          "productId": "prod-addons-5",
+          "quantity": 3,
+          "variantId": "var-addons-5-large",
+          "addons": [
+            {
+              "id": "ad-addons-5-almond",
+              "quantity": 1
+            },
+            {
+              "id": "ad-addons-5-shot",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 870,
+          "taxAmount": 65.25,
+          "discountAmount": 0,
+          "total": 935.25,
+          "roundOff": 0,
+          "status": "pending"
+        },
+        "bill": {
+          "subtotal": 870,
+          "taxAmount": 65.25,
+          "discountAmount": 0,
+          "total": 935.25,
+          "balance": 935.25,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "productId": "prod-addons-5",
+            "variantId": "var-addons-5-large",
+            "variantSelection": {
+              "id": "var-addons-5-large",
+              "name": "Large",
+              "price": 220,
+              "sku": "MOC-L"
+            },
+            "unitPrice": 220,
+            "quantity": 3,
+            "subtotal": 870,
+            "taxAmount": 65.25,
+            "discountAmount": 0,
+            "total": 935.25,
+            "addons": [
+              {
+                "addonId": "ad-addons-5-almond",
+                "name": "Almond milk",
+                "price": 30,
+                "quantity": 1,
+                "inventoryDeductedQuantity": 0
+              },
+              {
+                "addonId": "ad-addons-5-shot",
+                "name": "Extra shot",
+                "price": 40,
+                "quantity": 1,
+                "inventoryDeductedQuantity": 0
+              }
+            ]
+          }
+        ],
+        "inventory": {
+          "itemInventory": [
+            {
+              "inventoryDeductedQuantity": 0,
+              "inventoryProductId": null,
+              "inventoryVariantId": null,
+              "movements": []
+            }
+          ],
+          "variantStocks": [
+            {
+              "id": "var-addons-5-large",
+              "stockQuantity": 0
+            }
+          ],
+          "addonStocks": [
+            {
+              "id": "ad-addons-5-almond",
+              "stockQuantity": 0
+            },
+            {
+              "id": "ad-addons-5-shot",
+              "stockQuantity": 0
+            }
+          ],
+          "addonDeducted": [
+            {
+              "addonId": "ad-addons-5-almond",
+              "inventoryDeductedQuantity": 0
+            },
+            {
+              "addonId": "ad-addons-5-shot",
+              "inventoryDeductedQuantity": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tracked-variant-and-addon-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "products": [
+        {
+          "id": "prod-addons-7",
+          "name": "Espresso",
+          "price": 120,
+          "categoryId": "cat-addons",
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var-addons-7-large",
+          "productId": "prod-addons-7",
+          "name": "Large",
+          "sku": "ESP-L",
+          "price": 160,
+          "active": true,
+          "sortOrder": 1,
+          "trackInventory": true,
+          "stockQuantity": 5
+        }
+      ],
+      "addonGroups": [
+        {
+          "id": "ag-addons-7",
+          "name": "Extras",
+          "required": false,
+          "minSelection": 0,
+          "maxSelection": 4,
+          "allowMultiple": true,
+          "sortOrder": 1,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "ad-addons-7-shot",
+          "groupId": "ag-addons-7",
+          "name": "Extra shot",
+          "price": 40,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 1,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": true,
+          "stockQuantity": 10
+        }
+      ],
+      "links": [
+        {
+          "productId": "prod-addons-7",
+          "groupId": "ag-addons-7"
+        }
+      ],
+      "items": [
+        {
+          "productId": "prod-addons-7",
+          "quantity": 2,
+          "variantId": "var-addons-7-large",
+          "addons": [
+            {
+              "id": "ad-addons-7-shot",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 480,
+          "taxAmount": 36,
+          "discountAmount": 0,
+          "total": 516,
+          "roundOff": 0,
+          "status": "pending"
+        },
+        "bill": {
+          "subtotal": 480,
+          "taxAmount": 36,
+          "discountAmount": 0,
+          "total": 516,
+          "balance": 516,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "productId": "prod-addons-7",
+            "variantId": "var-addons-7-large",
+            "variantSelection": {
+              "id": "var-addons-7-large",
+              "name": "Large",
+              "price": 160,
+              "sku": "ESP-L"
+            },
+            "unitPrice": 160,
+            "quantity": 2,
+            "subtotal": 480,
+            "taxAmount": 36,
+            "discountAmount": 0,
+            "total": 516,
+            "addons": [
+              {
+                "addonId": "ad-addons-7-shot",
+                "name": "Extra shot",
+                "price": 40,
+                "quantity": 2,
+                "inventoryDeductedQuantity": 4
+              }
+            ]
+          }
+        ],
+        "inventory": {
+          "itemInventory": [
+            {
+              "inventoryDeductedQuantity": 2,
+              "inventoryProductId": "prod-addons-7",
+              "inventoryVariantId": "var-addons-7-large",
+              "movements": [
+                {
+                  "product_id": "prod-addons-7",
+                  "variant_id": "var-addons-7-large",
+                  "addon_id": null,
+                  "quantity_delta": -2,
+                  "movement_type": "sale",
+                  "stock_after": 3,
+                  "reference_id": "6",
+                  "reason": null
+                },
+                {
+                  "product_id": null,
+                  "variant_id": null,
+                  "addon_id": "ad-addons-7-shot",
+                  "quantity_delta": -4,
+                  "movement_type": "sale",
+                  "stock_after": 6,
+                  "reference_id": "6",
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "variantStocks": [
+            {
+              "id": "var-addons-7-large",
+              "stockQuantity": 3
+            }
+          ],
+          "addonStocks": [
+            {
+              "id": "ad-addons-7-shot",
+              "stockQuantity": 6
+            }
+          ],
+          "addonDeducted": [
+            {
+              "addonId": "ad-addons-7-shot",
+              "inventoryDeductedQuantity": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inclusive-france-qty2",
+      "tenant": {
+        "country": "FR",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "EUR",
+        "taxesEnabled": true
+      },
+      "pack": "community-france",
+      "orderType": "dine_in",
+      "products": [
+        {
+          "id": "prod-addons-6",
+          "name": "Chocolat chaud",
+          "price": 120,
+          "categoryId": "cat-addons",
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var-addons-6-grand",
+          "productId": "prod-addons-6",
+          "name": "Grand",
+          "sku": "CH-G",
+          "price": 150,
+          "active": true,
+          "sortOrder": 1
+        }
+      ],
+      "addonGroups": [
+        {
+          "id": "ag-addons-6",
+          "name": "Extras",
+          "required": false,
+          "minSelection": 0,
+          "maxSelection": 2,
+          "allowMultiple": true,
+          "sortOrder": 1,
+          "active": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "ad-addons-6-chantilly",
+          "groupId": "ag-addons-6",
+          "name": "Chantilly",
+          "price": 25,
+          "maxQuantity": null,
+          "active": true,
+          "sortOrder": 1,
+          "taxCategoryId": null,
+          "taxBehavior": "country_default",
+          "inheritParentTaxCategory": true,
+          "trackInventory": false,
+          "stockQuantity": 0
+        }
+      ],
+      "links": [
+        {
+          "productId": "prod-addons-6",
+          "groupId": "ag-addons-6"
+        }
+      ],
+      "items": [
+        {
+          "productId": "prod-addons-6",
+          "quantity": 2,
+          "variantId": "var-addons-6-grand",
+          "addons": [
+            {
+              "id": "ad-addons-6-chantilly",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 350,
+          "taxAmount": 31.82,
+          "discountAmount": 0,
+          "total": 350,
+          "roundOff": 0,
+          "status": "pending"
+        },
+        "bill": {
+          "subtotal": 350,
+          "taxAmount": 31.82,
+          "discountAmount": 0,
+          "total": 350,
+          "balance": 350,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "productId": "prod-addons-6",
+            "variantId": "var-addons-6-grand",
+            "variantSelection": {
+              "id": "var-addons-6-grand",
+              "name": "Grand",
+              "price": 150,
+              "sku": "CH-G"
+            },
+            "unitPrice": 150,
+            "quantity": 2,
+            "subtotal": 350,
+            "taxAmount": 31.82,
+            "discountAmount": 0,
+            "total": 350,
+            "addons": [
+              {
+                "addonId": "ad-addons-6-chantilly",
+                "name": "Chantilly",
+                "price": 25,
+                "quantity": 1,
+                "inventoryDeductedQuantity": 0
+              }
+            ]
+          }
+        ],
+        "inventory": {
+          "itemInventory": [
+            {
+              "inventoryDeductedQuantity": 0,
+              "inventoryProductId": null,
+              "inventoryVariantId": null,
+              "movements": []
+            }
+          ],
+          "variantStocks": [
+            {
+              "id": "var-addons-6-grand",
+              "stockQuantity": 0
+            }
+          ],
+          "addonStocks": [
+            {
+              "id": "ad-addons-6-chantilly",
+              "stockQuantity": 0
+            }
+          ],
+          "addonDeducted": [
+            {
+              "addonId": "ad-addons-6-chantilly",
+              "inventoryDeductedQuantity": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

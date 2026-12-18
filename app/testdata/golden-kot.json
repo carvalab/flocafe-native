@@ -1,0 +1,423 @@
+{
+  "source": "FloCafe 78635ea7 renderKotViaDocument via app/scripts/golden-kot-from-flocafe.ts",
+  "cases": {
+    "new-order": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0007{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+        "",
+        "Station: Kitchen",
+        "Order #ORD-20261216-0007",
+        "Table: 5",
+        "Type: Dine in",
+        "Time: 3:04:05 PM",
+        "================================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}2x  Butter Chicken{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Garlic Naan{/BOLD}{/DOUBLE_HEIGHT}",
+        "",
+        "================================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMDcKG2EAGyEAG0UAChthABshAFN0YXRpb246IEtpdGNoZW4KG2EAGyEAT3JkZXIgI09SRC0yMDI2MTIxNi0wMDA3ChthABshAFRhYmxlOiA1ChthABshAFR5cGU6IERpbmUgaW4KG2EAGyEAVGltZTogMzowNDowNSBQTQobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2EAGyEAChthABshGBtFATJ4ICBCdXR0ZXIgQ2hpY2tlbgobYQAbIRgbRQExeCAgR2FybGljIE5hYW4KG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobZAUdVgA="
+    },
+    "added-items": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0011{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+        "",
+        "Station: Kitchen",
+        "Order #ORD-20261216-0011",
+        "Table: 12",
+        "Type: Dine in",
+        "Time: 3:04:05 PM",
+        "================================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Mango Lassi{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Cola{/BOLD}{/DOUBLE_HEIGHT}",
+        "",
+        "================================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMTEKG2EAGyEAG0UAChthABshAFN0YXRpb246IEtpdGNoZW4KG2EAGyEAT3JkZXIgI09SRC0yMDI2MTIxNi0wMDExChthABshAFRhYmxlOiAxMgobYQAbIQBUeXBlOiBEaW5lIGluChthABshAFRpbWU6IDM6MDQ6MDUgUE0KG2EAGyEAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChthABshAAobYQAbIRgbRQExeCAgTWFuZ28gTGFzc2kKG2EAGyEYG0UBMXggIENvbGEKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobZAUdVkIA"
+    },
+    "item-notes": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0012{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+        "",
+        "Station: Kitchen",
+        "Order #ORD-20261216-0012",
+        "Table: 5",
+        "Type: Takeaway",
+        "Time: 3:04:05 PM",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}!! Note: No peanuts anywhere, one guest{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}   has a severe allergy{/BOLD}{/DOUBLE_HEIGHT}",
+        "==========================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Pad Thai{/BOLD}{/DOUBLE_HEIGHT}",
+        "  >> No peanuts, extra lime on the side",
+        "     please",
+        "{DOUBLE_HEIGHT}{BOLD}3x  Spring Rolls{/BOLD}{/DOUBLE_HEIGHT}",
+        "",
+        "==========================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMTIKG2EAGyEAG0UAChthABshAFN0YXRpb246IEtpdGNoZW4KG2EAGyEAT3JkZXIgI09SRC0yMDI2MTIxNi0wMDEyChthABshAFRhYmxlOiA1ChthABshAFR5cGU6IFRha2Vhd2F5ChthABshAFRpbWU6IDM6MDQ6MDUgUE0KG2EAGyEAChthABshGBtFASEhIE5vdGU6IE5vIHBlYW51dHMgYW55d2hlcmUsIG9uZSBndWVzdAobYQAbIRgbRQEgICBoYXMgYSBzZXZlcmUgYWxsZXJneQobYQAbIQAbRQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2EAGyEAChthABshGBtFATF4ICBQYWQgVGhhaQobYQAbIQAbRQAgID4+IE5vIHBlYW51dHMsIGV4dHJhIGxpbWUgb24gdGhlIHNpZGUKG2EAGyEAICAgICBwbGVhc2UKG2EAGyEYG0UBM3ggIFNwcmluZyBSb2xscwobYQAbIQAbRQAKG2EAGyEAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChtkBR1WQgA="
+    },
+    "accented-cp858": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0013{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+        "",
+        "Station: Cocina",
+        "Order #ORD-20261216-0013",
+        "Table: Terraza 1",
+        "Type: Delivery",
+        "Customer: José Núñez",
+        "Time: 3:04:05 PM",
+        "================================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Café con leche{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}2x  Crème brûlée{/BOLD}{/DOUBLE_HEIGHT}",
+        "",
+        "================================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbdBMbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMTMKG2EAGyEAG0UAChthABshAFN0YXRpb246IENvY2luYQobYQAbIQBPcmRlciAjT1JELTIwMjYxMjE2LTAwMTMKG2EAGyEAVGFibGU6IFRlcnJhemEgMQobYQAbIQBUeXBlOiBEZWxpdmVyeQobYQAbIQBDdXN0b21lcjogSm9zgiBOo6RlegobYQAbIQBUaW1lOiAzOjA0OjA1IFBNChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobYQAbIQAKG2EAGyEYG0UBMXggIENhZoIgY29uIGxlY2hlChthABshGBtFATJ4ICBDcoptZSBicpZsgmUKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobZAUdVkIA"
+    },
+    "variant-and-addons": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0015{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+        "",
+        "Station: Kitchen",
+        "Order #ORD-20261216-0015",
+        "Table: 7",
+        "Type: Dine in",
+        "Time: 3:04:05 PM",
+        "================================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Coffee (Large) [COF-L]{/BOLD}{/DOUBLE_HEIGHT}",
+        "  + Oat milk",
+        "  + Extra shot x2",
+        "{DOUBLE_HEIGHT}{BOLD}2x  Fries{/BOLD}{/DOUBLE_HEIGHT}",
+        "  + Cheese",
+        "",
+        "================================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMTUKG2EAGyEAG0UAChthABshAFN0YXRpb246IEtpdGNoZW4KG2EAGyEAT3JkZXIgI09SRC0yMDI2MTIxNi0wMDE1ChthABshAFRhYmxlOiA3ChthABshAFR5cGU6IERpbmUgaW4KG2EAGyEAVGltZTogMzowNDowNSBQTQobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2EAGyEAChthABshGBtFATF4ICBDb2ZmZWUgKExhcmdlKSBbQ09GLUxdChthABshABtFACAgKyBPYXQgbWlsawobYQAbIQAgICsgRXh0cmEgc2hvdCB4MgobYQAbIRgbRQEyeCAgRnJpZXMKG2EAGyEAG0UAICArIENoZWVzZQobYQAbIQAKG2EAGyEAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChtkBR1WQgA="
+    },
+    "variant-addons-narrow": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "",
+        "Station: Kitchen",
+        "Order #ORD-20261216-0016",
+        "Table: 9",
+        "Type: Takeaway",
+        "Time: 6:04:05 PM",
+        "================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Paneer Tikka (Half){/BOLD}{/DOUBLE_HEIGHT}",
+        "  + Extra roasted garlic butte..",
+        "",
+        "================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQAbIQAbRQAKG2EAGyEAU3RhdGlvbjogS2l0Y2hlbgobYQAbIQBPcmRlciAjT1JELTIwMjYxMjE2LTAwMTYKG2EAGyEAVGFibGU6IDkKG2EAGyEAVHlwZTogVGFrZWF3YXkKG2EAGyEAVGltZTogNjowNDowNSBQTQobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobYQAbIQAKG2EAGyEYG0UBMXggIFBhbmVlciBUaWtrYSAoSGFsZikKG2EAGyEAG0UAICArIEV4dHJhIHJvYXN0ZWQgZ2FybGljIGJ1dHRlLi4KG2EAGyEAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChtkBR1WQgA="
+    },
+    "narrow-no-large-number": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "",
+        "Station: Kitchen",
+        "Order #ORD-20261216-0014",
+        "Table: 5",
+        "Type: Dine in",
+        "Time: 6:04:05 PM",
+        "================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Slow Roasted Lamb Shoulder{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}    With Mint{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}2x  Green Salad{/BOLD}{/DOUBLE_HEIGHT}",
+        "",
+        "================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQAbIQAbRQAKG2EAGyEAU3RhdGlvbjogS2l0Y2hlbgobYQAbIQBPcmRlciAjT1JELTIwMjYxMjE2LTAwMTQKG2EAGyEAVGFibGU6IDUKG2EAGyEAVHlwZTogRGluZSBpbgobYQAbIQBUaW1lOiA2OjA0OjA1IFBNChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChthABshAAobYQAbIRgbRQExeCAgU2xvdyBSb2FzdGVkIExhbWIgU2hvdWxkZXIKG2EAGyEYG0UBICAgIFdpdGggTWludAobYQAbIRgbRQEyeCAgR3JlZW4gU2FsYWQKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChtkBR1WAA=="
+    }
+  },
+  "routing": {
+    "two-stations": {
+      "groups": [
+        {
+          "stationName": "Grill",
+          "printerId": "pr-grill",
+          "printerTarget": "tcp://192.0.2.71:9100",
+          "productIds": [
+            "prod-burger"
+          ]
+        },
+        {
+          "stationName": "Bar",
+          "printerId": "pr-bar",
+          "printerTarget": "tcp://192.0.2.60:9100",
+          "productIds": [
+            "prod-cola"
+          ]
+        }
+      ],
+      "tickets": [
+        {
+          "lines": [
+            "{INIT}",
+            "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+            "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0021{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+            "",
+            "Station: Grill",
+            "Order #ORD-20261216-0021",
+            "Table: 5",
+            "Type: Dine in",
+            "Time: 3:04:05 PM",
+            "================================================",
+            "",
+            "{DOUBLE_HEIGHT}{BOLD}2x  Burger{/BOLD}{/DOUBLE_HEIGHT}",
+            "",
+            "================================================",
+            "{CUT}"
+          ],
+          "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMjEKG2EAGyEAG0UAChthABshAFN0YXRpb246IEdyaWxsChthABshAE9yZGVyICNPUkQtMjAyNjEyMTYtMDAyMQobYQAbIQBUYWJsZTogNQobYQAbIQBUeXBlOiBEaW5lIGluChthABshAFRpbWU6IDM6MDQ6MDUgUE0KG2EAGyEAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChthABshAAobYQAbIRgbRQEyeCAgQnVyZ2VyChthABshABtFAAobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2QFHVZCAA=="
+        },
+        {
+          "lines": [
+            "{INIT}",
+            "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+            "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0021{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+            "",
+            "Station: Bar",
+            "Order #ORD-20261216-0021",
+            "Table: 5",
+            "Type: Dine in",
+            "Time: 3:04:05 PM",
+            "================================================",
+            "",
+            "{DOUBLE_HEIGHT}{BOLD}1x  Cola{/BOLD}{/DOUBLE_HEIGHT}",
+            "",
+            "================================================",
+            "{CUT}"
+          ],
+          "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMjEKG2EAGyEAG0UAChthABshAFN0YXRpb246IEJhcgobYQAbIQBPcmRlciAjT1JELTIwMjYxMjE2LTAwMjEKG2EAGyEAVGFibGU6IDUKG2EAGyEAVHlwZTogRGluZSBpbgobYQAbIQBUaW1lOiAzOjA0OjA1IFBNChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobYQAbIQAKG2EAGyEYG0UBMXggIENvbGEKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobZAUdVkIA"
+        }
+      ]
+    },
+    "fallback-item": {
+      "groups": [
+        {
+          "stationName": "Bar",
+          "printerId": "pr-bar",
+          "printerTarget": "tcp://192.0.2.60:9100",
+          "productIds": [
+            "prod-cola"
+          ]
+        },
+        {
+          "stationName": "Kitchen",
+          "printerId": null,
+          "printerTarget": null,
+          "productIds": [
+            "prod-burger"
+          ]
+        }
+      ],
+      "tickets": [
+        {
+          "lines": [
+            "{INIT}",
+            "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+            "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0022{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+            "",
+            "Station: Bar",
+            "Order #ORD-20261216-0022",
+            "Table: 9",
+            "Type: Dine in",
+            "Time: 3:04:05 PM",
+            "================================================",
+            "",
+            "{DOUBLE_HEIGHT}{BOLD}1x  Cola{/BOLD}{/DOUBLE_HEIGHT}",
+            "",
+            "================================================",
+            "{CUT}"
+          ],
+          "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMjIKG2EAGyEAG0UAChthABshAFN0YXRpb246IEJhcgobYQAbIQBPcmRlciAjT1JELTIwMjYxMjE2LTAwMjIKG2EAGyEAVGFibGU6IDkKG2EAGyEAVHlwZTogRGluZSBpbgobYQAbIQBUaW1lOiAzOjA0OjA1IFBNChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobYQAbIQAKG2EAGyEYG0UBMXggIENvbGEKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobZAUdVkIA"
+        },
+        {
+          "lines": [
+            "{INIT}",
+            "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+            "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0022{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+            "",
+            "Station: Kitchen",
+            "Order #ORD-20261216-0022",
+            "Table: 9",
+            "Type: Dine in",
+            "Time: 3:04:05 PM",
+            "================================================",
+            "",
+            "{DOUBLE_HEIGHT}{BOLD}2x  Burger{/BOLD}{/DOUBLE_HEIGHT}",
+            "",
+            "================================================",
+            "{CUT}"
+          ],
+          "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMjIKG2EAGyEAG0UAChthABshAFN0YXRpb246IEtpdGNoZW4KG2EAGyEAT3JkZXIgI09SRC0yMDI2MTIxNi0wMDIyChthABshAFRhYmxlOiA5ChthABshAFR5cGU6IERpbmUgaW4KG2EAGyEAVGltZTogMzowNDowNSBQTQobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2EAGyEAChthABshGBtFATJ4ICBCdXJnZXIKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobZAUdVkIA"
+        }
+      ]
+    },
+    "station-addons": {
+      "groups": [
+        {
+          "stationName": "Grill",
+          "printerId": "pr-grill",
+          "printerTarget": "tcp://192.0.2.71:9100",
+          "productIds": [
+            "prod-burger"
+          ]
+        }
+      ],
+      "tickets": [
+        {
+          "lines": [
+            "{INIT}",
+            "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+            "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0023{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+            "",
+            "Station: Grill",
+            "Order #ORD-20261216-0023",
+            "Table: 7",
+            "Type: Dine in",
+            "Time: 3:04:05 PM",
+            "================================================",
+            "",
+            "{DOUBLE_HEIGHT}{BOLD}1x  Burger{/BOLD}{/DOUBLE_HEIGHT}",
+            "  + Cheddar cheese",
+            "  + Extra patty x2",
+            "  >> No onion",
+            "",
+            "================================================",
+            "{CUT}"
+          ],
+          "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMjMKG2EAGyEAG0UAChthABshAFN0YXRpb246IEdyaWxsChthABshAE9yZGVyICNPUkQtMjAyNjEyMTYtMDAyMwobYQAbIQBUYWJsZTogNwobYQAbIQBUeXBlOiBEaW5lIGluChthABshAFRpbWU6IDM6MDQ6MDUgUE0KG2EAGyEAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChthABshAAobYQAbIRgbRQExeCAgQnVyZ2VyChthABshABtFACAgKyBDaGVkZGFyIGNoZWVzZQobYQAbIQAgICsgRXh0cmEgcGF0dHkgeDIKG2EAGyEAICA+PiBObyBvbmlvbgobYQAbIQAKG2EAGyEAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChtkBR1WQgA="
+        }
+      ]
+    },
+    "non-english-es": {
+      "groups": [
+        {
+          "stationName": "Cocina",
+          "printerId": "pr-grill",
+          "printerTarget": "tcp://192.0.2.71:9100",
+          "productIds": [
+            "prod-burger"
+          ]
+        },
+        {
+          "stationName": "Barra",
+          "printerId": "pr-bar",
+          "printerTarget": "tcp://192.0.2.60:9100",
+          "productIds": [
+            "prod-cola"
+          ]
+        }
+      ],
+      "tickets": [
+        {
+          "lines": [
+            "{INIT}",
+            "{CENTER}{BOLD}COMANDA DE COCINA{/BOLD}{/CENTER}",
+            "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0024{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+            "",
+            "Estación: Cocina",
+            "Pedido N.º ORD-20261216-0024",
+            "Mesa: 5",
+            "Tipo: Para llevar",
+            "Cliente: José Núñez",
+            "Hora: 3:04:05 PM",
+            "================================================",
+            "",
+            "{DOUBLE_HEIGHT}{BOLD}1x  Hamburguesa{/BOLD}{/DOUBLE_HEIGHT}",
+            "",
+            "================================================",
+            "{CUT}"
+          ],
+          "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFDT01BTkRBIERFIENPQ0lOQQobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMjQKG2EAGyEAG0UAChthABshAEVzdGFjaaJuOiBDb2NpbmEKG2EAGyEAUGVkaWRvIE4upyBPUkQtMjAyNjEyMTYtMDAyNAobYQAbIQBNZXNhOiA1ChthABshAFRpcG86IFBhcmEgbGxldmFyChthABshAENsaWVudGU6IEpvc4IgTqOkZXoKG2EAGyEASG9yYTogMzowNDowNSBQTQobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2EAGyEAChthABshGBtFATF4ICBIYW1idXJndWVzYQobYQAbIQAbRQAKG2EAGyEAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChtkBR1WQgA="
+        },
+        {
+          "lines": [
+            "{INIT}",
+            "{CENTER}{BOLD}COMANDA DE COCINA{/BOLD}{/CENTER}",
+            "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0024{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+            "",
+            "Estación: Barra",
+            "Pedido N.º ORD-20261216-0024",
+            "Mesa: 5",
+            "Tipo: Para llevar",
+            "Cliente: José Núñez",
+            "Hora: 3:04:05 PM",
+            "================================================",
+            "",
+            "{DOUBLE_HEIGHT}{BOLD}2x  Cola{/BOLD}{/DOUBLE_HEIGHT}",
+            "",
+            "================================================",
+            "{CUT}"
+          ],
+          "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFDT01BTkRBIERFIENPQ0lOQQobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMjQKG2EAGyEAG0UAChthABshAEVzdGFjaaJuOiBCYXJyYQobYQAbIQBQZWRpZG8gTi6nIE9SRC0yMDI2MTIxNi0wMDI0ChthABshAE1lc2E6IDUKG2EAGyEAVGlwbzogUGFyYSBsbGV2YXIKG2EAGyEAQ2xpZW50ZTogSm9zgiBOo6RlegobYQAbIQBIb3JhOiAzOjA0OjA1IFBNChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobYQAbIQAKG2EAGyEYG0UBMnggIENvbGEKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobZAUdVkIA"
+        }
+      ]
+    },
+    "unrestricted-station": {
+      "groups": [
+        {
+          "stationName": "Expo",
+          "printerId": "pr-expo",
+          "printerTarget": "tcp://192.0.2.80:9100",
+          "productIds": [
+            "prod-cola",
+            "prod-burger"
+          ]
+        }
+      ],
+      "tickets": [
+        {
+          "lines": [
+            "{INIT}",
+            "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+            "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0025{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+            "",
+            "Station: Expo",
+            "Order #ORD-20261216-0025",
+            "Table: 3",
+            "Type: Dine in",
+            "Time: 3:04:05 PM",
+            "================================================",
+            "",
+            "{DOUBLE_HEIGHT}{BOLD}1x  Cola{/BOLD}{/DOUBLE_HEIGHT}",
+            "{DOUBLE_HEIGHT}{BOLD}2x  Burger{/BOLD}{/DOUBLE_HEIGHT}",
+            "",
+            "================================================",
+            "{CUT}"
+          ],
+          "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMjUKG2EAGyEAG0UAChthABshAFN0YXRpb246IEV4cG8KG2EAGyEAT3JkZXIgI09SRC0yMDI2MTIxNi0wMDI1ChthABshAFRhYmxlOiAzChthABshAFR5cGU6IERpbmUgaW4KG2EAGyEAVGltZTogMzowNDowNSBQTQobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2EAGyEAChthABshGBtFATF4ICBDb2xhChthABshGBtFATJ4ICBCdXJnZXIKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQobZAUdVkIA"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "source": "FloCafe shared/phone.ts and main/lib/phone.ts (libphonenumber-js) via app/scripts/golden-phone-from-flocafe.ts",
+  "cases": [
+    {
+      "input": "9876543210",
+      "country": "IN",
+      "ok": true,
+      "e164": "+919876543210",
+      "countryCode": "+91",
+      "strictOk": true,
+      "strictE164": "+919876543210"
+    },
+    {
+      "input": "09876543210",
+      "country": "IN",
+      "ok": true,
+      "e164": "+919876543210",
+      "countryCode": "+91",
+      "strictOk": true,
+      "strictE164": "+919876543210"
+    },
+    {
+      "input": "+919876543210",
+      "country": "IN",
+      "ok": true,
+      "e164": "+919876543210",
+      "countryCode": "+91",
+      "strictOk": true,
+      "strictE164": "+919876543210"
+    },
+    {
+      "input": "+91 987-654-3210",
+      "country": "IN",
+      "ok": true,
+      "e164": "+919876543210",
+      "countryCode": "+91",
+      "strictOk": true,
+      "strictE164": "+919876543210"
+    },
+    {
+      "input": "+91 (987) 654 3210",
+      "country": "IN",
+      "ok": true,
+      "e164": "+919876543210",
+      "countryCode": "+91",
+      "strictOk": true,
+      "strictE164": "+919876543210"
+    },
+    {
+      "input": "+91 98765 43210",
+      "country": "",
+      "ok": true,
+      "e164": "+919876543210",
+      "countryCode": "+91",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "9876543210",
+      "country": "",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "12345",
+      "country": "IN",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "+91 5555555555",
+      "country": "IN",
+      "ok": true,
+      "e164": "+915555555555",
+      "countryCode": "+91",
+      "strictOk": true,
+      "strictE164": "+915555555555"
+    },
+    {
+      "input": "(408) 996-1010",
+      "country": "US",
+      "ok": true,
+      "e164": "+14089961010",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+14089961010"
+    },
+    {
+      "input": "18005551234",
+      "country": "US",
+      "ok": true,
+      "e164": "+18005551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18005551234"
+    },
+    {
+      "input": "+1 800 555 1234",
+      "country": "US",
+      "ok": true,
+      "e164": "+18005551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18005551234"
+    },
+    {
+      "input": "(888) 555-1234",
+      "country": "US",
+      "ok": true,
+      "e164": "+18885551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18885551234"
+    },
+    {
+      "input": "1-877-555-1234",
+      "country": "US",
+      "ok": true,
+      "e164": "+18775551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18775551234"
+    },
+    {
+      "input": "8665551234",
+      "country": "US",
+      "ok": true,
+      "e164": "+18665551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18665551234"
+    },
+    {
+      "input": "855 555 1234",
+      "country": "US",
+      "ok": true,
+      "e164": "+18555551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18555551234"
+    },
+    {
+      "input": "+1 844 555 1234",
+      "country": "US",
+      "ok": true,
+      "e164": "+18445551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18445551234"
+    },
+    {
+      "input": "8335551234",
+      "country": "US",
+      "ok": true,
+      "e164": "+18335551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18335551234"
+    },
+    {
+      "input": "+18005551234",
+      "country": "IN",
+      "ok": true,
+      "e164": "+18005551234",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+18005551234"
+    },
+    {
+      "input": "8005551234",
+      "country": "IN",
+      "ok": true,
+      "e164": "+918005551234",
+      "countryCode": "+91",
+      "strictOk": true,
+      "strictE164": "+918005551234"
+    },
+    {
+      "input": "4089961010",
+      "country": "US",
+      "ok": true,
+      "e164": "+14089961010",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+14089961010"
+    },
+    {
+      "input": "+14155552671",
+      "country": "US",
+      "ok": true,
+      "e164": "+14155552671",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+14155552671"
+    },
+    {
+      "input": "+1 650 253 0000",
+      "country": "US",
+      "ok": true,
+      "e164": "+16502530000",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+16502530000"
+    },
+    {
+      "input": "+1 (555) 123-4567",
+      "country": "US",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "+1 555",
+      "country": "US",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "+44 20 7946 0958",
+      "country": "GB",
+      "ok": true,
+      "e164": "+442079460958",
+      "countryCode": "+44",
+      "strictOk": true,
+      "strictE164": "+442079460958"
+    },
+    {
+      "input": "020 7946 0958",
+      "country": "GB",
+      "ok": true,
+      "e164": "+442079460958",
+      "countryCode": "+44",
+      "strictOk": true,
+      "strictE164": "+442079460958"
+    },
+    {
+      "input": "2079460958",
+      "country": "GB",
+      "ok": true,
+      "e164": "+442079460958",
+      "countryCode": "+44",
+      "strictOk": true,
+      "strictE164": "+442079460958"
+    },
+    {
+      "input": "+44 7911 123456",
+      "country": "GB",
+      "ok": true,
+      "e164": "+447911123456",
+      "countryCode": "+44",
+      "strictOk": true,
+      "strictE164": "+447911123456"
+    },
+    {
+      "input": "1145678901",
+      "country": "AR",
+      "ok": true,
+      "e164": "+541145678901",
+      "countryCode": "+54",
+      "strictOk": true,
+      "strictE164": "+541145678901"
+    },
+    {
+      "input": "011 4567-8901",
+      "country": "AR",
+      "ok": true,
+      "e164": "+541145678901",
+      "countryCode": "+54",
+      "strictOk": true,
+      "strictE164": "+541145678901"
+    },
+    {
+      "input": "+54 11 4321 0000",
+      "country": "AR",
+      "ok": true,
+      "e164": "+541143210000",
+      "countryCode": "+54",
+      "strictOk": true,
+      "strictE164": "+541143210000"
+    },
+    {
+      "input": "+54 9 11 2345-6789",
+      "country": "AR",
+      "ok": true,
+      "e164": "+5491123456789",
+      "countryCode": "+54",
+      "strictOk": true,
+      "strictE164": "+5491123456789"
+    },
+    {
+      "input": "11987654321",
+      "country": "BR",
+      "ok": true,
+      "e164": "+5511987654321",
+      "countryCode": "+55",
+      "strictOk": true,
+      "strictE164": "+5511987654321"
+    },
+    {
+      "input": "011 98765-4321",
+      "country": "BR",
+      "ok": true,
+      "e164": "+5511987654321",
+      "countryCode": "+55",
+      "strictOk": true,
+      "strictE164": "+5511987654321"
+    },
+    {
+      "input": "+55 11 98765-4321",
+      "country": "BR",
+      "ok": true,
+      "e164": "+5511987654321",
+      "countryCode": "+55",
+      "strictOk": true,
+      "strictE164": "+5511987654321"
+    },
+    {
+      "input": "030 12345678",
+      "country": "DE",
+      "ok": true,
+      "e164": "+493012345678",
+      "countryCode": "+49",
+      "strictOk": true,
+      "strictE164": "+493012345678"
+    },
+    {
+      "input": "3012345678",
+      "country": "DE",
+      "ok": true,
+      "e164": "+493012345678",
+      "countryCode": "+49",
+      "strictOk": true,
+      "strictE164": "+493012345678"
+    },
+    {
+      "input": "+49 30 12345678",
+      "country": "DE",
+      "ok": true,
+      "e164": "+493012345678",
+      "countryCode": "+49",
+      "strictOk": true,
+      "strictE164": "+493012345678"
+    },
+    {
+      "input": "+49 151 23456789",
+      "country": "DE",
+      "ok": true,
+      "e164": "+4915123456789",
+      "countryCode": "+49",
+      "strictOk": true,
+      "strictE164": "+4915123456789"
+    },
+    {
+      "input": "050 123 4567",
+      "country": "AE",
+      "ok": true,
+      "e164": "+971501234567",
+      "countryCode": "+971",
+      "strictOk": true,
+      "strictE164": "+971501234567"
+    },
+    {
+      "input": "501234567",
+      "country": "AE",
+      "ok": true,
+      "e164": "+971501234567",
+      "countryCode": "+971",
+      "strictOk": true,
+      "strictE164": "+971501234567"
+    },
+    {
+      "input": "+971 50 123 4567",
+      "country": "AE",
+      "ok": true,
+      "e164": "+971501234567",
+      "countryCode": "+971",
+      "strictOk": true,
+      "strictE164": "+971501234567"
+    },
+    {
+      "input": "+971501234567",
+      "country": "AE",
+      "ok": true,
+      "e164": "+971501234567",
+      "countryCode": "+971",
+      "strictOk": true,
+      "strictE164": "+971501234567"
+    },
+    {
+      "input": "03 1234 5678",
+      "country": "JP",
+      "ok": true,
+      "e164": "+81312345678",
+      "countryCode": "+81",
+      "strictOk": true,
+      "strictE164": "+81312345678"
+    },
+    {
+      "input": "090 1234 5678",
+      "country": "JP",
+      "ok": true,
+      "e164": "+819012345678",
+      "countryCode": "+81",
+      "strictOk": true,
+      "strictE164": "+819012345678"
+    },
+    {
+      "input": "+81 3 1234 5678",
+      "country": "JP",
+      "ok": true,
+      "e164": "+81312345678",
+      "countryCode": "+81",
+      "strictOk": true,
+      "strictE164": "+81312345678"
+    },
+    {
+      "input": "+81 90 1234 5678",
+      "country": "JP",
+      "ok": true,
+      "e164": "+819012345678",
+      "countryCode": "+81",
+      "strictOk": true,
+      "strictE164": "+819012345678"
+    },
+    {
+      "input": "+14155552671",
+      "country": "IN",
+      "ok": true,
+      "e164": "+14155552671",
+      "countryCode": "+1",
+      "strictOk": true,
+      "strictE164": "+14155552671"
+    },
+    {
+      "input": "+44 20 7946 0958",
+      "country": "IN",
+      "ok": true,
+      "e164": "+442079460958",
+      "countryCode": "+44",
+      "strictOk": true,
+      "strictE164": "+442079460958"
+    },
+    {
+      "input": "+54 11 4321 0000",
+      "country": "US",
+      "ok": true,
+      "e164": "+541143210000",
+      "countryCode": "+54",
+      "strictOk": true,
+      "strictE164": "+541143210000"
+    },
+    {
+      "input": "+81 3 1234 5678",
+      "country": "GB",
+      "ok": true,
+      "e164": "+81312345678",
+      "countryCode": "+81",
+      "strictOk": true,
+      "strictE164": "+81312345678"
+    },
+    {
+      "input": "not-a-phone",
+      "country": "US",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "abc1234567",
+      "country": "IN",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "1-800-FLOWERS",
+      "country": "US",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "",
+      "country": "IN",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "   ",
+      "country": "IN",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "123",
+      "country": "IN",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "0000",
+      "country": "IN",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "+999123456789",
+      "country": "IN",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "12345678901234567890",
+      "country": "US",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "9876543210",
+      "country": "ZZ",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    },
+    {
+      "input": "+919876543210",
+      "country": "ZZ",
+      "ok": false,
+      "e164": "",
+      "countryCode": "",
+      "strictOk": false,
+      "strictE164": ""
+    }
+  ],
+  "dialCodes": [
+    {
+      "code": "IN",
+      "dialCode": "+91"
+    },
+    {
+      "code": "US",
+      "dialCode": "+1"
+    },
+    {
+      "code": "GB",
+      "dialCode": "+44"
+    },
+    {
+      "code": "AR",
+      "dialCode": "+54"
+    },
+    {
+      "code": "BR",
+      "dialCode": "+55"
+    },
+    {
+      "code": "DE",
+      "dialCode": "+49"
+    },
+    {
+      "code": "AE",
+      "dialCode": "+971"
+    },
+    {
+      "code": "JP",
+      "dialCode": "+81"
+    },
+    {
+      "code": "TH",
+      "dialCode": "+66"
+    },
+    {
+      "code": "ZZ",
+      "dialCode": ""
+    },
+    {
+      "code": "",
+      "dialCode": ""
+    }
+  ]
+}

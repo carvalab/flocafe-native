@@ -1,0 +1,681 @@
+{
+  "cases": [
+    {
+      "id": "order-pct-10-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-a",
+          "name": "Paneer Tikka",
+          "unitPrice": 180,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-b",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "ops": [
+        {
+          "kind": "orderDiscount",
+          "type": "percentage",
+          "value": 10,
+          "reason": "golden"
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 420,
+          "taxAmount": 28.35,
+          "discountAmount": 42,
+          "discountType": "percentage",
+          "discountValue": 10,
+          "total": 406.35,
+          "roundOff": 0,
+          "status": "pending",
+          "discountReason": "golden"
+        },
+        "bill": {
+          "subtotal": 420,
+          "taxAmount": 28.35,
+          "discountAmount": 42,
+          "discountType": "percentage",
+          "discountValue": 10,
+          "total": 406.35,
+          "balance": 406.35,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "status": "pending",
+            "quantity": 2,
+            "unitPrice": 180,
+            "subtotal": 360,
+            "taxAmount": 27,
+            "discountAmount": 0,
+            "total": 387
+          },
+          {
+            "status": "pending",
+            "quantity": 1,
+            "unitPrice": 60,
+            "subtotal": 60,
+            "taxAmount": 4.5,
+            "discountAmount": 0,
+            "total": 64.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "order-flat-50-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-a",
+          "name": "Paneer Tikka",
+          "unitPrice": 180,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-b",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "ops": [
+        {
+          "kind": "orderDiscount",
+          "type": "amount",
+          "value": 50,
+          "reason": "golden"
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 420,
+          "taxAmount": 27.75,
+          "discountAmount": 50,
+          "discountType": "amount",
+          "discountValue": 50,
+          "total": 397.75,
+          "roundOff": 0,
+          "status": "pending",
+          "discountReason": "golden"
+        },
+        "bill": {
+          "subtotal": 420,
+          "taxAmount": 27.75,
+          "discountAmount": 50,
+          "discountType": "amount",
+          "discountValue": 50,
+          "total": 397.75,
+          "balance": 397.75,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "status": "pending",
+            "quantity": 2,
+            "unitPrice": 180,
+            "subtotal": 360,
+            "taxAmount": 27,
+            "discountAmount": 0,
+            "total": 387
+          },
+          {
+            "status": "pending",
+            "quantity": 1,
+            "unitPrice": 60,
+            "subtotal": 60,
+            "taxAmount": 4.5,
+            "discountAmount": 0,
+            "total": 64.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "item-pct-20-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-a",
+          "name": "Paneer Tikka",
+          "unitPrice": 180,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-b",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "ops": [
+        {
+          "kind": "itemDiscount",
+          "itemIndex": 0,
+          "type": "percentage",
+          "value": 20
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 348,
+          "taxAmount": 26.1,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 374.1,
+          "roundOff": 0,
+          "status": "pending",
+          "discountReason": null
+        },
+        "bill": {
+          "subtotal": 348,
+          "taxAmount": 26.1,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 374.1,
+          "balance": 374.1,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "status": "pending",
+            "quantity": 2,
+            "unitPrice": 180,
+            "subtotal": 288,
+            "taxAmount": 21.6,
+            "discountAmount": 72,
+            "total": 309.6
+          },
+          {
+            "status": "pending",
+            "quantity": 1,
+            "unitPrice": 60,
+            "subtotal": 60,
+            "taxAmount": 4.5,
+            "discountAmount": 0,
+            "total": 64.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "item-flat-30-fr-inclusive",
+      "tenant": {
+        "country": "FR",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "EUR",
+        "taxesEnabled": true
+      },
+      "pack": "community-france",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-a",
+          "name": "Paneer Tikka",
+          "unitPrice": 180,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-b",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "ops": [
+        {
+          "kind": "itemDiscount",
+          "itemIndex": 0,
+          "type": "amount",
+          "value": 30
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 270,
+          "taxAmount": 24.55,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 270,
+          "roundOff": 0,
+          "status": "pending",
+          "discountReason": null
+        },
+        "bill": {
+          "subtotal": 270,
+          "taxAmount": 24.55,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 270,
+          "balance": 270,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "status": "pending",
+            "quantity": 1,
+            "unitPrice": 180,
+            "subtotal": 150,
+            "taxAmount": 13.64,
+            "discountAmount": 30,
+            "total": 150
+          },
+          {
+            "status": "pending",
+            "quantity": 2,
+            "unitPrice": 60,
+            "subtotal": 120,
+            "taxAmount": 10.91,
+            "discountAmount": 0,
+            "total": 120
+          }
+        ]
+      }
+    },
+    {
+      "id": "cancel-item-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-a",
+          "name": "Paneer Tikka",
+          "unitPrice": 180,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-b",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "ops": [
+        {
+          "kind": "cancelItem",
+          "itemIndex": 1,
+          "prepareStatus": "pending"
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 360,
+          "taxAmount": 27,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 387,
+          "roundOff": 0,
+          "status": "pending",
+          "discountReason": null
+        },
+        "bill": {
+          "subtotal": 360,
+          "taxAmount": 27,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 387,
+          "balance": 387,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "status": "pending",
+            "quantity": 2,
+            "unitPrice": 180,
+            "subtotal": 360,
+            "taxAmount": 27,
+            "discountAmount": 0,
+            "total": 387
+          },
+          {
+            "status": "cancelled",
+            "quantity": 1,
+            "unitPrice": 60,
+            "subtotal": 60,
+            "taxAmount": 4.5,
+            "discountAmount": 0,
+            "total": 64.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "void-inprogress-item-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-a",
+          "name": "Paneer Tikka",
+          "unitPrice": 180,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-b",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "ops": [
+        {
+          "kind": "cancelItem",
+          "itemIndex": 0,
+          "prepareStatus": "preparing"
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 60,
+          "taxAmount": 4.5,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 64.5,
+          "roundOff": 0,
+          "status": "pending",
+          "discountReason": null
+        },
+        "bill": {
+          "subtotal": 60,
+          "taxAmount": 4.5,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 64.5,
+          "balance": 64.5,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "status": "voided",
+            "quantity": 2,
+            "unitPrice": 180,
+            "subtotal": 360,
+            "taxAmount": 27,
+            "discountAmount": 0,
+            "total": 387
+          },
+          {
+            "status": "pending",
+            "quantity": 1,
+            "unitPrice": 60,
+            "subtotal": 60,
+            "taxAmount": 4.5,
+            "discountAmount": 0,
+            "total": 64.5
+          },
+          {
+            "status": "void_adjustment",
+            "quantity": 2,
+            "unitPrice": -180,
+            "subtotal": -360,
+            "taxAmount": -27,
+            "discountAmount": 0,
+            "total": -387
+          }
+        ]
+      }
+    },
+    {
+      "id": "order-discount-then-cancel-us",
+      "tenant": {
+        "country": "US",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "USD",
+        "taxesEnabled": true
+      },
+      "pack": "community-united-states",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-a",
+          "name": "Paneer Tikka",
+          "unitPrice": 180,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-b",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-c",
+          "name": "Dal",
+          "unitPrice": 120,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "ops": [
+        {
+          "kind": "orderDiscount",
+          "type": "percentage",
+          "value": 15,
+          "reason": "golden"
+        },
+        {
+          "kind": "cancelItem",
+          "itemIndex": 2,
+          "prepareStatus": "pending"
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 420,
+          "taxAmount": 26.78,
+          "discountAmount": 63,
+          "discountType": "percentage",
+          "discountValue": 15,
+          "total": 383.78,
+          "roundOff": 0,
+          "status": "pending",
+          "discountReason": "golden"
+        },
+        "bill": {
+          "subtotal": 420,
+          "taxAmount": 26.78,
+          "discountAmount": 63,
+          "discountType": "percentage",
+          "discountValue": 15,
+          "total": 383.78,
+          "balance": 383.78,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "status": "pending",
+            "quantity": 2,
+            "unitPrice": 180,
+            "subtotal": 360,
+            "taxAmount": 27,
+            "discountAmount": 0,
+            "total": 387
+          },
+          {
+            "status": "pending",
+            "quantity": 1,
+            "unitPrice": 60,
+            "subtotal": 60,
+            "taxAmount": 4.5,
+            "discountAmount": 0,
+            "total": 64.5
+          },
+          {
+            "status": "cancelled",
+            "quantity": 1,
+            "unitPrice": 120,
+            "subtotal": 120,
+            "taxAmount": 9,
+            "discountAmount": 0,
+            "total": 129
+          }
+        ]
+      }
+    },
+    {
+      "id": "item-discount-jpy-0dec",
+      "tenant": {
+        "country": "JP",
+        "businessType": "restaurant",
+        "stateCode": "",
+        "currency": "JPY",
+        "taxesEnabled": true
+      },
+      "pack": "community-japan",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-a",
+          "name": "Gulab Jamun",
+          "unitPrice": 250,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        },
+        {
+          "productId": "prod-b",
+          "name": "Cola",
+          "unitPrice": 150,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "country_default"
+        }
+      ],
+      "ops": [
+        {
+          "kind": "itemDiscount",
+          "itemIndex": 0,
+          "type": "percentage",
+          "value": 10
+        }
+      ],
+      "expected": {
+        "order": {
+          "subtotal": 600,
+          "taxAmount": 55,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 600,
+          "roundOff": 0,
+          "status": "pending",
+          "discountReason": null
+        },
+        "bill": {
+          "subtotal": 600,
+          "taxAmount": 55,
+          "discountAmount": 0,
+          "discountType": null,
+          "discountValue": null,
+          "total": 600,
+          "balance": 600,
+          "roundOff": 0
+        },
+        "items": [
+          {
+            "status": "pending",
+            "quantity": 2,
+            "unitPrice": 250,
+            "subtotal": 450,
+            "taxAmount": 41,
+            "discountAmount": 50,
+            "total": 450
+          },
+          {
+            "status": "pending",
+            "quantity": 1,
+            "unitPrice": 150,
+            "subtotal": 150,
+            "taxAmount": 14,
+            "discountAmount": 0,
+            "total": 150
+          }
+        ]
+      }
+    }
+  ]
+}

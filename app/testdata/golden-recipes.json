@@ -1,0 +1,299 @@
+{
+  "validation": [
+    {
+      "name": "product_missing",
+      "message": "product_id is required"
+    },
+    {
+      "name": "product_unknown",
+      "message": "Product not found"
+    },
+    {
+      "name": "items_missing",
+      "message": "items must contain at least one supply"
+    },
+    {
+      "name": "supply_id_missing",
+      "message": "each item requires a supply_id"
+    },
+    {
+      "name": "duplicate_supply",
+      "message": "duplicate supply_id in recipe"
+    },
+    {
+      "name": "supply_missing",
+      "message": "Supply sup-nope not found"
+    },
+    {
+      "name": "quantity_zero",
+      "message": "item.quantity must be greater than zero"
+    },
+    {
+      "name": "unit_invalid",
+      "message": "item.unit must be one of: each, g, kg, ml, l"
+    },
+    {
+      "name": "dimension_mismatch",
+      "message": "Cannot convert between units of different dimensions (ml → g)"
+    },
+    {
+      "name": "yield_zero",
+      "message": "yield_quantity must be greater than zero"
+    }
+  ],
+  "supplies": [
+    {
+      "id": "sup-g-beans",
+      "name": "Beans",
+      "baseUnit": "g",
+      "stock": 1000,
+      "unitCost": 0.02
+    },
+    {
+      "id": "sup-g-milk",
+      "name": "Milk",
+      "baseUnit": "ml",
+      "stock": 5000,
+      "unitCost": 0.005
+    }
+  ],
+  "recipes": [
+    {
+      "productId": "prod-g-latte",
+      "yieldQuantity": 1,
+      "items": [
+        {
+          "supply_id": "sup-g-beans",
+          "quantity": 18,
+          "unit": "g"
+        },
+        {
+          "supply_id": "sup-g-milk",
+          "quantity": 200,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "productId": "prod-g-mocha",
+      "yieldQuantity": 1,
+      "items": [
+        {
+          "supply_id": "sup-g-beans",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "supply_id": "sup-g-milk",
+          "quantity": 0.15,
+          "unit": "l"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "var-g-mocha-large",
+      "productId": "prod-g-mocha",
+      "name": "Large",
+      "price": 360,
+      "recipeMultiplier": 2
+    }
+  ],
+  "expected": {
+    "afterSale": {
+      "stocks": {
+        "sup-g-beans": 944,
+        "sup-g-milk": 4300
+      },
+      "movements": [
+        {
+          "supplyId": "sup-g-milk",
+          "quantityDelta": -400,
+          "movementType": "recipe_depletion",
+          "reason": "Recipe depletion",
+          "referenceType": "order_item",
+          "referenceKind": "item",
+          "unit": "ml",
+          "stockAfter": 4600
+        },
+        {
+          "supplyId": "sup-g-beans",
+          "quantityDelta": -36,
+          "movementType": "recipe_depletion",
+          "reason": "Recipe depletion",
+          "referenceType": "order_item",
+          "referenceKind": "item",
+          "unit": "g",
+          "stockAfter": 964
+        },
+        {
+          "supplyId": "sup-g-beans",
+          "quantityDelta": -20,
+          "movementType": "recipe_depletion",
+          "reason": "Recipe depletion",
+          "referenceType": "order_item",
+          "referenceKind": "item",
+          "unit": "g",
+          "stockAfter": 944
+        },
+        {
+          "supplyId": "sup-g-milk",
+          "quantityDelta": -300,
+          "movementType": "recipe_depletion",
+          "reason": "Recipe depletion",
+          "referenceType": "order_item",
+          "referenceKind": "item",
+          "unit": "ml",
+          "stockAfter": 4300
+        }
+      ],
+      "snapshots": [
+        {
+          "itemId": 1,
+          "productId": "prod-g-latte",
+          "yieldQuantity": 1,
+          "costKnown": true,
+          "totalIngredientCost": 2.72,
+          "ingredientCost": 2.72,
+          "ingredientCostKnown": 1,
+          "components": {
+            "sup-g-milk": 400,
+            "sup-g-beans": 36
+          },
+          "componentCosts": {
+            "sup-g-milk": {
+              "unitCost": 0.005,
+              "lineCost": 2
+            },
+            "sup-g-beans": {
+              "unitCost": 0.02,
+              "lineCost": 0.72
+            }
+          }
+        },
+        {
+          "itemId": 2,
+          "productId": "prod-g-mocha",
+          "yieldQuantity": 1,
+          "costKnown": true,
+          "totalIngredientCost": 1.9,
+          "ingredientCost": 1.9,
+          "ingredientCostKnown": 1,
+          "components": {
+            "sup-g-beans": 20,
+            "sup-g-milk": 300
+          },
+          "componentCosts": {
+            "sup-g-beans": {
+              "unitCost": 0.02,
+              "lineCost": 0.4
+            },
+            "sup-g-milk": {
+              "unitCost": 0.005,
+              "lineCost": 1.5
+            }
+          }
+        }
+      ]
+    },
+    "afterCancel": {
+      "stocks": {
+        "sup-g-beans": 980,
+        "sup-g-milk": 4700
+      },
+      "movements": [
+        {
+          "supplyId": "sup-g-milk",
+          "quantityDelta": 400,
+          "movementType": "recipe_restore",
+          "reason": "Recipe restore",
+          "referenceType": "order_item",
+          "referenceKind": "item:timestamp",
+          "unit": "ml",
+          "stockAfter": 4700
+        },
+        {
+          "supplyId": "sup-g-beans",
+          "quantityDelta": 36,
+          "movementType": "recipe_restore",
+          "reason": "Recipe restore",
+          "referenceType": "order_item",
+          "referenceKind": "item:timestamp",
+          "unit": "g",
+          "stockAfter": 980
+        }
+      ]
+    },
+    "voidSale": {
+      "stocks": {
+        "sup-g-beans": 960,
+        "sup-g-milk": 4400
+      },
+      "movements": [
+        {
+          "supplyId": "sup-g-beans",
+          "quantityDelta": -20,
+          "movementType": "recipe_depletion",
+          "reason": "Recipe depletion",
+          "referenceType": "order_item",
+          "referenceKind": "item",
+          "unit": "g",
+          "stockAfter": 960
+        },
+        {
+          "supplyId": "sup-g-milk",
+          "quantityDelta": -300,
+          "movementType": "recipe_depletion",
+          "reason": "Recipe depletion",
+          "referenceType": "order_item",
+          "referenceKind": "item",
+          "unit": "ml",
+          "stockAfter": 4400
+        }
+      ]
+    },
+    "afterVoid": {
+      "stocks": {
+        "sup-g-beans": 960,
+        "sup-g-milk": 4400
+      },
+      "movements": []
+    },
+    "refundSale": {
+      "stocks": {
+        "sup-g-beans": 940,
+        "sup-g-milk": 4100
+      },
+      "movements": [
+        {
+          "supplyId": "sup-g-beans",
+          "quantityDelta": -20,
+          "movementType": "recipe_depletion",
+          "reason": "Recipe depletion",
+          "referenceType": "order_item",
+          "referenceKind": "item",
+          "unit": "g",
+          "stockAfter": 940
+        },
+        {
+          "supplyId": "sup-g-milk",
+          "quantityDelta": -300,
+          "movementType": "recipe_depletion",
+          "reason": "Recipe depletion",
+          "referenceType": "order_item",
+          "referenceKind": "item",
+          "unit": "ml",
+          "stockAfter": 4100
+        }
+      ]
+    },
+    "afterRefund": {
+      "stocks": {
+        "sup-g-beans": 940,
+        "sup-g-milk": 4100
+      },
+      "movements": []
+    }
+  }
+}

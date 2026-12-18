@@ -1,0 +1,6881 @@
+{
+  "source": "FloCafe shared/print/currency.ts normalizeCurrencyToAscii/stripCurrencyTokens and main/printers/formatting-helpers.ts resolveCurrencyPrefix via app/scripts/golden-currency-ascii-from-flocafe.ts",
+  "normalize": [
+    {
+      "input": "₹",
+      "normalized": "Rs",
+      "stripped": ""
+    },
+    {
+      "input": "A₹",
+      "normalized": "ARs",
+      "stripped": "A"
+    },
+    {
+      "input": "₹A",
+      "normalized": "RsA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₹A",
+      "normalized": "ARsA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₹2",
+      "normalized": "1Rs2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₹",
+      "normalized": "بRs",
+      "stripped": "ب"
+    },
+    {
+      "input": "₹ب",
+      "normalized": "Rsب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₨",
+      "normalized": "Rs",
+      "stripped": ""
+    },
+    {
+      "input": "A₨",
+      "normalized": "ARs",
+      "stripped": "A"
+    },
+    {
+      "input": "₨A",
+      "normalized": "RsA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₨A",
+      "normalized": "ARsA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₨2",
+      "normalized": "1Rs2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₨",
+      "normalized": "بRs",
+      "stripped": "ب"
+    },
+    {
+      "input": "₨ب",
+      "normalized": "Rsب",
+      "stripped": "ب"
+    },
+    {
+      "input": "€",
+      "normalized": "EUR",
+      "stripped": ""
+    },
+    {
+      "input": "A€",
+      "normalized": "AEUR",
+      "stripped": "A"
+    },
+    {
+      "input": "€A",
+      "normalized": "EURA",
+      "stripped": "A"
+    },
+    {
+      "input": "A€A",
+      "normalized": "AEURA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1€2",
+      "normalized": "1EUR2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب€",
+      "normalized": "بEUR",
+      "stripped": "ب"
+    },
+    {
+      "input": "€ب",
+      "normalized": "EURب",
+      "stripped": "ب"
+    },
+    {
+      "input": "£",
+      "normalized": "GBP",
+      "stripped": ""
+    },
+    {
+      "input": "A£",
+      "normalized": "AGBP",
+      "stripped": "A"
+    },
+    {
+      "input": "£A",
+      "normalized": "GBPA",
+      "stripped": "A"
+    },
+    {
+      "input": "A£A",
+      "normalized": "AGBPA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1£2",
+      "normalized": "1GBP2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب£",
+      "normalized": "بGBP",
+      "stripped": "ب"
+    },
+    {
+      "input": "£ب",
+      "normalized": "GBPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "¥",
+      "normalized": "Yen",
+      "stripped": ""
+    },
+    {
+      "input": "A¥",
+      "normalized": "AYen",
+      "stripped": "A"
+    },
+    {
+      "input": "¥A",
+      "normalized": "YenA",
+      "stripped": "A"
+    },
+    {
+      "input": "A¥A",
+      "normalized": "AYenA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1¥2",
+      "normalized": "1Yen2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب¥",
+      "normalized": "بYen",
+      "stripped": "ب"
+    },
+    {
+      "input": "¥ب",
+      "normalized": "Yenب",
+      "stripped": "ب"
+    },
+    {
+      "input": "￥",
+      "normalized": "JPY",
+      "stripped": ""
+    },
+    {
+      "input": "A￥",
+      "normalized": "AJPY",
+      "stripped": "A"
+    },
+    {
+      "input": "￥A",
+      "normalized": "JPYA",
+      "stripped": "A"
+    },
+    {
+      "input": "A￥A",
+      "normalized": "AJPYA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1￥2",
+      "normalized": "1JPY2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب￥",
+      "normalized": "بJPY",
+      "stripped": "ب"
+    },
+    {
+      "input": "￥ب",
+      "normalized": "JPYب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₩",
+      "normalized": "KRW",
+      "stripped": ""
+    },
+    {
+      "input": "A₩",
+      "normalized": "AKRW",
+      "stripped": "A"
+    },
+    {
+      "input": "₩A",
+      "normalized": "KRWA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₩A",
+      "normalized": "AKRWA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₩2",
+      "normalized": "1KRW2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₩",
+      "normalized": "بKRW",
+      "stripped": "ب"
+    },
+    {
+      "input": "₩ب",
+      "normalized": "KRWب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₺",
+      "normalized": "TRY",
+      "stripped": ""
+    },
+    {
+      "input": "A₺",
+      "normalized": "ATRY",
+      "stripped": "A"
+    },
+    {
+      "input": "₺A",
+      "normalized": "TRYA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₺A",
+      "normalized": "ATRYA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₺2",
+      "normalized": "1TRY2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₺",
+      "normalized": "بTRY",
+      "stripped": "ب"
+    },
+    {
+      "input": "₺ب",
+      "normalized": "TRYب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₫",
+      "normalized": "VND",
+      "stripped": ""
+    },
+    {
+      "input": "A₫",
+      "normalized": "AVND",
+      "stripped": "A"
+    },
+    {
+      "input": "₫A",
+      "normalized": "VNDA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₫A",
+      "normalized": "AVNDA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₫2",
+      "normalized": "1VND2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₫",
+      "normalized": "بVND",
+      "stripped": "ب"
+    },
+    {
+      "input": "₫ب",
+      "normalized": "VNDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₪",
+      "normalized": "ILS",
+      "stripped": ""
+    },
+    {
+      "input": "A₪",
+      "normalized": "AILS",
+      "stripped": "A"
+    },
+    {
+      "input": "₪A",
+      "normalized": "ILSA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₪A",
+      "normalized": "AILSA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₪2",
+      "normalized": "1ILS2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₪",
+      "normalized": "بILS",
+      "stripped": "ب"
+    },
+    {
+      "input": "₪ب",
+      "normalized": "ILSب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₽",
+      "normalized": "RUB",
+      "stripped": ""
+    },
+    {
+      "input": "A₽",
+      "normalized": "ARUB",
+      "stripped": "A"
+    },
+    {
+      "input": "₽A",
+      "normalized": "RUBA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₽A",
+      "normalized": "ARUBA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₽2",
+      "normalized": "1RUB2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₽",
+      "normalized": "بRUB",
+      "stripped": "ب"
+    },
+    {
+      "input": "₽ب",
+      "normalized": "RUBب",
+      "stripped": "ب"
+    },
+    {
+      "input": "฿",
+      "normalized": "THB",
+      "stripped": ""
+    },
+    {
+      "input": "A฿",
+      "normalized": "ATHB",
+      "stripped": "A"
+    },
+    {
+      "input": "฿A",
+      "normalized": "THBA",
+      "stripped": "A"
+    },
+    {
+      "input": "A฿A",
+      "normalized": "ATHBA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1฿2",
+      "normalized": "1THB2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب฿",
+      "normalized": "بTHB",
+      "stripped": "ب"
+    },
+    {
+      "input": "฿ب",
+      "normalized": "THBب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₱",
+      "normalized": "PHP",
+      "stripped": ""
+    },
+    {
+      "input": "A₱",
+      "normalized": "APHP",
+      "stripped": "A"
+    },
+    {
+      "input": "₱A",
+      "normalized": "PHPA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₱A",
+      "normalized": "APHPA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₱2",
+      "normalized": "1PHP2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₱",
+      "normalized": "بPHP",
+      "stripped": "ب"
+    },
+    {
+      "input": "₱ب",
+      "normalized": "PHPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₴",
+      "normalized": "UAH",
+      "stripped": ""
+    },
+    {
+      "input": "A₴",
+      "normalized": "AUAH",
+      "stripped": "A"
+    },
+    {
+      "input": "₴A",
+      "normalized": "UAHA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₴A",
+      "normalized": "AUAHA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₴2",
+      "normalized": "1UAH2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₴",
+      "normalized": "بUAH",
+      "stripped": "ب"
+    },
+    {
+      "input": "₴ب",
+      "normalized": "UAHب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₦",
+      "normalized": "NGN",
+      "stripped": ""
+    },
+    {
+      "input": "A₦",
+      "normalized": "ANGN",
+      "stripped": "A"
+    },
+    {
+      "input": "₦A",
+      "normalized": "NGNA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₦A",
+      "normalized": "ANGNA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₦2",
+      "normalized": "1NGN2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₦",
+      "normalized": "بNGN",
+      "stripped": "ب"
+    },
+    {
+      "input": "₦ب",
+      "normalized": "NGNب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₵",
+      "normalized": "GHS",
+      "stripped": ""
+    },
+    {
+      "input": "A₵",
+      "normalized": "AGHS",
+      "stripped": "A"
+    },
+    {
+      "input": "₵A",
+      "normalized": "GHSA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₵A",
+      "normalized": "AGHSA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₵2",
+      "normalized": "1GHS2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₵",
+      "normalized": "بGHS",
+      "stripped": "ب"
+    },
+    {
+      "input": "₵ب",
+      "normalized": "GHSب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₡",
+      "normalized": "CRC",
+      "stripped": ""
+    },
+    {
+      "input": "A₡",
+      "normalized": "ACRC",
+      "stripped": "A"
+    },
+    {
+      "input": "₡A",
+      "normalized": "CRCA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₡A",
+      "normalized": "ACRCA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₡2",
+      "normalized": "1CRC2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₡",
+      "normalized": "بCRC",
+      "stripped": "ب"
+    },
+    {
+      "input": "₡ب",
+      "normalized": "CRCب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₲",
+      "normalized": "PYG",
+      "stripped": ""
+    },
+    {
+      "input": "A₲",
+      "normalized": "APYG",
+      "stripped": "A"
+    },
+    {
+      "input": "₲A",
+      "normalized": "PYGA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₲A",
+      "normalized": "APYGA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₲2",
+      "normalized": "1PYG2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₲",
+      "normalized": "بPYG",
+      "stripped": "ب"
+    },
+    {
+      "input": "₲ب",
+      "normalized": "PYGب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.إ",
+      "normalized": "AED",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.إ",
+      "normalized": "Aد.إ",
+      "stripped": "Aد.إ"
+    },
+    {
+      "input": "د.إA",
+      "normalized": "د.إA",
+      "stripped": "د.إA"
+    },
+    {
+      "input": "Aد.إA",
+      "normalized": "Aد.إA",
+      "stripped": "Aد.إA"
+    },
+    {
+      "input": "1د.إ2",
+      "normalized": "1AED2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.إ",
+      "normalized": "بد.إ",
+      "stripped": "بد.إ"
+    },
+    {
+      "input": "د.إب",
+      "normalized": "د.إب",
+      "stripped": "د.إب"
+    },
+    {
+      "input": "﷼",
+      "normalized": "SAR",
+      "stripped": ""
+    },
+    {
+      "input": "A﷼",
+      "normalized": "ASAR",
+      "stripped": "A"
+    },
+    {
+      "input": "﷼A",
+      "normalized": "SARA",
+      "stripped": "A"
+    },
+    {
+      "input": "A﷼A",
+      "normalized": "ASARA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1﷼2",
+      "normalized": "1SAR2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب﷼",
+      "normalized": "بSAR",
+      "stripped": "ب"
+    },
+    {
+      "input": "﷼ب",
+      "normalized": "SARب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ریال",
+      "normalized": "IRR",
+      "stripped": ""
+    },
+    {
+      "input": "Aریال",
+      "normalized": "Aریال",
+      "stripped": "Aریال"
+    },
+    {
+      "input": "ریالA",
+      "normalized": "ریالA",
+      "stripped": "ریالA"
+    },
+    {
+      "input": "AریالA",
+      "normalized": "AریالA",
+      "stripped": "AریالA"
+    },
+    {
+      "input": "1ریال2",
+      "normalized": "1IRR2",
+      "stripped": "12"
+    },
+    {
+      "input": "بریال",
+      "normalized": "بریال",
+      "stripped": "بریال"
+    },
+    {
+      "input": "ریالب",
+      "normalized": "ریالب",
+      "stripped": "ریالب"
+    },
+    {
+      "input": "৳",
+      "normalized": "BDT",
+      "stripped": ""
+    },
+    {
+      "input": "A৳",
+      "normalized": "ABDT",
+      "stripped": "A"
+    },
+    {
+      "input": "৳A",
+      "normalized": "BDTA",
+      "stripped": "A"
+    },
+    {
+      "input": "A৳A",
+      "normalized": "ABDTA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1৳2",
+      "normalized": "1BDT2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب৳",
+      "normalized": "بBDT",
+      "stripped": "ب"
+    },
+    {
+      "input": "৳ب",
+      "normalized": "BDTب",
+      "stripped": "ب"
+    },
+    {
+      "input": "E£",
+      "normalized": "EGP",
+      "stripped": ""
+    },
+    {
+      "input": "AE£",
+      "normalized": "AEGBP",
+      "stripped": "AE"
+    },
+    {
+      "input": "E£A",
+      "normalized": "EGPA",
+      "stripped": "A"
+    },
+    {
+      "input": "AE£A",
+      "normalized": "AEGBPA",
+      "stripped": "AEA"
+    },
+    {
+      "input": "1E£2",
+      "normalized": "1EGP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بE£",
+      "normalized": "بEGBP",
+      "stripped": "بE"
+    },
+    {
+      "input": "E£ب",
+      "normalized": "EGPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "L£",
+      "normalized": "LBP",
+      "stripped": ""
+    },
+    {
+      "input": "AL£",
+      "normalized": "ALGBP",
+      "stripped": "AL"
+    },
+    {
+      "input": "L£A",
+      "normalized": "LBPA",
+      "stripped": "A"
+    },
+    {
+      "input": "AL£A",
+      "normalized": "ALGBPA",
+      "stripped": "ALA"
+    },
+    {
+      "input": "1L£2",
+      "normalized": "1LBP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بL£",
+      "normalized": "بLGBP",
+      "stripped": "بL"
+    },
+    {
+      "input": "L£ب",
+      "normalized": "LBPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "GH₵",
+      "normalized": "GHS",
+      "stripped": ""
+    },
+    {
+      "input": "AGH₵",
+      "normalized": "AGHGHS",
+      "stripped": "AGH"
+    },
+    {
+      "input": "GH₵A",
+      "normalized": "GHSA",
+      "stripped": "A"
+    },
+    {
+      "input": "AGH₵A",
+      "normalized": "AGHGHSA",
+      "stripped": "AGHA"
+    },
+    {
+      "input": "1GH₵2",
+      "normalized": "1GHS2",
+      "stripped": "12"
+    },
+    {
+      "input": "بGH₵",
+      "normalized": "بGHGHS",
+      "stripped": "بGH"
+    },
+    {
+      "input": "GH₵ب",
+      "normalized": "GHSب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₼",
+      "normalized": "AZN",
+      "stripped": ""
+    },
+    {
+      "input": "A₼",
+      "normalized": "AAZN",
+      "stripped": "A"
+    },
+    {
+      "input": "₼A",
+      "normalized": "AZNA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₼A",
+      "normalized": "AAZNA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₼2",
+      "normalized": "1AZN2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₼",
+      "normalized": "بAZN",
+      "stripped": "ب"
+    },
+    {
+      "input": "₼ب",
+      "normalized": "AZNب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₾",
+      "normalized": "GEL",
+      "stripped": ""
+    },
+    {
+      "input": "A₾",
+      "normalized": "AGEL",
+      "stripped": "A"
+    },
+    {
+      "input": "₾A",
+      "normalized": "GELA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₾A",
+      "normalized": "AGELA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₾2",
+      "normalized": "1GEL2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₾",
+      "normalized": "بGEL",
+      "stripped": "ب"
+    },
+    {
+      "input": "₾ب",
+      "normalized": "GELب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₸",
+      "normalized": "KZT",
+      "stripped": ""
+    },
+    {
+      "input": "A₸",
+      "normalized": "AKZT",
+      "stripped": "A"
+    },
+    {
+      "input": "₸A",
+      "normalized": "KZTA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₸A",
+      "normalized": "AKZTA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₸2",
+      "normalized": "1KZT2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₸",
+      "normalized": "بKZT",
+      "stripped": "ب"
+    },
+    {
+      "input": "₸ب",
+      "normalized": "KZTب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₭",
+      "normalized": "LAK",
+      "stripped": ""
+    },
+    {
+      "input": "A₭",
+      "normalized": "ALAK",
+      "stripped": "A"
+    },
+    {
+      "input": "₭A",
+      "normalized": "LAKA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₭A",
+      "normalized": "ALAKA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₭2",
+      "normalized": "1LAK2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₭",
+      "normalized": "بLAK",
+      "stripped": "ب"
+    },
+    {
+      "input": "₭ب",
+      "normalized": "LAKب",
+      "stripped": "ب"
+    },
+    {
+      "input": "₮",
+      "normalized": "MNT",
+      "stripped": ""
+    },
+    {
+      "input": "A₮",
+      "normalized": "AMNT",
+      "stripped": "A"
+    },
+    {
+      "input": "₮A",
+      "normalized": "MNTA",
+      "stripped": "A"
+    },
+    {
+      "input": "A₮A",
+      "normalized": "AMNTA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1₮2",
+      "normalized": "1MNT2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب₮",
+      "normalized": "بMNT",
+      "stripped": "ب"
+    },
+    {
+      "input": "₮ب",
+      "normalized": "MNTب",
+      "stripped": "ب"
+    },
+    {
+      "input": "៛",
+      "normalized": "KHR",
+      "stripped": ""
+    },
+    {
+      "input": "A៛",
+      "normalized": "AKHR",
+      "stripped": "A"
+    },
+    {
+      "input": "៛A",
+      "normalized": "KHRA",
+      "stripped": "A"
+    },
+    {
+      "input": "A៛A",
+      "normalized": "AKHRA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1៛2",
+      "normalized": "1KHR2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب៛",
+      "normalized": "بKHR",
+      "stripped": "ب"
+    },
+    {
+      "input": "៛ب",
+      "normalized": "KHRب",
+      "stripped": "ب"
+    },
+    {
+      "input": "֏",
+      "normalized": "AMD",
+      "stripped": ""
+    },
+    {
+      "input": "A֏",
+      "normalized": "AAMD",
+      "stripped": "A"
+    },
+    {
+      "input": "֏A",
+      "normalized": "AMDA",
+      "stripped": "A"
+    },
+    {
+      "input": "A֏A",
+      "normalized": "AAMDA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1֏2",
+      "normalized": "1AMD2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب֏",
+      "normalized": "بAMD",
+      "stripped": "ب"
+    },
+    {
+      "input": "֏ب",
+      "normalized": "AMDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "؋",
+      "normalized": "AFN",
+      "stripped": ""
+    },
+    {
+      "input": "A؋",
+      "normalized": "AAFN",
+      "stripped": "A"
+    },
+    {
+      "input": "؋A",
+      "normalized": "AFNA",
+      "stripped": "A"
+    },
+    {
+      "input": "A؋A",
+      "normalized": "AAFNA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1؋2",
+      "normalized": "1AFN2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب؋",
+      "normalized": "بAFN",
+      "stripped": "ب"
+    },
+    {
+      "input": "؋ب",
+      "normalized": "AFNب",
+      "stripped": "ب"
+    },
+    {
+      "input": "⃀",
+      "normalized": "KGS",
+      "stripped": ""
+    },
+    {
+      "input": "A⃀",
+      "normalized": "AKGS",
+      "stripped": "A"
+    },
+    {
+      "input": "⃀A",
+      "normalized": "KGSA",
+      "stripped": "A"
+    },
+    {
+      "input": "A⃀A",
+      "normalized": "AKGSA",
+      "stripped": "AA"
+    },
+    {
+      "input": "1⃀2",
+      "normalized": "1KGS2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب⃀",
+      "normalized": "بKGS",
+      "stripped": "ب"
+    },
+    {
+      "input": "⃀ب",
+      "normalized": "KGSب",
+      "stripped": "ب"
+    },
+    {
+      "input": "F CFA",
+      "normalized": "XOF",
+      "stripped": ""
+    },
+    {
+      "input": "AF CFA",
+      "normalized": "AF CFA",
+      "stripped": "AF CFA"
+    },
+    {
+      "input": "F CFAA",
+      "normalized": "F CFAA",
+      "stripped": "F CFAA"
+    },
+    {
+      "input": "AF CFAA",
+      "normalized": "AF CFAA",
+      "stripped": "AF CFAA"
+    },
+    {
+      "input": "1F CFA2",
+      "normalized": "1XOF2",
+      "stripped": "12"
+    },
+    {
+      "input": "بF CFA",
+      "normalized": "بF CFA",
+      "stripped": "بF CFA"
+    },
+    {
+      "input": "F CFAب",
+      "normalized": "F CFAب",
+      "stripped": "F CFAب"
+    },
+    {
+      "input": "CN¥",
+      "normalized": "CNY",
+      "stripped": ""
+    },
+    {
+      "input": "ACN¥",
+      "normalized": "ACNYen",
+      "stripped": "ACN"
+    },
+    {
+      "input": "CN¥A",
+      "normalized": "CNYA",
+      "stripped": "A"
+    },
+    {
+      "input": "ACN¥A",
+      "normalized": "ACNYenA",
+      "stripped": "ACNA"
+    },
+    {
+      "input": "1CN¥2",
+      "normalized": "1CNY2",
+      "stripped": "12"
+    },
+    {
+      "input": "بCN¥",
+      "normalized": "بCNYen",
+      "stripped": "بCN"
+    },
+    {
+      "input": "CN¥ب",
+      "normalized": "CNYب",
+      "stripped": "ب"
+    },
+    {
+      "input": "¥CN",
+      "normalized": "CNY",
+      "stripped": ""
+    },
+    {
+      "input": "A¥CN",
+      "normalized": "ACNY",
+      "stripped": "A"
+    },
+    {
+      "input": "¥CNA",
+      "normalized": "YenCNA",
+      "stripped": "CNA"
+    },
+    {
+      "input": "A¥CNA",
+      "normalized": "AYenCNA",
+      "stripped": "ACNA"
+    },
+    {
+      "input": "1¥CN2",
+      "normalized": "1CNY2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب¥CN",
+      "normalized": "بCNY",
+      "stripped": "ب"
+    },
+    {
+      "input": "¥CNب",
+      "normalized": "YenCNب",
+      "stripped": "CNب"
+    },
+    {
+      "input": "JP¥",
+      "normalized": "JPY",
+      "stripped": ""
+    },
+    {
+      "input": "AJP¥",
+      "normalized": "AJPYen",
+      "stripped": "AJP"
+    },
+    {
+      "input": "JP¥A",
+      "normalized": "JPYA",
+      "stripped": "A"
+    },
+    {
+      "input": "AJP¥A",
+      "normalized": "AJPYenA",
+      "stripped": "AJPA"
+    },
+    {
+      "input": "1JP¥2",
+      "normalized": "1JPY2",
+      "stripped": "12"
+    },
+    {
+      "input": "بJP¥",
+      "normalized": "بJPYen",
+      "stripped": "بJP"
+    },
+    {
+      "input": "JP¥ب",
+      "normalized": "JPYب",
+      "stripped": "ب"
+    },
+    {
+      "input": "UK£",
+      "normalized": "GBP",
+      "stripped": ""
+    },
+    {
+      "input": "AUK£",
+      "normalized": "AUKGBP",
+      "stripped": "AUK"
+    },
+    {
+      "input": "UK£A",
+      "normalized": "GBPA",
+      "stripped": "A"
+    },
+    {
+      "input": "AUK£A",
+      "normalized": "AUKGBPA",
+      "stripped": "AUKA"
+    },
+    {
+      "input": "1UK£2",
+      "normalized": "1GBP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بUK£",
+      "normalized": "بUKGBP",
+      "stripped": "بUK"
+    },
+    {
+      "input": "UK£ب",
+      "normalized": "GBPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "£GB",
+      "normalized": "GBP",
+      "stripped": ""
+    },
+    {
+      "input": "A£GB",
+      "normalized": "AGBP",
+      "stripped": "A"
+    },
+    {
+      "input": "£GBA",
+      "normalized": "GBPGBA",
+      "stripped": "GBA"
+    },
+    {
+      "input": "A£GBA",
+      "normalized": "AGBPGBA",
+      "stripped": "AGBA"
+    },
+    {
+      "input": "1£GB2",
+      "normalized": "1GBP2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب£GB",
+      "normalized": "بGBP",
+      "stripped": "ب"
+    },
+    {
+      "input": "£GBب",
+      "normalized": "GBPGBب",
+      "stripped": "GBب"
+    },
+    {
+      "input": "£E",
+      "normalized": "EGP",
+      "stripped": ""
+    },
+    {
+      "input": "A£E",
+      "normalized": "AEGP",
+      "stripped": "A"
+    },
+    {
+      "input": "£EA",
+      "normalized": "GBPEA",
+      "stripped": "EA"
+    },
+    {
+      "input": "A£EA",
+      "normalized": "AGBPEA",
+      "stripped": "AEA"
+    },
+    {
+      "input": "1£E2",
+      "normalized": "1EGP2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب£E",
+      "normalized": "بEGP",
+      "stripped": "ب"
+    },
+    {
+      "input": "£Eب",
+      "normalized": "GBPEب",
+      "stripped": "Eب"
+    },
+    {
+      "input": "£L",
+      "normalized": "LBP",
+      "stripped": ""
+    },
+    {
+      "input": "A£L",
+      "normalized": "ALBP",
+      "stripped": "A"
+    },
+    {
+      "input": "£LA",
+      "normalized": "GBPLA",
+      "stripped": "LA"
+    },
+    {
+      "input": "A£LA",
+      "normalized": "AGBPLA",
+      "stripped": "ALA"
+    },
+    {
+      "input": "1£L2",
+      "normalized": "1LBP2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب£L",
+      "normalized": "بLBP",
+      "stripped": "ب"
+    },
+    {
+      "input": "£Lب",
+      "normalized": "GBPLب",
+      "stripped": "Lب"
+    },
+    {
+      "input": "£LB",
+      "normalized": "LBP",
+      "stripped": ""
+    },
+    {
+      "input": "A£LB",
+      "normalized": "ALBP",
+      "stripped": "A"
+    },
+    {
+      "input": "£LBA",
+      "normalized": "GBPLBA",
+      "stripped": "LBA"
+    },
+    {
+      "input": "A£LBA",
+      "normalized": "AGBPLBA",
+      "stripped": "ALBA"
+    },
+    {
+      "input": "1£LB2",
+      "normalized": "1LBP2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب£LB",
+      "normalized": "بLBP",
+      "stripped": "ب"
+    },
+    {
+      "input": "£LBب",
+      "normalized": "GBPLBب",
+      "stripped": "LBب"
+    },
+    {
+      "input": "£GI",
+      "normalized": "GIP",
+      "stripped": ""
+    },
+    {
+      "input": "A£GI",
+      "normalized": "AGIP",
+      "stripped": "A"
+    },
+    {
+      "input": "£GIA",
+      "normalized": "GBPGIA",
+      "stripped": "GIA"
+    },
+    {
+      "input": "A£GIA",
+      "normalized": "AGBPGIA",
+      "stripped": "AGIA"
+    },
+    {
+      "input": "1£GI2",
+      "normalized": "1GIP2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب£GI",
+      "normalized": "بGIP",
+      "stripped": "ب"
+    },
+    {
+      "input": "£GIب",
+      "normalized": "GBPGIب",
+      "stripped": "GIب"
+    },
+    {
+      "input": "£FK",
+      "normalized": "FKP",
+      "stripped": ""
+    },
+    {
+      "input": "A£FK",
+      "normalized": "AFKP",
+      "stripped": "A"
+    },
+    {
+      "input": "£FKA",
+      "normalized": "GBPFKA",
+      "stripped": "FKA"
+    },
+    {
+      "input": "A£FKA",
+      "normalized": "AGBPFKA",
+      "stripped": "AFKA"
+    },
+    {
+      "input": "1£FK2",
+      "normalized": "1FKP2",
+      "stripped": "12"
+    },
+    {
+      "input": "ب£FK",
+      "normalized": "بFKP",
+      "stripped": "ب"
+    },
+    {
+      "input": "£FKب",
+      "normalized": "GBPFKب",
+      "stripped": "FKب"
+    },
+    {
+      "input": "FK£",
+      "normalized": "FKP",
+      "stripped": ""
+    },
+    {
+      "input": "AFK£",
+      "normalized": "AFKGBP",
+      "stripped": "AFK"
+    },
+    {
+      "input": "FK£A",
+      "normalized": "FKPA",
+      "stripped": "A"
+    },
+    {
+      "input": "AFK£A",
+      "normalized": "AFKGBPA",
+      "stripped": "AFKA"
+    },
+    {
+      "input": "1FK£2",
+      "normalized": "1FKP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بFK£",
+      "normalized": "بFKGBP",
+      "stripped": "بFK"
+    },
+    {
+      "input": "FK£ب",
+      "normalized": "FKPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "Fl£",
+      "normalized": "FKP",
+      "stripped": ""
+    },
+    {
+      "input": "AFl£",
+      "normalized": "AFlGBP",
+      "stripped": "AFl"
+    },
+    {
+      "input": "Fl£A",
+      "normalized": "FKPA",
+      "stripped": "A"
+    },
+    {
+      "input": "AFl£A",
+      "normalized": "AFlGBPA",
+      "stripped": "AFlA"
+    },
+    {
+      "input": "1Fl£2",
+      "normalized": "1FKP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بFl£",
+      "normalized": "بFlGBP",
+      "stripped": "بFl"
+    },
+    {
+      "input": "Fl£ب",
+      "normalized": "FKPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "S£",
+      "normalized": "SYP",
+      "stripped": ""
+    },
+    {
+      "input": "AS£",
+      "normalized": "ASGBP",
+      "stripped": "AS"
+    },
+    {
+      "input": "S£A",
+      "normalized": "SYPA",
+      "stripped": "A"
+    },
+    {
+      "input": "AS£A",
+      "normalized": "ASGBPA",
+      "stripped": "ASA"
+    },
+    {
+      "input": "1S£2",
+      "normalized": "1SYP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بS£",
+      "normalized": "بSGBP",
+      "stripped": "بS"
+    },
+    {
+      "input": "S£ب",
+      "normalized": "SYPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.ب.",
+      "normalized": "BHD",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.ب.",
+      "normalized": "Aد.ب.",
+      "stripped": "Aد.ب."
+    },
+    {
+      "input": "د.ب.A",
+      "normalized": "BHDA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.ب.A",
+      "normalized": "Aد.ب.A",
+      "stripped": "Aد.ب.A"
+    },
+    {
+      "input": "1د.ب.2",
+      "normalized": "1BHD2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.ب.",
+      "normalized": "بد.ب.",
+      "stripped": "بد.ب."
+    },
+    {
+      "input": "د.ب.ب",
+      "normalized": "BHDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.ج.",
+      "normalized": "DZD",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.ج.",
+      "normalized": "Aد.ج.",
+      "stripped": "Aد.ج."
+    },
+    {
+      "input": "د.ج.A",
+      "normalized": "DZDA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.ج.A",
+      "normalized": "Aد.ج.A",
+      "stripped": "Aد.ج.A"
+    },
+    {
+      "input": "1د.ج.2",
+      "normalized": "1DZD2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.ج.",
+      "normalized": "بد.ج.",
+      "stripped": "بد.ج."
+    },
+    {
+      "input": "د.ج.ب",
+      "normalized": "DZDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ج.م.",
+      "normalized": "EGP",
+      "stripped": ""
+    },
+    {
+      "input": "Aج.م.",
+      "normalized": "Aج.م.",
+      "stripped": "Aج.م."
+    },
+    {
+      "input": "ج.م.A",
+      "normalized": "EGPA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aج.م.A",
+      "normalized": "Aج.م.A",
+      "stripped": "Aج.م.A"
+    },
+    {
+      "input": "1ج.م.2",
+      "normalized": "1EGP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بج.م.",
+      "normalized": "بج.م.",
+      "stripped": "بج.م."
+    },
+    {
+      "input": "ج.م.ب",
+      "normalized": "EGPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.ع.",
+      "normalized": "IQD",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.ع.",
+      "normalized": "Aد.ع.",
+      "stripped": "Aد.ع."
+    },
+    {
+      "input": "د.ع.A",
+      "normalized": "IQDA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.ع.A",
+      "normalized": "Aد.ع.A",
+      "stripped": "Aد.ع.A"
+    },
+    {
+      "input": "1د.ع.2",
+      "normalized": "1IQD2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.ع.",
+      "normalized": "بد.ع.",
+      "stripped": "بد.ع."
+    },
+    {
+      "input": "د.ع.ب",
+      "normalized": "IQDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ر.إ.",
+      "normalized": "IRR",
+      "stripped": ""
+    },
+    {
+      "input": "Aر.إ.",
+      "normalized": "Aر.إ.",
+      "stripped": "Aر.إ."
+    },
+    {
+      "input": "ر.إ.A",
+      "normalized": "IRRA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aر.إ.A",
+      "normalized": "Aر.إ.A",
+      "stripped": "Aر.إ.A"
+    },
+    {
+      "input": "1ر.إ.2",
+      "normalized": "1IRR2",
+      "stripped": "12"
+    },
+    {
+      "input": "بر.إ.",
+      "normalized": "بر.إ.",
+      "stripped": "بر.إ."
+    },
+    {
+      "input": "ر.إ.ب",
+      "normalized": "IRRب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.أ.",
+      "normalized": "JOD",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.أ.",
+      "normalized": "Aد.أ.",
+      "stripped": "Aد.أ."
+    },
+    {
+      "input": "د.أ.A",
+      "normalized": "JODA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.أ.A",
+      "normalized": "Aد.أ.A",
+      "stripped": "Aد.أ.A"
+    },
+    {
+      "input": "1د.أ.2",
+      "normalized": "1JOD2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.أ.",
+      "normalized": "بد.أ.",
+      "stripped": "بد.أ."
+    },
+    {
+      "input": "د.أ.ب",
+      "normalized": "JODب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.ك.",
+      "normalized": "KWD",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.ك.",
+      "normalized": "Aد.ك.",
+      "stripped": "Aد.ك."
+    },
+    {
+      "input": "د.ك.A",
+      "normalized": "KWDA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.ك.A",
+      "normalized": "Aد.ك.A",
+      "stripped": "Aد.ك.A"
+    },
+    {
+      "input": "1د.ك.2",
+      "normalized": "1KWD2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.ك.",
+      "normalized": "بد.ك.",
+      "stripped": "بد.ك."
+    },
+    {
+      "input": "د.ك.ب",
+      "normalized": "KWDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ل.ل.",
+      "normalized": "LBP",
+      "stripped": ""
+    },
+    {
+      "input": "Aل.ل.",
+      "normalized": "Aل.ل.",
+      "stripped": "Aل.ل."
+    },
+    {
+      "input": "ل.ل.A",
+      "normalized": "LBPA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aل.ل.A",
+      "normalized": "Aل.ل.A",
+      "stripped": "Aل.ل.A"
+    },
+    {
+      "input": "1ل.ل.2",
+      "normalized": "1LBP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بل.ل.",
+      "normalized": "بل.ل.",
+      "stripped": "بل.ل."
+    },
+    {
+      "input": "ل.ل.ب",
+      "normalized": "LBPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.ل.",
+      "normalized": "LYD",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.ل.",
+      "normalized": "Aد.ل.",
+      "stripped": "Aد.ل."
+    },
+    {
+      "input": "د.ل.A",
+      "normalized": "LYDA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.ل.A",
+      "normalized": "Aد.ل.A",
+      "stripped": "Aد.ل.A"
+    },
+    {
+      "input": "1د.ل.2",
+      "normalized": "1LYD2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.ل.",
+      "normalized": "بد.ل.",
+      "stripped": "بد.ل."
+    },
+    {
+      "input": "د.ل.ب",
+      "normalized": "LYDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.م.",
+      "normalized": "MAD",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.م.",
+      "normalized": "Aد.م.",
+      "stripped": "Aد.م."
+    },
+    {
+      "input": "د.م.A",
+      "normalized": "MADA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.م.A",
+      "normalized": "Aد.م.A",
+      "stripped": "Aد.م.A"
+    },
+    {
+      "input": "1د.م.2",
+      "normalized": "1MAD2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.م.",
+      "normalized": "بد.م.",
+      "stripped": "بد.م."
+    },
+    {
+      "input": "د.م.ب",
+      "normalized": "MADب",
+      "stripped": "ب"
+    },
+    {
+      "input": "أ.م.",
+      "normalized": "MRU",
+      "stripped": ""
+    },
+    {
+      "input": "Aأ.م.",
+      "normalized": "Aأ.م.",
+      "stripped": "Aأ.م."
+    },
+    {
+      "input": "أ.م.A",
+      "normalized": "MRUA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aأ.م.A",
+      "normalized": "Aأ.م.A",
+      "stripped": "Aأ.م.A"
+    },
+    {
+      "input": "1أ.م.2",
+      "normalized": "1MRU2",
+      "stripped": "12"
+    },
+    {
+      "input": "بأ.م.",
+      "normalized": "بأ.م.",
+      "stripped": "بأ.م."
+    },
+    {
+      "input": "أ.م.ب",
+      "normalized": "MRUب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ر.ع.",
+      "normalized": "OMR",
+      "stripped": ""
+    },
+    {
+      "input": "Aر.ع.",
+      "normalized": "Aر.ع.",
+      "stripped": "Aر.ع."
+    },
+    {
+      "input": "ر.ع.A",
+      "normalized": "OMRA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aر.ع.A",
+      "normalized": "Aر.ع.A",
+      "stripped": "Aر.ع.A"
+    },
+    {
+      "input": "1ر.ع.2",
+      "normalized": "1OMR2",
+      "stripped": "12"
+    },
+    {
+      "input": "بر.ع.",
+      "normalized": "بر.ع.",
+      "stripped": "بر.ع."
+    },
+    {
+      "input": "ر.ع.ب",
+      "normalized": "OMRب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ر.ق.",
+      "normalized": "QAR",
+      "stripped": ""
+    },
+    {
+      "input": "Aر.ق.",
+      "normalized": "Aر.ق.",
+      "stripped": "Aر.ق."
+    },
+    {
+      "input": "ر.ق.A",
+      "normalized": "QARA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aر.ق.A",
+      "normalized": "Aر.ق.A",
+      "stripped": "Aر.ق.A"
+    },
+    {
+      "input": "1ر.ق.2",
+      "normalized": "1QAR2",
+      "stripped": "12"
+    },
+    {
+      "input": "بر.ق.",
+      "normalized": "بر.ق.",
+      "stripped": "بر.ق."
+    },
+    {
+      "input": "ر.ق.ب",
+      "normalized": "QARب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ر.س.",
+      "normalized": "SAR",
+      "stripped": ""
+    },
+    {
+      "input": "Aر.س.",
+      "normalized": "Aر.س.",
+      "stripped": "Aر.س."
+    },
+    {
+      "input": "ر.س.A",
+      "normalized": "SARA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aر.س.A",
+      "normalized": "Aر.س.A",
+      "stripped": "Aر.س.A"
+    },
+    {
+      "input": "1ر.س.2",
+      "normalized": "1SAR2",
+      "stripped": "12"
+    },
+    {
+      "input": "بر.س.",
+      "normalized": "بر.س.",
+      "stripped": "بر.س."
+    },
+    {
+      "input": "ر.س.ب",
+      "normalized": "SARب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ج.س.",
+      "normalized": "SDG",
+      "stripped": ""
+    },
+    {
+      "input": "Aج.س.",
+      "normalized": "Aج.س.",
+      "stripped": "Aج.س."
+    },
+    {
+      "input": "ج.س.A",
+      "normalized": "SDGA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aج.س.A",
+      "normalized": "Aج.س.A",
+      "stripped": "Aج.س.A"
+    },
+    {
+      "input": "1ج.س.2",
+      "normalized": "1SDG2",
+      "stripped": "12"
+    },
+    {
+      "input": "بج.س.",
+      "normalized": "بج.س.",
+      "stripped": "بج.س."
+    },
+    {
+      "input": "ج.س.ب",
+      "normalized": "SDGب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ل.س.",
+      "normalized": "SYP",
+      "stripped": ""
+    },
+    {
+      "input": "Aل.س.",
+      "normalized": "Aل.س.",
+      "stripped": "Aل.س."
+    },
+    {
+      "input": "ل.س.A",
+      "normalized": "SYPA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aل.س.A",
+      "normalized": "Aل.س.A",
+      "stripped": "Aل.س.A"
+    },
+    {
+      "input": "1ل.س.2",
+      "normalized": "1SYP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بل.س.",
+      "normalized": "بل.س.",
+      "stripped": "بل.س."
+    },
+    {
+      "input": "ل.س.ب",
+      "normalized": "SYPب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ل.س",
+      "normalized": "SYP",
+      "stripped": ""
+    },
+    {
+      "input": "Aل.س",
+      "normalized": "Aل.س",
+      "stripped": "Aل.س"
+    },
+    {
+      "input": "ل.سA",
+      "normalized": "ل.سA",
+      "stripped": "ل.سA"
+    },
+    {
+      "input": "Aل.سA",
+      "normalized": "Aل.سA",
+      "stripped": "Aل.سA"
+    },
+    {
+      "input": "1ل.س2",
+      "normalized": "1SYP2",
+      "stripped": "12"
+    },
+    {
+      "input": "بل.س",
+      "normalized": "بل.س",
+      "stripped": "بل.س"
+    },
+    {
+      "input": "ل.سب",
+      "normalized": "ل.سب",
+      "stripped": "ل.سب"
+    },
+    {
+      "input": "د.ت.",
+      "normalized": "TND",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.ت.",
+      "normalized": "Aد.ت.",
+      "stripped": "Aد.ت."
+    },
+    {
+      "input": "د.ت.A",
+      "normalized": "TNDA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.ت.A",
+      "normalized": "Aد.ت.A",
+      "stripped": "Aد.ت.A"
+    },
+    {
+      "input": "1د.ت.2",
+      "normalized": "1TND2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.ت.",
+      "normalized": "بد.ت.",
+      "stripped": "بد.ت."
+    },
+    {
+      "input": "د.ت.ب",
+      "normalized": "TNDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ر.ي.",
+      "normalized": "YER",
+      "stripped": ""
+    },
+    {
+      "input": "Aر.ي.",
+      "normalized": "Aر.ي.",
+      "stripped": "Aر.ي."
+    },
+    {
+      "input": "ر.ي.A",
+      "normalized": "YERA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aر.ي.A",
+      "normalized": "Aر.ي.A",
+      "stripped": "Aر.ي.A"
+    },
+    {
+      "input": "1ر.ي.2",
+      "normalized": "1YER2",
+      "stripped": "12"
+    },
+    {
+      "input": "بر.ي.",
+      "normalized": "بر.ي.",
+      "stripped": "بر.ي."
+    },
+    {
+      "input": "ر.ي.ب",
+      "normalized": "YERب",
+      "stripped": "ب"
+    },
+    {
+      "input": "د.إ.",
+      "normalized": "AED",
+      "stripped": ""
+    },
+    {
+      "input": "Aد.إ.",
+      "normalized": "Aد.إ.",
+      "stripped": "Aد.إ."
+    },
+    {
+      "input": "د.إ.A",
+      "normalized": "AEDA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aد.إ.A",
+      "normalized": "Aد.إ.A",
+      "stripped": "Aد.إ.A"
+    },
+    {
+      "input": "1د.إ.2",
+      "normalized": "1AED2",
+      "stripped": "12"
+    },
+    {
+      "input": "بد.إ.",
+      "normalized": "بد.إ.",
+      "stripped": "بد.إ."
+    },
+    {
+      "input": "د.إ.ب",
+      "normalized": "AEDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "лв.",
+      "normalized": "BGN",
+      "stripped": ""
+    },
+    {
+      "input": "Aлв.",
+      "normalized": "Aлв.",
+      "stripped": "Aлв."
+    },
+    {
+      "input": "лв.A",
+      "normalized": "BGNA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aлв.A",
+      "normalized": "Aлв.A",
+      "stripped": "Aлв.A"
+    },
+    {
+      "input": "1лв.2",
+      "normalized": "1BGN2",
+      "stripped": "12"
+    },
+    {
+      "input": "بлв.",
+      "normalized": "بлв.",
+      "stripped": "بлв."
+    },
+    {
+      "input": "лв.ب",
+      "normalized": "BGNب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ден.",
+      "normalized": "MKD",
+      "stripped": ""
+    },
+    {
+      "input": "Aден.",
+      "normalized": "Aден.",
+      "stripped": "Aден."
+    },
+    {
+      "input": "ден.A",
+      "normalized": "MKDA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aден.A",
+      "normalized": "Aден.A",
+      "stripped": "Aден.A"
+    },
+    {
+      "input": "1ден.2",
+      "normalized": "1MKD2",
+      "stripped": "12"
+    },
+    {
+      "input": "بден.",
+      "normalized": "بден.",
+      "stripped": "بден."
+    },
+    {
+      "input": "ден.ب",
+      "normalized": "MKDب",
+      "stripped": "ب"
+    },
+    {
+      "input": "руб.",
+      "normalized": "RUB",
+      "stripped": ""
+    },
+    {
+      "input": "Aруб.",
+      "normalized": "Aруб.",
+      "stripped": "Aруб."
+    },
+    {
+      "input": "руб.A",
+      "normalized": "RUBA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aруб.A",
+      "normalized": "Aруб.A",
+      "stripped": "Aруб.A"
+    },
+    {
+      "input": "1руб.2",
+      "normalized": "1RUB2",
+      "stripped": "12"
+    },
+    {
+      "input": "بруб.",
+      "normalized": "بруб.",
+      "stripped": "بруб."
+    },
+    {
+      "input": "руб.ب",
+      "normalized": "RUBب",
+      "stripped": "ب"
+    },
+    {
+      "input": "сом.",
+      "normalized": "TJS",
+      "stripped": ""
+    },
+    {
+      "input": "Aсом.",
+      "normalized": "Aсом.",
+      "stripped": "Aсом."
+    },
+    {
+      "input": "сом.A",
+      "normalized": "TJSA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aсом.A",
+      "normalized": "Aсом.A",
+      "stripped": "Aсом.A"
+    },
+    {
+      "input": "1сом.2",
+      "normalized": "1TJS2",
+      "stripped": "12"
+    },
+    {
+      "input": "بсом.",
+      "normalized": "بсом.",
+      "stripped": "بсом."
+    },
+    {
+      "input": "сом.ب",
+      "normalized": "TJSب",
+      "stripped": "ب"
+    },
+    {
+      "input": "грн.",
+      "normalized": "UAH",
+      "stripped": ""
+    },
+    {
+      "input": "Aгрн.",
+      "normalized": "Aгрн.",
+      "stripped": "Aгрн."
+    },
+    {
+      "input": "грн.A",
+      "normalized": "UAHA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aгрн.A",
+      "normalized": "Aгрн.A",
+      "stripped": "Aгрн.A"
+    },
+    {
+      "input": "1грн.2",
+      "normalized": "1UAH2",
+      "stripped": "12"
+    },
+    {
+      "input": "بгрн.",
+      "normalized": "بгрн.",
+      "stripped": "بгрн."
+    },
+    {
+      "input": "грн.ب",
+      "normalized": "UAHب",
+      "stripped": "ب"
+    },
+    {
+      "input": "Íkr",
+      "normalized": "ISK",
+      "stripped": ""
+    },
+    {
+      "input": "AÍkr",
+      "normalized": "AÍkr",
+      "stripped": "AÍkr"
+    },
+    {
+      "input": "ÍkrA",
+      "normalized": "ÍkrA",
+      "stripped": "ÍkrA"
+    },
+    {
+      "input": "AÍkrA",
+      "normalized": "AÍkrA",
+      "stripped": "AÍkrA"
+    },
+    {
+      "input": "1Íkr2",
+      "normalized": "1ISK2",
+      "stripped": "12"
+    },
+    {
+      "input": "بÍkr",
+      "normalized": "بÍkr",
+      "stripped": "بÍkr"
+    },
+    {
+      "input": "Íkrب",
+      "normalized": "Íkrب",
+      "stripped": "Íkrب"
+    },
+    {
+      "input": "රු.",
+      "normalized": "LKR",
+      "stripped": ""
+    },
+    {
+      "input": "Aරු.",
+      "normalized": "Aරු.",
+      "stripped": "Aරු."
+    },
+    {
+      "input": "රු.A",
+      "normalized": "LKRA",
+      "stripped": "A"
+    },
+    {
+      "input": "Aරු.A",
+      "normalized": "Aරු.A",
+      "stripped": "Aරු.A"
+    },
+    {
+      "input": "1රු.2",
+      "normalized": "1LKR2",
+      "stripped": "12"
+    },
+    {
+      "input": "بරු.",
+      "normalized": "بරු.",
+      "stripped": "بරු."
+    },
+    {
+      "input": "රු.ب",
+      "normalized": "LKRب",
+      "stripped": "ب"
+    },
+    {
+      "input": "ТМТ",
+      "normalized": "TMT",
+      "stripped": ""
+    },
+    {
+      "input": "AТМТ",
+      "normalized": "AТМТ",
+      "stripped": "AТМТ"
+    },
+    {
+      "input": "ТМТA",
+      "normalized": "ТМТA",
+      "stripped": "ТМТA"
+    },
+    {
+      "input": "AТМТA",
+      "normalized": "AТМТA",
+      "stripped": "AТМТA"
+    },
+    {
+      "input": "1ТМТ2",
+      "normalized": "1TMT2",
+      "stripped": "12"
+    },
+    {
+      "input": "بТМТ",
+      "normalized": "بТМТ",
+      "stripped": "بТМТ"
+    },
+    {
+      "input": "ТМТب",
+      "normalized": "ТМТب",
+      "stripped": "ТМТب"
+    },
+    {
+      "input": "GH₵ 100",
+      "normalized": "GHS 100",
+      "stripped": " 100"
+    },
+    {
+      "input": "GH₵x",
+      "normalized": "GHSx",
+      "stripped": "x"
+    },
+    {
+      "input": "xGH₵",
+      "normalized": "xGHGHS",
+      "stripped": "xGH"
+    },
+    {
+      "input": "₵ 50",
+      "normalized": "GHS 50",
+      "stripped": " 50"
+    },
+    {
+      "input": "ب₵ج",
+      "normalized": "بGHSج",
+      "stripped": "بج"
+    },
+    {
+      "input": "د.إ 10",
+      "normalized": "AED 10",
+      "stripped": " 10"
+    },
+    {
+      "input": "د.إ. 10",
+      "normalized": "AED 10",
+      "stripped": " 10"
+    },
+    {
+      "input": "xد.إ.",
+      "normalized": "xد.إ.",
+      "stripped": "xد.إ."
+    },
+    {
+      "input": "د.إ.x",
+      "normalized": "AEDx",
+      "stripped": "x"
+    },
+    {
+      "input": "£LB 5",
+      "normalized": "LBP 5",
+      "stripped": " 5"
+    },
+    {
+      "input": "£L 5",
+      "normalized": "LBP 5",
+      "stripped": " 5"
+    },
+    {
+      "input": "£ 5",
+      "normalized": "GBP 5",
+      "stripped": " 5"
+    },
+    {
+      "input": "A£B",
+      "normalized": "AGBPB",
+      "stripped": "AB"
+    },
+    {
+      "input": "CN¥10",
+      "normalized": "CNY10",
+      "stripped": "10"
+    },
+    {
+      "input": "10CN¥",
+      "normalized": "10CNY",
+      "stripped": "10"
+    },
+    {
+      "input": "xCN¥",
+      "normalized": "xCNYen",
+      "stripped": "xCN"
+    },
+    {
+      "input": "CN¥x",
+      "normalized": "CNYx",
+      "stripped": "x"
+    },
+    {
+      "input": "F CFA 10",
+      "normalized": "XOF 10",
+      "stripped": " 10"
+    },
+    {
+      "input": "F CFA 10",
+      "normalized": "F CFA 10",
+      "stripped": "F CFA 10"
+    },
+    {
+      "input": "xF CFA",
+      "normalized": "xF CFA",
+      "stripped": "xF CFA"
+    },
+    {
+      "input": "F CFAx",
+      "normalized": "F CFAx",
+      "stripped": "F CFAx"
+    },
+    {
+      "input": "Íkr 100",
+      "normalized": "ISK 100",
+      "stripped": " 100"
+    },
+    {
+      "input": "Íkrx",
+      "normalized": "Íkrx",
+      "stripped": "Íkrx"
+    },
+    {
+      "input": "xÍkr",
+      "normalized": "xÍkr",
+      "stripped": "xÍkr"
+    },
+    {
+      "input": "ТМТ 10",
+      "normalized": "TMT 10",
+      "stripped": " 10"
+    },
+    {
+      "input": "ТМТx",
+      "normalized": "ТМТx",
+      "stripped": "ТМТx"
+    },
+    {
+      "input": "xТМТ",
+      "normalized": "xТМТ",
+      "stripped": "xТМТ"
+    },
+    {
+      "input": "лв. 10",
+      "normalized": "BGN 10",
+      "stripped": " 10"
+    },
+    {
+      "input": "руб. 5",
+      "normalized": "RUB 5",
+      "stripped": " 5"
+    },
+    {
+      "input": "ریال 10",
+      "normalized": "IRR 10",
+      "stripped": " 10"
+    },
+    {
+      "input": "xریال",
+      "normalized": "xریال",
+      "stripped": "xریال"
+    },
+    {
+      "input": "ریالx",
+      "normalized": "ریالx",
+      "stripped": "ریالx"
+    },
+    {
+      "input": "۱ریال",
+      "normalized": "۱IRR",
+      "stripped": "۱"
+    },
+    {
+      "input": "€€",
+      "normalized": "EUREUR",
+      "stripped": ""
+    },
+    {
+      "input": "€EUR",
+      "normalized": "EUREUR",
+      "stripped": "EUR"
+    },
+    {
+      "input": "Rs",
+      "normalized": "Rs",
+      "stripped": "Rs"
+    },
+    {
+      "input": "$100",
+      "normalized": "$100",
+      "stripped": "$100"
+    },
+    {
+      "input": "",
+      "normalized": "",
+      "stripped": ""
+    }
+  ],
+  "prefixes": [
+    {
+      "symbol": "₹",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  ₹"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": "₹"
+    },
+    {
+      "symbol": "₨",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₨",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  ₨"
+    },
+    {
+      "symbol": "₨",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₨",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₨",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": "₨"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "EUR",
+      "prefix": "EUR"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "EUR",
+      "prefix": "  €"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "EUR",
+      "prefix": "EUR"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "EUR",
+      "prefix": "  €"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "EUR",
+      "prefix": "€"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "GBP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "GBP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "GBP",
+      "prefix": "£"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "Yen"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  ¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "Yen"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  ¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": "¥"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JPY"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": " ￥"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JPY"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JPY"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "JPY",
+      "prefix": "￥"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KRW",
+      "prefix": "KRW"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KRW",
+      "prefix": "  ₩"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "KRW",
+      "prefix": "KRW"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "KRW",
+      "prefix": "KRW"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "KRW",
+      "prefix": "₩"
+    },
+    {
+      "symbol": "₺",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "TRY",
+      "prefix": "TRY"
+    },
+    {
+      "symbol": "₺",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "TRY",
+      "prefix": "  ₺"
+    },
+    {
+      "symbol": "₺",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "TRY",
+      "prefix": "TRY"
+    },
+    {
+      "symbol": "₺",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "TRY",
+      "prefix": "TRY"
+    },
+    {
+      "symbol": "₺",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "TRY",
+      "prefix": "₺"
+    },
+    {
+      "symbol": "₫",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "VND",
+      "prefix": "VND"
+    },
+    {
+      "symbol": "₫",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "VND",
+      "prefix": "  ₫"
+    },
+    {
+      "symbol": "₫",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "VND",
+      "prefix": "VND"
+    },
+    {
+      "symbol": "₫",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "VND",
+      "prefix": "VND"
+    },
+    {
+      "symbol": "₫",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "VND",
+      "prefix": "₫"
+    },
+    {
+      "symbol": "₪",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "ILS",
+      "prefix": "ILS"
+    },
+    {
+      "symbol": "₪",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "ILS",
+      "prefix": "  ₪"
+    },
+    {
+      "symbol": "₪",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "ILS",
+      "prefix": "ILS"
+    },
+    {
+      "symbol": "₪",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "ILS",
+      "prefix": "ILS"
+    },
+    {
+      "symbol": "₪",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "ILS",
+      "prefix": "₪"
+    },
+    {
+      "symbol": "₽",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "RUB",
+      "prefix": "RUB"
+    },
+    {
+      "symbol": "₽",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "RUB",
+      "prefix": "  ₽"
+    },
+    {
+      "symbol": "₽",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "RUB",
+      "prefix": "RUB"
+    },
+    {
+      "symbol": "₽",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "RUB",
+      "prefix": "RUB"
+    },
+    {
+      "symbol": "₽",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "RUB",
+      "prefix": "₽"
+    },
+    {
+      "symbol": "฿",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "THB",
+      "prefix": "THB"
+    },
+    {
+      "symbol": "฿",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "THB",
+      "prefix": "  ฿"
+    },
+    {
+      "symbol": "฿",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "THB",
+      "prefix": "THB"
+    },
+    {
+      "symbol": "฿",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "THB",
+      "prefix": "THB"
+    },
+    {
+      "symbol": "฿",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "THB",
+      "prefix": "฿"
+    },
+    {
+      "symbol": "₱",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "PHP",
+      "prefix": "PHP"
+    },
+    {
+      "symbol": "₱",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "PHP",
+      "prefix": "  ₱"
+    },
+    {
+      "symbol": "₱",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "PHP",
+      "prefix": "PHP"
+    },
+    {
+      "symbol": "₱",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "PHP",
+      "prefix": "PHP"
+    },
+    {
+      "symbol": "₱",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "PHP",
+      "prefix": "₱"
+    },
+    {
+      "symbol": "₴",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "UAH",
+      "prefix": "UAH"
+    },
+    {
+      "symbol": "₴",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "UAH",
+      "prefix": "  ₴"
+    },
+    {
+      "symbol": "₴",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "UAH",
+      "prefix": "UAH"
+    },
+    {
+      "symbol": "₴",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "UAH",
+      "prefix": "UAH"
+    },
+    {
+      "symbol": "₴",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "UAH",
+      "prefix": "₴"
+    },
+    {
+      "symbol": "₦",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "NGN",
+      "prefix": "NGN"
+    },
+    {
+      "symbol": "₦",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "NGN",
+      "prefix": "  ₦"
+    },
+    {
+      "symbol": "₦",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "NGN",
+      "prefix": "NGN"
+    },
+    {
+      "symbol": "₦",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "NGN",
+      "prefix": "NGN"
+    },
+    {
+      "symbol": "₦",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "NGN",
+      "prefix": "₦"
+    },
+    {
+      "symbol": "₵",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GHS",
+      "prefix": "GHS"
+    },
+    {
+      "symbol": "₵",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GHS",
+      "prefix": "  ₵"
+    },
+    {
+      "symbol": "₵",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "GHS",
+      "prefix": "GHS"
+    },
+    {
+      "symbol": "₵",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "GHS",
+      "prefix": "GHS"
+    },
+    {
+      "symbol": "₵",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "GHS",
+      "prefix": "₵"
+    },
+    {
+      "symbol": "₡",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CRC",
+      "prefix": "CRC"
+    },
+    {
+      "symbol": "₡",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CRC",
+      "prefix": "  ₡"
+    },
+    {
+      "symbol": "₡",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "CRC",
+      "prefix": "CRC"
+    },
+    {
+      "symbol": "₡",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "CRC",
+      "prefix": "CRC"
+    },
+    {
+      "symbol": "₡",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "CRC",
+      "prefix": "₡"
+    },
+    {
+      "symbol": "₲",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "PYG",
+      "prefix": "PYG"
+    },
+    {
+      "symbol": "₲",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "PYG",
+      "prefix": "  ₲"
+    },
+    {
+      "symbol": "₲",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "PYG",
+      "prefix": "PYG"
+    },
+    {
+      "symbol": "₲",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "PYG",
+      "prefix": "PYG"
+    },
+    {
+      "symbol": "₲",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "PYG",
+      "prefix": "₲"
+    },
+    {
+      "symbol": "د.إ",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "AED"
+    },
+    {
+      "symbol": "د.إ",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "د.إ"
+    },
+    {
+      "symbol": "د.إ",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "AED"
+    },
+    {
+      "symbol": "د.إ",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "AED"
+    },
+    {
+      "symbol": "د.إ",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "AED",
+      "prefix": "د.إ"
+    },
+    {
+      "symbol": "﷼",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SAR",
+      "prefix": "SAR"
+    },
+    {
+      "symbol": "﷼",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SAR",
+      "prefix": "  ﷼"
+    },
+    {
+      "symbol": "﷼",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "SAR",
+      "prefix": "SAR"
+    },
+    {
+      "symbol": "﷼",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "SAR",
+      "prefix": "SAR"
+    },
+    {
+      "symbol": "﷼",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "SAR",
+      "prefix": "﷼"
+    },
+    {
+      "symbol": "ریال",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "ریال",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "ریال",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "ریال",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "ریال",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "IRR",
+      "prefix": "ریال"
+    },
+    {
+      "symbol": "৳",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "BDT",
+      "prefix": "BDT"
+    },
+    {
+      "symbol": "৳",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "BDT",
+      "prefix": "  ৳"
+    },
+    {
+      "symbol": "৳",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "BDT",
+      "prefix": "BDT"
+    },
+    {
+      "symbol": "৳",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "BDT",
+      "prefix": "BDT"
+    },
+    {
+      "symbol": "৳",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "BDT",
+      "prefix": "৳"
+    },
+    {
+      "symbol": "E£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": "EGP"
+    },
+    {
+      "symbol": "E£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": " E£"
+    },
+    {
+      "symbol": "E£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": "EGP"
+    },
+    {
+      "symbol": "E£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": " E£"
+    },
+    {
+      "symbol": "E£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "EGP",
+      "prefix": "E£"
+    },
+    {
+      "symbol": "L£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "L£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": " L£"
+    },
+    {
+      "symbol": "L£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "L£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": " L£"
+    },
+    {
+      "symbol": "L£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "LBP",
+      "prefix": "L£"
+    },
+    {
+      "symbol": "GH₵",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GHS",
+      "prefix": "GHS"
+    },
+    {
+      "symbol": "GH₵",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GHS",
+      "prefix": "GH₵"
+    },
+    {
+      "symbol": "GH₵",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "GHS",
+      "prefix": "GHS"
+    },
+    {
+      "symbol": "GH₵",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "GHS",
+      "prefix": "GHS"
+    },
+    {
+      "symbol": "GH₵",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "GHS",
+      "prefix": "GH₵"
+    },
+    {
+      "symbol": "₼",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AZN",
+      "prefix": "AZN"
+    },
+    {
+      "symbol": "₼",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AZN",
+      "prefix": "  ₼"
+    },
+    {
+      "symbol": "₼",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "AZN",
+      "prefix": "AZN"
+    },
+    {
+      "symbol": "₼",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "AZN",
+      "prefix": "AZN"
+    },
+    {
+      "symbol": "₼",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "AZN",
+      "prefix": "₼"
+    },
+    {
+      "symbol": "₾",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GEL",
+      "prefix": "GEL"
+    },
+    {
+      "symbol": "₾",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GEL",
+      "prefix": "  ₾"
+    },
+    {
+      "symbol": "₾",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "GEL",
+      "prefix": "GEL"
+    },
+    {
+      "symbol": "₾",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "GEL",
+      "prefix": "GEL"
+    },
+    {
+      "symbol": "₾",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "GEL",
+      "prefix": "₾"
+    },
+    {
+      "symbol": "₸",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KZT",
+      "prefix": "KZT"
+    },
+    {
+      "symbol": "₸",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KZT",
+      "prefix": "  ₸"
+    },
+    {
+      "symbol": "₸",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "KZT",
+      "prefix": "KZT"
+    },
+    {
+      "symbol": "₸",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "KZT",
+      "prefix": "KZT"
+    },
+    {
+      "symbol": "₸",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "KZT",
+      "prefix": "₸"
+    },
+    {
+      "symbol": "₭",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LAK",
+      "prefix": "LAK"
+    },
+    {
+      "symbol": "₭",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LAK",
+      "prefix": "  ₭"
+    },
+    {
+      "symbol": "₭",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LAK",
+      "prefix": "LAK"
+    },
+    {
+      "symbol": "₭",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LAK",
+      "prefix": "LAK"
+    },
+    {
+      "symbol": "₭",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "LAK",
+      "prefix": "₭"
+    },
+    {
+      "symbol": "₮",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "MNT",
+      "prefix": "MNT"
+    },
+    {
+      "symbol": "₮",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "MNT",
+      "prefix": "  ₮"
+    },
+    {
+      "symbol": "₮",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "MNT",
+      "prefix": "MNT"
+    },
+    {
+      "symbol": "₮",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "MNT",
+      "prefix": "MNT"
+    },
+    {
+      "symbol": "₮",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "MNT",
+      "prefix": "₮"
+    },
+    {
+      "symbol": "៛",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KHR",
+      "prefix": "KHR"
+    },
+    {
+      "symbol": "៛",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KHR",
+      "prefix": "  ៛"
+    },
+    {
+      "symbol": "៛",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "KHR",
+      "prefix": "KHR"
+    },
+    {
+      "symbol": "៛",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "KHR",
+      "prefix": "KHR"
+    },
+    {
+      "symbol": "៛",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "KHR",
+      "prefix": "៛"
+    },
+    {
+      "symbol": "֏",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AMD",
+      "prefix": "AMD"
+    },
+    {
+      "symbol": "֏",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AMD",
+      "prefix": "  ֏"
+    },
+    {
+      "symbol": "֏",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "AMD",
+      "prefix": "AMD"
+    },
+    {
+      "symbol": "֏",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "AMD",
+      "prefix": "AMD"
+    },
+    {
+      "symbol": "֏",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "AMD",
+      "prefix": "֏"
+    },
+    {
+      "symbol": "؋",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AFN",
+      "prefix": "AFN"
+    },
+    {
+      "symbol": "؋",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AFN",
+      "prefix": "  ؋"
+    },
+    {
+      "symbol": "؋",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "AFN",
+      "prefix": "AFN"
+    },
+    {
+      "symbol": "؋",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "AFN",
+      "prefix": "AFN"
+    },
+    {
+      "symbol": "؋",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "AFN",
+      "prefix": "؋"
+    },
+    {
+      "symbol": "⃀",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KGS",
+      "prefix": "KGS"
+    },
+    {
+      "symbol": "⃀",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KGS",
+      "prefix": "  ⃀"
+    },
+    {
+      "symbol": "⃀",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "KGS",
+      "prefix": "KGS"
+    },
+    {
+      "symbol": "⃀",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "KGS",
+      "prefix": "KGS"
+    },
+    {
+      "symbol": "⃀",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "KGS",
+      "prefix": "⃀"
+    },
+    {
+      "symbol": "F CFA",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "XOF",
+      "prefix": "XOF"
+    },
+    {
+      "symbol": "F CFA",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "XOF",
+      "prefix": "F CFA"
+    },
+    {
+      "symbol": "F CFA",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "XOF",
+      "prefix": "XOF"
+    },
+    {
+      "symbol": "F CFA",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "XOF",
+      "prefix": "XOF"
+    },
+    {
+      "symbol": "F CFA",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "XOF",
+      "prefix": "F CFA"
+    },
+    {
+      "symbol": "CN¥",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CNY"
+    },
+    {
+      "symbol": "CN¥",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CN¥"
+    },
+    {
+      "symbol": "CN¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CNY"
+    },
+    {
+      "symbol": "CN¥",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CN¥"
+    },
+    {
+      "symbol": "CN¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "CNY",
+      "prefix": "CN¥"
+    },
+    {
+      "symbol": "¥CN",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CNY"
+    },
+    {
+      "symbol": "¥CN",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "¥CN"
+    },
+    {
+      "symbol": "¥CN",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CNY"
+    },
+    {
+      "symbol": "¥CN",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "¥CN"
+    },
+    {
+      "symbol": "¥CN",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "CNY",
+      "prefix": "¥CN"
+    },
+    {
+      "symbol": "JP¥",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JPY"
+    },
+    {
+      "symbol": "JP¥",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JP¥"
+    },
+    {
+      "symbol": "JP¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JPY"
+    },
+    {
+      "symbol": "JP¥",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JP¥"
+    },
+    {
+      "symbol": "JP¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "JPY",
+      "prefix": "JP¥"
+    },
+    {
+      "symbol": "UK£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "GBP"
+    },
+    {
+      "symbol": "UK£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "UK£"
+    },
+    {
+      "symbol": "UK£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "GBP"
+    },
+    {
+      "symbol": "UK£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "UK£"
+    },
+    {
+      "symbol": "UK£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "GBP",
+      "prefix": "UK£"
+    },
+    {
+      "symbol": "£GB",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "GBP"
+    },
+    {
+      "symbol": "£GB",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "£GB"
+    },
+    {
+      "symbol": "£GB",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "GBP"
+    },
+    {
+      "symbol": "£GB",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "£GB"
+    },
+    {
+      "symbol": "£GB",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "GBP",
+      "prefix": "£GB"
+    },
+    {
+      "symbol": "£E",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": "EGP"
+    },
+    {
+      "symbol": "£E",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": " £E"
+    },
+    {
+      "symbol": "£E",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": "EGP"
+    },
+    {
+      "symbol": "£E",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": " £E"
+    },
+    {
+      "symbol": "£E",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "EGP",
+      "prefix": "£E"
+    },
+    {
+      "symbol": "£L",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "£L",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": " £L"
+    },
+    {
+      "symbol": "£L",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "£L",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": " £L"
+    },
+    {
+      "symbol": "£L",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "LBP",
+      "prefix": "£L"
+    },
+    {
+      "symbol": "£LB",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "£LB",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "£LB"
+    },
+    {
+      "symbol": "£LB",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "£LB",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "£LB"
+    },
+    {
+      "symbol": "£LB",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "LBP",
+      "prefix": "£LB"
+    },
+    {
+      "symbol": "£GI",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GIP",
+      "prefix": "GIP"
+    },
+    {
+      "symbol": "£GI",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "GIP",
+      "prefix": "£GI"
+    },
+    {
+      "symbol": "£GI",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "GIP",
+      "prefix": "GIP"
+    },
+    {
+      "symbol": "£GI",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "GIP",
+      "prefix": "£GI"
+    },
+    {
+      "symbol": "£GI",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "GIP",
+      "prefix": "£GI"
+    },
+    {
+      "symbol": "£FK",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "FKP"
+    },
+    {
+      "symbol": "£FK",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "£FK"
+    },
+    {
+      "symbol": "£FK",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "FKP"
+    },
+    {
+      "symbol": "£FK",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "£FK"
+    },
+    {
+      "symbol": "£FK",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "FKP",
+      "prefix": "£FK"
+    },
+    {
+      "symbol": "FK£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "FKP"
+    },
+    {
+      "symbol": "FK£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "FK£"
+    },
+    {
+      "symbol": "FK£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "FKP"
+    },
+    {
+      "symbol": "FK£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "FK£"
+    },
+    {
+      "symbol": "FK£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "FKP",
+      "prefix": "FK£"
+    },
+    {
+      "symbol": "Fl£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "FKP"
+    },
+    {
+      "symbol": "Fl£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "Fl£"
+    },
+    {
+      "symbol": "Fl£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "FKP"
+    },
+    {
+      "symbol": "Fl£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "FKP",
+      "prefix": "Fl£"
+    },
+    {
+      "symbol": "Fl£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "FKP",
+      "prefix": "Fl£"
+    },
+    {
+      "symbol": "S£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "S£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": " S£"
+    },
+    {
+      "symbol": "S£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "S£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": " S£"
+    },
+    {
+      "symbol": "S£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "SYP",
+      "prefix": "S£"
+    },
+    {
+      "symbol": "د.ب.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "BHD",
+      "prefix": "BHD"
+    },
+    {
+      "symbol": "د.ب.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "BHD",
+      "prefix": "د.ب."
+    },
+    {
+      "symbol": "د.ب.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "BHD",
+      "prefix": "BHD"
+    },
+    {
+      "symbol": "د.ب.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "BHD",
+      "prefix": "BHD"
+    },
+    {
+      "symbol": "د.ب.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "BHD",
+      "prefix": "د.ب."
+    },
+    {
+      "symbol": "د.ج.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "DZD",
+      "prefix": "DZD"
+    },
+    {
+      "symbol": "د.ج.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "DZD",
+      "prefix": "د.ج."
+    },
+    {
+      "symbol": "د.ج.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "DZD",
+      "prefix": "DZD"
+    },
+    {
+      "symbol": "د.ج.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "DZD",
+      "prefix": "DZD"
+    },
+    {
+      "symbol": "د.ج.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "DZD",
+      "prefix": "د.ج."
+    },
+    {
+      "symbol": "ج.م.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": "EGP"
+    },
+    {
+      "symbol": "ج.م.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": "ج.م."
+    },
+    {
+      "symbol": "ج.م.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": "EGP"
+    },
+    {
+      "symbol": "ج.م.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "EGP",
+      "prefix": "EGP"
+    },
+    {
+      "symbol": "ج.م.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "EGP",
+      "prefix": "ج.م."
+    },
+    {
+      "symbol": "د.ع.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "IQD",
+      "prefix": "IQD"
+    },
+    {
+      "symbol": "د.ع.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "IQD",
+      "prefix": "د.ع."
+    },
+    {
+      "symbol": "د.ع.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "IQD",
+      "prefix": "IQD"
+    },
+    {
+      "symbol": "د.ع.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "IQD",
+      "prefix": "IQD"
+    },
+    {
+      "symbol": "د.ع.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "IQD",
+      "prefix": "د.ع."
+    },
+    {
+      "symbol": "ر.إ.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "ر.إ.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "ر.إ."
+    },
+    {
+      "symbol": "ر.إ.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "ر.إ.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "ر.إ.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "IRR",
+      "prefix": "ر.إ."
+    },
+    {
+      "symbol": "د.أ.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "JOD",
+      "prefix": "JOD"
+    },
+    {
+      "symbol": "د.أ.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "JOD",
+      "prefix": "د.أ."
+    },
+    {
+      "symbol": "د.أ.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "JOD",
+      "prefix": "JOD"
+    },
+    {
+      "symbol": "د.أ.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "JOD",
+      "prefix": "JOD"
+    },
+    {
+      "symbol": "د.أ.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "JOD",
+      "prefix": "د.أ."
+    },
+    {
+      "symbol": "د.ك.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KWD",
+      "prefix": "KWD"
+    },
+    {
+      "symbol": "د.ك.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "KWD",
+      "prefix": "د.ك."
+    },
+    {
+      "symbol": "د.ك.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "KWD",
+      "prefix": "KWD"
+    },
+    {
+      "symbol": "د.ك.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "KWD",
+      "prefix": "KWD"
+    },
+    {
+      "symbol": "د.ك.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "KWD",
+      "prefix": "د.ك."
+    },
+    {
+      "symbol": "ل.ل.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "ل.ل.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "ل.ل."
+    },
+    {
+      "symbol": "ل.ل.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "ل.ل.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "ل.ل.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "LBP",
+      "prefix": "ل.ل."
+    },
+    {
+      "symbol": "د.ل.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LYD",
+      "prefix": "LYD"
+    },
+    {
+      "symbol": "د.ل.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LYD",
+      "prefix": "د.ل."
+    },
+    {
+      "symbol": "د.ل.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LYD",
+      "prefix": "LYD"
+    },
+    {
+      "symbol": "د.ل.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LYD",
+      "prefix": "LYD"
+    },
+    {
+      "symbol": "د.ل.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "LYD",
+      "prefix": "د.ل."
+    },
+    {
+      "symbol": "د.م.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "MAD",
+      "prefix": "MAD"
+    },
+    {
+      "symbol": "د.م.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "MAD",
+      "prefix": "د.م."
+    },
+    {
+      "symbol": "د.م.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "MAD",
+      "prefix": "MAD"
+    },
+    {
+      "symbol": "د.م.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "MAD",
+      "prefix": "MAD"
+    },
+    {
+      "symbol": "د.م.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "MAD",
+      "prefix": "د.م."
+    },
+    {
+      "symbol": "أ.م.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "MRU",
+      "prefix": "MRU"
+    },
+    {
+      "symbol": "أ.م.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "MRU",
+      "prefix": "أ.م."
+    },
+    {
+      "symbol": "أ.م.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "MRU",
+      "prefix": "MRU"
+    },
+    {
+      "symbol": "أ.م.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "MRU",
+      "prefix": "MRU"
+    },
+    {
+      "symbol": "أ.م.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "MRU",
+      "prefix": "أ.م."
+    },
+    {
+      "symbol": "ر.ع.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "OMR",
+      "prefix": "OMR"
+    },
+    {
+      "symbol": "ر.ع.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "OMR",
+      "prefix": "ر.ع."
+    },
+    {
+      "symbol": "ر.ع.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "OMR",
+      "prefix": "OMR"
+    },
+    {
+      "symbol": "ر.ع.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "OMR",
+      "prefix": "OMR"
+    },
+    {
+      "symbol": "ر.ع.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "OMR",
+      "prefix": "ر.ع."
+    },
+    {
+      "symbol": "ر.ق.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "QAR",
+      "prefix": "QAR"
+    },
+    {
+      "symbol": "ر.ق.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "QAR",
+      "prefix": "ر.ق."
+    },
+    {
+      "symbol": "ر.ق.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "QAR",
+      "prefix": "QAR"
+    },
+    {
+      "symbol": "ر.ق.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "QAR",
+      "prefix": "QAR"
+    },
+    {
+      "symbol": "ر.ق.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "QAR",
+      "prefix": "ر.ق."
+    },
+    {
+      "symbol": "ر.س.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SAR",
+      "prefix": "SAR"
+    },
+    {
+      "symbol": "ر.س.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SAR",
+      "prefix": "ر.س."
+    },
+    {
+      "symbol": "ر.س.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "SAR",
+      "prefix": "SAR"
+    },
+    {
+      "symbol": "ر.س.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "SAR",
+      "prefix": "SAR"
+    },
+    {
+      "symbol": "ر.س.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "SAR",
+      "prefix": "ر.س."
+    },
+    {
+      "symbol": "ج.س.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SDG",
+      "prefix": "SDG"
+    },
+    {
+      "symbol": "ج.س.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SDG",
+      "prefix": "ج.س."
+    },
+    {
+      "symbol": "ج.س.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "SDG",
+      "prefix": "SDG"
+    },
+    {
+      "symbol": "ج.س.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "SDG",
+      "prefix": "SDG"
+    },
+    {
+      "symbol": "ج.س.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "SDG",
+      "prefix": "ج.س."
+    },
+    {
+      "symbol": "ل.س.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "ل.س.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "ل.س."
+    },
+    {
+      "symbol": "ل.س.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "ل.س.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "ل.س.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "SYP",
+      "prefix": "ل.س."
+    },
+    {
+      "symbol": "ل.س",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "ل.س",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "ل.س"
+    },
+    {
+      "symbol": "ل.س",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "ل.س",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "ل.س",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "SYP",
+      "prefix": "ل.س"
+    },
+    {
+      "symbol": "د.ت.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "TND",
+      "prefix": "TND"
+    },
+    {
+      "symbol": "د.ت.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "TND",
+      "prefix": "د.ت."
+    },
+    {
+      "symbol": "د.ت.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "TND",
+      "prefix": "TND"
+    },
+    {
+      "symbol": "د.ت.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "TND",
+      "prefix": "TND"
+    },
+    {
+      "symbol": "د.ت.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "TND",
+      "prefix": "د.ت."
+    },
+    {
+      "symbol": "ر.ي.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "YER",
+      "prefix": "YER"
+    },
+    {
+      "symbol": "ر.ي.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "YER",
+      "prefix": "ر.ي."
+    },
+    {
+      "symbol": "ر.ي.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "YER",
+      "prefix": "YER"
+    },
+    {
+      "symbol": "ر.ي.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "YER",
+      "prefix": "YER"
+    },
+    {
+      "symbol": "ر.ي.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "YER",
+      "prefix": "ر.ي."
+    },
+    {
+      "symbol": "د.إ.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "AED"
+    },
+    {
+      "symbol": "د.إ.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "د.إ."
+    },
+    {
+      "symbol": "د.إ.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "AED"
+    },
+    {
+      "symbol": "د.إ.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "AED"
+    },
+    {
+      "symbol": "د.إ.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "AED",
+      "prefix": "د.إ."
+    },
+    {
+      "symbol": "лв.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "BGN",
+      "prefix": "BGN"
+    },
+    {
+      "symbol": "лв.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "BGN",
+      "prefix": "лв."
+    },
+    {
+      "symbol": "лв.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "BGN",
+      "prefix": "BGN"
+    },
+    {
+      "symbol": "лв.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "BGN",
+      "prefix": "BGN"
+    },
+    {
+      "symbol": "лв.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "BGN",
+      "prefix": "лв."
+    },
+    {
+      "symbol": "ден.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "MKD",
+      "prefix": "MKD"
+    },
+    {
+      "symbol": "ден.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "MKD",
+      "prefix": "ден."
+    },
+    {
+      "symbol": "ден.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "MKD",
+      "prefix": "MKD"
+    },
+    {
+      "symbol": "ден.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "MKD",
+      "prefix": "MKD"
+    },
+    {
+      "symbol": "ден.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "MKD",
+      "prefix": "ден."
+    },
+    {
+      "symbol": "руб.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "RUB",
+      "prefix": "RUB"
+    },
+    {
+      "symbol": "руб.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "RUB",
+      "prefix": "руб."
+    },
+    {
+      "symbol": "руб.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "RUB",
+      "prefix": "RUB"
+    },
+    {
+      "symbol": "руб.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "RUB",
+      "prefix": "RUB"
+    },
+    {
+      "symbol": "руб.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "RUB",
+      "prefix": "руб."
+    },
+    {
+      "symbol": "сом.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "TJS",
+      "prefix": "TJS"
+    },
+    {
+      "symbol": "сом.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "TJS",
+      "prefix": "сом."
+    },
+    {
+      "symbol": "сом.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "TJS",
+      "prefix": "TJS"
+    },
+    {
+      "symbol": "сом.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "TJS",
+      "prefix": "TJS"
+    },
+    {
+      "symbol": "сом.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "TJS",
+      "prefix": "сом."
+    },
+    {
+      "symbol": "грн.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "UAH",
+      "prefix": "UAH"
+    },
+    {
+      "symbol": "грн.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "UAH",
+      "prefix": "грн."
+    },
+    {
+      "symbol": "грн.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "UAH",
+      "prefix": "UAH"
+    },
+    {
+      "symbol": "грн.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "UAH",
+      "prefix": "UAH"
+    },
+    {
+      "symbol": "грн.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "UAH",
+      "prefix": "грн."
+    },
+    {
+      "symbol": "Íkr",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "ISK",
+      "prefix": "ISK"
+    },
+    {
+      "symbol": "Íkr",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "ISK",
+      "prefix": "Íkr"
+    },
+    {
+      "symbol": "Íkr",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "ISK",
+      "prefix": "ISK"
+    },
+    {
+      "symbol": "Íkr",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "ISK",
+      "prefix": "Íkr"
+    },
+    {
+      "symbol": "Íkr",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "ISK",
+      "prefix": "Íkr"
+    },
+    {
+      "symbol": "රු.",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LKR",
+      "prefix": "LKR"
+    },
+    {
+      "symbol": "රු.",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LKR",
+      "prefix": " රු."
+    },
+    {
+      "symbol": "රු.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LKR",
+      "prefix": "LKR"
+    },
+    {
+      "symbol": "රු.",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LKR",
+      "prefix": "LKR"
+    },
+    {
+      "symbol": "රු.",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "LKR",
+      "prefix": "රු."
+    },
+    {
+      "symbol": "ТМТ",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "TMT",
+      "prefix": "TMT"
+    },
+    {
+      "symbol": "ТМТ",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "TMT",
+      "prefix": "ТМТ"
+    },
+    {
+      "symbol": "ТМТ",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "TMT",
+      "prefix": "TMT"
+    },
+    {
+      "symbol": "ТМТ",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "TMT",
+      "prefix": "TMT"
+    },
+    {
+      "symbol": "ТМТ",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "TMT",
+      "prefix": "ТМТ"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": "$"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "   "
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  ¤"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "   "
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  ¤"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": "¤"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "   "
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  ₿"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "   "
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "   "
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": "₿"
+    },
+    {
+      "symbol": "Rs",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "Rs",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "Rs",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "Rs",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "Rs",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": "Rs"
+    },
+    {
+      "symbol": "",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": ""
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "USD",
+      "prefix": "$"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CAD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CAD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "CAD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "CAD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "CAD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "CAD",
+      "prefix": "  $"
+    },
+    {
+      "symbol": "$",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "CAD",
+      "prefix": "$"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "Yen"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "  ¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "Yen"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "Yen"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "  ¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "  ¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "JPY",
+      "prefix": "¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CNY"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "  ¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CNY"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "CNY"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "  ¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "CNY",
+      "prefix": "  ¥"
+    },
+    {
+      "symbol": "¥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "CNY",
+      "prefix": "¥"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JPY"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "JPY",
+      "prefix": "JPY"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": " ￥"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "￥",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "USD",
+      "prefix": "￥"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "GBP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "GBP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "SYP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "SYP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "SYP",
+      "prefix": "£"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "LBP"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "LBP",
+      "prefix": "  £"
+    },
+    {
+      "symbol": "£",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "LBP",
+      "prefix": "£"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "KRW",
+      "prefix": "KRW"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "KRW",
+      "prefix": "KRW"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "  ₩"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "USD",
+      "prefix": "USD"
+    },
+    {
+      "symbol": "₩",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "USD",
+      "prefix": "₩"
+    },
+    {
+      "symbol": "ریال",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "ریال",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "IRR",
+      "prefix": "IRR"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "EUR",
+      "prefix": "EUR"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "EUR",
+      "prefix": "  €"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "INR",
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "INR",
+      "prefix": "  ₹"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "INR",
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "INR",
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "INR",
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "INR",
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "INR",
+      "prefix": "₹"
+    },
+    {
+      "symbol": "د.إ.",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "AED"
+    },
+    {
+      "symbol": "د.إ.",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "AED",
+      "prefix": "AED"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "XXX",
+      "prefix": "XXX"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "XXX",
+      "prefix": "  ¤"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "XXX",
+      "prefix": "XXX"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "XXX",
+      "prefix": "XXX"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "XXX",
+      "prefix": "  ¤"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "XXX",
+      "prefix": "  ¤"
+    },
+    {
+      "symbol": "¤",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "XXX",
+      "prefix": "¤"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "BTC",
+      "prefix": "BTC"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": "BTC",
+      "prefix": "  ₿"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "BTC",
+      "prefix": "BTC"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": "BTC",
+      "prefix": "BTC"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "BTC",
+      "prefix": "BTC"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": "BTC",
+      "prefix": "BTC"
+    },
+    {
+      "symbol": "₿",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": "BTC",
+      "prefix": "₿"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "₹",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": " Rs"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": false,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "EUR"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": true,
+      "capabilityMode": "none",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  €"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "EUR"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": true,
+      "capabilityMode": "ascii",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "EUR"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": false,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  €"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": true,
+      "capabilityMode": "latin",
+      "preserve": false,
+      "currencyCode": null,
+      "prefix": "  €"
+    },
+    {
+      "symbol": "€",
+      "useUnicode": false,
+      "capabilityMode": "ascii",
+      "preserve": true,
+      "currencyCode": null,
+      "prefix": "€"
+    }
+  ]
+}

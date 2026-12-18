@@ -1,0 +1,2658 @@
+{
+  "source": "FloCafe c71c7e10 via app/scripts/golden-split-from-flocafe.ts",
+  "cases": [
+    {
+      "id": "equal-2-odd-cents",
+      "kind": "payments",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-1001",
+          "name": "Tea",
+          "unitPrice": 10.01,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "parts": {
+        "mode": "equal",
+        "count": 2,
+        "amounts": [
+          5.01,
+          5
+        ]
+      },
+      "sourceBill": {
+        "subtotal": 10.01,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 10.01,
+        "balance": 10.01,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "expected": {
+        "bill": {
+          "paidAmount": 10.01,
+          "balance": 0,
+          "paymentStatus": "paid"
+        },
+        "paymentDetails": [
+          {
+            "method": "cash",
+            "amount": 5.01,
+            "requestedAmount": 5.01,
+            "amountOmitted": false,
+            "tenderedAmount": 5.01,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 5,
+            "requestedAmount": 5,
+            "amountOmitted": false,
+            "tenderedAmount": 5,
+            "changeAmount": 0
+          }
+        ],
+        "steps": [
+          {
+            "amount": 5.01,
+            "paidAmount": 5.01,
+            "balance": 5,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 5.01,
+              "requestedAmount": 5.01,
+              "amountOmitted": false,
+              "tenderedAmount": 5.01,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 5,
+            "paidAmount": 10.01,
+            "balance": 0,
+            "paymentStatus": "paid",
+            "payment": {
+              "method": "cash",
+              "amount": 5,
+              "requestedAmount": 5,
+              "amountOmitted": false,
+              "tenderedAmount": 5,
+              "changeAmount": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "equal-3-odd-cents",
+      "kind": "payments",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-1000",
+          "name": "Coffee",
+          "unitPrice": 10,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "parts": {
+        "mode": "equal",
+        "count": 3,
+        "amounts": [
+          3.34,
+          3.33,
+          3.33
+        ]
+      },
+      "sourceBill": {
+        "subtotal": 10,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 10,
+        "balance": 10,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "expected": {
+        "bill": {
+          "paidAmount": 10,
+          "balance": 0,
+          "paymentStatus": "paid"
+        },
+        "paymentDetails": [
+          {
+            "method": "cash",
+            "amount": 3.34,
+            "requestedAmount": 3.34,
+            "amountOmitted": false,
+            "tenderedAmount": 3.34,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 3.33,
+            "requestedAmount": 3.33,
+            "amountOmitted": false,
+            "tenderedAmount": 3.33,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 3.33,
+            "requestedAmount": 3.33,
+            "amountOmitted": false,
+            "tenderedAmount": 3.33,
+            "changeAmount": 0
+          }
+        ],
+        "steps": [
+          {
+            "amount": 3.34,
+            "paidAmount": 3.34,
+            "balance": 6.66,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 3.34,
+              "requestedAmount": 3.34,
+              "amountOmitted": false,
+              "tenderedAmount": 3.34,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 3.33,
+            "paidAmount": 6.67,
+            "balance": 3.33,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 3.33,
+              "requestedAmount": 3.33,
+              "amountOmitted": false,
+              "tenderedAmount": 3.33,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 3.33,
+            "paidAmount": 10,
+            "balance": 0,
+            "paymentStatus": "paid",
+            "payment": {
+              "method": "cash",
+              "amount": 3.33,
+              "requestedAmount": 3.33,
+              "amountOmitted": false,
+              "tenderedAmount": 3.33,
+              "changeAmount": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "equal-7-odd-cents",
+      "kind": "payments",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-1000b",
+          "name": "Coffee",
+          "unitPrice": 10,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "parts": {
+        "mode": "equal",
+        "count": 7,
+        "amounts": [
+          1.43,
+          1.43,
+          1.43,
+          1.43,
+          1.43,
+          1.43,
+          1.42
+        ]
+      },
+      "sourceBill": {
+        "subtotal": 10,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 10,
+        "balance": 10,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "expected": {
+        "bill": {
+          "paidAmount": 10,
+          "balance": 0,
+          "paymentStatus": "paid"
+        },
+        "paymentDetails": [
+          {
+            "method": "cash",
+            "amount": 1.43,
+            "requestedAmount": 1.43,
+            "amountOmitted": false,
+            "tenderedAmount": 1.43,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 1.43,
+            "requestedAmount": 1.43,
+            "amountOmitted": false,
+            "tenderedAmount": 1.43,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 1.43,
+            "requestedAmount": 1.43,
+            "amountOmitted": false,
+            "tenderedAmount": 1.43,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 1.43,
+            "requestedAmount": 1.43,
+            "amountOmitted": false,
+            "tenderedAmount": 1.43,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 1.43,
+            "requestedAmount": 1.43,
+            "amountOmitted": false,
+            "tenderedAmount": 1.43,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 1.43,
+            "requestedAmount": 1.43,
+            "amountOmitted": false,
+            "tenderedAmount": 1.43,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 1.42,
+            "requestedAmount": 1.42,
+            "amountOmitted": false,
+            "tenderedAmount": 1.42,
+            "changeAmount": 0
+          }
+        ],
+        "steps": [
+          {
+            "amount": 1.43,
+            "paidAmount": 1.43,
+            "balance": 8.57,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 1.43,
+              "requestedAmount": 1.43,
+              "amountOmitted": false,
+              "tenderedAmount": 1.43,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 1.43,
+            "paidAmount": 2.86,
+            "balance": 7.14,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 1.43,
+              "requestedAmount": 1.43,
+              "amountOmitted": false,
+              "tenderedAmount": 1.43,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 1.43,
+            "paidAmount": 4.29,
+            "balance": 5.71,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 1.43,
+              "requestedAmount": 1.43,
+              "amountOmitted": false,
+              "tenderedAmount": 1.43,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 1.43,
+            "paidAmount": 5.72,
+            "balance": 4.28,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 1.43,
+              "requestedAmount": 1.43,
+              "amountOmitted": false,
+              "tenderedAmount": 1.43,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 1.43,
+            "paidAmount": 7.15,
+            "balance": 2.85,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 1.43,
+              "requestedAmount": 1.43,
+              "amountOmitted": false,
+              "tenderedAmount": 1.43,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 1.43,
+            "paidAmount": 8.58,
+            "balance": 1.42,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 1.43,
+              "requestedAmount": 1.43,
+              "amountOmitted": false,
+              "tenderedAmount": 1.43,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 1.42,
+            "paidAmount": 10,
+            "balance": 0,
+            "paymentStatus": "paid",
+            "payment": {
+              "method": "cash",
+              "amount": 1.42,
+              "requestedAmount": 1.42,
+              "amountOmitted": false,
+              "tenderedAmount": 1.42,
+              "changeAmount": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "equal-jpy-3",
+      "kind": "payments",
+      "pack": null,
+      "tenant": {
+        "country": "JP",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "JPY",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-1000j",
+          "name": "Ramen",
+          "unitPrice": 1000,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "parts": {
+        "mode": "equal",
+        "count": 3,
+        "amounts": [
+          334,
+          333,
+          333
+        ]
+      },
+      "sourceBill": {
+        "subtotal": 1000,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 1000,
+        "balance": 1000,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "expected": {
+        "bill": {
+          "paidAmount": 1000,
+          "balance": 0,
+          "paymentStatus": "paid"
+        },
+        "paymentDetails": [
+          {
+            "method": "cash",
+            "amount": 334,
+            "requestedAmount": 334,
+            "amountOmitted": false,
+            "tenderedAmount": 334,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 333,
+            "requestedAmount": 333,
+            "amountOmitted": false,
+            "tenderedAmount": 333,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 333,
+            "requestedAmount": 333,
+            "amountOmitted": false,
+            "tenderedAmount": 333,
+            "changeAmount": 0
+          }
+        ],
+        "steps": [
+          {
+            "amount": 334,
+            "paidAmount": 334,
+            "balance": 666,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 334,
+              "requestedAmount": 334,
+              "amountOmitted": false,
+              "tenderedAmount": 334,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 333,
+            "paidAmount": 667,
+            "balance": 333,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 333,
+              "requestedAmount": 333,
+              "amountOmitted": false,
+              "tenderedAmount": 333,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 333,
+            "paidAmount": 1000,
+            "balance": 0,
+            "paymentStatus": "paid",
+            "payment": {
+              "method": "cash",
+              "amount": 333,
+              "requestedAmount": 333,
+              "amountOmitted": false,
+              "tenderedAmount": 333,
+              "changeAmount": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-amount",
+      "kind": "payments",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-1000c",
+          "name": "Coffee",
+          "unitPrice": 10,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "parts": {
+        "mode": "amounts",
+        "count": null,
+        "amounts": [
+          3.25,
+          6.75
+        ]
+      },
+      "sourceBill": {
+        "subtotal": 10,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 10,
+        "balance": 10,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "expected": {
+        "bill": {
+          "paidAmount": 10,
+          "balance": 0,
+          "paymentStatus": "paid"
+        },
+        "paymentDetails": [
+          {
+            "method": "cash",
+            "amount": 3.25,
+            "requestedAmount": 3.25,
+            "amountOmitted": false,
+            "tenderedAmount": 3.25,
+            "changeAmount": 0
+          },
+          {
+            "method": "cash",
+            "amount": 6.75,
+            "requestedAmount": 6.75,
+            "amountOmitted": false,
+            "tenderedAmount": 6.75,
+            "changeAmount": 0
+          }
+        ],
+        "steps": [
+          {
+            "amount": 3.25,
+            "paidAmount": 3.25,
+            "balance": 6.75,
+            "paymentStatus": "partial",
+            "payment": {
+              "method": "cash",
+              "amount": 3.25,
+              "requestedAmount": 3.25,
+              "amountOmitted": false,
+              "tenderedAmount": 3.25,
+              "changeAmount": 0
+            }
+          },
+          {
+            "amount": 6.75,
+            "paidAmount": 10,
+            "balance": 0,
+            "paymentStatus": "paid",
+            "payment": {
+              "method": "cash",
+              "amount": 6.75,
+              "requestedAmount": 6.75,
+              "amountOmitted": false,
+              "tenderedAmount": 6.75,
+              "changeAmount": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-by-item",
+      "kind": "checks",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-1250",
+          "name": "Pasta",
+          "unitPrice": 12.5,
+          "quantity": 1
+        },
+        {
+          "productId": "p-725",
+          "name": "Soup",
+          "unitPrice": 7.25,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "checks": [
+        {
+          "label": "Guest 1",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "label": "Guest 2",
+          "items": [
+            {
+              "itemIndex": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "sourceBill": {
+        "subtotal": 19.75,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 19.75,
+        "balance": 19.75,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "sourceItems": [
+        {
+          "index": 0,
+          "productId": "p-1250",
+          "name": "Pasta",
+          "quantity": 1,
+          "unitPrice": 12.5,
+          "subtotal": 12.5,
+          "taxAmount": 0,
+          "total": 12.5
+        },
+        {
+          "index": 1,
+          "productId": "p-725",
+          "name": "Soup",
+          "quantity": 1,
+          "unitPrice": 7.25,
+          "subtotal": 7.25,
+          "taxAmount": 0,
+          "total": 7.25
+        }
+      ],
+      "expected": {
+        "parts": [
+          {
+            "label": "Guest 1",
+            "subtotal": 12.5,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 12.5,
+            "balance": 12.5,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "Guest 2",
+            "subtotal": 7.25,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 7.25,
+            "balance": 7.25,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 1,
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-with-tax",
+      "kind": "checks",
+      "pack": "community-united-states",
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": true
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-tax1",
+          "name": "Dish A",
+          "unitPrice": 10,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "exclusive"
+        },
+        {
+          "productId": "p-tax2",
+          "name": "Dish B",
+          "unitPrice": 20,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "exclusive"
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "checks": [
+        {
+          "label": "Guest 1",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "label": "Guest 2",
+          "items": [
+            {
+              "itemIndex": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "sourceBill": {
+        "subtotal": 30,
+        "taxAmount": 2.25,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 32.25,
+        "balance": 32.25,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": [
+          {
+            "title": "Sales Tax (national average estimate)",
+            "rate": 7.5,
+            "amount": 2.25
+          }
+        ]
+      },
+      "sourceItems": [
+        {
+          "index": 0,
+          "productId": "p-tax1",
+          "name": "Dish A",
+          "quantity": 1,
+          "unitPrice": 10,
+          "subtotal": 10,
+          "taxAmount": 0.75,
+          "total": 10.75
+        },
+        {
+          "index": 1,
+          "productId": "p-tax2",
+          "name": "Dish B",
+          "quantity": 1,
+          "unitPrice": 20,
+          "subtotal": 20,
+          "taxAmount": 1.5,
+          "total": 21.5
+        }
+      ],
+      "expected": {
+        "parts": [
+          {
+            "label": "Guest 1",
+            "subtotal": 10,
+            "taxAmount": 0.75,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 10.75,
+            "balance": 10.75,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 0.75
+                }
+              ],
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 0
+                }
+              ]
+            ],
+            "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-tax1\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"10.00\",\"taxableBase\":\"10.00\",\"taxAmount\":\"0.75\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.75\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-tax2\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "Guest 2",
+            "subtotal": 20,
+            "taxAmount": 1.5,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 21.5,
+            "balance": 21.5,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 0
+                }
+              ],
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 1.5
+                }
+              ]
+            ],
+            "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-tax1\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-tax2\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"20.00\",\"taxableBase\":\"20.00\",\"taxAmount\":\"1.50\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"1.50\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+            "items": [
+              {
+                "itemIndex": 1,
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-with-discount",
+      "kind": "checks",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-disc1",
+          "name": "Dish A",
+          "unitPrice": 12,
+          "quantity": 1
+        },
+        {
+          "productId": "p-disc2",
+          "name": "Dish B",
+          "unitPrice": 8,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": {
+        "type": "percentage",
+        "value": 10
+      },
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "checks": [
+        {
+          "label": "Guest 1",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "label": "Guest 2",
+          "items": [
+            {
+              "itemIndex": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "sourceBill": {
+        "subtotal": 20,
+        "taxAmount": 0,
+        "discountAmount": 2,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 18,
+        "balance": 18,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "sourceItems": [
+        {
+          "index": 0,
+          "productId": "p-disc1",
+          "name": "Dish A",
+          "quantity": 1,
+          "unitPrice": 12,
+          "subtotal": 12,
+          "taxAmount": 0,
+          "total": 12
+        },
+        {
+          "index": 1,
+          "productId": "p-disc2",
+          "name": "Dish B",
+          "quantity": 1,
+          "unitPrice": 8,
+          "subtotal": 8,
+          "taxAmount": 0,
+          "total": 8
+        }
+      ],
+      "expected": {
+        "parts": [
+          {
+            "label": "Guest 1",
+            "subtotal": 12,
+            "taxAmount": 0,
+            "discountAmount": 1.2,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 10.8,
+            "balance": 10.8,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "Guest 2",
+            "subtotal": 8,
+            "taxAmount": 0,
+            "discountAmount": 0.8,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 7.2,
+            "balance": 7.2,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 1,
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-with-service-charge",
+      "kind": "checks",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-svc1",
+          "name": "Dish A",
+          "unitPrice": 12,
+          "quantity": 1
+        },
+        {
+          "productId": "p-svc2",
+          "name": "Dish B",
+          "unitPrice": 8,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [
+        {
+          "id": "service_charge",
+          "name": "Service charge",
+          "type": "percentage",
+          "value": 10,
+          "calculation_basis": "gross",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        }
+      ],
+      "chargeTaxCategories": {},
+      "checks": [
+        {
+          "label": "Guest 1",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "label": "Guest 2",
+          "items": [
+            {
+              "itemIndex": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "sourceBill": {
+        "subtotal": 20,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 2,
+        "roundOff": 0,
+        "total": 22,
+        "balance": 22,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": [
+          {
+            "id": "service_charge",
+            "name": "Service charge",
+            "type": "percentage",
+            "amount": 2,
+            "calculation_basis": "gross",
+            "waived": false,
+            "tax_category_id": null,
+            "rate": 10
+          }
+        ],
+        "taxBreakdown": []
+      },
+      "sourceItems": [
+        {
+          "index": 0,
+          "productId": "p-svc1",
+          "name": "Dish A",
+          "quantity": 1,
+          "unitPrice": 12,
+          "subtotal": 12,
+          "taxAmount": 0,
+          "total": 12
+        },
+        {
+          "index": 1,
+          "productId": "p-svc2",
+          "name": "Dish B",
+          "quantity": 1,
+          "unitPrice": 8,
+          "subtotal": 8,
+          "taxAmount": 0,
+          "total": 8
+        }
+      ],
+      "expected": {
+        "parts": [
+          {
+            "label": "Guest 1",
+            "subtotal": 12,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 1.2,
+            "roundOff": 0,
+            "total": 13.2,
+            "balance": 13.2,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": [
+              {
+                "id": "service_charge",
+                "name": "Service charge",
+                "type": "percentage",
+                "amount": 1.2,
+                "calculation_basis": "gross",
+                "waived": false,
+                "tax_category_id": null,
+                "rate": 10
+              }
+            ],
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "Guest 2",
+            "subtotal": 8,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0.8,
+            "roundOff": 0,
+            "total": 8.8,
+            "balance": 8.8,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": [
+              {
+                "id": "service_charge",
+                "name": "Service charge",
+                "type": "percentage",
+                "amount": 0.8,
+                "calculation_basis": "gross",
+                "waived": false,
+                "tax_category_id": null,
+                "rate": 10
+              }
+            ],
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 1,
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-jpy-zero-decimal",
+      "kind": "checks",
+      "pack": "community-japan",
+      "tenant": {
+        "country": "JP",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "JPY",
+        "taxes_enabled": true
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-jpy333",
+          "name": "Sushi",
+          "unitPrice": 333,
+          "quantity": 3,
+          "taxCategoryId": "standard",
+          "taxBehavior": "exclusive"
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "checks": [
+        {
+          "label": "Guest 1",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "label": "Guest 2",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "label": "Guest 3",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "sourceBill": {
+        "subtotal": 999,
+        "taxAmount": 100,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 1099,
+        "balance": 1099,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": [
+          {
+            "title": "Consumption Tax (standard, dine-in)",
+            "rate": 10,
+            "amount": 100
+          }
+        ]
+      },
+      "sourceItems": [
+        {
+          "index": 0,
+          "productId": "p-jpy333",
+          "name": "Sushi",
+          "quantity": 3,
+          "unitPrice": 333,
+          "subtotal": 999,
+          "taxAmount": 100,
+          "total": 1099
+        }
+      ],
+      "expected": {
+        "parts": [
+          {
+            "label": "Guest 1",
+            "subtotal": 333,
+            "taxAmount": 34,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 367,
+            "balance": 367,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [
+              [
+                {
+                  "title": "Consumption Tax (standard, dine-in)",
+                  "rate": 10,
+                  "amount": 34
+                }
+              ]
+            ],
+            "taxSnapshot": "[{\"packId\":\"community-japan\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":0,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"1\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"consumption-tax-standard\"],\"lines\":[{\"lineId\":\"line-0001:p-jpy333\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"333\",\"taxableBase\":\"333\",\"taxAmount\":\"34\",\"components\":[{\"ruleId\":\"consumption-tax-standard\",\"label\":\"Consumption Tax (standard, dine-in)\",\"type\":\"percent\",\"rate\":\"10\",\"baseRuleIds\":[],\"amount\":\"34\",\"roundingRemainder\":\"-0.1\"}]}],\"country\":\"JP\",\"currency\":\"JPY\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "Guest 2",
+            "subtotal": 333,
+            "taxAmount": 33,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 366,
+            "balance": 366,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [
+              [
+                {
+                  "title": "Consumption Tax (standard, dine-in)",
+                  "rate": 10,
+                  "amount": 33
+                }
+              ]
+            ],
+            "taxSnapshot": "[{\"packId\":\"community-japan\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":0,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"1\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"consumption-tax-standard\"],\"lines\":[{\"lineId\":\"line-0001:p-jpy333\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"333\",\"taxableBase\":\"333\",\"taxAmount\":\"33\",\"components\":[{\"ruleId\":\"consumption-tax-standard\",\"label\":\"Consumption Tax (standard, dine-in)\",\"type\":\"percent\",\"rate\":\"10\",\"baseRuleIds\":[],\"amount\":\"33\",\"roundingRemainder\":\"-0.1\"}]}],\"country\":\"JP\",\"currency\":\"JPY\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "Guest 3",
+            "subtotal": 333,
+            "taxAmount": 33,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 366,
+            "balance": 366,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [
+              [
+                {
+                  "title": "Consumption Tax (standard, dine-in)",
+                  "rate": 10,
+                  "amount": 33
+                }
+              ]
+            ],
+            "taxSnapshot": "[{\"packId\":\"community-japan\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":0,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"1\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"consumption-tax-standard\"],\"lines\":[{\"lineId\":\"line-0001:p-jpy333\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"333\",\"taxableBase\":\"333\",\"taxAmount\":\"33\",\"components\":[{\"ruleId\":\"consumption-tax-standard\",\"label\":\"Consumption Tax (standard, dine-in)\",\"type\":\"percent\",\"rate\":\"10\",\"baseRuleIds\":[],\"amount\":\"33\",\"roundingRemainder\":\"-0.1\"}]}],\"country\":\"JP\",\"currency\":\"JPY\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "resplit-no-tax",
+      "kind": "resplit",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-rs1",
+          "name": "Pasta",
+          "unitPrice": 12.5,
+          "quantity": 2
+        },
+        {
+          "productId": "p-rs2",
+          "name": "Cola",
+          "unitPrice": 5,
+          "quantity": 1
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "checks": [
+        {
+          "label": "Guest 1",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "label": "Guest 2",
+          "items": [
+            {
+              "itemIndex": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "sourceBill": {
+        "subtotal": 30,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 30,
+        "balance": 30,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "sourceItems": [
+        {
+          "index": 0,
+          "productId": "p-rs1",
+          "name": "Pasta",
+          "quantity": 2,
+          "unitPrice": 12.5,
+          "subtotal": 25,
+          "taxAmount": 0,
+          "total": 25
+        },
+        {
+          "index": 1,
+          "productId": "p-rs2",
+          "name": "Cola",
+          "quantity": 1,
+          "unitPrice": 5,
+          "subtotal": 5,
+          "taxAmount": 0,
+          "total": 5
+        }
+      ],
+      "expected": {
+        "parts": [
+          {
+            "label": "Guest 1",
+            "subtotal": 25,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 25,
+            "balance": 25,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 2
+              }
+            ]
+          },
+          {
+            "label": "Guest 2",
+            "subtotal": 5,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 5,
+            "balance": 5,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 1,
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "resplit": {
+          "partIndex": 0,
+          "sourceBill": {
+            "label": "Guest 1",
+            "subtotal": 25,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 25,
+            "balance": 25,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 2
+              }
+            ]
+          },
+          "sourceAllocations": [
+            {
+              "itemIndex": 0,
+              "quantity": 2
+            }
+          ],
+          "checks": [
+            {
+              "label": "Guest 1a",
+              "items": [
+                {
+                  "itemIndex": 0,
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "label": "Guest 1b",
+              "items": [
+                {
+                  "itemIndex": 0,
+                  "quantity": 1
+                }
+              ]
+            }
+          ],
+          "expected": {
+            "parts": [
+              {
+                "label": "Guest 1a",
+                "subtotal": 12.5,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 12.5,
+                "balance": 12.5,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 1b",
+                "subtotal": 12.5,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 12.5,
+                "balance": 12.5,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "group": [
+              {
+                "label": "Guest 1a",
+                "subtotal": 12.5,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 12.5,
+                "balance": 12.5,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 2",
+                "subtotal": 5,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 5,
+                "balance": 5,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 1,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 1b",
+                "subtotal": 12.5,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 12.5,
+                "balance": 12.5,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "resplit-shared-item",
+      "kind": "resplit",
+      "pack": null,
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-rs3",
+          "name": "Dish A",
+          "unitPrice": 10,
+          "quantity": 3
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [],
+      "chargeTaxCategories": {},
+      "checks": [
+        {
+          "label": "Guest 1",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "label": "Guest 2",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "sourceBill": {
+        "subtotal": 30,
+        "taxAmount": 0,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 0,
+        "roundOff": 0,
+        "total": 30,
+        "balance": 30,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": null,
+        "taxBreakdown": []
+      },
+      "sourceItems": [
+        {
+          "index": 0,
+          "productId": "p-rs3",
+          "name": "Dish A",
+          "quantity": 3,
+          "unitPrice": 10,
+          "subtotal": 30,
+          "taxAmount": 0,
+          "total": 30
+        }
+      ],
+      "expected": {
+        "parts": [
+          {
+            "label": "Guest 1",
+            "subtotal": 10,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 10,
+            "balance": 10,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "Guest 2",
+            "subtotal": 20,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 20,
+            "balance": 20,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 2
+              }
+            ]
+          }
+        ],
+        "resplit": {
+          "partIndex": 1,
+          "sourceBill": {
+            "label": "Guest 2",
+            "subtotal": 20,
+            "taxAmount": 0,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 0,
+            "roundOff": 0,
+            "total": 20,
+            "balance": 20,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": null,
+            "taxBreakdown": [],
+            "taxSnapshot": null,
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 2
+              }
+            ]
+          },
+          "sourceAllocations": [
+            {
+              "itemIndex": 0,
+              "quantity": 2
+            }
+          ],
+          "checks": [
+            {
+              "label": "Guest 2a",
+              "items": [
+                {
+                  "itemIndex": 0,
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "label": "Guest 2b",
+              "items": [
+                {
+                  "itemIndex": 0,
+                  "quantity": 1
+                }
+              ]
+            }
+          ],
+          "expected": {
+            "parts": [
+              {
+                "label": "Guest 2a",
+                "subtotal": 10,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 10,
+                "balance": 10,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 2b",
+                "subtotal": 10,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 10,
+                "balance": 10,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "group": [
+              {
+                "label": "Guest 1",
+                "subtotal": 10,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 10,
+                "balance": 10,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 2a",
+                "subtotal": 10,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 10,
+                "balance": 10,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 2b",
+                "subtotal": 10,
+                "taxAmount": 0,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 0,
+                "roundOff": 0,
+                "total": 10,
+                "balance": 10,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": null,
+                "taxBreakdown": [],
+                "taxSnapshot": null,
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "resplit-tax-and-service",
+      "kind": "resplit",
+      "pack": "community-united-states",
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": true
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p-rs4",
+          "name": "Dish A",
+          "unitPrice": 10,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "taxBehavior": "exclusive"
+        },
+        {
+          "productId": "p-rs5",
+          "name": "Dish B",
+          "unitPrice": 20,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "exclusive"
+        }
+      ],
+      "orderDiscount": null,
+      "chargeDefinitions": [
+        {
+          "id": "service_charge",
+          "name": "Service charge",
+          "type": "percentage",
+          "value": 10,
+          "calculation_basis": "gross",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        }
+      ],
+      "chargeTaxCategories": {},
+      "checks": [
+        {
+          "label": "Guest 1",
+          "items": [
+            {
+              "itemIndex": 0,
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "label": "Guest 2",
+          "items": [
+            {
+              "itemIndex": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "sourceBill": {
+        "subtotal": 40,
+        "taxAmount": 3,
+        "discountAmount": 0,
+        "deliveryCharge": 0,
+        "packagingCharge": 0,
+        "serviceCharge": 4,
+        "roundOff": 0,
+        "total": 47,
+        "balance": 47,
+        "paidAmount": 0,
+        "paymentStatus": "unpaid",
+        "chargesBreakdown": [
+          {
+            "id": "service_charge",
+            "name": "Service charge",
+            "type": "percentage",
+            "amount": 4,
+            "calculation_basis": "gross",
+            "waived": false,
+            "tax_category_id": null,
+            "rate": 10
+          }
+        ],
+        "taxBreakdown": [
+          {
+            "title": "Sales Tax (national average estimate)",
+            "rate": 7.5,
+            "amount": 3
+          }
+        ]
+      },
+      "sourceItems": [
+        {
+          "index": 0,
+          "productId": "p-rs4",
+          "name": "Dish A",
+          "quantity": 2,
+          "unitPrice": 10,
+          "subtotal": 20,
+          "taxAmount": 1.5,
+          "total": 21.5
+        },
+        {
+          "index": 1,
+          "productId": "p-rs5",
+          "name": "Dish B",
+          "quantity": 1,
+          "unitPrice": 20,
+          "subtotal": 20,
+          "taxAmount": 1.5,
+          "total": 21.5
+        }
+      ],
+      "expected": {
+        "parts": [
+          {
+            "label": "Guest 1",
+            "subtotal": 20,
+            "taxAmount": 1.5,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 2,
+            "roundOff": 0,
+            "total": 23.5,
+            "balance": 23.5,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": [
+              {
+                "id": "service_charge",
+                "name": "Service charge",
+                "type": "percentage",
+                "amount": 2,
+                "calculation_basis": "gross",
+                "waived": false,
+                "tax_category_id": null,
+                "rate": 10
+              }
+            ],
+            "taxBreakdown": [
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 1.5
+                }
+              ],
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 0
+                }
+              ]
+            ],
+            "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-rs4\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"20.00\",\"taxableBase\":\"20.00\",\"taxAmount\":\"1.50\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"1.50\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-rs5\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 2
+              }
+            ]
+          },
+          {
+            "label": "Guest 2",
+            "subtotal": 20,
+            "taxAmount": 1.5,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 2,
+            "roundOff": 0,
+            "total": 23.5,
+            "balance": 23.5,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": [
+              {
+                "id": "service_charge",
+                "name": "Service charge",
+                "type": "percentage",
+                "amount": 2,
+                "calculation_basis": "gross",
+                "waived": false,
+                "tax_category_id": null,
+                "rate": 10
+              }
+            ],
+            "taxBreakdown": [
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 0
+                }
+              ],
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 1.5
+                }
+              ]
+            ],
+            "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-rs4\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-rs5\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"20.00\",\"taxableBase\":\"20.00\",\"taxAmount\":\"1.50\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"1.50\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+            "items": [
+              {
+                "itemIndex": 1,
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "resplit": {
+          "partIndex": 0,
+          "sourceBill": {
+            "label": "Guest 1",
+            "subtotal": 20,
+            "taxAmount": 1.5,
+            "discountAmount": 0,
+            "deliveryCharge": 0,
+            "packagingCharge": 0,
+            "serviceCharge": 2,
+            "roundOff": 0,
+            "total": 23.5,
+            "balance": 23.5,
+            "paidAmount": 0,
+            "paymentStatus": "unpaid",
+            "chargesBreakdown": [
+              {
+                "id": "service_charge",
+                "name": "Service charge",
+                "type": "percentage",
+                "amount": 2,
+                "calculation_basis": "gross",
+                "waived": false,
+                "tax_category_id": null,
+                "rate": 10
+              }
+            ],
+            "taxBreakdown": [
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 1.5
+                }
+              ],
+              [
+                {
+                  "title": "Sales Tax (national average estimate)",
+                  "rate": 7.5,
+                  "amount": 0
+                }
+              ]
+            ],
+            "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-rs4\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"20.00\",\"taxableBase\":\"20.00\",\"taxAmount\":\"1.50\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"1.50\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-rs5\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+            "items": [
+              {
+                "itemIndex": 0,
+                "quantity": 2
+              }
+            ]
+          },
+          "sourceAllocations": [
+            {
+              "itemIndex": 0,
+              "quantity": 2
+            }
+          ],
+          "checks": [
+            {
+              "label": "Guest 1a",
+              "items": [
+                {
+                  "itemIndex": 0,
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "label": "Guest 1b",
+              "items": [
+                {
+                  "itemIndex": 0,
+                  "quantity": 1
+                }
+              ]
+            }
+          ],
+          "expected": {
+            "parts": [
+              {
+                "label": "Guest 1a",
+                "subtotal": 10,
+                "taxAmount": 0.75,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 1,
+                "roundOff": 0,
+                "total": 11.75,
+                "balance": 11.75,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": [
+                  {
+                    "id": "service_charge",
+                    "name": "Service charge",
+                    "type": "percentage",
+                    "amount": 1,
+                    "calculation_basis": "gross",
+                    "waived": false,
+                    "tax_category_id": null,
+                    "rate": 10
+                  }
+                ],
+                "taxBreakdown": [
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0.75
+                    }
+                  ],
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0
+                    }
+                  ]
+                ],
+                "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-rs4\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"10.00\",\"taxableBase\":\"10.00\",\"taxAmount\":\"0.75\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.75\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-rs5\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 1b",
+                "subtotal": 10,
+                "taxAmount": 0.75,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 1,
+                "roundOff": 0,
+                "total": 11.75,
+                "balance": 11.75,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": [
+                  {
+                    "id": "service_charge",
+                    "name": "Service charge",
+                    "type": "percentage",
+                    "amount": 1,
+                    "calculation_basis": "gross",
+                    "waived": false,
+                    "tax_category_id": null,
+                    "rate": 10
+                  }
+                ],
+                "taxBreakdown": [
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0.75
+                    }
+                  ],
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0
+                    }
+                  ]
+                ],
+                "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-rs4\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"10.00\",\"taxableBase\":\"10.00\",\"taxAmount\":\"0.75\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.75\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-rs5\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "group": [
+              {
+                "label": "Guest 1a",
+                "subtotal": 10,
+                "taxAmount": 0.75,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 1,
+                "roundOff": 0,
+                "total": 11.75,
+                "balance": 11.75,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": [
+                  {
+                    "id": "service_charge",
+                    "name": "Service charge",
+                    "type": "percentage",
+                    "amount": 1,
+                    "calculation_basis": "gross",
+                    "waived": false,
+                    "tax_category_id": null,
+                    "rate": 10
+                  }
+                ],
+                "taxBreakdown": [
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0.75
+                    }
+                  ],
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0
+                    }
+                  ]
+                ],
+                "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-rs4\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"10.00\",\"taxableBase\":\"10.00\",\"taxAmount\":\"0.75\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.75\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-rs5\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 2",
+                "subtotal": 20,
+                "taxAmount": 1.5,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 2,
+                "roundOff": 0,
+                "total": 23.5,
+                "balance": 23.5,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": [
+                  {
+                    "id": "service_charge",
+                    "name": "Service charge",
+                    "type": "percentage",
+                    "amount": 2,
+                    "calculation_basis": "gross",
+                    "waived": false,
+                    "tax_category_id": null,
+                    "rate": 10
+                  }
+                ],
+                "taxBreakdown": [
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0
+                    }
+                  ],
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 1.5
+                    }
+                  ]
+                ],
+                "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-rs4\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-rs5\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"20.00\",\"taxableBase\":\"20.00\",\"taxAmount\":\"1.50\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"1.50\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+                "items": [
+                  {
+                    "itemIndex": 1,
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "label": "Guest 1b",
+                "subtotal": 10,
+                "taxAmount": 0.75,
+                "discountAmount": 0,
+                "deliveryCharge": 0,
+                "packagingCharge": 0,
+                "serviceCharge": 1,
+                "roundOff": 0,
+                "total": 11.75,
+                "balance": 11.75,
+                "paidAmount": 0,
+                "paymentStatus": "unpaid",
+                "chargesBreakdown": [
+                  {
+                    "id": "service_charge",
+                    "name": "Service charge",
+                    "type": "percentage",
+                    "amount": 1,
+                    "calculation_basis": "gross",
+                    "waived": false,
+                    "tax_category_id": null,
+                    "rate": 10
+                  }
+                ],
+                "taxBreakdown": [
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0.75
+                    }
+                  ],
+                  [
+                    {
+                      "title": "Sales Tax (national average estimate)",
+                      "rate": 7.5,
+                      "amount": 0
+                    }
+                  ]
+                ],
+                "taxSnapshot": "[{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0001:p-rs4\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"10.00\",\"taxableBase\":\"10.00\",\"taxAmount\":\"0.75\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.75\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"},{\"packId\":\"community-united-states\",\"packVersion\":\"0.0.1\",\"effectiveFrom\":\"2026-01-01\",\"taxRounding\":{\"scope\":\"document\",\"method\":\"half_up\",\"decimalPlaces\":2,\"remainderAllocation\":\"largest_remainder\"},\"payableRounding\":{\"increment\":\"0.01\",\"method\":\"half_up\"},\"appliedRuleIds\":[\"sales-tax-estimate\"],\"lines\":[{\"lineId\":\"line-0002:p-rs5\",\"categoryId\":\"standard\",\"categorySource\":\"explicit\",\"taxBehavior\":\"exclusive\",\"grossAmount\":\"0.00\",\"taxableBase\":\"0.00\",\"taxAmount\":\"0.00\",\"components\":[{\"ruleId\":\"sales-tax-estimate\",\"label\":\"Sales Tax (national average estimate)\",\"type\":\"percent\",\"rate\":\"7.5\",\"baseRuleIds\":[],\"amount\":\"0.00\",\"roundingRemainder\":\"0\"}]}],\"country\":\"US\",\"currency\":\"USD\",\"merchantOverridesApplied\":[],\"splitAllocation\":\"minor-unit-v1\"}]",
+                "items": [
+                  {
+                    "itemIndex": 0,
+                    "quantity": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

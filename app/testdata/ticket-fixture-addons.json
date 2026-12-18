@@ -1,0 +1,115 @@
+{
+  "order": {
+    "order_number": "ORD-20261216-0001",
+    "created_at": "2026-12-16 14:00:00",
+    "type": "dine_in",
+    "table": {
+      "name": "1"
+    },
+    "items": [
+      {
+        "product_name": "Butter Chicken",
+        "quantity": 2,
+        "unit_price": 320,
+        "total": 740,
+        "status": "pending",
+        "variant_selection": {
+          "id": "var-bc-large",
+          "name": "Large",
+          "price": 320,
+          "sku": "BC-L"
+        },
+        "addons": [
+          {
+            "id": "ad-gravy",
+            "name": "Extra gravy",
+            "price": 20,
+            "quantity": 1
+          },
+          {
+            "id": "ad-cheese",
+            "name": "Cheese",
+            "price": 15,
+            "quantity": 2
+          },
+          {
+            "id": "ad-free",
+            "name": "Napkins",
+            "price": 0,
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "product_name": "Cola",
+        "quantity": 1,
+        "unit_price": 60,
+        "total": 60,
+        "status": "pending",
+        "variant_selection": null,
+        "addons": []
+      },
+      {
+        "product_name": "Paneer Tikka",
+        "quantity": 1,
+        "unit_price": 180,
+        "total": 205,
+        "status": "pending",
+        "variant_selection": {
+          "id": "var-pt-half",
+          "name": "Half",
+          "price": 180,
+          "sku": null
+        },
+        "addons": [
+          {
+            "id": "ad-sauce",
+            "name": "Extra roasted garlic butter sauce",
+            "price": 25,
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "bill": {
+    "bill_number": "INV-20261216-0001",
+    "subtotal": 1005,
+    "discount_amount": 0,
+    "tax_amount": 0,
+    "total": 1005,
+    "service_charge": 0,
+    "packaging_charge": 0,
+    "delivery_charge": 0,
+    "tax_breakdown": "[]",
+    "tax_snapshot": null,
+    "payment_details": "[{\"method\":\"cash\",\"amount\":1005,\"tendered_amount\":1100,\"change_amount\":95,\"timestamp\":\"2026-12-16 14:05:00\"}]"
+  },
+  "business": {
+    "name": "Demo Cafe",
+    "address": "12 Main St",
+    "phone": "+1 555 0100",
+    "country": "US",
+    "currency": "USD",
+    "timezone": "America/New_York",
+    "trim_decimals": false,
+    "show_name": true,
+    "show_address": true,
+    "show_phone": true,
+    "show_tax_id": false,
+    "show_tax_breakdown": true,
+    "show_table_number": true,
+    "show_customer_name": true,
+    "show_customer_phone": true,
+    "show_large_order_number": false
+  },
+  "options": {
+    "columns": 48,
+    "language": "en",
+    "isReprint": false,
+    "useUnicode": false,
+    "arabicShaping": false,
+    "cutMode": "partial",
+    "codePage": "ascii"
+  }
+}

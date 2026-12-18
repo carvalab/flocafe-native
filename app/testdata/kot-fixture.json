@@ -1,0 +1,760 @@
+{
+  "source": "FloCafe 78635ea7 kot fixture via app/scripts/golden-kot-from-flocafe.ts",
+  "cases": [
+    {
+      "id": "new-order",
+      "order": {
+        "order_number": "ORD-20261216-0007",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "dine_in",
+        "table": {
+          "name": "5"
+        },
+        "show_large_order_number": true
+      },
+      "items": [
+        {
+          "id": 1,
+          "product_name": "Butter Chicken",
+          "quantity": 2,
+          "status": "pending",
+          "requires_kitchen": 1
+        },
+        {
+          "id": 2,
+          "product_name": "Garlic Naan",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1
+        }
+      ],
+      "stationName": "Kitchen",
+      "options": {
+        "columns": 48,
+        "codePage": "ascii",
+        "cutMode": "full",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "added-items",
+      "order": {
+        "order_number": "ORD-20261216-0011",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "dine_in",
+        "table": {
+          "name": "12"
+        },
+        "show_large_order_number": true
+      },
+      "items": [
+        {
+          "id": 1,
+          "product_name": "Butter Chicken",
+          "quantity": 2,
+          "status": "served",
+          "requires_kitchen": 1
+        },
+        {
+          "id": 2,
+          "product_name": "Mango Lassi",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1
+        },
+        {
+          "id": 3,
+          "product_name": "Cola",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 0
+        }
+      ],
+      "stationName": "Kitchen",
+      "options": {
+        "columns": 48,
+        "codePage": "cp437",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "item-notes",
+      "order": {
+        "order_number": "ORD-20261216-0012",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "takeaway",
+        "table": {
+          "name": "5"
+        },
+        "show_large_order_number": true,
+        "special_instructions": "No peanuts anywhere, one guest has a severe allergy"
+      },
+      "items": [
+        {
+          "id": 1,
+          "product_name": "Pad Thai",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1,
+          "special_instructions": "No peanuts, extra lime on the side please"
+        },
+        {
+          "id": 2,
+          "product_name": "Spring Rolls",
+          "quantity": 3,
+          "status": "pending",
+          "requires_kitchen": 1
+        }
+      ],
+      "stationName": "Kitchen",
+      "options": {
+        "columns": 42,
+        "codePage": "cp437",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "accented-cp858",
+      "order": {
+        "order_number": "ORD-20261216-0013",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "delivery",
+        "table": {
+          "name": "Terraza 1"
+        },
+        "show_large_order_number": true,
+        "customer": {
+          "name": "José Núñez"
+        }
+      },
+      "items": [
+        {
+          "id": 1,
+          "product_name": "Café con leche",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1
+        },
+        {
+          "id": 2,
+          "product_name": "Crème brûlée",
+          "quantity": 2,
+          "status": "pending",
+          "requires_kitchen": 1
+        }
+      ],
+      "stationName": "Cocina",
+      "options": {
+        "columns": 48,
+        "codePage": "cp858",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "variant-and-addons",
+      "order": {
+        "order_number": "ORD-20261216-0015",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "dine_in",
+        "table": {
+          "name": "7"
+        },
+        "show_large_order_number": true
+      },
+      "items": [
+        {
+          "id": 1,
+          "product_name": "Coffee",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1,
+          "variant_selection": {
+            "id": "var-coffee-large",
+            "name": "Large",
+            "price": 200,
+            "sku": "COF-L"
+          },
+          "addons": [
+            {
+              "id": "ad-oat",
+              "name": "Oat milk",
+              "price": 30,
+              "quantity": 1
+            },
+            {
+              "id": "ad-shot",
+              "name": "Extra shot",
+              "price": 40,
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "product_name": "Fries",
+          "quantity": 2,
+          "status": "pending",
+          "requires_kitchen": 1,
+          "addons": [
+            {
+              "id": "ad-cheese",
+              "name": "Cheese",
+              "price": 25,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "stationName": "Kitchen",
+      "options": {
+        "columns": 48,
+        "codePage": "ascii",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "variant-addons-narrow",
+      "order": {
+        "order_number": "ORD-20261216-0016",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "takeaway",
+        "table": {
+          "name": "9"
+        },
+        "show_large_order_number": false
+      },
+      "items": [
+        {
+          "id": 1,
+          "product_name": "Paneer Tikka",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1,
+          "variant_selection": {
+            "id": "var-pt-half",
+            "name": "Half",
+            "price": 180,
+            "sku": null
+          },
+          "addons": [
+            {
+              "id": "ad-sauce",
+              "name": "Extra roasted garlic butter sauce",
+              "price": 25,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "stationName": "Kitchen",
+      "options": {
+        "columns": 32,
+        "codePage": "ascii",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "narrow-no-large-number",
+      "order": {
+        "order_number": "ORD-20261216-0014",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "dine_in",
+        "table": {
+          "name": "5"
+        },
+        "show_large_order_number": false
+      },
+      "items": [
+        {
+          "id": 1,
+          "product_name": "Slow Roasted Lamb Shoulder With Mint",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1
+        },
+        {
+          "id": 2,
+          "product_name": "Green Salad",
+          "quantity": 2,
+          "status": "pending",
+          "requires_kitchen": 1
+        }
+      ],
+      "stationName": "Kitchen",
+      "options": {
+        "columns": 32,
+        "codePage": "ascii",
+        "cutMode": "full",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "UTC"
+      }
+    }
+  ],
+  "routing": [
+    {
+      "id": "two-stations",
+      "order": {
+        "order_number": "ORD-20261216-0021",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "dine_in",
+        "table": {
+          "name": "5"
+        },
+        "show_large_order_number": true
+      },
+      "categories": [
+        {
+          "id": "cat-food",
+          "name": "Food",
+          "parent_id": null
+        },
+        {
+          "id": "cat-bev",
+          "name": "Beverages",
+          "parent_id": null
+        }
+      ],
+      "products": [
+        {
+          "id": "prod-burger",
+          "category_id": "cat-food",
+          "name": "Burger"
+        },
+        {
+          "id": "prod-cola",
+          "category_id": "cat-bev",
+          "name": "Cola"
+        }
+      ],
+      "printers": [
+        {
+          "id": "pr-grill",
+          "name": "Grill Printer",
+          "connection_type": "network",
+          "ip_address": "192.0.2.71",
+          "port": 9100
+        },
+        {
+          "id": "pr-bar",
+          "name": "Bar Printer",
+          "connection_type": "network",
+          "ip_address": "192.0.2.60",
+          "port": 9100
+        }
+      ],
+      "stations": [
+        {
+          "id": "stn-grill",
+          "name": "Grill",
+          "category_ids": [
+            "cat-food"
+          ],
+          "printer_id": "pr-grill",
+          "is_active": 1,
+          "sort_order": 1
+        },
+        {
+          "id": "stn-bar",
+          "name": "Bar",
+          "category_ids": [
+            "cat-bev"
+          ],
+          "printer_id": "pr-bar",
+          "is_active": 1,
+          "sort_order": 2
+        }
+      ],
+      "items": [
+        {
+          "product_id": "prod-burger",
+          "id": 1,
+          "product_name": "Burger",
+          "quantity": 2,
+          "status": "pending",
+          "requires_kitchen": 1
+        },
+        {
+          "product_id": "prod-cola",
+          "id": 2,
+          "product_name": "Cola",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1
+        }
+      ],
+      "options": {
+        "columns": 48,
+        "codePage": "cp437",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "fallback-item",
+      "order": {
+        "order_number": "ORD-20261216-0022",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "dine_in",
+        "table": {
+          "name": "9"
+        },
+        "show_large_order_number": true
+      },
+      "categories": [
+        {
+          "id": "cat-food",
+          "name": "Food",
+          "parent_id": null
+        },
+        {
+          "id": "cat-bev",
+          "name": "Beverages",
+          "parent_id": null
+        }
+      ],
+      "products": [
+        {
+          "id": "prod-burger",
+          "category_id": "cat-food",
+          "name": "Burger"
+        },
+        {
+          "id": "prod-cola",
+          "category_id": "cat-bev",
+          "name": "Cola"
+        }
+      ],
+      "printers": [
+        {
+          "id": "pr-bar",
+          "name": "Bar Printer",
+          "connection_type": "network",
+          "ip_address": "192.0.2.60",
+          "port": 9100
+        }
+      ],
+      "stations": [
+        {
+          "id": "stn-bar",
+          "name": "Bar",
+          "category_ids": [
+            "cat-bev"
+          ],
+          "printer_id": "pr-bar",
+          "is_active": 1,
+          "sort_order": 1
+        }
+      ],
+      "items": [
+        {
+          "product_id": "prod-cola",
+          "id": 1,
+          "product_name": "Cola",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1
+        },
+        {
+          "product_id": "prod-burger",
+          "id": 2,
+          "product_name": "Burger",
+          "quantity": 2,
+          "status": "pending",
+          "requires_kitchen": 1
+        }
+      ],
+      "options": {
+        "columns": 48,
+        "codePage": "cp437",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "station-addons",
+      "order": {
+        "order_number": "ORD-20261216-0023",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "dine_in",
+        "table": {
+          "name": "7"
+        },
+        "show_large_order_number": true
+      },
+      "categories": [
+        {
+          "id": "cat-food",
+          "name": "Food",
+          "parent_id": null
+        }
+      ],
+      "products": [
+        {
+          "id": "prod-burger",
+          "category_id": "cat-food",
+          "name": "Burger"
+        }
+      ],
+      "printers": [
+        {
+          "id": "pr-grill",
+          "name": "Grill Printer",
+          "connection_type": "network",
+          "ip_address": "192.0.2.71",
+          "port": 9100
+        }
+      ],
+      "stations": [
+        {
+          "id": "stn-grill",
+          "name": "Grill",
+          "category_ids": [
+            "cat-food"
+          ],
+          "printer_id": "pr-grill",
+          "is_active": 1,
+          "sort_order": 1
+        }
+      ],
+      "items": [
+        {
+          "product_id": "prod-burger",
+          "id": 1,
+          "product_name": "Burger",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1,
+          "special_instructions": "No onion",
+          "addons": [
+            {
+              "id": "ad-cheese",
+              "name": "Cheddar cheese",
+              "price": 25,
+              "quantity": 1
+            },
+            {
+              "id": "ad-patty",
+              "name": "Extra patty",
+              "price": 90,
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "options": {
+        "columns": 48,
+        "codePage": "cp437",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "non-english-es",
+      "order": {
+        "order_number": "ORD-20261216-0024",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "takeaway",
+        "table": {
+          "name": "5"
+        },
+        "show_large_order_number": true,
+        "customer": {
+          "name": "José Núñez"
+        }
+      },
+      "categories": [
+        {
+          "id": "cat-food",
+          "name": "Food",
+          "parent_id": null
+        },
+        {
+          "id": "cat-bev",
+          "name": "Beverages",
+          "parent_id": null
+        }
+      ],
+      "products": [
+        {
+          "id": "prod-burger",
+          "category_id": "cat-food",
+          "name": "Hamburguesa"
+        },
+        {
+          "id": "prod-cola",
+          "category_id": "cat-bev",
+          "name": "Cola"
+        }
+      ],
+      "printers": [
+        {
+          "id": "pr-grill",
+          "name": "Grill Printer",
+          "connection_type": "network",
+          "ip_address": "192.0.2.71",
+          "port": 9100
+        },
+        {
+          "id": "pr-bar",
+          "name": "Bar Printer",
+          "connection_type": "network",
+          "ip_address": "192.0.2.60",
+          "port": 9100
+        }
+      ],
+      "stations": [
+        {
+          "id": "stn-cocina",
+          "name": "Cocina",
+          "category_ids": [
+            "cat-food"
+          ],
+          "printer_id": "pr-grill",
+          "is_active": 1,
+          "sort_order": 1
+        },
+        {
+          "id": "stn-barra",
+          "name": "Barra",
+          "category_ids": [
+            "cat-bev"
+          ],
+          "printer_id": "pr-bar",
+          "is_active": 1,
+          "sort_order": 2
+        }
+      ],
+      "items": [
+        {
+          "product_id": "prod-burger",
+          "id": 1,
+          "product_name": "Hamburguesa",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1
+        },
+        {
+          "product_id": "prod-cola",
+          "id": 2,
+          "product_name": "Cola",
+          "quantity": 2,
+          "status": "pending",
+          "requires_kitchen": 1
+        }
+      ],
+      "options": {
+        "columns": 48,
+        "codePage": "cp437",
+        "cutMode": "partial",
+        "language": "es",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    },
+    {
+      "id": "unrestricted-station",
+      "order": {
+        "order_number": "ORD-20261216-0025",
+        "created_at": "2026-12-16 18:04:05",
+        "type": "dine_in",
+        "table": {
+          "name": "3"
+        },
+        "show_large_order_number": true
+      },
+      "categories": [
+        {
+          "id": "cat-food",
+          "name": "Food",
+          "parent_id": null
+        },
+        {
+          "id": "cat-bev",
+          "name": "Beverages",
+          "parent_id": null
+        }
+      ],
+      "products": [
+        {
+          "id": "prod-burger",
+          "category_id": "cat-food",
+          "name": "Burger"
+        },
+        {
+          "id": "prod-cola",
+          "category_id": "cat-bev",
+          "name": "Cola"
+        }
+      ],
+      "printers": [
+        {
+          "id": "pr-expo",
+          "name": "Expo Printer",
+          "connection_type": "network",
+          "ip_address": "192.0.2.80",
+          "port": 9100
+        }
+      ],
+      "stations": [
+        {
+          "id": "stn-expo",
+          "name": "Expo",
+          "category_ids": [],
+          "printer_id": "pr-expo",
+          "is_active": 1,
+          "sort_order": 1
+        }
+      ],
+      "items": [
+        {
+          "product_id": "prod-cola",
+          "id": 1,
+          "product_name": "Cola",
+          "quantity": 1,
+          "status": "pending",
+          "requires_kitchen": 1
+        },
+        {
+          "product_id": "prod-burger",
+          "id": 2,
+          "product_name": "Burger",
+          "quantity": 2,
+          "status": "pending",
+          "requires_kitchen": 1
+        }
+      ],
+      "options": {
+        "columns": 48,
+        "codePage": "cp437",
+        "cutMode": "partial",
+        "language": "en",
+        "locale": "en-US",
+        "timezone": "America/Argentina/Buenos_Aires"
+      }
+    }
+  ]
+}

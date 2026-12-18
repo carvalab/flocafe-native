@@ -1,0 +1,485 @@
+{
+  "source": "FloCafe c71c7e10 via app/scripts/golden-tax-settings-from-flocafe.ts",
+  "pack": {
+    "schemaVersion": 1,
+    "id": "manual-in",
+    "publisher": "local",
+    "version": "1.0.1797563166376",
+    "country": "IN",
+    "jurisdiction": "*",
+    "currency": "INR",
+    "effectiveFrom": "2026-12-18",
+    "publishedAt": "2026-12-18",
+    "minFloVersion": "2.4.0",
+    "taxPoint": "finalized_at",
+    "inclusivePricingDefault": false,
+    "registrationNumberLabel": "Tax registration",
+    "categories": [
+      {
+        "id": "standard",
+        "label": "Standard",
+        "ruleIds": [
+          "standard_gst",
+          "standard_levy"
+        ]
+      },
+      {
+        "id": "reduced",
+        "label": "Reduced",
+        "ruleIds": [
+          "reduced_reduced"
+        ]
+      },
+      {
+        "id": "unclassified",
+        "label": "Unclassified",
+        "ruleIds": []
+      }
+    ],
+    "defaultCategories": {
+      "product": "standard",
+      "packaging": "standard",
+      "delivery": "reduced",
+      "service_charge": "standard",
+      "addon": "standard"
+    },
+    "unclassifiedCategoryId": "unclassified",
+    "rules": [
+      {
+        "id": "standard_gst",
+        "label": "GST",
+        "type": "percent",
+        "categoryIds": [
+          "standard"
+        ],
+        "rate": "10"
+      },
+      {
+        "id": "standard_levy",
+        "label": "Levy",
+        "type": "fixed",
+        "categoryIds": [
+          "standard"
+        ],
+        "amount": "2",
+        "appliesPer": "line"
+      },
+      {
+        "id": "reduced_reduced",
+        "label": "Reduced",
+        "type": "percent",
+        "categoryIds": [
+          "reduced"
+        ],
+        "rate": "5"
+      }
+    ],
+    "taxRounding": {
+      "scope": "line",
+      "method": "half_up",
+      "decimalPlaces": 2,
+      "remainderAllocation": "largest_remainder"
+    },
+    "payableRounding": {
+      "increment": "0.01",
+      "method": "half_up"
+    }
+  },
+  "cases": [
+    {
+      "id": "manual-standard-two-line",
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p1",
+          "name": "Paneer",
+          "unitPrice": 100,
+          "quantity": 2,
+          "taxCategoryId": "standard"
+        }
+      ],
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "p1",
+            "name": "Paneer",
+            "unitPrice": 100,
+            "quantity": 2,
+            "itemDiscount": 0,
+            "subtotal": 200,
+            "taxAmount": 22,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "GST",
+                "rate": 10,
+                "amount": 20
+              },
+              {
+                "title": "Levy",
+                "rate": 0,
+                "amount": 2
+              }
+            ],
+            "total": 222
+          }
+        ],
+        "subtotal": 200,
+        "appliedCharges": [],
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 200,
+        "chargeTaxAmount": 0,
+        "taxAmount": 22,
+        "exclusiveTaxAmount": 22,
+        "taxBreakdown": [
+          {
+            "title": "GST",
+            "rate": 10,
+            "amount": 20
+          },
+          {
+            "title": "Levy",
+            "rate": 0,
+            "amount": 2
+          }
+        ],
+        "preRoundTotal": 222,
+        "total": 222,
+        "roundOff": 0,
+        "payableTotal": 222
+      }
+    },
+    {
+      "id": "manual-override-reduced",
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p2",
+          "name": "Cola",
+          "unitPrice": 100,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "merchantCategoryId": "reduced"
+        }
+      ],
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "p2",
+            "name": "Cola",
+            "unitPrice": 100,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 100,
+            "taxAmount": 5,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "Reduced",
+                "rate": 5,
+                "amount": 5
+              }
+            ],
+            "total": 105
+          }
+        ],
+        "subtotal": 100,
+        "appliedCharges": [],
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 100,
+        "chargeTaxAmount": 0,
+        "taxAmount": 5,
+        "exclusiveTaxAmount": 5,
+        "taxBreakdown": [
+          {
+            "title": "Reduced",
+            "rate": 5,
+            "amount": 5
+          }
+        ],
+        "preRoundTotal": 105,
+        "total": 105,
+        "roundOff": 0,
+        "payableTotal": 105
+      }
+    },
+    {
+      "id": "manual-inclusive-fixed-levy",
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p3",
+          "name": "Tea",
+          "unitPrice": 112,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "inclusive"
+        }
+      ],
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "p3",
+            "name": "Tea",
+            "unitPrice": 112,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 112,
+            "taxAmount": 12,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "GST",
+                "rate": 10,
+                "amount": 10
+              },
+              {
+                "title": "Levy",
+                "rate": 0,
+                "amount": 2
+              }
+            ],
+            "total": 112
+          }
+        ],
+        "subtotal": 112,
+        "appliedCharges": [],
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 112,
+        "chargeTaxAmount": 0,
+        "taxAmount": 12,
+        "exclusiveTaxAmount": 0,
+        "taxBreakdown": [
+          {
+            "title": "GST",
+            "rate": 10,
+            "amount": 10
+          },
+          {
+            "title": "Levy",
+            "rate": 0,
+            "amount": 2
+          }
+        ],
+        "preRoundTotal": 112,
+        "total": 112,
+        "roundOff": 0,
+        "payableTotal": 112
+      }
+    },
+    {
+      "id": "manual-charges-mixed-categories",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "p4",
+          "name": "Thali",
+          "unitPrice": 200,
+          "quantity": 1,
+          "taxCategoryId": "reduced",
+          "merchantCategoryId": "reduced"
+        }
+      ],
+      "chargeDefinitions": [
+        {
+          "id": "service_charge",
+          "name": "Service charge",
+          "type": "percentage",
+          "value": 10,
+          "calculation_basis": "net",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        },
+        {
+          "id": "packaging_charge",
+          "name": "Packaging",
+          "type": "fixed",
+          "value": 20,
+          "calculation_basis": "gross",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        }
+      ],
+      "chargeTaxCategories": {
+        "service_charge": {
+          "categoryId": "standard"
+        },
+        "packaging": {
+          "categoryId": "reduced"
+        }
+      },
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "p4",
+            "name": "Thali",
+            "unitPrice": 200,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 200,
+            "taxAmount": 10,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "Reduced",
+                "rate": 5,
+                "amount": 10
+              }
+            ],
+            "total": 210
+          }
+        ],
+        "subtotal": 200,
+        "appliedCharges": [
+          {
+            "id": "service_charge",
+            "name": "Service charge",
+            "type": "percentage",
+            "amount": 20,
+            "calculation_basis": "net",
+            "waived": false,
+            "tax_category_id": null,
+            "rate": 10
+          },
+          {
+            "id": "packaging_charge",
+            "name": "Packaging",
+            "type": "fixed",
+            "amount": 20,
+            "calculation_basis": "gross",
+            "waived": false,
+            "tax_category_id": null
+          }
+        ],
+        "serviceCharge": 20,
+        "packagingCharge": 20,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 200,
+        "chargeTaxAmount": 5,
+        "taxAmount": 15,
+        "exclusiveTaxAmount": 15,
+        "taxBreakdown": [
+          {
+            "title": "Reduced",
+            "rate": 5,
+            "amount": 11
+          },
+          {
+            "title": "GST",
+            "rate": 10,
+            "amount": 2
+          },
+          {
+            "title": "Levy",
+            "rate": 0,
+            "amount": 2
+          }
+        ],
+        "preRoundTotal": 255,
+        "total": 255,
+        "roundOff": 0,
+        "payableTotal": 255
+      }
+    },
+    {
+      "id": "manual-order-discount-standard",
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "p5",
+          "name": "Curry",
+          "unitPrice": 100,
+          "quantity": 2,
+          "taxCategoryId": "standard"
+        }
+      ],
+      "orderDiscount": {
+        "type": "percentage",
+        "value": 10
+      },
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "p5",
+            "name": "Curry",
+            "unitPrice": 100,
+            "quantity": 2,
+            "itemDiscount": 0,
+            "subtotal": 200,
+            "taxAmount": 19.8,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "GST",
+                "rate": 10,
+                "amount": 20
+              },
+              {
+                "title": "Levy",
+                "rate": 0,
+                "amount": 2
+              }
+            ],
+            "total": 219.8
+          }
+        ],
+        "subtotal": 200,
+        "appliedCharges": [],
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 20,
+        "discountedSubtotal": 180,
+        "chargeTaxAmount": 0,
+        "taxAmount": 19.8,
+        "exclusiveTaxAmount": 19.8,
+        "taxBreakdown": [
+          {
+            "title": "GST",
+            "rate": 10,
+            "amount": 18
+          },
+          {
+            "title": "Levy",
+            "rate": 0,
+            "amount": 1.8
+          }
+        ],
+        "preRoundTotal": 199.8,
+        "total": 199.8,
+        "roundOff": 0,
+        "payableTotal": 199.8
+      }
+    }
+  ]
+}

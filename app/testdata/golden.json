@@ -1,0 +1,1068 @@
+{
+  "source": "FloCafe c71c7e10 via app/scripts/golden-from-flocafe.ts",
+  "dbUserVersion": 80,
+  "cases": [
+    {
+      "id": "no-tax-2qty",
+      "pack": "generic",
+      "tenant": {
+        "country": "IN",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "INR",
+        "taxes_enabled": false
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "prod-demo-butter-chicken",
+          "name": "Butter Chicken",
+          "unitPrice": 320,
+          "quantity": 2
+        }
+      ],
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-butter-chicken",
+            "name": "Butter Chicken",
+            "unitPrice": 320,
+            "quantity": 2,
+            "itemDiscount": 0,
+            "subtotal": 640,
+            "taxAmount": 0,
+            "taxType": "none",
+            "taxBreakdown": [],
+            "total": 640
+          }
+        ],
+        "subtotal": 640,
+        "appliedCharges": [],
+        "chargesBreakdown": "[]",
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 640,
+        "chargeTaxAmount": 0,
+        "taxAmount": 0,
+        "exclusiveTaxAmount": 0,
+        "taxBreakdown": [],
+        "preRoundTotal": 640,
+        "total": 640,
+        "roundOff": 0,
+        "payableTotal": 640
+      }
+    },
+    {
+      "id": "exclusive-us-lines",
+      "pack": "community-united-states",
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": true
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "prod-demo-chicken-wings",
+          "name": "Chicken Wings",
+          "unitPrice": 280,
+          "quantity": 1,
+          "taxCategoryId": "standard"
+        },
+        {
+          "productId": "prod-demo-dal-makhani",
+          "name": "Dal Makhani",
+          "unitPrice": 220,
+          "quantity": 1,
+          "taxCategoryId": "standard"
+        }
+      ],
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-chicken-wings",
+            "name": "Chicken Wings",
+            "unitPrice": 280,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 280,
+            "taxAmount": 21,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "Sales Tax (national average estimate)",
+                "rate": 7.5,
+                "amount": 21
+              }
+            ],
+            "total": 301
+          },
+          {
+            "lineId": "line-0002",
+            "productId": "prod-demo-dal-makhani",
+            "name": "Dal Makhani",
+            "unitPrice": 220,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 220,
+            "taxAmount": 16.5,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "Sales Tax (national average estimate)",
+                "rate": 7.5,
+                "amount": 16.5
+              }
+            ],
+            "total": 236.5
+          }
+        ],
+        "subtotal": 500,
+        "appliedCharges": [],
+        "chargesBreakdown": "[]",
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 500,
+        "chargeTaxAmount": 0,
+        "taxAmount": 37.5,
+        "exclusiveTaxAmount": 37.5,
+        "taxBreakdown": [
+          {
+            "title": "Sales Tax (national average estimate)",
+            "rate": 7.5,
+            "amount": 37.5
+          }
+        ],
+        "preRoundTotal": 537.5,
+        "total": 537.5,
+        "roundOff": 0,
+        "payableTotal": 537.5
+      }
+    },
+    {
+      "id": "inclusive-france-qty2",
+      "pack": "community-france",
+      "tenant": {
+        "country": "FR",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "EUR",
+        "taxes_enabled": true
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "prod-demo-paneer-tikka",
+          "name": "Paneer Tikka",
+          "unitPrice": 250,
+          "quantity": 1,
+          "taxCategoryId": "standard"
+        },
+        {
+          "productId": "prod-demo-gulab-jamun",
+          "name": "Gulab Jamun",
+          "unitPrice": 80,
+          "quantity": 2,
+          "taxCategoryId": "standard"
+        }
+      ],
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-paneer-tikka",
+            "name": "Paneer Tikka",
+            "unitPrice": 250,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 250,
+            "taxAmount": 22.73,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "TVA (taux intermédiaire)",
+                "rate": 10,
+                "amount": 22.73
+              }
+            ],
+            "total": 250
+          },
+          {
+            "lineId": "line-0002",
+            "productId": "prod-demo-gulab-jamun",
+            "name": "Gulab Jamun",
+            "unitPrice": 80,
+            "quantity": 2,
+            "itemDiscount": 0,
+            "subtotal": 160,
+            "taxAmount": 14.54,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "TVA (taux intermédiaire)",
+                "rate": 10,
+                "amount": 14.54
+              }
+            ],
+            "total": 160
+          }
+        ],
+        "subtotal": 410,
+        "appliedCharges": [],
+        "chargesBreakdown": "[]",
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 410,
+        "chargeTaxAmount": 0,
+        "taxAmount": 37.27,
+        "exclusiveTaxAmount": 0,
+        "taxBreakdown": [
+          {
+            "title": "TVA (taux intermédiaire)",
+            "rate": 10,
+            "amount": 37.27
+          }
+        ],
+        "preRoundTotal": 410,
+        "total": 410,
+        "roundOff": 0,
+        "payableTotal": 410
+      }
+    },
+    {
+      "id": "item-discount-exclusive-us",
+      "pack": "community-united-states",
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": true
+      },
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-demo-paneer-tikka",
+          "name": "Paneer Tikka",
+          "unitPrice": 250,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "itemDiscount": 90
+        },
+        {
+          "productId": "prod-demo-cola",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "standard"
+        }
+      ],
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-paneer-tikka",
+            "name": "Paneer Tikka",
+            "unitPrice": 250,
+            "quantity": 2,
+            "itemDiscount": 90,
+            "subtotal": 410,
+            "taxAmount": 30.75,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "Sales Tax (national average estimate)",
+                "rate": 7.5,
+                "amount": 30.75
+              }
+            ],
+            "total": 440.75
+          },
+          {
+            "lineId": "line-0002",
+            "productId": "prod-demo-cola",
+            "name": "Cola",
+            "unitPrice": 60,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 60,
+            "taxAmount": 4.5,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "Sales Tax (national average estimate)",
+                "rate": 7.5,
+                "amount": 4.5
+              }
+            ],
+            "total": 64.5
+          }
+        ],
+        "subtotal": 470,
+        "appliedCharges": [],
+        "chargesBreakdown": "[]",
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 470,
+        "chargeTaxAmount": 0,
+        "taxAmount": 35.25,
+        "exclusiveTaxAmount": 35.25,
+        "taxBreakdown": [
+          {
+            "title": "Sales Tax (national average estimate)",
+            "rate": 7.5,
+            "amount": 35.25
+          }
+        ],
+        "preRoundTotal": 505.25,
+        "total": 505.25,
+        "roundOff": 0,
+        "payableTotal": 505.25
+      }
+    },
+    {
+      "id": "order-pct-discount-jpy-0dec",
+      "pack": "community-japan",
+      "tenant": {
+        "country": "JP",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "JPY",
+        "taxes_enabled": true
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "prod-demo-butter-chicken",
+          "name": "Butter Chicken",
+          "unitPrice": 320,
+          "quantity": 1,
+          "taxCategoryId": "standard"
+        },
+        {
+          "productId": "prod-demo-lemon-soda",
+          "name": "Lemon Soda",
+          "unitPrice": 70,
+          "quantity": 2,
+          "taxCategoryId": "standard"
+        }
+      ],
+      "orderDiscount": {
+        "type": "percentage",
+        "value": 10
+      },
+      "expected": {
+        "decimals": 0,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-butter-chicken",
+            "name": "Butter Chicken",
+            "unitPrice": 320,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 320,
+            "taxAmount": 26,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "Consumption Tax (standard, dine-in)",
+                "rate": 10,
+                "amount": 29
+              }
+            ],
+            "total": 320
+          },
+          {
+            "lineId": "line-0002",
+            "productId": "prod-demo-lemon-soda",
+            "name": "Lemon Soda",
+            "unitPrice": 70,
+            "quantity": 2,
+            "itemDiscount": 0,
+            "subtotal": 140,
+            "taxAmount": 12,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "Consumption Tax (standard, dine-in)",
+                "rate": 10,
+                "amount": 13
+              }
+            ],
+            "total": 140
+          }
+        ],
+        "subtotal": 460,
+        "appliedCharges": [],
+        "chargesBreakdown": "[]",
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 46,
+        "discountedSubtotal": 414,
+        "chargeTaxAmount": 0,
+        "taxAmount": 38,
+        "exclusiveTaxAmount": 0,
+        "taxBreakdown": [
+          {
+            "title": "Consumption Tax (standard, dine-in)",
+            "rate": 10,
+            "amount": 38
+          }
+        ],
+        "preRoundTotal": 414,
+        "total": 414,
+        "roundOff": 0,
+        "payableTotal": 414
+      }
+    },
+    {
+      "id": "flat-discount-ghana-compound-charges",
+      "pack": "community-ghana",
+      "tenant": {
+        "country": "GH",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "GHS",
+        "taxes_enabled": true
+      },
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-demo-jeera-rice",
+          "name": "Jeera Rice",
+          "unitPrice": 150,
+          "quantity": 3,
+          "taxCategoryId": "standard"
+        },
+        {
+          "productId": "prod-demo-cola",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "standard"
+        }
+      ],
+      "orderDiscount": {
+        "type": "flat",
+        "value": 50
+      },
+      "chargeDefinitions": [
+        {
+          "id": "service_charge",
+          "name": "Service charge",
+          "type": "percentage",
+          "value": 10,
+          "calculation_basis": "net",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        },
+        {
+          "id": "packaging_charge",
+          "name": "Packaging",
+          "type": "fixed",
+          "value": 20,
+          "calculation_basis": "gross",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        }
+      ],
+      "chargeTaxCategories": {
+        "service_charge": {
+          "categoryId": "service_charge"
+        },
+        "packaging": {
+          "categoryId": "packaging"
+        }
+      },
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-jeera-rice",
+            "name": "Jeera Rice",
+            "unitPrice": 150,
+            "quantity": 3,
+            "itemDiscount": 0,
+            "subtotal": 450,
+            "taxAmount": 81.18,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "VAT",
+                "rate": 15,
+                "amount": 67.5
+              },
+              {
+                "title": "NHIL",
+                "rate": 2.5,
+                "amount": 11.25
+              },
+              {
+                "title": "GETFund Levy",
+                "rate": 2.5,
+                "amount": 11.25
+              }
+            ],
+            "total": 531.18
+          },
+          {
+            "lineId": "line-0002",
+            "productId": "prod-demo-cola",
+            "name": "Cola",
+            "unitPrice": 60,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 60,
+            "taxAmount": 10.82,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "VAT",
+                "rate": 15,
+                "amount": 9
+              },
+              {
+                "title": "NHIL",
+                "rate": 2.5,
+                "amount": 1.5
+              },
+              {
+                "title": "GETFund Levy",
+                "rate": 2.5,
+                "amount": 1.5
+              }
+            ],
+            "total": 70.82
+          }
+        ],
+        "subtotal": 510,
+        "appliedCharges": [
+          {
+            "id": "service_charge",
+            "name": "Service charge",
+            "type": "percentage",
+            "amount": 46,
+            "calculation_basis": "net",
+            "waived": false,
+            "tax_category_id": null,
+            "rate": 10
+          },
+          {
+            "id": "packaging_charge",
+            "name": "Packaging",
+            "type": "fixed",
+            "amount": 20,
+            "calculation_basis": "gross",
+            "waived": false,
+            "tax_category_id": null
+          }
+        ],
+        "chargesBreakdown": "[{\"id\":\"service_charge\",\"name\":\"Service charge\",\"type\":\"percentage\",\"amount\":46,\"calculation_basis\":\"net\",\"waived\":false,\"tax_category_id\":null,\"rate\":10},{\"id\":\"packaging_charge\",\"name\":\"Packaging\",\"type\":\"fixed\",\"amount\":20,\"calculation_basis\":\"gross\",\"waived\":false,\"tax_category_id\":null}]",
+        "serviceCharge": 46,
+        "packagingCharge": 20,
+        "otherCharges": 0,
+        "orderDiscount": 50,
+        "discountedSubtotal": 460,
+        "chargeTaxAmount": 13.2,
+        "taxAmount": 105.2,
+        "exclusiveTaxAmount": 105.2,
+        "taxBreakdown": [
+          {
+            "title": "VAT",
+            "rate": 15,
+            "amount": 78.9
+          },
+          {
+            "title": "NHIL",
+            "rate": 2.5,
+            "amount": 13.15
+          },
+          {
+            "title": "GETFund Levy",
+            "rate": 2.5,
+            "amount": 13.15
+          }
+        ],
+        "preRoundTotal": 631.2,
+        "total": 631.2,
+        "roundOff": 0,
+        "payableTotal": 631.2
+      }
+    },
+    {
+      "id": "charges-taxed-inclusive-france",
+      "pack": "community-france",
+      "tenant": {
+        "country": "FR",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "EUR",
+        "taxes_enabled": true
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "prod-demo-paneer-tikka",
+          "name": "Paneer Tikka",
+          "unitPrice": 250,
+          "quantity": 2,
+          "taxCategoryId": "standard"
+        }
+      ],
+      "chargeDefinitions": [
+        {
+          "id": "service_charge",
+          "name": "Service charge",
+          "type": "percentage",
+          "value": 10,
+          "calculation_basis": "net",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        },
+        {
+          "id": "packaging_charge",
+          "name": "Packaging",
+          "type": "fixed",
+          "value": 20,
+          "calculation_basis": "gross",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        }
+      ],
+      "chargeTaxCategories": {
+        "service_charge": {
+          "categoryId": "service_charge"
+        },
+        "packaging": {
+          "categoryId": "packaging"
+        }
+      },
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-paneer-tikka",
+            "name": "Paneer Tikka",
+            "unitPrice": 250,
+            "quantity": 2,
+            "itemDiscount": 0,
+            "subtotal": 500,
+            "taxAmount": 45.45,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "TVA (taux intermédiaire)",
+                "rate": 10,
+                "amount": 45.45
+              }
+            ],
+            "total": 500
+          }
+        ],
+        "subtotal": 500,
+        "appliedCharges": [
+          {
+            "id": "service_charge",
+            "name": "Service charge",
+            "type": "percentage",
+            "amount": 50,
+            "calculation_basis": "net",
+            "waived": false,
+            "tax_category_id": null,
+            "rate": 10
+          },
+          {
+            "id": "packaging_charge",
+            "name": "Packaging",
+            "type": "fixed",
+            "amount": 20,
+            "calculation_basis": "gross",
+            "waived": false,
+            "tax_category_id": null
+          }
+        ],
+        "chargesBreakdown": "[{\"id\":\"service_charge\",\"name\":\"Service charge\",\"type\":\"percentage\",\"amount\":50,\"calculation_basis\":\"net\",\"waived\":false,\"tax_category_id\":null,\"rate\":10},{\"id\":\"packaging_charge\",\"name\":\"Packaging\",\"type\":\"fixed\",\"amount\":20,\"calculation_basis\":\"gross\",\"waived\":false,\"tax_category_id\":null}]",
+        "serviceCharge": 50,
+        "packagingCharge": 20,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 500,
+        "chargeTaxAmount": 6.37,
+        "taxAmount": 51.82,
+        "exclusiveTaxAmount": 0,
+        "taxBreakdown": [
+          {
+            "title": "TVA (taux intermédiaire)",
+            "rate": 10,
+            "amount": 51.82
+          }
+        ],
+        "preRoundTotal": 570,
+        "total": 570,
+        "roundOff": 0,
+        "payableTotal": 570
+      }
+    },
+    {
+      "id": "item-order-discount-jpy-charges",
+      "pack": "community-japan",
+      "tenant": {
+        "country": "JP",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "JPY",
+        "taxes_enabled": true
+      },
+      "orderType": "dine_in",
+      "items": [
+        {
+          "productId": "prod-demo-gulab-jamun",
+          "name": "Gulab Jamun",
+          "unitPrice": 80,
+          "quantity": 2,
+          "taxCategoryId": "standard",
+          "itemDiscount": 10
+        },
+        {
+          "productId": "prod-demo-cola",
+          "name": "Cola",
+          "unitPrice": 60,
+          "quantity": 1,
+          "taxCategoryId": "takeaway"
+        }
+      ],
+      "orderDiscount": {
+        "type": "percentage",
+        "value": 5
+      },
+      "chargeDefinitions": [
+        {
+          "id": "service_charge",
+          "name": "Service charge",
+          "type": "percentage",
+          "value": 5,
+          "calculation_basis": "net",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        }
+      ],
+      "chargeTaxCategories": {
+        "service_charge": {
+          "categoryId": "service_charge"
+        }
+      },
+      "expected": {
+        "decimals": 0,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-gulab-jamun",
+            "name": "Gulab Jamun",
+            "unitPrice": 80,
+            "quantity": 2,
+            "itemDiscount": 10,
+            "subtotal": 150,
+            "taxAmount": 13,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "Consumption Tax (standard, dine-in)",
+                "rate": 10,
+                "amount": 14
+              }
+            ],
+            "total": 150
+          },
+          {
+            "lineId": "line-0002",
+            "productId": "prod-demo-cola",
+            "name": "Cola",
+            "unitPrice": 60,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 60,
+            "taxAmount": 4,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "Consumption Tax (reduced, takeaway/delivery)",
+                "rate": 8,
+                "amount": 4
+              }
+            ],
+            "total": 60
+          }
+        ],
+        "subtotal": 210,
+        "appliedCharges": [
+          {
+            "id": "service_charge",
+            "name": "Service charge",
+            "type": "percentage",
+            "amount": 10,
+            "calculation_basis": "net",
+            "waived": false,
+            "tax_category_id": null,
+            "rate": 5
+          }
+        ],
+        "chargesBreakdown": "[{\"id\":\"service_charge\",\"name\":\"Service charge\",\"type\":\"percentage\",\"amount\":10,\"calculation_basis\":\"net\",\"waived\":false,\"tax_category_id\":null,\"rate\":5}]",
+        "serviceCharge": 10,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 11,
+        "discountedSubtotal": 199,
+        "chargeTaxAmount": 1,
+        "taxAmount": 18,
+        "exclusiveTaxAmount": 0,
+        "taxBreakdown": [
+          {
+            "title": "Consumption Tax (standard, dine-in)",
+            "rate": 10,
+            "amount": 14
+          },
+          {
+            "title": "Consumption Tax (reduced, takeaway/delivery)",
+            "rate": 8,
+            "amount": 4
+          }
+        ],
+        "preRoundTotal": 209,
+        "total": 209,
+        "roundOff": 0,
+        "payableTotal": 209
+      }
+    },
+    {
+      "id": "mixed-behavior-france",
+      "pack": "community-france",
+      "tenant": {
+        "country": "FR",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "EUR",
+        "taxes_enabled": true
+      },
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-demo-paneer-tikka",
+          "name": "Paneer Tikka",
+          "unitPrice": 250,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "inclusive"
+        },
+        {
+          "productId": "prod-demo-chicken-wings",
+          "name": "Chicken Wings",
+          "unitPrice": 280,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "exclusive"
+        }
+      ],
+      "chargeDefinitions": [
+        {
+          "id": "packaging_charge",
+          "name": "Packaging",
+          "type": "fixed",
+          "value": 20,
+          "calculation_basis": "gross",
+          "order_types": [
+            "dine_in",
+            "takeaway"
+          ],
+          "is_optional": false,
+          "is_default_active": true,
+          "is_active": true
+        }
+      ],
+      "chargeTaxCategories": {
+        "packaging": {
+          "categoryId": "packaging"
+        }
+      },
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-paneer-tikka",
+            "name": "Paneer Tikka",
+            "unitPrice": 250,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 250,
+            "taxAmount": 22.73,
+            "taxType": "inclusive",
+            "taxBreakdown": [
+              {
+                "title": "TVA (taux intermédiaire)",
+                "rate": 10,
+                "amount": 22.73
+              }
+            ],
+            "total": 250
+          },
+          {
+            "lineId": "line-0002",
+            "productId": "prod-demo-chicken-wings",
+            "name": "Chicken Wings",
+            "unitPrice": 280,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 280,
+            "taxAmount": 28,
+            "taxType": "exclusive",
+            "taxBreakdown": [
+              {
+                "title": "TVA (taux intermédiaire)",
+                "rate": 10,
+                "amount": 28
+              }
+            ],
+            "total": 308
+          }
+        ],
+        "subtotal": 530,
+        "appliedCharges": [
+          {
+            "id": "packaging_charge",
+            "name": "Packaging",
+            "type": "fixed",
+            "amount": 20,
+            "calculation_basis": "gross",
+            "waived": false,
+            "tax_category_id": null
+          }
+        ],
+        "chargesBreakdown": "[{\"id\":\"packaging_charge\",\"name\":\"Packaging\",\"type\":\"fixed\",\"amount\":20,\"calculation_basis\":\"gross\",\"waived\":false,\"tax_category_id\":null}]",
+        "serviceCharge": 0,
+        "packagingCharge": 20,
+        "otherCharges": 0,
+        "orderDiscount": 0,
+        "discountedSubtotal": 530,
+        "chargeTaxAmount": 1.82,
+        "taxAmount": 52.55,
+        "exclusiveTaxAmount": 28,
+        "taxBreakdown": [
+          {
+            "title": "TVA (taux intermédiaire)",
+            "rate": 10,
+            "amount": 52.55
+          }
+        ],
+        "preRoundTotal": 578,
+        "total": 578,
+        "roundOff": 0,
+        "payableTotal": 578
+      }
+    },
+    {
+      "id": "exempt-line-us",
+      "pack": "community-united-states",
+      "tenant": {
+        "country": "US",
+        "business_type": "restaurant",
+        "state_code": "",
+        "currency": "USD",
+        "taxes_enabled": true
+      },
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod-demo-dal-makhani",
+          "name": "Dal Makhani",
+          "unitPrice": 220,
+          "quantity": 1,
+          "taxCategoryId": "standard",
+          "taxBehavior": "exempt"
+        }
+      ],
+      "orderDiscount": {
+        "type": "percentage",
+        "value": 50
+      },
+      "expected": {
+        "decimals": 2,
+        "items": [
+          {
+            "lineId": "line-0001",
+            "productId": "prod-demo-dal-makhani",
+            "name": "Dal Makhani",
+            "unitPrice": 220,
+            "quantity": 1,
+            "itemDiscount": 0,
+            "subtotal": 220,
+            "taxAmount": 0,
+            "taxType": "none",
+            "taxBreakdown": [],
+            "total": 220
+          }
+        ],
+        "subtotal": 220,
+        "appliedCharges": [],
+        "chargesBreakdown": "[]",
+        "serviceCharge": 0,
+        "packagingCharge": 0,
+        "otherCharges": 0,
+        "orderDiscount": 110,
+        "discountedSubtotal": 110,
+        "chargeTaxAmount": 0,
+        "taxAmount": 0,
+        "exclusiveTaxAmount": 0,
+        "taxBreakdown": [],
+        "preRoundTotal": 110,
+        "total": 110,
+        "roundOff": 0,
+        "payableTotal": 110
+      }
+    }
+  ]
+}

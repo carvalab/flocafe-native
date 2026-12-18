@@ -1,0 +1,33 @@
+{
+  "source": "FloCafe c71c7e10 renderClassicReceiptViaDocument via app/scripts/golden-ticket-from-flocafe.ts",
+  "lines": [
+    "{INIT}",
+    "{STORE_NAME}{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}Demo Cafe{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+    "------------------------------------------------",
+    "{CENTER}Invoice #: INV-20261216-0001{/CENTER}",
+    "{CENTER}12/16/2026 9:00:00 AM{/CENTER}",
+    "{CENTER}Table: 1{/CENTER}",
+    "------------------------------------------------",
+    "Item                              Qty     Amount",
+    "------------------------------------------------",
+    "Chicken Wings                     1      $301.00",
+    "Dal Makhani                       1      $236.50",
+    "------------------------------------------------",
+    "Subtotal                                 $500.00",
+    "Sales Tax (estimate) @7.5%                $37.50",
+    "{BOLD}TOTAL                                    $537.50{/BOLD}",
+    "Cash                                     $537.50",
+    "Cash Received                            $600.00",
+    "Change Returned                           $62.50",
+    "------------------------------------------------",
+    "{CENTER}12 Main St{/CENTER}",
+    "{CENTER}Ph: +1 555 0100{/CENTER}",
+    "{CENTER}Thank you!{/CENTER}",
+    "",
+    "",
+    "{CENTER}{FONT_B}Powered by FloPOS (flopos.com){/FONT_B}{/CENTER}",
+    "{CUT}"
+  ],
+  "bytesBase64": "G0AbRQAbIQAbYQAbYQEbITgbRQFEZW1vIENhZmUKG2EAGyEAG0UALS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tChthARshAEludm9pY2UgIzogSU5WLTIwMjYxMjE2LTAwMDEKG2EBGyEAMTIvMTYvMjAyNiA5OjAwOjAwIEFNChthARshAFRhYmxlOiAxChthABshAC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQobYQAbIQBJdGVtICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUXR5ICAgICBBbW91bnQKG2EAGyEALS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tChthABshAENoaWNrZW4gV2luZ3MgICAgICAgICAgICAgICAgICAgICAxICAgICAgJDMwMS4wMAobYQAbIQBEYWwgTWFraGFuaSAgICAgICAgICAgICAgICAgICAgICAgMSAgICAgICQyMzYuNTAKG2EAGyEALS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tChthABshAFN1YnRvdGFsICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJDUwMC4wMAobYQAbIQBTYWxlcyBUYXggKGVzdGltYXRlKSBANy41JSAgICAgICAgICAgICAgICAkMzcuNTAKG2EAGyEIG0UBVE9UQUwgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAkNTM3LjUwChthABshABtFAENhc2ggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJDUzNy41MAobYQAbIQBDYXNoIFJlY2VpdmVkICAgICAgICAgICAgICAgICAgICAgICAgICAgICQ2MDAuMDAKG2EAGyEAQ2hhbmdlIFJldHVybmVkICAgICAgICAgICAgICAgICAgICAgICAgICAgJDYyLjUwChthABshAC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQobYQEbIQAxMiBNYWluIFN0ChthARshAFBoOiArMSA1NTUgMDEwMAobYQEbIQBUaGFuayB5b3UhChthABshAAobYQAbIQAKG2EBGyEBUG93ZXJlZCBieSBGbG9QT1MgKGZsb3Bvcy5jb20pChtkBR1WQgA=",
+  "warnings": []
+}
