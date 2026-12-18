@@ -1,4 +1,4 @@
-import { signal, Text, View } from "nsgo";
+import { Scroll, signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
 import { equalShares, getCheck, payPartWithMethod, planItems, splitCheck } from "app/split";
 import { listPaymentMethods } from "app/payments";
@@ -149,7 +149,8 @@ export function Split(props: { billID: number; onClose: () => void }) {
   };
 
   return (
-    <View testID="split-screen" class="max-w-3xl flex-1 gap-4">
+    <Scroll testID="split-screen" class="max-w-3xl flex-1">
+      <View class="gap-4 pb-6">
       <View class="flex-row items-center justify-between">
         <View
           role="button"
@@ -456,6 +457,7 @@ export function Split(props: { billID: number; onClose: () => void }) {
           <Text class={"text-base " + look.text.secondary}>Back to payment</Text>
         </View>
       </If>
-    </View>
+      </View>
+    </Scroll>
   );
 }

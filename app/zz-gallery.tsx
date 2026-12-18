@@ -1,7 +1,7 @@
 // Gallery entry for app/zz-gallery.test.tsx: renders one screen of the app by
 // the name the test sends over the host channel, with the owner signed in.
 // Headless it proves every screen mounts; with -target it saves a PNG.
-import { host, mount, signal, Text, View } from "nsgo";
+import { host, mount, platform, signal, Text, View } from "nsgo";
 import { look } from "./ui/look";
 import { setSessionUser } from "./ui/session";
 import { AccountSettingsTab } from "./screens/AccountSettingsTab";
@@ -48,6 +48,10 @@ import { WhatsAppSection } from "./screens/WhatsAppSection";
 
 const owner = { id: "f6b9ae83-0e5e-49aa-acf9-d867be72185f", name: "Demo Owner", role: "owner" };
 setSessionUser(owner);
+
+// The OS the app itself runs as, for the test's screenshot folders: the test
+// file's own platform is the headless host, not the target the app runs on.
+host.post("env", { platform: platform.os, look: look.os });
 
 const screen = signal(String((host.params as any).screen || ""));
 // Login clears the session when it mounts, so every switch signs the owner in again.

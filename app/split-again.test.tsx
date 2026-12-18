@@ -25,8 +25,10 @@ async function setSplitChecks(app: any, on: boolean) {
   await app.press("id:category-cat-demo-main");
 }
 
-test("splits an unpaid part again from the Split screen", async () => {
-  const app = await open("App.tsx", { width: 1366, height: 768 });
+async function splitAgainFlow(platform: string) {
+  const app = await open("App.tsx", platform === ""
+    ? { width: 1366, height: 768 }
+    : { width: 1366, height: 768, platform: platform as any });
   await signIn(app);
   await setSplitChecks(app, true);
   await app.press("id:product-prod-demo-butter-chicken");
@@ -49,7 +51,22 @@ test("splits an unpaid part again from the Split screen", async () => {
   expect(app.shows("id:split-part-again-0")).toBe(false);
   await app.press("id:split-part-pay-0");
   expect(app.shows("Paid")).toBe(true);
+  // With the receipt card shown the screen is taller than 1366x768: the
+  // content scrolls so every control stays reachable.
+  expect(app.shows("id:split-done")).toBe(true);
   // Pay the remaining parts so the table 1 order closes for the other tests.
   await app.press("id:split-part-pay-1");
   await app.press("id:split-part-pay-2");
+}
+
+test("splits an unpaid part again from the Split screen", async () => {
+  await splitAgainFlow("");
+});
+
+test("splits an unpaid part again under the macOS look", async () => {
+  await splitAgainFlow("macos");
+});
+
+test("splits an unpaid part again under the Windows look", async () => {
+  await splitAgainFlow("windows");
 });

@@ -159,7 +159,7 @@ export function ServerAppSettingsTab() {
                     accessibilityLabel={"QR code for " + entry().url}
                   />
                 </If>
-                <Text testID={"server-app-ip-url-" + entry().ip} class={"text-sm font-mono break-all " + look.text.secondary}>
+                <Text testID={"server-app-ip-url-" + entry().ip} class={"text-sm font-mono text-wrap " + look.text.secondary}>
                   {entry().url}
                 </Text>
               </View>
@@ -167,7 +167,7 @@ export function ServerAppSettingsTab() {
           </Each>
           <If when={info().mdnsUrl}>
             <Text class={"text-xs font-semibold " + look.text.muted}>Apple Devices (mDNS)</Text>
-            <Text testID="server-app-mdns-url" class={"text-sm font-mono break-all " + look.text.secondary}>
+            <Text testID="server-app-mdns-url" class={"text-sm font-mono text-wrap " + look.text.secondary}>
               {info().mdnsUrl}
             </Text>
           </If>
@@ -229,7 +229,7 @@ export function ServerAppSettingsTab() {
             The hub uses HTTPS with its own key. Devices pin the key at first connect.
           </Text>
           <Text class={"text-xs " + look.text.muted}>Hub key fingerprint (SHA-256)</Text>
-          <Text testID="server-app-fingerprint" class={"text-sm font-mono break-all " + look.text.secondary}>
+          <Text testID="server-app-fingerprint" class={"text-sm font-mono text-wrap " + look.text.secondary}>
             {fingerprint()}
           </Text>
         </View>

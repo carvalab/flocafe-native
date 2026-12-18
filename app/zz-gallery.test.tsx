@@ -2,8 +2,7 @@
 // screenshot("<os>/<scheme>/<screen>") (docs/spec/native-ui.md Proof).
 // Headless the screenshot call only checks its path, so the suite stays fast.
 import { expect, open, test } from "nsgo/test";
-import { platform } from "nsgo";
-import { look, lookFor, looks } from "./ui/look";
+import { lookFor, looks } from "./ui/look";
 
 const screens = [
   "AccountSettingsTab",
@@ -50,7 +49,26 @@ const screens = [
   "WhatsAppSection",
 ];
 
-const os = platform.os === "macos" || platform.os === "windows" || platform.os === "linux" ? platform.os : "linux";
+// The OS and look the app itself runs as, posted by zz-gallery.tsx: the test
+// file's own platform is the headless host (ios), also under -target.
+let appEnv = { platform: "", look: "" };
+
+async function appOS(): Promise<string> {
+  if (appEnv.look !== "") return appEnv.look;
+  const app = await open("zz-gallery.tsx", {
+    width: 1280,
+    height: 800,
+    host: { params: { screen: "Split" }, handlers: { env: null } },
+  });
+  await app.waitFor("id:gallery-screen-Split");
+  const post = app.host.posts().find((p: any) => p && p.name === "env");
+  const data: any = post ? post.data : null;
+  appEnv = {
+    platform: String((data && data.platform) || ""),
+    look: String((data && data.look) || "linux"),
+  };
+  return appEnv.look;
+}
 
 function colorClass(util: string): string {
   if (util === "text-white" || util === "bg-white") return "#ffffff";
@@ -123,7 +141,7 @@ test("contrast meets WCAG AA for text on accent and secondary text, every OS lig
   expect(failures).toEqual([]);
 });
 
-test("look tokens exist for macOS, Windows and Linux with light and dark forms", () => {
+test("look tokens exist for macOS, Windows and Linux with light and dark forms", async () => {
   for (const key of ["macos", "windows", "linux"] as const) {
     const t = looks[key];
     expect(t.os).toBe(key);
@@ -169,11 +187,13 @@ test("look tokens exist for macOS, Windows and Linux with light and dark forms",
   expect(lookFor("macos").os).toBe("macos");
   expect(lookFor("windows").os).toBe("windows");
   expect(lookFor("linux").os).toBe("linux");
-  expect(look.os).toBe(lookFor(os).os);
+  await appOS();
+  expect(appEnv.look).toBe(lookFor(appEnv.platform).os);
 });
 
 for (const scheme of ["light", "dark"] as const) {
   test("renders every screen in " + scheme, async () => {
+    const os = await appOS();
     const app = await open("zz-gallery.tsx", {
       width: 1280,
       height: 800,
@@ -188,6 +208,7 @@ for (const scheme of ["light", "dark"] as const) {
   });
 
   test("renders App, Device and Kds in " + scheme, async () => {
+    const os = await appOS();
     const app = await open("App.tsx", { width: 1280, height: 800, colorScheme: scheme });
     await app.press("id:pin-user-f6b9ae83-0e5e-49aa-acf9-d867be72185f");
     for (const d of "1234") await app.press("id:pin-digit-" + d);

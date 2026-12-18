@@ -94,7 +94,7 @@ export function QrMenuSettingsTab() {
             />
           </View>
         </If>
-        <Text testID="qr-menu-url" class={"text-base font-mono break-all " + look.text.secondary}>
+        <Text testID="qr-menu-url" class={"text-base font-mono text-wrap " + look.text.secondary}>
           {url()}
         </Text>
         <If when={!hubRunning()}>

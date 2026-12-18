@@ -129,7 +129,7 @@ export function MobileAccessSettingsTab() {
               />
             </View>
           </If>
-          <Text testID="mobile-hub-url" class={"text-base font-mono break-all " + look.text.secondary}>
+          <Text testID="mobile-hub-url" class={"text-base font-mono text-wrap " + look.text.secondary}>
             {hubURL()}
           </Text>
         </View>
