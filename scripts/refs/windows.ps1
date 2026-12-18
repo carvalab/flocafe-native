@@ -5,7 +5,7 @@
 # change. Capture: System.Drawing Graphics.CopyFromScreen over the window's
 # DWM frame rectangle.
 $ErrorActionPreference = 'Stop'
-Add-Type -AssemblyName System.Drawing
+Add-Type -AssemblyName System.Drawing, System.Windows.Forms
 Add-Type @"
 using System;
 using System.Diagnostics;
@@ -78,7 +78,12 @@ function Set-Screen([uint32]$w, [uint32]$h) {
 
 # Hosted Windows runners default to a 1024x768 display (actions/runner-images
 # issue 2935); a 1366x768 window needs a wider screen.
-Set-Screen 1920 1080
+# EnumDisplaySettings failed in run 50385858311, so a failed resize is not fatal:
+# the window then gets the screen's own size, up to 1366x768.
+try { Set-Screen 1920 1080 } catch { Write-Warning "$_; keeping the current display" }
+$scr = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+$winW = [Math]::Min(1366, $scr.Width - 16); $winH = [Math]::Min(768, $scr.Height - 56)
+Write-Host "windows.ps1: screen $($scr.Width)x$($scr.Height), window ${winW}x${winH}"
 
 function Set-Theme([bool]$light) {
   $p = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
@@ -102,7 +107,7 @@ function Place-Window([IntPtr]$h) {
   [RefWin]::ShowWindow($h, 9) | Out-Null # SW_RESTORE
   [RefWin]::ShowWindow($h, 5) | Out-Null # SW_SHOW
   # 0x0004 SWP_NOZORDER | 0x0010 SWP_NOACTIVATE | 0x0040 SWP_SHOWWINDOW
-  [RefWin]::SetWindowPos($h, [IntPtr]::Zero, 8, 8, 1366, 768, 0x0054) | Out-Null
+  [RefWin]::SetWindowPos($h, [IntPtr]::Zero, 8, 8, $winW, $winH, 0x0054) | Out-Null
   [RefWin]::SetForegroundWindow($h) | Out-Null
   Start-Sleep -Seconds 2
 }
