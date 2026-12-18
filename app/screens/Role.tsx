@@ -1,15 +1,14 @@
 import { effect, Scroll, signal, Text, View } from "nsgo";
-import { Input } from "nsgo/base";
 import { pinUsers, selectRole, setHubAddress, signIn, signOut, status } from "app/role";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { Kitchen } from "./Kitchen";
 import { setSessionUser } from "../ui/session";
 import { Waiter } from "./Waiter";
 import { look } from "../ui/look";
-
-const field = "min-h-11 " + look.input;
-const btn = "min-h-11 px-4 py-3 " + look.button.secondary;
-const primaryBtn = "min-h-11 px-4 py-3 " + look.button.primary;
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { PageHeader } from "../ui/PageHeader";
 
 export function RoleGate(props: { initial: string }) {
   const role = signal(props.initial);
@@ -113,9 +112,7 @@ export function RoleGate(props: { initial: string }) {
         }
       >
         <If when={!(role() === "waiter" && user() !== null)}>
-          <Text role="header" class={"text-center text-4xl font-semibold " + look.text.primary}>
-            FloCafe
-          </Text>
+          <PageHeader>FloCafe</PageHeader>
         </If>
         <If when={error() !== ""}>
           <ErrorBanner text={error()} />
@@ -132,15 +129,9 @@ export function RoleGate(props: { initial: string }) {
         <If when={role() === "" && !posSaved()}>
           <View class={"gap-3 p-5 " + look.card}>
             <Text class={"text-lg " + look.text.secondary}>Choose this device's role.</Text>
-            <View role="button" testID="role-pick-pos" onPress={() => pick("pos")} class={primaryBtn}>
-              <Text class={"text-lg font-medium " + look.text.onAccent}>POS hub</Text>
-            </View>
-            <View role="button" testID="role-pick-waiter" onPress={() => pick("waiter")} class={btn}>
-              <Text class={"text-lg font-medium " + look.text.primary}>Waiter</Text>
-            </View>
-            <View role="button" testID="role-pick-kitchen" onPress={() => pick("kitchen")} class={btn}>
-              <Text class={"text-lg font-medium " + look.text.primary}>Kitchen</Text>
-            </View>
+            <Button variant="primary" testID="role-pick-pos" onPress={() => pick("pos")}>POS hub</Button>
+            <Button variant="secondary" testID="role-pick-waiter" onPress={() => pick("waiter")}>Waiter</Button>
+            <Button variant="secondary" testID="role-pick-kitchen" onPress={() => pick("kitchen")}>Kitchen</Button>
           </View>
         </If>
 
@@ -165,22 +156,19 @@ export function RoleGate(props: { initial: string }) {
               <View class="flex-1 gap-4">
               <Scroll class="flex-1">
               <View class="gap-4 pb-2 pr-1">
-              <View class="gap-1">
-                <Text class={"text-base " + look.text.secondary}>Hub address (fallback)</Text>
-                <Input
-                  class={field}
-                  testID="role-address"
-                  value={address()}
-                  placeholder="192.0.2.20:8443"
-                  onChange={({ value }: any) => address.set(value)}
-                />
-              </View>
+              <Field
+                label="Hub address (fallback)"
+                testID="role-address"
+                value={address()}
+                placeholder="192.0.2.20:8443"
+                onChange={({ value }: any) => address.set(value)}
+              />
               <View class="flex-row gap-2">
-                <View role="button" testID="role-save-address" onPress={saveAddress} class={btn + " flex-1"}>
-                  <Text class={"text-base " + look.text.primary}>Save address</Text>
+                <View class="flex-1">
+                  <Button variant="secondary" testID="role-save-address" onPress={saveAddress}>Save address</Button>
                 </View>
-                <View role="button" testID="role-find-hub" onPress={findHub} class={btn + " flex-1"}>
-                  <Text class={"text-base " + look.text.primary}>Find hub</Text>
+                <View class="flex-1">
+                  <Button variant="secondary" testID="role-find-hub" onPress={findHub}>Find hub</Button>
                 </View>
               </View>
               <If when={hub() !== null}>
@@ -195,51 +183,36 @@ export function RoleGate(props: { initial: string }) {
                 <View class="gap-2">
                   <Text class={"text-base " + look.text.secondary}>Who are you?</Text>
                   {users().map((u) => (
-                    <View
-                      role="button"
+                    <Chip
                       testID={"role-pick-user-" + u.id}
+                      selected={userID() === u.id}
                       onPress={() => {
                         userID.set(u.id);
                         error.set("");
                       }}
-                      class={"min-h-11 px-4 py-3 " + (userID() === u.id ? look.chip.on : look.chip.off)}
                     >
-                      <Text
-                        class={
-                          "text-lg font-medium " + (userID() === u.id ? look.text.onAccent : look.text.primary)
-                        }
-                      >
-                        {u.name}
-                      </Text>
-                    </View>
+                      {u.name}
+                    </Chip>
                   ))}
                 </View>
               </If>
-              <View class="gap-1">
-                <Text class={"text-base " + look.text.secondary}>Staff ID</Text>
-                <Input
-                  class={field}
-                  testID="role-user"
-                  value={userID()}
-                  placeholder="Staff user id"
-                  onChange={({ value }: any) => userID.set(value)}
-                />
-              </View>
-              <View class="gap-1">
-                <Text class={"text-base " + look.text.secondary}>PIN</Text>
-                <Input
-                  class={field}
-                  testID="role-pin"
-                  value={pin()}
-                  keyboardType="number-pad"
-                  onChange={({ value }: any) => pin.set(value)}
-                />
-              </View>
+              <Field
+                label="Staff ID"
+                testID="role-user"
+                value={userID()}
+                placeholder="Staff user id"
+                onChange={({ value }: any) => userID.set(value)}
+              />
+              <Field
+                label="PIN"
+                testID="role-pin"
+                value={pin()}
+                keyboardType="number-pad"
+                onChange={({ value }: any) => pin.set(value)}
+              />
               </View>
               </Scroll>
-              <View role="button" testID="role-sign-in" onPress={submit} class={primaryBtn}>
-                <Text class={"text-lg font-medium " + look.text.onAccent}>Sign in</Text>
-              </View>
+              <Button variant="primary" testID="role-sign-in" onPress={submit}>Sign in</Button>
               </View>
             </If>
 
@@ -254,9 +227,7 @@ export function RoleGate(props: { initial: string }) {
                 <Text testID="role-placeholder" class={"text-lg " + look.text.primary}>
                   {user()?.name || user()?.id}: the {role()} screen comes in slice 2.
                 </Text>
-                <View role="button" testID="role-sign-out" onPress={leave} class={btn}>
-                  <Text class={"text-base " + look.text.primary}>Sign out</Text>
-                </View>
+                <Button variant="secondary" testID="role-sign-out" onPress={leave}>Sign out</Button>
               </If>
             </If>
           </View>

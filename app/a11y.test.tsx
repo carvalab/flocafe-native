@@ -72,19 +72,16 @@ const interactive = [
 // their testID in docs/ux/a11y.md. A new failure fails this test.
 const known: Record<string, number> = {
   "Cash": 1,
-  "Customers": 1,
   "DiscountsSettingsTab": 1,
   "Expenses": 2,
   "LoyaltySettingsTab": 1,
   "OrderFlowSettingsTab": 1,
-  "Orders": 1,
   "PaymentMethodsSection": 1,
   "PosCustomerPicker": 1,
   "PosDiscountFields": 1,
   "PosDiscountSheet": 2,
   "RecipeSection": 1,
   "Settings": 4,
-  "Staff": 1,
   "Waiter": 1,
 };
 

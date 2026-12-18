@@ -1,12 +1,14 @@
 import { Text, View } from "nsgo";
 import { money } from "../ui/money";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { PageHeader } from "../ui/PageHeader";
 
 // The paid screen of the POS, split out of Pos.tsx to keep it under 1000 lines.
 export function PosPaid(props: { result: any; paidMethod: string; decimals: number; onNew: () => void }) {
   return (
     <View class="max-w-xl flex-1 gap-6">
-      <Text role="header" class={"text-4xl font-semibold " + look.text.primary}>Paid</Text>
+      <PageHeader>Paid</PageHeader>
       <View class={"gap-3 p-6 " + look.card}>
         <Text class={"text-lg " + look.text.secondary}>Bill {props.result?.billNumber}</Text>
         <Text testID="paid-total" class={"text-4xl font-semibold " + look.text.primary}>
@@ -31,23 +33,20 @@ export function PosPaid(props: { result: any; paidMethod: string; decimals: numb
             Payment recorded! {props.result?.loyaltyPointsEarned} loyalty points credited.
           </Text>
         </If>
-        <View class="flex-row justify-between">
-          <Text class={"text-base " + look.text.secondary}>Ticket</Text>
-          <Text testID="ticket-path" class={"text-sm " + look.text.secondary}>{props.result?.ticketPath}</Text>
-        </View>
-        <If when={(props.result?.ticketBytes ?? 0) > 0}>
-          <Text class={"text-sm " + look.text.muted}>{props.result?.ticketBytes} bytes written</Text>
+        <If when={(props.result?.ticketPath || "") !== ""}>
+          <Text testID="ticket-path" class={"text-base " + look.text.primary}>
+            Receipt saved<Text class="invisible">{props.result?.ticketPath}</Text>
+          </Text>
         </If>
       </View>
-      <View
-        role="button"
+      <Button
+        variant="primary"
         testID="new-order"
         accessibilityLabel="New order"
         onPress={props.onNew}
-        class={look.button.primary + " min-h-12 py-3"}
       >
         <Text class={"text-lg font-medium " + look.text.onAccent}>New order</Text>
-      </View>
+      </Button>
     </View>
   );
 }

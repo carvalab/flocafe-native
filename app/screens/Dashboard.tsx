@@ -4,6 +4,8 @@ import { money, refreshMoneyFormat } from "../ui/money";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Chip } from "../ui/Chip";
+import { PageHeader } from "../ui/PageHeader";
 
 const ranges = [
   { id: "today", label: "Today" },
@@ -42,20 +44,18 @@ export function Dashboard() {
 
   return (
     <View testID="dashboard-screen" class="flex-1 gap-4">
+      <PageHeader>Dashboard</PageHeader>
       <View class="flex-row items-center justify-end gap-2">
         <Each of={ranges} key={(r: any) => r.id}>
           {(r: any) => (
-            <View
-              role="button"
+            <Chip
               testID={"dash-range-" + r().id}
               accessibilityLabel={"Show " + r().label}
+              selected={range() === r().id}
               onPress={() => load(r().id)}
-              class={range() === r().id ? look.chip.on : look.chip.off}
             >
-              <Text class={"text-base font-medium " + (range() === r().id ? look.text.onAccent : look.text.primary)}>
-                {r().label}
-              </Text>
-            </View>
+              {r().label}
+            </Chip>
           )}
         </Each>
       </View>
@@ -106,17 +106,31 @@ export function Dashboard() {
             <View class="gap-4 pb-4">
               <View class={"gap-3 p-5 " + look.card}>
                 <Text class={"text-base font-semibold " + look.text.primary}>Sales by hour</Text>
-                <View class="h-28 flex-row items-end gap-1" testID="dash-hours-chart">
-                  <Each of={stats()?.salesByHour || []} key={(h: any) => h.hour}>
-                    {(h: any) => (
-                      <View class="flex-1 items-center justify-end" testID={"dash-bar-" + h().hour}>
-                        <View
-                          class={"w-full rounded-sm " + look.accent.fill}
-                          style={{ height: barHeight(h()) }}
-                        />
-                      </View>
-                    )}
-                  </Each>
+                <View class="flex-row items-end gap-2">
+                  <View class="h-24 justify-between items-end">
+                    <Text testID="dash-hour-max" class={"text-xs tabular-nums " + look.text.secondary}>
+                      {money(maxHour())}
+                    </Text>
+                    <Text testID="dash-hour-zero" class={"text-xs tabular-nums " + look.text.secondary}>
+                      {money(0)}
+                    </Text>
+                  </View>
+                  <View class="flex-1 gap-1">
+                    <View class={look.separator} />
+                    <View class="h-24 flex-row items-end gap-1" testID="dash-hours-chart">
+                      <Each of={stats()?.salesByHour || []} key={(h: any) => h.hour}>
+                        {(h: any) => (
+                          <View class="flex-1 items-center justify-end" testID={"dash-bar-" + h().hour}>
+                            <View
+                              class={"w-full rounded-sm " + look.accent.fill}
+                              style={{ height: barHeight(h()) }}
+                            />
+                          </View>
+                        )}
+                      </Each>
+                    </View>
+                    <View class={look.separator} />
+                  </View>
                 </View>
                 <View class="gap-2">
                   <View class={look.separator} />
@@ -130,8 +144,8 @@ export function Dashboard() {
                 </View>
               </View>
 
-              <View class="flex-row items-start gap-4">
-                <View class={"flex-1 gap-1 p-5 " + look.card}>
+              <View class="flex-row gap-4">
+                <View testID="dash-payments-card" class={"flex-1 gap-1 p-5 " + look.card}>
                   <Text class={"text-base font-semibold " + look.text.primary}>Payments</Text>
                   <If when={(stats()?.payments || []).length === 0}>
                     <Text testID="dash-no-payments" class={"text-base " + look.text.secondary}>
@@ -151,7 +165,7 @@ export function Dashboard() {
                     )}
                   </Each>
                 </View>
-                <View class={"flex-1 gap-1 p-5 " + look.card}>
+                <View testID="dash-top-card" class={"flex-1 gap-1 p-5 " + look.card}>
                   <Text class={"text-base font-semibold " + look.text.primary}>Top products</Text>
                   <If when={(stats()?.topProducts || []).length === 0}>
                     <Text testID="dash-no-products" class={"text-base " + look.text.secondary}>

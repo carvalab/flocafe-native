@@ -1,5 +1,4 @@
 import { List, Scroll, signal, Text, View, windowSize } from "nsgo";
-import { Input } from "nsgo/base";
 import { deleteHeldOrder, listHeldOrders, listTables, saveHeldOrder } from "app/tables";
 import { checkoutWithMethod, generateBill, listPosCategories, listPosProducts, payBillWithCustomer, quoteOrder, sendToKitchen, startOrder } from "app/pos";
 import { listCustomers } from "app/customers";
@@ -12,6 +11,10 @@ import { Split } from "./Split";
 import { money, appDecimals, amountInput, refreshMoneyFormat } from "../ui/money";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { PageHeader } from "../ui/PageHeader";
 import { ProductOptionsSheet } from "./ProductOptionsSheet";
 import { PosCustomerPicker } from "./PosCustomerPicker";
 import { PosDiscountSheet } from "./PosDiscountSheet";
@@ -22,9 +25,6 @@ import { PosTablePicker } from "./PosTablePicker";
 import { posOpenTable } from "../ui/navigation";
 import { heldItemsFromCart, cartFromHeld } from "../ui/held";
 import { look } from "../ui/look";
-
-// A card that answers a press in the same frame: the card surface plus the row's press state.
-const pressCard = look.card + " " + look.row;
 
 type CartAddon = { id: string; name: string; price: number; quantity: number };
 type CartItem = {
@@ -637,22 +637,23 @@ export function Pos() {
       <If when={screen() === "pos" && optionsSheet() === null}>
         <View class="flex-1 gap-5">
           <View class="flex-row flex-wrap items-center justify-between gap-3">
-            <View
-              role="button"
+            <Button
+              variant="plain"
               accessibilityLabel="Back to tables"
               onPress={() => screen.set("tables")}
-              class={"min-h-11 justify-center px-4 py-3 " + look.row}
             >
               <Text class={"text-base " + look.text.secondary}>Tables</Text>
+            </Button>
+            <PageHeader>Table {table()?.number}</PageHeader>
+            <View class={narrow() ? "flex-1" : "w-64"}>
+              <Field
+                label="Search products"
+                testID="pos-search"
+                value={search()}
+                placeholder="Search products"
+                onChange={({ value }: any) => search.set(value)}
+              />
             </View>
-            <Text class={"text-3xl font-semibold " + look.text.primary}>Table {table()?.number}</Text>
-            <Input
-              testID="pos-search"
-              value={search()}
-              placeholder="Search products"
-              class={narrow() ? "flex-1 " + look.input : "w-64 " + look.input}
-              onChange={({ value }: any) => search.set(value)}
-            />
           </View>
 
           {/* FloCafe's POS: the cart column runs the full height and its rows
@@ -671,29 +672,23 @@ export function Pos() {
               />
 
               <View class="flex-row flex-wrap gap-2">
-                <View
-                  role="button"
+                <Chip
                   testID="category-all"
                   accessibilityLabel="All categories"
+                  selected={categoryId() === ""}
                   onPress={() => categoryId.set("")}
-                  class={"px-5 py-3 " + (categoryId() === "" ? look.chip.on : look.chip.off)}
                 >
-                  <Text class={"text-base " + (categoryId() === "" ? look.text.onAccent : look.text.primary)}>
-                    All
-                  </Text>
-                </View>
+                  All
+                </Chip>
                 <Each of={categories()} key={(c: any) => c.id}>
                   {(c: any) => (
-                    <View
-                      role="button"
+                    <Chip
                       testID={"category-" + c().id}
+                      selected={categoryId() === c().id}
                       onPress={() => categoryId.set(c().id)}
-                      class={"px-5 py-3 " + (categoryId() === c().id ? look.chip.on : look.chip.off)}
                     >
-                      <Text class={"text-base " + (categoryId() === c().id ? look.text.onAccent : look.text.primary)}>
-                        {c().name}
-                      </Text>
-                    </View>
+                      {c().name}
+                    </Chip>
                   )}
                 </Each>
               </View>
@@ -702,16 +697,17 @@ export function Pos() {
                 <View class={narrow() ? "grid grid-cols-2 gap-3" : "grid grid-cols-4 gap-3"}>
                   <Each of={visibleProducts()} key={(p: any) => p.id}>
                     {(p: any) => (
-                      <View
-                        role="button"
+                      <Button
+                        variant="secondary"
                         testID={"product-" + p().id}
                         accessibilityLabel={"Add " + p().name}
                         onPress={() => productTap(p())}
-                        class={"min-h-32 justify-center gap-1 px-5 py-4 " + pressCard}
                       >
-                        <Text class={"text-lg font-medium " + look.text.primary}>{p().name}</Text>
-                        <Text class={"text-lg " + look.text.secondary}>{money(p().price, decimals())}</Text>
-                      </View>
+                        <View class="w-full gap-1">
+                          <Text class={"text-lg font-medium " + look.text.primary}>{p().name}</Text>
+                          <Text class={"text-lg " + look.text.secondary}>{money(p().price, decimals())}</Text>
+                        </View>
+                      </Button>
                     )}
                   </Each>
                 </View>
@@ -787,51 +783,46 @@ export function Pos() {
                 Open order {openOrderNumber()}
               </Text>
             </If>
-            <View
-              role="button"
+            <Button
+              variant="secondary"
               testID="hold-order"
               accessibilityLabel="Hold order"
               onPress={() => quote() && cart().length > 0 && holdOrder()}
-              class={"min-h-11 py-2 " + look.button.secondary}
             >
-              <Text class={"text-base font-medium " + look.text.primary}>Hold order</Text>
-            </View>
-            <View
-              role="button"
+              Hold order
+            </Button>
+            <Button
+              variant="secondary"
               testID="send-kitchen"
               accessibilityLabel="Send to kitchen"
+              disabled={cart().length === 0}
               onPress={() => cart().length > 0 && sendKot()}
-              class={"min-h-11 py-2 " + (cart().length > 0 ? look.button.secondary : look.button.disabled)}
             >
-              <Text class={"text-base " + (cart().length > 0 ? "font-medium " + look.text.primary : look.text.muted)}>
-                Send to kitchen
-              </Text>
-
-            </View>
+              Send to kitchen
+            </Button>
             <If when={openOrderID() !== 0 && cart().length === 0}>
-              <View
-                role="button"
+              <Button
+                variant="primary"
                 testID="pay-open-order"
                 accessibilityLabel="Pay open order"
                 onPress={() => openPayOrder()}
-                class={"mt-1 " + look.button.primary + " min-h-12 py-3"}
               >
                 <Text class={"text-center text-lg font-medium " + look.text.onAccent}>
                   Pay open order {openOrderNumber()} · {money(openBillTotal(), decimals())}
                 </Text>
-              </View>
+              </Button>
             </If>
-            <View
-              role="button"
+            <Button
+              variant="primary"
               testID="pay"
               accessibilityLabel="Pay"
+              disabled={!(quote() && cart().length > 0)}
               onPress={() => quote() && cart().length > 0 && goPay()}
-              class={"mt-1 " + (quote() && cart().length > 0 ? look.button.primary : look.button.disabled) + " min-h-12 py-3"}
             >
               <Text class={quote() && cart().length > 0 ? "text-lg font-medium " + look.text.onAccent : "text-lg " + look.text.muted}>
                 Pay
               </Text>
-            </View>
+            </Button>
           </View>
           </View>
         </View>
@@ -840,7 +831,7 @@ export function Pos() {
       <If when={screen() === "pay"}>
         <View class="max-w-4xl flex-1 flex-row gap-6">
           <View class="max-w-lg flex-1 gap-4">
-          <Text role="header" class={"text-3xl font-semibold " + look.text.primary}>Payment</Text>
+          <PageHeader>Payment</PageHeader>
           <View class="gap-1">
             <Text class={"text-lg " + look.text.secondary}>Amount due</Text>
             <Text testID="due" class={"text-4xl font-semibold " + look.text.primary}>
@@ -850,35 +841,29 @@ export function Pos() {
           <View class="flex-row flex-wrap gap-2">
             <Each of={paymentMethods()} key={(m: any) => m.key}>
               {(m: any) => (
-                <View
-                  role="button"
+                <Chip
                   testID={"method-" + m().key}
                   accessibilityLabel={"Pay with " + m().label}
+                  selected={methodKey() === m().key}
                   onPress={() => methodKey.set(m().key)}
-                  class={"px-5 py-3 " + (methodKey() === m().key ? look.chip.on : look.chip.off)}
                 >
-                  <Text class={"text-base " + (methodKey() === m().key ? look.text.onAccent : look.text.primary)}>
-                    {m().label}
-                  </Text>
-                </View>
+                  {m().label}
+                </Chip>
               )}
             </Each>
           </View>
           <If when={methodKey() === "cash"}>
-            <View class="gap-2">
-              <Text class={"text-lg " + look.text.primary}>Cash received</Text>
-              <Input
-                testID="tendered"
-                value={tendered()}
-                keyboardType="decimal-pad"
-                placeholder={amountText(dueTotal())}
-                class={"py-3 text-xl " + look.input}
-                onChange={({ value }: any) => {
-                  tenderedEdited.set(true);
-                  tendered.set(amountInput(value, decimals()));
-                }}
-              />
-            </View>
+            <Field
+              label="Cash received"
+              testID="tendered"
+              value={tendered()}
+              keyboardType="decimal-pad"
+              placeholder={amountText(dueTotal())}
+              onChange={({ value }: any) => {
+                tenderedEdited.set(true);
+                tendered.set(amountInput(value, decimals()));
+              }}
+            />
           </If>
           <If when={methodKey() === "cash" && tenderedNumber() > 0}>
             <View class={"flex-row justify-between px-4 py-3 " + look.card}>
@@ -898,36 +883,33 @@ export function Pos() {
               Charge the full amount by {selectedMethod().label}.
             </Text>
           </If>
-          <View
-            role="button"
+          <Button
+            variant="primary"
             testID="complete-payment"
             accessibilityLabel="Complete payment"
             onPress={completePayment}
-            class={look.button.primary + " min-h-16 py-5"}
           >
             <Text class={"text-center text-xl font-medium " + look.text.onAccent}>
               Complete payment · {money(dueTotal(), decimals())}
             </Text>
-          </View>
+          </Button>
           <If when={payTarget() === "new"}>
-            <View
-              role="button"
+            <Button
+              variant="secondary"
               testID="split"
               accessibilityLabel="Split check"
               onPress={startSplit}
-              class={look.button.secondary + " min-h-12 py-3"}
             >
               <Text class={"text-lg font-medium " + look.text.primary}>Split</Text>
-            </View>
+            </Button>
           </If>
-          <View
-            role="button"
+          <Button
+            variant="plain"
             accessibilityLabel="Back to order"
             onPress={() => screen.set("pos")}
-            class={"min-h-11 py-2 " + look.row}
           >
             <Text class={"text-base " + look.text.secondary}>Back to order</Text>
-          </View>
+          </Button>
           </View>
           <If when={methodKey() === "cash"}>
             <View class="w-80">

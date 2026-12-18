@@ -1,5 +1,6 @@
 import { Text, View } from "nsgo";
 import { look } from "../ui/look";
+import { Chip } from "../ui/Chip";
 
 // One row of the POS cart, as FloCafe lists an item: name and add-ons, then
 // minus, quantity and plus (frontend/src/components/pos/CartPanel.tsx:1094-1120).
@@ -24,25 +25,21 @@ export function PosCartLine(props: {
         </Each>
       </View>
       <View class="flex-row items-center gap-2">
-        <View
-          role="button"
+        <Chip
           testID={"minus-" + item().key}
           accessibilityLabel="Decrease quantity"
           onPress={() => props.onChangeQty(item().key, -1)}
-          class={"h-11 w-11 px-0 " + look.chip.off}
         >
-          <Text class={"text-2xl " + look.text.primary}>−</Text>
-        </View>
+          −
+        </Chip>
         <Text testID={"qty-" + item().key} class={"w-8 text-center text-lg " + look.text.primary}>{item().quantity}</Text>
-        <View
-          role="button"
+        <Chip
           testID={"plus-" + item().key}
           accessibilityLabel="Increase quantity"
           onPress={() => props.onChangeQty(item().key, 1)}
-          class={"h-11 w-11 px-0 " + look.chip.off}
         >
-          <Text class={"text-2xl " + look.text.primary}>+</Text>
-        </View>
+          +
+        </Chip>
       </View>
     </View>
   );

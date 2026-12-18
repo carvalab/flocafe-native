@@ -4,6 +4,9 @@
 import { effect, Scroll, signal, Text, View } from "nsgo";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { PageHeader } from "../ui/PageHeader";
 
 export type KitchenItem = {
   id: number;
@@ -74,9 +77,6 @@ export function elapsedText(createdAt: string, now: number): string {
   return h + "h " + (m < 10 ? "0" + m : "" + m) + "m";
 }
 
-const chip = "px-4 py-2 " + look.chip.off;
-const chipOn = "px-4 py-2 " + look.chip.on;
-const actionButton = "flex-1 px-4 py-2 " + look.button.secondary;
 const statusText: Record<string, string> = {
   pending: "Pending",
   preparing: "Preparing",
@@ -142,33 +142,36 @@ function Ticket(props: {
           </If>
           <View class="flex-row gap-2 pt-1">
             <If when={it.status === "pending"}>
-              <View
-                role="button"
-                testID={"item-prepare-" + it.id}
-                onPress={() => props.onMove(it, "preparing")}
-                class={actionButton}
-              >
-                <Text class={"text-base font-medium " + look.text.primary}>Preparing</Text>
+              <View class="flex-1">
+                <Button
+                  variant="secondary"
+                  testID={"item-prepare-" + it.id}
+                  onPress={() => props.onMove(it, "preparing")}
+                >
+                  Preparing
+                </Button>
               </View>
             </If>
             <If when={it.status === "pending" || it.status === "preparing"}>
-              <View
-                role="button"
-                testID={"item-ready-" + it.id}
-                onPress={() => props.onMove(it, "ready")}
-                class={actionButton}
-              >
-                <Text class={"text-base font-medium " + look.text.primary}>Ready</Text>
+              <View class="flex-1">
+                <Button
+                  variant="secondary"
+                  testID={"item-ready-" + it.id}
+                  onPress={() => props.onMove(it, "ready")}
+                >
+                  Ready
+                </Button>
               </View>
             </If>
             <If when={it.status === "ready"}>
-              <View
-                role="button"
-                testID={"item-served-" + it.id}
-                onPress={() => props.onMove(it, "served")}
-                class={actionButton}
-              >
-                <Text class={"text-base font-medium " + look.text.primary}>Served</Text>
+              <View class="flex-1">
+                <Button
+                  variant="secondary"
+                  testID={"item-served-" + it.id}
+                  onPress={() => props.onMove(it, "served")}
+                >
+                  Served
+                </Button>
               </View>
             </If>
           </View>
@@ -271,16 +274,12 @@ export function KitchenCore(props: { hub: KitchenHub }) {
   return (
     <View class={"flex-1 gap-4 p-4 " + look.page}>
       <View class="flex-row items-center justify-between gap-3">
-        <Text role="header" testID="kitchen-title" class={"text-2xl font-semibold " + look.text.primary}>
-          Kitchen
-        </Text>
+        <PageHeader testID="kitchen-title">Kitchen</PageHeader>
         <View class="flex-row items-center gap-3">
           <Text testID="kitchen-user" class={"text-base " + look.text.secondary}>
             {props.hub.userName()}
           </Text>
-          <View role="button" testID="kitchen-sign-out" onPress={signOut} class={look.button.secondary}>
-            <Text class={"text-base " + look.text.primary}>Sign out</Text>
-          </View>
+          <Button variant="secondary" testID="kitchen-sign-out" onPress={signOut}>Sign out</Button>
         </View>
       </View>
 
@@ -290,20 +289,13 @@ export function KitchenCore(props: { hub: KitchenHub }) {
 
       <View class="flex-row flex-wrap gap-2">
         {stations().map((s) => (
-          <View
-            role="button"
+          <Chip
             testID={"kitchen-station-" + s.id}
+            selected={stationID() === s.id}
             onPress={() => pickStation(s.id)}
-            class={stationID() === s.id ? chipOn : chip}
           >
-            <Text
-              class={
-                "text-base font-medium " + (stationID() === s.id ? look.text.onAccent : look.text.primary)
-              }
-            >
-              {s.name}
-            </Text>
-          </View>
+            {s.name}
+          </Chip>
         ))}
       </View>
 

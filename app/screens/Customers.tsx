@@ -1,15 +1,15 @@
 import { Scroll, signal, Text, View } from "nsgo";
-import { Input } from "nsgo/base";
 import { getCustomer, listCustomers, saveCustomer } from "app/customers";
 import { money, refreshMoneyFormat } from "../ui/money";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Field } from "../ui/Field";
+import { ListRow } from "../ui/ListRow";
+import { PageHeader } from "../ui/PageHeader";
 
 const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
-const field = look.input + " min-h-11 py-3";
-const row = look.row + " min-h-16 gap-1 px-4 py-3 rounded-none";
-const action = look.row + " min-h-11 justify-center self-start px-3";
 
 export function Customers() {
   refreshMoneyFormat();
@@ -111,6 +111,7 @@ export function Customers() {
 
   return (
     <View testID="customers-screen" class="flex-1 gap-4">
+      <PageHeader testID="customers-title">Customers</PageHeader>
       <If when={status() !== ""}>
         <Text testID="customers-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
       </If>
@@ -120,19 +121,19 @@ export function Customers() {
 
       <If when={mode() === "list"}>
         <View class="max-w-3xl flex-1 gap-3">
-          <View class="flex-row items-center gap-3">
+          <View class="flex-row items-end gap-3">
             <View class="flex-1">
-              <Input
-                class={field}
+              <Field
+                label="Search customers"
                 testID="customers-search"
                 value={query()}
                 placeholder="Search by name, phone or email"
                 onChange={({ value }: any) => onSearch(value)}
               />
             </View>
-            <View role="button" testID="customers-new" accessibilityLabel="New customer" onPress={startNew} class={look.button.primary}>
-              <Text class={"text-base font-medium " + look.text.onAccent}>New customer</Text>
-            </View>
+            <Button variant="primary" testID="customers-new" accessibilityLabel="New customer" onPress={startNew}>
+              New customer
+            </Button>
           </View>
           <If when={rows().length === 0}>
             <Text testID="customers-empty" class={"text-base " + look.text.secondary}>No customers found.</Text>
@@ -146,13 +147,12 @@ export function Customers() {
                     <If when={i() > 0}>
                       <View class={"mx-4 " + look.separator} />
                     </If>
-                    <View
-                      role="button"
+                    <ListRow
                       testID={"customer-row-" + c().id}
                       accessibilityLabel={"Open " + c().name}
                       onPress={() => openDetail(c())}
-                      class={row}
                     >
+                      <View class="flex-1 gap-1">
                       <View class="flex-row items-center justify-between gap-2">
                         <Text class={"flex-1 text-base font-medium " + look.text.primary}>{c().name}</Text>
                         <Text class={"text-sm tabular-nums " + look.text.secondary}>{c().phone ? c().phone : c().email}</Text>
@@ -164,7 +164,8 @@ export function Customers() {
                           <Text class={pill + " tabular-nums"}>{c().walletBalance} pts</Text>
                         </If>
                       </View>
-                    </View>
+                      </View>
+                    </ListRow>
                   </View>
                 )}
               </Each>
@@ -192,21 +193,20 @@ export function Customers() {
               </If>
             </View>
             <View class="flex-row gap-2">
-              <View
-                role="button"
+              <Button
+                variant="secondary"
                 testID="customers-back"
                 accessibilityLabel="Back"
                 onPress={() => {
                   status.set("");
                   mode.set("list");
                 }}
-                class={look.button.secondary}
               >
-                <Text class={"text-base font-medium " + look.text.primary}>Back</Text>
-              </View>
-              <View role="button" testID="customers-edit" accessibilityLabel="Edit" onPress={startEdit} class={look.button.secondary}>
-                <Text class={"text-base font-medium " + look.text.primary}>Edit</Text>
-              </View>
+                Back
+              </Button>
+              <Button variant="secondary" testID="customers-edit" accessibilityLabel="Edit" onPress={startEdit}>
+                Edit
+              </Button>
             </View>
           </View>
           <View class="flex-row flex-wrap gap-2">
@@ -271,66 +271,47 @@ export function Customers() {
           </Text>
           <Scroll class="flex-1">
             <View class="gap-3 pb-3 pr-1">
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Name</Text>
-                <Input class={field} testID="customers-name" value={cName()} onChange={({ value }: any) => cName.set(value)} />
-              </View>
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Phone</Text>
-                <Input
-                  class={field}
-                  testID="customers-phone"
-                  value={cPhone()}
-                  placeholder="+91 98765 43210"
-                  keyboardType="phone-pad"
-                  onChange={({ value }: any) => cPhone.set(value)}
-                />
-              </View>
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Email</Text>
-                <Input class={field} testID="customers-email" value={cEmail()} onChange={({ value }: any) => cEmail.set(value)} />
-              </View>
-              <View
-                role="button"
+              <Field label="Name" testID="customers-name" value={cName()} onChange={({ value }: any) => cName.set(value)} />
+              <Field
+                label="Phone"
+                testID="customers-phone"
+                value={cPhone()}
+                placeholder="+91 98765 43210"
+                keyboardType="phone-pad"
+                onChange={({ value }: any) => cPhone.set(value)}
+              />
+              <Field label="Email" testID="customers-email" value={cEmail()} onChange={({ value }: any) => cEmail.set(value)} />
+              <Button
+                variant="link"
                 testID="customers-advanced"
                 accessibilityLabel="Advanced customer fields"
                 onPress={() => advanced.set(!advanced())}
-                class={action}
               >
-                <Text class={"text-base font-medium " + look.accent.text}>
-                  {advanced() ? "Hide advanced" : "Advanced"}
-                </Text>
-              </View>
+                {advanced() ? "Hide advanced" : "Advanced"}
+              </Button>
               <If when={advanced()}>
                 <View class={"gap-3 p-4 " + look.card}>
-                  <View class="gap-1">
-                    <Text class={"text-sm font-medium " + look.text.secondary}>Address</Text>
-                    <Input class={field} testID="customers-address" value={cAddress()} onChange={({ value }: any) => cAddress.set(value)} />
-                  </View>
-                  <View class="gap-1">
-                    <Text class={"text-sm font-medium " + look.text.secondary}>Notes</Text>
-                    <Input class={field} testID="customers-notes" value={cNotes()} onChange={({ value }: any) => cNotes.set(value)} />
-                  </View>
+                  <Field label="Address" testID="customers-address" value={cAddress()} onChange={({ value }: any) => cAddress.set(value)} />
+                  <Field label="Notes" testID="customers-notes" value={cNotes()} onChange={({ value }: any) => cNotes.set(value)} />
                 </View>
               </If>
             </View>
           </Scroll>
           <View class="flex-row flex-wrap items-center gap-2 pt-2">
-            <View
-              role="button"
+            <Button
+              variant="secondary"
               testID="customers-cancel"
               accessibilityLabel="Cancel"
               onPress={() => {
                 error.set("");
                 mode.set(cID() === "" ? "list" : "detail");
               }}
-              class={look.button.secondary}
             >
-              <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
-            </View>
-            <View role="button" testID="customers-save" accessibilityLabel="Save customer" onPress={submit} class={look.button.primary}>
-              <Text class={"text-base font-medium " + look.text.onAccent}>Save customer</Text>
-            </View>
+              Cancel
+            </Button>
+            <Button variant="primary" testID="customers-save" accessibilityLabel="Save customer" onPress={submit}>
+              Save customer
+            </Button>
           </View>
         </View>
       </If>

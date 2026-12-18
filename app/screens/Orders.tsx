@@ -1,6 +1,5 @@
 import { Scroll, signal, Text, View } from "nsgo";
-import { Input } from "nsgo/base";
-import { Select, Sheet } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import { getOrder, listOrders, reprintTicket, searchOrders } from "app/orders";
 import { applyOrderDiscount, cancelOrder, generateBill, payBillWithMethod, removeOrderItem } from "app/pos";
 import { listPaymentMethods } from "app/payments";
@@ -10,8 +9,13 @@ import { listTables } from "app/store";
 import { money, appDecimals, amountInput, refreshMoneyFormat } from "../ui/money";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
-import { DialogIn } from "../ui/motion";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { ListRow } from "../ui/ListRow";
+import { PageHeader } from "../ui/PageHeader";
+import { Sheet } from "../ui/Sheet";
 
 const ranges = [
   { id: "today", label: "Today" },
@@ -29,10 +33,18 @@ const statuses = [
   { value: "cancelled", label: "Cancelled" },
 ];
 
-const field = look.input + " min-h-11 py-3";
-const row = look.row + " min-h-16 gap-1 px-4 py-3 rounded-none";
-const action = look.row + " min-h-11 justify-center self-start px-3";
-const closeButton = look.button.secondary + " h-11 w-11 rounded-full px-0 py-0";
+const statusPill = (s: string) => {
+  if (s === "completed" || s === "served" || s === "ready") return look.pill.success;
+  if (s === "preparing") return look.pill.info;
+  if (s === "cancelled") return look.pill.danger;
+  return look.pill.warning;
+};
+const payPill = (s: string) => {
+  if (s === "paid") return look.pill.success;
+  if (s === "partial" || s === "partially_paid") return look.pill.warning;
+  if (s === "refunded" || s === "partially_refunded") return look.pill.danger;
+  return look.pill.neutral;
+};
 
 export function Orders() {
   refreshMoneyFormat();
@@ -274,26 +286,29 @@ export function Orders() {
 
   return (
     <View testID="orders-screen" class="flex-1 gap-4">
-      <View class="flex-row items-center justify-end gap-2">
-        <Each of={ranges} key={(r: any) => r.id}>
-          {(r: any) => (
-            <View
-              role="button"
-              testID={"orders-range-" + r().id}
-              accessibilityLabel={"Show " + r().label}
-              onPress={() => {
-                range.set(r().id);
-                load(true);
-              }}
-              class={range() === r().id ? look.chip.on : look.chip.off}
-            >
-              <Text class={"text-base font-medium " + (range() === r().id ? look.text.onAccent : look.text.primary)}>
+      <If when={detail() === null}>
+        <PageHeader testID="orders-title">Orders</PageHeader>
+        <View class="flex-row items-center justify-end gap-2">
+          <Each of={ranges} key={(r: any) => r.id}>
+            {(r: any) => (
+              <Chip
+                testID={"orders-range-" + r().id}
+                accessibilityLabel={"Show " + r().label}
+                selected={range() === r().id}
+                onPress={() => {
+                  range.set(r().id);
+                  load(true);
+                }}
+              >
                 {r().label}
-              </Text>
-            </View>
-          )}
-        </Each>
-      </View>
+              </Chip>
+            )}
+          </Each>
+        </View>
+      </If>
+      <If when={detail() !== null}>
+        <PageHeader testID="order-detail-number">{detail()?.orderNumber}</PageHeader>
+      </If>
 
       <If when={error() !== ""}>
         <ErrorBanner testID="orders-error" text={error()} />
@@ -301,11 +316,11 @@ export function Orders() {
 
       <If when={detail() === null}>
         <View class="flex-1 gap-3">
-          <Input
+          <Field
+            label="Search orders"
             testID="orders-search"
             value={search()}
             placeholder="Search order number, name or phone"
-            class={field}
             onChange={({ value }: any) => {
               search.set(value);
               load(true);
@@ -316,6 +331,7 @@ export function Orders() {
               <Text class={"text-sm font-medium " + look.text.secondary}>Status</Text>
               <Select
                 style={{ height: 44, fontSize: 16 } as any}
+                accessibilityLabel="Status"
                 testID="orders-status"
                 options={statuses}
                 value={status()}
@@ -329,6 +345,7 @@ export function Orders() {
               <Text class={"text-sm font-medium " + look.text.secondary}>Table</Text>
               <Select
                 style={{ height: 44, fontSize: 16 } as any}
+                accessibilityLabel="Table"
                 testID="orders-table"
                 options={tableOptions()}
                 value={tableID()}
@@ -357,39 +374,48 @@ export function Orders() {
                       <If when={i() > 0}>
                         <View class={"mx-4 " + look.separator} />
                       </If>
-                      <View
-                        role="button"
+                      <ListRow
                         testID={o().rowTestID}
                         accessibilityLabel={"Order " + o().orderNumber}
                         onPress={() => pick(o())}
-                        class={row}
                       >
-                        <View class="flex-row items-center justify-between gap-2">
-                          <Text class={"text-base font-medium " + look.text.primary}>
-                            {o().orderNumber}
-                          </Text>
-                          <Text class={"text-base font-semibold tabular-nums " + look.text.primary}>
-                            {money(o().total)}
-                          </Text>
+                        <View class="flex-1 gap-1">
+                          <View class="flex-row items-center justify-between gap-2">
+                            <Text class={"text-base font-medium " + look.text.primary}>
+                              {o().orderNumber}
+                            </Text>
+                            <Text class={"text-base font-semibold tabular-nums " + look.text.primary}>
+                              {money(o().total)}
+                            </Text>
+                          </View>
+                          <View class="flex-row items-center justify-between gap-2">
+                            <View class="flex-row items-center gap-1">
+                              <Text class={"text-sm " + look.text.secondary}>
+                                {(o().tableName ? "Table " + o().tableName + " · " : "")}
+                              </Text>
+                              <Text class={"rounded-full px-2 py-0.5 text-xs font-medium " + statusPill(o().status)}>
+                                {o().status}
+                              </Text>
+                            </View>
+                            <View class="flex-row items-center gap-1">
+                              <Text class={"text-sm " + look.text.secondary}>{o().createdAt.slice(0, 16)}</Text>
+                              <Text class={"text-sm " + look.text.secondary}>·</Text>
+                              <Text class={"rounded-full px-2 py-0.5 text-xs font-medium " + payPill(o().paymentStatus)}>
+                                {o().paymentStatus || "unpaid"}
+                              </Text>
+                            </View>
+                          </View>
                         </View>
-                        <View class="flex-row items-center justify-between gap-2">
-                          <Text class={"text-sm " + look.text.secondary}>
-                            {(o().tableName ? "Table " + o().tableName + " · " : "") + o().status}
-                          </Text>
-                          <Text class={"text-sm " + look.text.secondary}>
-                            {o().createdAt.slice(0, 16)} · {o().paymentStatus || "unpaid"}
-                          </Text>
-                        </View>
-                      </View>
+                      </ListRow>
                     </View>
                   )}
                 </Each>
               </View>
               </If>
               <If when={hasMore()}>
-                <View role="button" testID="orders-more" accessibilityLabel="Load more" onPress={() => load(false)} class={look.button.secondary}>
-                  <Text class={"text-base font-medium " + look.text.primary}>Load more</Text>
-                </View>
+                <Button variant="secondary" testID="orders-more" accessibilityLabel="Load more" onPress={() => load(false)}>
+                  Load more
+                </Button>
               </If>
             </View>
           </Scroll>
@@ -397,10 +423,10 @@ export function Orders() {
       </If>
 
       <If when={detail() !== null}>
-        <View testID="order-detail" class={"max-w-4xl flex-1 gap-4 p-5 " + look.card}>
+        <View testID="order-detail" class={"flex-1 gap-4 p-5 " + look.card}>
           <View class="flex-row items-center justify-between gap-3">
-            <View
-              role="button"
+            <Button
+              variant="secondary"
               testID="orders-back"
               accessibilityLabel="Back to orders"
               onPress={() => {
@@ -408,17 +434,13 @@ export function Orders() {
                 refundOpen.set(false);
                 detail.set(null);
               }}
-              class={look.button.secondary}
             >
-              <Text class={"text-base font-medium " + look.text.primary}>Back</Text>
-            </View>
-            <Text testID="order-detail-number" class={"text-xl font-semibold " + look.text.primary}>
-              {detail()?.orderNumber}
-            </Text>
+              Back
+            </Button>
             <View class="flex-row items-center gap-2">
               <If when={detail()?.status !== "completed" && detail()?.status !== "cancelled"}>
-                <View
-                  role="button"
+                <Button
+                  variant="secondary"
                   testID="order-cancel-open"
                   accessibilityLabel="Cancel order"
                   onPress={() => {
@@ -427,19 +449,18 @@ export function Orders() {
                     cancelReason.set("");
                     cancelOpen.set(true);
                   }}
-                  class={look.button.secondary}
                 >
-                  <Text class={"text-base font-medium " + look.text.primary}>Cancel order</Text>
-                </View>
+                  Cancel order
+                </Button>
               </If>
               <If when={refundable()}>
-                <View role="button" testID="refund-open" accessibilityLabel="Refund" onPress={() => refundOpen.set(true)} class={look.button.secondary}>
-                  <Text class={"text-base font-medium " + look.text.primary}>Refund</Text>
-                </View>
+                <Button variant="secondary" testID="refund-open" accessibilityLabel="Refund" onPress={() => refundOpen.set(true)}>
+                  Refund
+                </Button>
               </If>
-              <View role="button" testID="orders-reprint" accessibilityLabel="Reprint ticket" onPress={reprint} class={look.button.secondary}>
-                <Text class={"text-base font-medium " + look.text.primary}>Reprint ticket</Text>
-              </View>
+              <Button variant="secondary" testID="orders-reprint" accessibilityLabel="Reprint ticket" onPress={reprint}>
+                Reprint ticket
+              </Button>
             </View>
           </View>
           <Text class={"text-sm " + look.text.secondary}>
@@ -492,17 +513,16 @@ export function Orders() {
                           it().status !== "cancelled" && it().status !== "voided" &&
                           it().status !== "void_adjustment" && it().status !== "refunded"
                         }>
-                          <View
-                            role="button"
+                          <Button
+                            variant="plain"
                             testID={"order-item-remove-" + it().id}
                             accessibilityLabel="Remove item"
                             onPress={() => removeItem(it())}
-                            class={look.row + " min-h-11 justify-center px-3 py-2"}
                           >
                             <Text class={"text-base " + look.text.danger}>
                               {it().status === "preparing" || it().status === "ready" || it().status === "served" ? "Void" : "Remove"}
                             </Text>
-                          </View>
+                          </Button>
                         </If>
                       </View>
                     </View>
@@ -548,41 +568,30 @@ export function Orders() {
                   <View class="flex-row flex-wrap gap-2">
                     <Each of={paymentMethods()} key={(m: any) => m.key}>
                       {(m: any) => (
-                        <View
-                          role="button"
+                        <Chip
                           testID={"take-payment-method-" + m().key}
                           accessibilityLabel={"Take payment by " + m().label}
+                          selected={payMethodKey() === m().key}
                           onPress={() => payMethodKey.set(m().key)}
-                          class={payMethodKey() === m().key ? look.chip.on : look.chip.off}
                         >
-                          <Text class={"text-base font-medium " + (payMethodKey() === m().key ? look.text.onAccent : look.text.primary)}>
-                            {m().label}
-                          </Text>
-                        </View>
+                          {m().label}
+                        </Chip>
                       )}
                     </Each>
                   </View>
                   <If when={payMethodKey() === "cash"}>
-                    <Input
+                    <Field
+                      label="Cash tendered"
                       testID="take-payment-tendered"
                       value={payTendered()}
                       placeholder={String(billDue(detail()))}
                       keyboardType="decimal-pad"
-                      class={field}
                       onChange={({ value }: any) => payTendered.set(value)}
                     />
                   </If>
-                  <View
-                    role="button"
-                    testID="take-payment"
-                    accessibilityLabel="Take payment"
-                    onPress={takePayment}
-                    class={look.button.primary}
-                  >
-                    <Text class={"text-base font-medium " + look.text.onAccent}>
-                      {"Take payment " + money(billDue(detail()), dec)}
-                    </Text>
-                  </View>
+                  <Button variant="primary" testID="take-payment" accessibilityLabel="Take payment" onPress={takePayment}>
+                    {"Take payment " + money(billDue(detail()), dec)}
+                  </Button>
                 </View>
               </If>
               <If when={
@@ -592,58 +601,52 @@ export function Orders() {
               }>
                 <View class={"gap-3 p-4 " + look.card}>
                   <Text class={"text-base font-semibold " + look.text.primary}>Order discount</Text>
-                  <View class="flex-row items-center gap-2">
-                    <View
-                      role="button"
+                  <View class="flex-row items-end gap-2">
+                    <Chip
                       testID="order-discount-pct"
                       accessibilityLabel="Percentage discount"
+                      selected={discountType() === "percentage"}
                       onPress={() => discountType.set("percentage")}
-                      class={discountType() === "percentage" ? look.chip.on : look.chip.off}
                     >
-                      <Text class={"text-base font-medium " + (discountType() === "percentage" ? look.text.onAccent : look.text.primary)}>%</Text>
-                    </View>
-                    <View
-                      role="button"
+                      %
+                    </Chip>
+                    <Chip
                       testID="order-discount-amt"
                       accessibilityLabel="Amount discount"
+                      selected={discountType() === "amount"}
                       onPress={() => discountType.set("amount")}
-                      class={discountType() === "amount" ? look.chip.on : look.chip.off}
                     >
-                      <Text class={"text-base font-medium " + (discountType() === "amount" ? look.text.onAccent : look.text.primary)}>Amt</Text>
+                      Amt
+                    </Chip>
+                    <View class="flex-1">
+                      <Field
+                        label="Discount value"
+                        testID="order-discount-value"
+                        value={discountValue()}
+                        placeholder="0"
+                        keyboardType="decimal-pad"
+                        onChange={({ value }: any) => discountValue.set(value)}
+                      />
                     </View>
-                    <Input
-                      testID="order-discount-value"
-                      value={discountValue()}
-                      placeholder="0"
-                      keyboardType="decimal-pad"
-                      class={field + " flex-1"}
-                      onChange={({ value }: any) => discountValue.set(value)}
-                    />
                   </View>
-                  <Input
+                  <Field
+                    label="Discount reason"
                     testID="order-discount-reason"
                     value={discountReason()}
                     placeholder="Reason (optional)"
-                    class={field}
                     onChange={({ value }: any) => discountReason.set(value)}
                   />
-                  <Input
+                  <Field
+                    label="Manager PIN"
                     testID="order-action-pin"
                     value={actionPin()}
                     placeholder="Manager PIN"
                     keyboardType="number-pad"
-                    class={field}
                     onChange={({ value }: any) => actionPin.set(value)}
                   />
-                  <View
-                    role="button"
-                    testID="order-discount-apply"
-                    accessibilityLabel="Apply discount"
-                    onPress={applyDiscount}
-                    class={look.button.primary}
-                  >
-                    <Text class={"text-base font-medium " + look.text.onAccent}>Apply discount</Text>
-                  </View>
+                  <Button variant="primary" testID="order-discount-apply" accessibilityLabel="Apply discount" onPress={applyDiscount}>
+                    Apply discount
+                  </Button>
                 </View>
               </If>
             </View>
@@ -652,154 +655,121 @@ export function Orders() {
       </If>
 
       <Sheet
-        testID="cancel-order-sheet"
-        accessibilityLabel="Cancel order"
         open={cancelOpen() && detail() !== null}
         onClose={() => cancelOpen.set(false)}
+        title="Cancel order"
+        testID="cancel-order-sheet"
+        closeTestID="cancel-order-close"
       >
-        <If when={cancelOpen() && detail() !== null}>
-          <DialogIn testID="cancel-order-panel" class={"w-full max-w-lg gap-3 self-center p-4 " + look.sheet}>
-            <View class="flex-row items-center justify-between">
-              <Text class={"text-2xl font-semibold " + look.text.primary}>Cancel order</Text>
-              <View
-                role="button"
-                testID="cancel-order-close"
-                accessibilityLabel="Close cancel order"
-                onPress={() => cancelOpen.set(false)}
-                class={closeButton}
-              >
-                <Text class={"text-xl " + look.text.secondary}>×</Text>
-              </View>
-            </View>
-            <Text class={"text-base " + look.text.secondary}>The order totals stay on record.</Text>
-            <Input
-              testID="cancel-order-reason"
-              value={cancelReason()}
-              placeholder="Reason (optional)"
-              class={field}
-              onChange={({ value }: any) => cancelReason.set(value)}
+        <View testID="cancel-order-panel" class="gap-3">
+          <Text class={"text-base " + look.text.secondary}>The order totals stay on record.</Text>
+          <Field
+            label="Cancellation reason"
+            testID="cancel-order-reason"
+            value={cancelReason()}
+            placeholder="Reason (optional)"
+            onChange={({ value }: any) => cancelReason.set(value)}
+          />
+          <If when={cancelNeedsPin()}>
+            <Field
+              label="Manager PIN"
+              testID="cancel-order-pin"
+              value={actionPin()}
+              placeholder="Manager PIN"
+              keyboardType="number-pad"
+              onChange={({ value }: any) => actionPin.set(value)}
             />
-            <If when={cancelNeedsPin()}>
-              <Input
-                testID="cancel-order-pin"
-                value={actionPin()}
-                placeholder="Manager PIN"
-                keyboardType="number-pad"
-                class={field}
-                onChange={({ value }: any) => actionPin.set(value)}
-              />
-            </If>
-            <View
-              role="button"
-              testID="cancel-order-confirm"
-              accessibilityLabel="Cancel order"
-              onPress={submitCancel}
-              class={look.button.destructive}
-            >
-              <Text class={"text-base font-medium " + look.text.onAccent}>Cancel order</Text>
-            </View>
-          </DialogIn>
-        </If>
+          </If>
+          <Button variant="destructive" testID="cancel-order-confirm" accessibilityLabel="Cancel order" onPress={submitCancel}>
+            Cancel order
+          </Button>
+        </View>
       </Sheet>
 
       <Sheet
-        testID="refund-sheet"
-        accessibilityLabel="Refund"
         open={refundOpen() && refundable()}
         onClose={() => {
           refundOpen.set(false);
         }}
+        title="Refund"
+        testID="refund-sheet"
+        closeTestID="refund-cancel"
       >
-        <If when={refundOpen() && Boolean(refundable())}>
-          <DialogIn testID="refund-panel" class={"w-full max-w-lg gap-3 self-center p-4 " + look.sheet}>
-            <View class="flex-row items-center justify-between">
-              <Text class={"text-2xl font-semibold " + look.text.primary}>Refund</Text>
-              <View
-                role="button"
-                testID="refund-cancel"
-                accessibilityLabel="Close refund"
-                onPress={() => refundOpen.set(false)}
-                class={closeButton}
-              >
-                <Text class={"text-xl " + look.text.secondary}>×</Text>
-              </View>
-            </View>
-            <View class="flex-row gap-2">
-              <View
-                role="button"
-                testID="refund-method-cash"
-                accessibilityLabel="Cash"
-                onPress={() => refundMethod.set("cash")}
-                class={refundMethod() === "cash" ? look.chip.on : look.chip.off}
-              >
-                <Text class={"text-base font-medium " + (refundMethod() === "cash" ? look.text.onAccent : look.text.primary)}>Cash</Text>
-              </View>
-              <View
-                role="button"
-                testID="refund-method-card"
-                accessibilityLabel="Card"
-                onPress={() => refundMethod.set("card")}
-                class={refundMethod() === "card" ? look.chip.on : look.chip.off}
-              >
-                <Text class={"text-base font-medium " + (refundMethod() === "card" ? look.text.onAccent : look.text.primary)}>Card</Text>
-              </View>
-            </View>
-            <Input
-              testID="refund-amount"
-              value={refundAmount()}
-              placeholder="Amount"
-              keyboardType="decimal-pad"
-              class={field}
-              onChange={({ value }: any) => refundAmount.set(amountInput(value, dec))}
+        <View testID="refund-panel" class="gap-3">
+          <View class="flex-row gap-2">
+            <Chip
+              testID="refund-method-cash"
+              accessibilityLabel="Cash"
+              selected={refundMethod() === "cash"}
+              onPress={() => refundMethod.set("cash")}
+            >
+              Cash
+            </Chip>
+            <Chip
+              testID="refund-method-card"
+              accessibilityLabel="Card"
+              selected={refundMethod() === "card"}
+              onPress={() => refundMethod.set("card")}
+            >
+              Card
+            </Chip>
+          </View>
+          <Field
+            label="Refund amount"
+            testID="refund-amount"
+            value={refundAmount()}
+            placeholder="Amount"
+            keyboardType="decimal-pad"
+            onChange={({ value }: any) => refundAmount.set(amountInput(value, dec))}
+          />
+          <Field
+            label="Refund reason"
+            testID="refund-reason"
+            value={refundReason()}
+            placeholder="Reason"
+            onChange={({ value }: any) => refundReason.set(value)}
+          />
+          <If when={approvers().length > 1}>
+            <Text class={"text-sm font-medium " + look.text.secondary}>Approver</Text>
+            <Select
+              style={{ height: 44, fontSize: 16 } as any}
+              accessibilityLabel="Approver"
+              testID="refund-approver"
+              options={approvers().map((m: any) => ({ value: m.id, label: m.name + " (" + m.role + ")" }))}
+              value={selectedApproverID()}
+              onChange={({ value }: any) => approverID.set(value)}
             />
-            <Input
-              testID="refund-reason"
-              value={refundReason()}
-              placeholder="Reason"
-              class={field}
-              onChange={({ value }: any) => refundReason.set(value)}
-            />
-            <If when={approvers().length > 1}>
-              <Text class={"text-sm font-medium " + look.text.secondary}>Approver</Text>
-              <Select
-                style={{ height: 44, fontSize: 16 } as any}
-                testID="refund-approver"
-                options={approvers().map((m: any) => ({ value: m.id, label: m.name + " (" + m.role + ")" }))}
-                value={selectedApproverID()}
-                onChange={({ value }: any) => approverID.set(value)}
-              />
-            </If>
-            <If when={approvers().length === 1}>
-              <Text testID="refund-approver-name" class={"text-base " + look.text.secondary}>
-                {"Approver: " + approvers()[0].name}
-              </Text>
-            </If>
-            <If when={approvers().length === 0}>
-              <Text testID="refund-approver-none" class={"text-base " + look.text.danger}>
-                No active owner or manager with a PIN
-              </Text>
-            </If>
-            <Input
-              testID="refund-pin"
-              value={actionPin()}
-              placeholder="Approver PIN"
-              keyboardType="number-pad"
-              class={field}
-              onChange={({ value }: any) => actionPin.set(value)}
-            />
-            <View role="button" testID="refund-apply" accessibilityLabel="Refund" onPress={submitRefund} class={look.button.primary}>
-              <Text class={"text-base font-medium " + look.text.onAccent}>Refund</Text>
-            </View>
-            <Each of={detail()?.refunds || []} key={(r: any) => r.id}>
-              {(r: any) => (
-                <View class="flex-row justify-between gap-3">
-                  <Text class={"text-sm " + look.text.secondary}>{r().method + " · " + (r().reason || "refund")}</Text>
-                  <Text testID={"refund-row-" + r().id} class={"text-sm tabular-nums " + look.text.primary}>{money(r().amount, dec)}</Text>
-                </View>
-              )}
-            </Each>
-          </DialogIn>
-        </If>
+          </If>
+          <If when={approvers().length === 1}>
+            <Text testID="refund-approver-name" class={"text-base " + look.text.secondary}>
+              {"Approver: " + approvers()[0].name}
+            </Text>
+          </If>
+          <If when={approvers().length === 0}>
+            <Text testID="refund-approver-none" class={"text-base " + look.text.danger}>
+              No active owner or manager with a PIN
+            </Text>
+          </If>
+          <Field
+            label="Approver PIN"
+            testID="refund-pin"
+            value={actionPin()}
+            placeholder="Approver PIN"
+            keyboardType="number-pad"
+            onChange={({ value }: any) => actionPin.set(value)}
+          />
+          <Button variant="primary" testID="refund-apply" accessibilityLabel="Refund" onPress={submitRefund}>
+            Refund
+          </Button>
+          <Each of={detail()?.refunds || []} key={(r: any) => r.id}>
+            {(r: any) => (
+              <View class="flex-row justify-between gap-3">
+                <Text class={"text-sm " + look.text.secondary}>{r().method + " · " + (r().reason || "refund")}</Text>
+                <Text testID={"refund-row-" + r().id} class={"text-sm tabular-nums " + look.text.primary}>{money(r().amount, dec)}</Text>
+              </View>
+            )}
+          </Each>
+        </View>
       </Sheet>
     </View>
   );

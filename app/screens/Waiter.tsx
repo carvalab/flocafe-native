@@ -1,5 +1,4 @@
 import { Scroll, signal, Text, View, windowSize } from "nsgo";
-import { Input } from "nsgo/base";
 import { nextEvent, signOut } from "app/role";
 import { listCategories, listProducts, listTables } from "app/store";
 import { getProductOptions } from "app/catalog";
@@ -11,6 +10,11 @@ import { money, appDecimals, refreshMoneyFormat } from "../ui/money";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { ProductOptionsSheet } from "./ProductOptionsSheet";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { ListRow } from "../ui/ListRow";
+import { PageHeader } from "../ui/PageHeader";
 
 type CartAddon = { id: string; name: string; price: number; quantity: number };
 type Line = {
@@ -24,10 +28,6 @@ type Line = {
   addons: CartAddon[];
   note: string;
 };
-
-const field = "min-h-11 " + look.input;
-const pressCard = look.card + " " + look.row;
-const stepper = "h-12 w-12 px-0 " + look.chip.off;
 
 function statusLabel(s: string): string {
   if (s === "preparing") return "Preparing";
@@ -302,29 +302,27 @@ export function Waiter(props: { onSignOut: () => void }) {
       <View class="flex-row items-center justify-between gap-3 px-4 py-2">
         <View class="flex-row items-center gap-2">
           <If when={!wide() && selectedTable() !== null}>
-            <View
-              role="button"
+            <Button
+              variant="plain"
               testID="waiter-tables"
               accessibilityLabel="Back to tables"
               onPress={backToTables}
-              class={"min-h-11 justify-center px-3 py-2 " + look.row}
             >
               <Text class={"text-base " + look.text.secondary}>Tables</Text>
-            </View>
+            </Button>
           </If>
-          <Text role="header" testID="waiter-title" class={"text-2xl font-semibold " + look.text.primary}>
+          <PageHeader testID="waiter-title">
             {selectedTable() !== null && !wide() ? "Table " + selectedTable().number : "Waiter"}
-          </Text>
+          </PageHeader>
         </View>
-        <View
-          role="button"
+        <Button
+          variant="secondary"
           testID="waiter-sign-out"
           accessibilityLabel="Sign out"
           onPress={leave}
-          class={look.button.secondary + " min-h-11 px-3 py-2"}
         >
-          <Text class={"text-base " + look.text.primary}>Sign out</Text>
-        </View>
+          Sign out
+        </Button>
       </View>
       <View class={look.separator} />
 
@@ -358,31 +356,28 @@ export function Waiter(props: { onSignOut: () => void }) {
                 <View class={tableCols()}>
                   <Each of={tables()} key={(t: any) => t.id}>
                     {(t: any) => (
-                      <View
-                        role="button"
+                      <ListRow
                         testID={"waiter-table-" + t().number}
                         accessibilityLabel={"Table " + t().number}
+                        selected={selectedTable() !== null && selectedTable().id === t().id}
                         onPress={() => openTable(t())}
-                        class={
-                          selectedTable() !== null && selectedTable().id === t().id
-                            ? "min-h-20 justify-center gap-1 border-2 px-4 py-3 " + look.accent.soft + " " + look.accent.border + " " + look.row
-                            : "min-h-20 justify-center gap-1 px-4 py-3 " + pressCard
-                        }
                       >
-                        <Text class={"text-xl font-medium " + look.text.primary}>
-                          Table {t().number}
-                        </Text>
-                        <If when={openForTable(t().id) !== null}>
-                          <Text testID={"waiter-table-state-" + t().number} class={"text-base " + look.warning.text}>
-                            Open · {statusLabel(openForTable(t().id).status)} · {money(Number(openForTable(t().id).total || 0), decimals)}
+                        <View class="min-h-16 flex-1 justify-center gap-1">
+                          <Text class={"text-xl font-medium " + look.text.primary}>
+                            Table {t().number}
                           </Text>
-                        </If>
-                        <If when={openForTable(t().id) === null}>
-                          <Text testID={"waiter-table-state-" + t().number} class={"text-base " + look.text.secondary}>
-                            Available
-                          </Text>
-                        </If>
-                      </View>
+                          <If when={openForTable(t().id) !== null}>
+                            <Text testID={"waiter-table-state-" + t().number} class={"text-base " + look.warning.text}>
+                              Open · {statusLabel(openForTable(t().id).status)} · {money(Number(openForTable(t().id).total || 0), decimals)}
+                            </Text>
+                          </If>
+                          <If when={openForTable(t().id) === null}>
+                            <Text testID={"waiter-table-state-" + t().number} class={"text-base " + look.text.secondary}>
+                              Available
+                            </Text>
+                          </If>
+                        </View>
+                      </ListRow>
                     )}
                   </Each>
                 </View>
@@ -417,15 +412,14 @@ export function Waiter(props: { onSignOut: () => void }) {
                             {statusLabel(it().status)}
                           </Text>
                           <If when={it().status === "ready" && canServe()}>
-                            <View
-                              role="button"
+                            <Button
+                              variant="primary"
                               testID={"waiter-served-" + it().id}
                               accessibilityLabel={"Mark " + it().productName + " served"}
                               onPress={() => markServed(it())}
-                              class={look.button.primary + " min-h-11 px-4 py-2"}
                             >
-                              <Text class={"text-base font-medium " + look.text.onAccent}>Served</Text>
-                            </View>
+                              Served
+                            </Button>
                           </If>
                         </View>
                         <Each of={it().addons || []} key={(a: string) => a}>
@@ -443,62 +437,48 @@ export function Waiter(props: { onSignOut: () => void }) {
               </If>
 
               <View class="gap-2">
-                <Input
+                <Field
+                  label="Search menu"
                   testID="waiter-search"
                   value={search()}
                   placeholder="Search menu"
-                  class={field}
                   onChange={({ value }: any) => search.set(value)}
                 />
                 <View class="flex-row flex-wrap gap-2">
-                  <View
-                    role="button"
+                  <Chip
                     testID="waiter-category-all"
                     accessibilityLabel="All categories"
+                    selected={categoryID() === ""}
                     onPress={() => categoryID.set("")}
-                    class={
-                      categoryID() === ""
-                        ? "px-4 py-2 " + look.chip.on
-                        : "px-4 py-2 " + look.chip.off
-                    }
                   >
-                    <Text class={categoryID() === "" ? "text-base " + look.text.onAccent : "text-base " + look.text.primary}>
-                      All
-                    </Text>
-                  </View>
+                    All
+                  </Chip>
                   <Each of={categories()} key={(c: any) => c.id}>
                     {(c: any) => (
-                      <View
-                        role="button"
+                      <Chip
                         testID={"waiter-category-" + c().id}
                         accessibilityLabel={c().name}
+                        selected={categoryID() === c().id}
                         onPress={() => categoryID.set(c().id)}
-                        class={
-                          categoryID() === c().id
-                            ? "px-4 py-2 " + look.chip.on
-                            : "px-4 py-2 " + look.chip.off
-                        }
                       >
-                        <Text class={categoryID() === c().id ? "text-base " + look.text.onAccent : "text-base " + look.text.primary}>
-                          {c().name}
-                        </Text>
-                      </View>
+                        {c().name}
+                      </Chip>
                     )}
                   </Each>
                 </View>
                 <View class={productCols()}>
                   <Each of={visibleProducts()} key={(p: any) => p.id}>
                     {(p: any) => (
-                      <View
-                        role="button"
+                      <ListRow
                         testID={"waiter-product-" + p().id}
                         accessibilityLabel={"Add " + p().name}
                         onPress={() => productTap(p())}
-                        class={"min-h-24 justify-center gap-1 px-4 py-3 " + pressCard}
                       >
-                        <Text class={"text-base font-medium " + look.text.primary}>{p().name}</Text>
-                        <Text class={"text-base " + look.text.secondary}>{money(Number(p().price || 0), decimals)}</Text>
-                      </View>
+                        <View class="min-h-20 flex-1 justify-center gap-1">
+                          <Text class={"text-base font-medium " + look.text.primary}>{p().name}</Text>
+                          <Text class={"text-base " + look.text.secondary}>{money(Number(p().price || 0), decimals)}</Text>
+                        </View>
+                      </ListRow>
                     )}
                   </Each>
                 </View>
@@ -523,49 +503,46 @@ export function Waiter(props: { onSignOut: () => void }) {
                             </Text>
                           )}
                         </Each>
-                        <Input
+                        <Field
+                          label="Note for the kitchen"
                           testID={"waiter-note-" + c().key}
                           value={c().note}
                           placeholder="Note for the kitchen"
-                          class={field}
                           onChange={({ value }: any) => changeNote(c().key, value)}
                         />
                         <View class="flex-row items-center justify-between">
                           <View class="flex-row items-center gap-2">
-                            <View
-                              role="button"
+                            <Button
+                              variant="secondary"
                               testID={"waiter-minus-" + c().key}
                               accessibilityLabel="Decrease quantity"
                               onPress={() => changeQty(c().key, -1)}
-                              class={stepper}
                             >
                               <Text class={"text-2xl " + look.text.primary}>−</Text>
-                            </View>
+                            </Button>
                             <Text testID={"waiter-qty-" + c().key} class={"w-8 text-center text-lg " + look.text.primary}>
                               {c().quantity}
                             </Text>
-                            <View
-                              role="button"
+                            <Button
+                              variant="secondary"
                               testID={"waiter-plus-" + c().key}
                               accessibilityLabel="Increase quantity"
                               onPress={() => changeQty(c().key, 1)}
-                              class={stepper}
                             >
                               <Text class={"text-2xl " + look.text.primary}>+</Text>
-                            </View>
+                            </Button>
                           </View>
                           <Text class={"text-base font-medium " + look.text.primary}>
                             {money(lineTotal(c()), decimals)}
                           </Text>
-                          <View
-                            role="button"
+                          <Button
+                            variant="plain"
                             testID={"waiter-remove-" + c().key}
                             accessibilityLabel={"Remove " + c().name}
                             onPress={() => removeLine(c().key)}
-                            class={"min-h-11 justify-center px-3 py-2 " + look.row}
                           >
                             <Text class={"text-base " + look.text.danger}>Remove</Text>
-                          </View>
+                          </Button>
                         </View>
                       </View>
                     )}
@@ -587,16 +564,16 @@ export function Waiter(props: { onSignOut: () => void }) {
               <Text class={"text-base " + look.text.secondary}>New items · {money(draftTotal(), decimals)}</Text>
               <Text class={"text-base font-medium " + look.text.secondary}>Pay at the counter</Text>
             </View>
-            <View
-              role="button"
-              testID="waiter-send"
-              accessibilityLabel="Send to kitchen"
-              onPress={send}
-              class={(draft().length > 0 ? look.button.primary : look.button.disabled) + " min-h-14 py-3"}
-            >
-              <Text class={"text-lg " + (draft().length > 0 ? "font-medium " + look.text.onAccent : look.text.muted)}>
+            <View class="min-h-14">
+              <Button
+                variant="primary"
+                testID="waiter-send"
+                accessibilityLabel="Send to kitchen"
+                disabled={draft().length === 0}
+                onPress={send}
+              >
                 Send to kitchen
-              </Text>
+              </Button>
             </View>
           </View>
         </View>

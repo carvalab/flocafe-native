@@ -1,5 +1,4 @@
 import { Scroll, signal, Text, View } from "nsgo";
-import { Input } from "nsgo/base";
 import { Select } from "nsgo/ui";
 import {
   createTable,
@@ -16,6 +15,10 @@ import { money, refreshMoneyFormat } from "../ui/money";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { openTableInPOS } from "../ui/navigation";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { PageHeader } from "../ui/PageHeader";
 
 const statusLabels: Record<string, string> = {
   available: "Available",
@@ -25,41 +28,15 @@ const statusLabels: Record<string, string> = {
   held: "Held",
 };
 
-const statusDots: Record<string, string> = {
-  available: look.dot.success,
-  occupied: look.dot.danger,
-  reserved: look.dot.warning,
-  cleaning: look.dot.neutral,
-  held: look.dot.info,
-};
-
 const statusOptions = ["available", "occupied", "reserved", "cleaning", "held"].map((v) => ({
   value: v,
   label: statusLabels[v],
 }));
 
-const field = "py-3 " + look.input;
 const card = "gap-2 px-4 py-3 " + look.card;
 
 function statusLabel(s: string) {
   return statusLabels[s] || s;
-}
-
-// A token button with the same roles and test IDs as the nsgo Button it replaces.
-function Btn(props: { testID: string; text: string; primary?: boolean; chip?: boolean; onPress: () => void }) {
-  const on = props.primary === true;
-  const cls = props.chip ? (on ? look.chip.on : look.chip.off) : on ? look.button.primary : look.button.secondary;
-  return (
-    <View
-      role="button"
-      testID={props.testID}
-      accessibilityLabel={props.text}
-      onPress={props.onPress}
-      class={cls}
-    >
-      <Text class={"text-base " + (on ? "font-medium " + look.text.onAccent : look.text.primary)}>{props.text}</Text>
-    </View>
-  );
 }
 
 export function Tables() {
@@ -235,34 +212,27 @@ export function Tables() {
     }
   };
 
-  const renderStatusBadge = (t: any) => (
-    <View class={"flex-row items-center gap-1 rounded-full px-2 py-1 " + look.pill.neutral}>
-      <View class={`h-2 w-2 rounded-full ${statusDots[t.status] || statusDots.cleaning}`} />
-      <Text class={"text-xs font-medium " + look.text.secondary}>{statusLabel(t.status)}</Text>
-    </View>
-  );
-
   const renderActions = (t: any) => (
     <View class="gap-2">
       <View class="flex-row flex-wrap items-center gap-2">
-        <Btn
+        <Button
+          variant="secondary"
           testID={"table-open-" + t.id}
-          text={t.activeOrder ? "View order" : "Open in POS"}
           onPress={() => openTableInPOS(t)}
-        />
+        >{t.activeOrder ? "View order" : "Open in POS"}</Button>
         <If when={canMove && t.activeOrder && t.status === "occupied"}>
-          <Btn testID={"table-move-" + t.id} text="Move order" onPress={() => startMove(t)} />
+          <Button variant="secondary" testID={"table-move-" + t.id} onPress={() => startMove(t)}>Move order</Button>
         </If>
         <If when={canManage && (t.status === "occupied" || t.status === "reserved" || t.status === "cleaning")}>
-          <Btn testID={"table-available-" + t.id} text="Mark available" onPress={() => changeStatus(t, "available")} />
+          <Button variant="secondary" testID={"table-available-" + t.id} onPress={() => changeStatus(t, "available")}>Mark available</Button>
         </If>
         <If when={canManage}>
-          <Btn testID={"table-edit-" + t.id} text="Edit" onPress={() => startEdit(t)} />
-          <Btn
+          <Button variant="secondary" testID={"table-edit-" + t.id} onPress={() => startEdit(t)}>Edit</Button>
+          <Button
+            variant="secondary"
             testID={"table-archive-" + t.id}
-            text={t.active ? "Archive" : "Reactivate"}
             onPress={() => toggleArchive(t)}
-          />
+          >{t.active ? "Archive" : "Reactivate"}</Button>
         </If>
       </View>
       <If when={canManage && t.active}>
@@ -270,8 +240,9 @@ export function Tables() {
           <Text class={"text-sm " + look.text.secondary}>Status</Text>
           <View class="w-40">
             <Select
-              style={{ height: 40, fontSize: 14 } as any}
+              style={{ height: 44, fontSize: 14 } as any}
               testID={"table-status-" + t.id}
+              accessibilityLabel={"Status for table " + t.number}
               options={statusOptions}
               value={t.status}
               onChange={({ value }: any) => changeStatus(t, value)}
@@ -311,7 +282,7 @@ export function Tables() {
 
   return (
     <View testID="tables-screen" class="flex-1 gap-4">
-      <Text role="header" class={"text-3xl font-semibold " + look.text.primary}>Tables</Text>
+      <PageHeader>Tables</PageHeader>
       <If when={error() !== ""}>
         <ErrorBanner testID="tables-error" text={error()} />
       </If>
@@ -322,41 +293,35 @@ export function Tables() {
       <If when={mode() === "list"}>
         <View class="flex-1 gap-3">
           <View class="flex-row flex-wrap items-center gap-2">
-            <Btn testID="tables-view-list" text="List" chip primary={view() === "list"} onPress={() => view.set("list")} />
-            <Btn testID="tables-view-floor" text="Floor" chip primary={view() === "floor"} onPress={() => view.set("floor")} />
+            <Chip testID="tables-view-list" selected={view() === "list"} onPress={() => view.set("list")}>List</Chip>
+            <Chip testID="tables-view-floor" selected={view() === "floor"} onPress={() => view.set("floor")}>Floor</Chip>
             <View class="flex-1" />
             <If when={canManage}>
-              <Btn testID="tables-add" text="Add table" primary onPress={startNew} />
+              <Button variant="primary" testID="tables-add" onPress={startNew}>Add table</Button>
             </If>
           </View>
 
           <View class="flex-row flex-wrap items-center gap-2">
-            <Btn
+            <Chip
               testID="tables-floor-all"
-              text={"All floors (" + tables().length + ")"}
-              chip
-              primary={activeFloor() === "all"}
+              selected={activeFloor() === "all"}
               onPress={() => floorFilter.set("all")}
-            />
+            >{"All floors (" + tables().length + ")"}</Chip>
             <Each of={floors()} key={(f: string) => f}>
               {(f: any) => (
-                <Btn
+                <Chip
                   testID={"tables-floor-" + f()}
-                  text={f() + " (" + tables().filter((t: any) => floorOf(t) === f()).length + ")"}
-                  chip
-                  primary={activeFloor() === f()}
+                  selected={activeFloor() === f()}
                   onPress={() => floorFilter.set(f())}
-                />
+                >{f() + " (" + tables().filter((t: any) => floorOf(t) === f()).length + ")"}</Chip>
               )}
             </Each>
             <If when={unassignedCount() > 0}>
-              <Btn
+              <Chip
                 testID="tables-floor-unassigned"
-                text={"Unassigned (" + unassignedCount() + ")"}
-                chip
-                primary={activeFloor() === "__unassigned__"}
+                selected={activeFloor() === "__unassigned__"}
                 onPress={() => floorFilter.set("__unassigned__")}
-              />
+              >{"Unassigned (" + unassignedCount() + ")"}</Chip>
             </If>
           </View>
 
@@ -376,8 +341,8 @@ export function Tables() {
                 onChange={({ value }: any) => moveTarget.set(value)}
               />
               <View class="flex-row gap-2">
-                <Btn testID="tables-move-confirm" text="Move order" primary onPress={confirmMove} />
-                <Btn testID="tables-move-cancel" text="Cancel" onPress={() => moving.set(null)} />
+                <Button variant="primary" testID="tables-move-confirm" onPress={confirmMove}>Move order</Button>
+                <Button variant="secondary" testID="tables-move-cancel" onPress={() => moving.set(null)}>Cancel</Button>
               </View>
             </View>
           </If>
@@ -404,7 +369,6 @@ export function Tables() {
                           {[floorOf(t()), String(t().section || "")].filter(Boolean).join(" · ")}
                         </Text>
                       </If>
-                      {renderStatusBadge(t())}
                       <If when={!t().active}>
                         <Text class={"text-xs " + look.text.muted}>Archived</Text>
                       </If>
@@ -413,11 +377,11 @@ export function Tables() {
                     {view() === "floor" ? renderOrder(t()) : null}
                     {view() === "list" ? renderActions(t()) : null}
                     <If when={view() === "floor"}>
-                      <Btn
+                      <Button
+                        variant="secondary"
                         testID={"table-floor-open-" + t().id}
-                        text={t().activeOrder ? "View order" : "Open in POS"}
                         onPress={() => openTableInPOS(t())}
-                      />
+                      >{t().activeOrder ? "View order" : "Open in POS"}</Button>
                     </If>
                   </View>
                 )}
@@ -432,44 +396,32 @@ export function Tables() {
           <Text class={"text-xl font-semibold " + look.text.primary}>
             {tID() === "" ? "Add table" : "Edit table"}
           </Text>
-          <View class="gap-1">
-            <Text class={"text-base " + look.text.secondary}>Name</Text>
-            <Input class={field} testID="table-form-name" value={tName()} onChange={({ value }: any) => tName.set(value)} />
-          </View>
-          <View class="gap-1">
-            <Text class={"text-base " + look.text.secondary}>Capacity</Text>
-            <Input
-              class={field}
-              testID="table-form-capacity"
-              value={tCapacity()}
-              keyboardType="number-pad"
-              onChange={({ value }: any) => tCapacity.set(value)}
-            />
-          </View>
-          <View class="gap-1">
-            <Text class={"text-base " + look.text.secondary}>Floor</Text>
-            <Input
-              class={field}
-              testID="table-form-floor"
-              value={tFloor()}
-              placeholder="Ground"
-              onChange={({ value }: any) => tFloor.set(value)}
-            />
-          </View>
-          <View class="gap-1">
-            <Text class={"text-base " + look.text.secondary}>Section</Text>
-            <Input class={field} testID="table-form-section" value={tSection()} onChange={({ value }: any) => tSection.set(value)} />
-          </View>
+          <Field label="Name" testID="table-form-name" value={tName()} onChange={({ value }: any) => tName.set(value)} />
+          <Field
+            label="Capacity"
+            testID="table-form-capacity"
+            value={tCapacity()}
+            keyboardType="number-pad"
+            onChange={({ value }: any) => tCapacity.set(value)}
+          />
+          <Field
+            label="Floor"
+            testID="table-form-floor"
+            value={tFloor()}
+            placeholder="Ground"
+            onChange={({ value }: any) => tFloor.set(value)}
+          />
+          <Field label="Section" testID="table-form-section" value={tSection()} onChange={({ value }: any) => tSection.set(value)} />
           <View class="flex-row gap-2 pt-2">
-            <Btn
+            <Button
+              variant="secondary"
               testID="table-form-cancel"
-              text="Cancel"
               onPress={() => {
                 error.set("");
                 mode.set("list");
               }}
-            />
-            <Btn testID="table-form-save" text={tID() === "" ? "Add table" : "Save table"} primary onPress={submit} />
+            >Cancel</Button>
+            <Button variant="primary" testID="table-form-save" onPress={submit}>{tID() === "" ? "Add table" : "Save table"}</Button>
           </View>
         </View>
       </If>

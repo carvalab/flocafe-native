@@ -3,6 +3,9 @@ import { listPinUsers, signIn } from "app/auth";
 import { setSessionUser } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { ListRow } from "../ui/ListRow";
+import { PageHeader } from "../ui/PageHeader";
 
 const digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
@@ -66,23 +69,23 @@ export function Login(props: { onSignIn: (user: any) => void }) {
   return (
     <View class="flex-1 items-center justify-center">
       <View class="w-full max-w-md gap-5">
-        <Text role="header" class={"text-center text-4xl font-semibold " + look.text.primary}>FloCafe</Text>
+        <PageHeader>FloCafe</PageHeader>
 
         <If when={selected() === null}>
           <View class={"gap-2 p-5 " + look.card}>
             <Text class={"text-lg " + look.text.secondary}>Choose a staff member.</Text>
             <Each of={users()} key={(u: any) => u.id}>
               {(u: any) => (
-                <View
-                  role="button"
+                <ListRow
                   testID={"pin-user-" + u().id}
                   accessibilityLabel={"Sign in as " + u().name}
                   onPress={() => pick(u())}
-                  class={"flex-row items-center justify-between px-4 py-3 " + look.row}
                 >
-                  <Text class={"text-lg font-medium " + look.text.primary}>{u().name}</Text>
-                  <Text class={"text-base " + look.text.secondary}>{u().role}</Text>
-                </View>
+                  <View class="flex-1 flex-row items-center justify-between">
+                    <Text class={"text-lg font-medium " + look.text.primary}>{u().name}</Text>
+                    <Text class={"text-base " + look.text.secondary}>{u().role}</Text>
+                  </View>
+                </ListRow>
               )}
             </Each>
             <If when={users().length === 0}>
@@ -98,15 +101,14 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                 <Text class={"text-xl font-semibold " + look.text.primary}>{selected()?.name}</Text>
                 <Text class={"text-base " + look.text.secondary}>{selected()?.role}</Text>
               </View>
-              <View
-                role="button"
+              <Button
+                variant="plain"
                 testID="pin-cancel"
                 accessibilityLabel="Choose another user"
                 onPress={cancel}
-                class={"min-h-11 justify-center px-4 py-3 " + look.row}
               >
                 <Text class={"text-base " + look.text.secondary}>Back</Text>
-              </View>
+              </Button>
             </View>
 
             <Text testID="pin-display" class={"text-center text-3xl tracking-widest " + look.text.primary}>
@@ -119,14 +121,15 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                   <View class="flex-row gap-2">
                     <Each of={row()} key={(d: string) => d}>
                       {(d: any) => (
-                        <View
-                          role="button"
-                          testID={"pin-digit-" + d()}
-                          accessibilityLabel={"Digit " + d()}
-                          onPress={() => press(d())}
-                          class={"h-14 flex-1 " + look.button.secondary}
-                        >
-                          <Text class={"text-2xl font-medium " + look.text.primary}>{d()}</Text>
+                        <View class="h-14 flex-1">
+                          <Button
+                            variant="secondary"
+                            testID={"pin-digit-" + d()}
+                            accessibilityLabel={"Digit " + d()}
+                            onPress={() => press(d())}
+                          >
+                            <Text class={"text-2xl font-medium " + look.text.primary}>{d()}</Text>
+                          </Button>
                         </View>
                       )}
                     </Each>
@@ -134,47 +137,48 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                 )}
               </Each>
               <View class="flex-row gap-2">
-                <View
-                  role="button"
-                  testID="pin-clear"
-                  accessibilityLabel="Clear PIN"
-                  onPress={clear}
-                  class={"h-14 flex-1 " + look.button.secondary}
-                >
-                  <Text class={"text-base " + look.text.secondary}>Clear</Text>
+                <View class="h-14 flex-1">
+                  <Button
+                    variant="secondary"
+                    testID="pin-clear"
+                    accessibilityLabel="Clear PIN"
+                    onPress={clear}
+                  >
+                    <Text class={"text-base " + look.text.secondary}>Clear</Text>
+                  </Button>
                 </View>
-                <View
-                  role="button"
-                  testID="pin-digit-0"
-                  accessibilityLabel="Digit 0"
-                  onPress={() => press("0")}
-                  class={"h-14 flex-1 " + look.button.secondary}
-                >
-                  <Text class={"text-2xl font-medium " + look.text.primary}>0</Text>
+                <View class="h-14 flex-1">
+                  <Button
+                    variant="secondary"
+                    testID="pin-digit-0"
+                    accessibilityLabel="Digit 0"
+                    onPress={() => press("0")}
+                  >
+                    <Text class={"text-2xl font-medium " + look.text.primary}>0</Text>
+                  </Button>
                 </View>
-                <View
-                  role="button"
-                  testID="pin-backspace"
-                  accessibilityLabel="Delete last digit"
-                  onPress={backspace}
-                  class={"h-14 flex-1 " + look.button.secondary}
-                >
-                  <Text class={"text-base " + look.text.secondary}>Del</Text>
+                <View class="h-14 flex-1">
+                  <Button
+                    variant="secondary"
+                    testID="pin-backspace"
+                    accessibilityLabel="Delete last digit"
+                    onPress={backspace}
+                  >
+                    <Text class={"text-base " + look.text.secondary}>Del</Text>
+                  </Button>
                 </View>
               </View>
             </View>
 
-            <View
-              role="button"
+            <Button
+              variant="primary"
               testID="sign-in"
               accessibilityLabel="Sign in"
+              disabled={!canSignIn()}
               onPress={submit}
-              class={"min-h-14 py-4 " + (canSignIn() ? look.button.primary : look.button.disabled)}
             >
-              <Text class={"text-lg " + (canSignIn() ? "font-medium " + look.text.onAccent : look.text.muted)}>
-                Sign in
-              </Text>
-            </View>
+              Sign in
+            </Button>
           </View>
         </If>
 

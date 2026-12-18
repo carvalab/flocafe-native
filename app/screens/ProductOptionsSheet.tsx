@@ -1,8 +1,11 @@
 import { Scroll, signal, Text, View } from "nsgo";
-import { Input } from "nsgo/base";
 import { money, refreshMoneyFormat } from "../ui/money";
-import { DialogIn } from "../ui/motion";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { ListRow } from "../ui/ListRow";
+import { Sheet } from "../ui/Sheet";
 
 export type Selection = {
   variant: any | null;
@@ -23,7 +26,6 @@ type Props = {
 // A chosen add-on row: the accent tint and border mark it, the same radius as an unchosen row.
 const chosenRow = "min-h-12 flex-row items-center justify-between border px-4 py-1 " + look.accent.soft + " " + look.accent.border + " " + look.radius.control;
 const plainRow = "min-h-12 flex-row items-center justify-between px-4 py-1 " + look.row + " " + look.radius.control;
-const stepper = "h-11 w-11 px-0 " + look.chip.off;
 
 // One simple sheet for a product with variants or add-on groups, in FloCafe's
 // order: variants first, then groups with their min/max/required rules, live
@@ -113,42 +115,32 @@ export function ProductOptionsSheet(props: Props) {
   };
 
   return (
-    <View testID="options-sheet" class="flex-1 items-center justify-center">
-      <DialogIn class={"w-full max-w-lg gap-4 p-6 " + look.dialog}>
-        <View class="flex-row items-center justify-between">
-          <View class="gap-1">
-            <Text class={"text-2xl font-semibold " + look.text.primary}>{props.product?.name}</Text>
-            <Text testID="options-total" class={"text-lg font-medium " + look.text.primary}>
-              {money(liveTotal(), props.decimals)}
-            </Text>
-          </View>
-          <View
-            role="button"
-            testID="options-close"
-            accessibilityLabel="Close"
-            onPress={props.onClose}
-            class={"h-11 w-11 px-0 " + look.button.secondary}
-          >
-            <Text class={"text-xl " + look.text.secondary}>×</Text>
-          </View>
-        </View>
+    <Sheet
+      open={true}
+      onClose={props.onClose}
+      title={props.product?.name || ""}
+      testID="options-sheet"
+      closeTestID="options-close"
+    >
+      <Text testID="options-total" class={"text-lg font-medium " + look.text.primary}>
+        {money(liveTotal(), props.decimals)}
+      </Text>
 
-        <Scroll class="max-h-128">
-          <View class="gap-4">
-            <If when={variants.length > 0}>
-              <View class="gap-2">
-                <Text class={"text-base font-medium " + look.text.primary}>Size</Text>
-                <View class="flex-row flex-wrap gap-2">
-                  <Each of={variants} key={(v: any) => v.id}>
-                    {(v: any) => (
-                      <View
-                        role="button"
-                        testID={"option-variant-" + v().id}
-                        accessibilityLabel={v().name}
-                        accessibilityState={{ selected: variantID() === v().id }}
-                        onPress={() => variantID.set(v().id)}
-                        class={"min-h-11 flex-row items-center gap-2 px-4 py-2 " + (variantID() === v().id ? look.chip.on : look.chip.off)}
-                      >
+      <Scroll class="max-h-128">
+        <View class="gap-4">
+          <If when={variants.length > 0}>
+            <View class="gap-2">
+              <Text class={"text-base font-medium " + look.text.primary}>Size</Text>
+              <View class="flex-row flex-wrap gap-2">
+                <Each of={variants} key={(v: any) => v.id}>
+                  {(v: any) => (
+                    <Chip
+                      testID={"option-variant-" + v().id}
+                      accessibilityLabel={v().name}
+                      selected={variantID() === v().id}
+                      onPress={() => variantID.set(v().id)}
+                    >
+                      <View class="flex-row items-center gap-2">
                         <Text class={"text-base " + (variantID() === v().id ? "font-medium " + look.text.onAccent : look.text.primary)}>
                           {v().name}
                         </Text>
@@ -156,150 +148,140 @@ export function ProductOptionsSheet(props: Props) {
                           {money(Number(v().price), props.decimals)}
                         </Text>
                       </View>
-                    )}
-                  </Each>
-                </View>
+                    </Chip>
+                  )}
+                </Each>
               </View>
-            </If>
+            </View>
+          </If>
 
-            <If when={props.withQtyNote === true}>
+          <If when={props.withQtyNote === true}>
+            <View class="gap-2">
+              <Text class={"text-base font-medium " + look.text.primary}>Quantity</Text>
+              <View class="flex-row items-center gap-3">
+                <Chip
+                  testID="options-qty-minus"
+                  accessibilityLabel="Decrease quantity"
+                  onPress={() => quantity.set(Math.max(1, quantity() - 1))}
+                >
+                  <Text class={"text-2xl " + look.text.primary}>−</Text>
+                </Chip>
+                <Text testID="options-qty" class={"w-10 text-center text-xl font-semibold " + look.text.primary}>
+                  {quantity()}
+                </Text>
+                <Chip
+                  testID="options-qty-plus"
+                  accessibilityLabel="Increase quantity"
+                  onPress={() => quantity.set(quantity() + 1)}
+                >
+                  <Text class={"text-2xl " + look.text.primary}>+</Text>
+                </Chip>
+              </View>
+            </View>
+            <Field
+              label="Note"
+              testID="options-note"
+              value={note()}
+              placeholder="Note for the kitchen"
+              onChange={({ value }: any) => note.set(value)}
+            />
+          </If>
+
+          <Each of={groups} key={(g: any) => g.id}>
+            {(g: any) => (
               <View class="gap-2">
-                <Text class={"text-base font-medium " + look.text.primary}>Quantity</Text>
-                <View class="flex-row items-center gap-3">
-                  <View
-                    role="button"
-                    testID="options-qty-minus"
-                    accessibilityLabel="Decrease quantity"
-                    onPress={() => quantity.set(Math.max(1, quantity() - 1))}
-                    class={"h-12 w-12 px-0 " + look.chip.off}
-                  >
-                    <Text class={"text-2xl " + look.text.primary}>−</Text>
-                  </View>
-                  <Text testID="options-qty" class={"w-10 text-center text-xl font-semibold " + look.text.primary}>
-                    {quantity()}
-                  </Text>
-                  <View
-                    role="button"
-                    testID="options-qty-plus"
-                    accessibilityLabel="Increase quantity"
-                    onPress={() => quantity.set(quantity() + 1)}
-                    class={"h-12 w-12 px-0 " + look.chip.off}
-                  >
-                    <Text class={"text-2xl " + look.text.primary}>+</Text>
-                  </View>
-                </View>
-              </View>
-              <View class="gap-1">
-                <Text class={"text-base font-medium " + look.text.primary}>Note</Text>
-                <Input
-                  testID="options-note"
-                  value={note()}
-                  placeholder="Note for the kitchen"
-                  class={"min-h-11 " + look.input}
-                  onChange={({ value }: any) => note.set(value)}
-                />
-              </View>
-            </If>
-
-            <Each of={groups} key={(g: any) => g.id}>
-              {(g: any) => (
-                <View class="gap-2">
-                  <View class="flex-row items-center justify-between">
-                    <View class="flex-row items-center gap-2">
-                      <Text class={"text-base font-medium " + look.text.primary}>{g().name}</Text>
-                      <If when={Boolean(g().required)}>
-                        <Text testID={"option-required-" + g().id} class={"text-sm " + look.text.danger}>Required</Text>
-                      </If>
-                    </View>
-                    <If when={maxSelection(g()) > 0}>
-                      <Text testID={"option-rule-" + g().id} class={"text-sm " + look.text.secondary}>
-                        {groupTotal(g()) >= maxSelection(g())
-                          ? "Selection complete"
-                          : groupTotal(g()) + " of " + maxSelection(g()) + " selected"}
-                      </Text>
+                <View class="flex-row items-center justify-between">
+                  <View class="flex-row items-center gap-2">
+                    <Text class={"text-base font-medium " + look.text.primary}>{g().name}</Text>
+                    <If when={Boolean(g().required)}>
+                      <Text testID={"option-required-" + g().id} class={"text-sm " + look.text.danger}>Required</Text>
                     </If>
                   </View>
-                  <If when={requiredMin(g()) > 0 && groupTotal(g()) < requiredMin(g())}>
-                    <Text testID={"option-min-" + g().id} class={"text-sm " + look.text.danger}>
-                      Select at least {requiredMin(g())}
+                  <If when={maxSelection(g()) > 0}>
+                    <Text testID={"option-rule-" + g().id} class={"text-sm " + look.text.secondary}>
+                      {groupTotal(g()) >= maxSelection(g())
+                        ? "Selection complete"
+                        : groupTotal(g()) + " of " + maxSelection(g()) + " selected"}
                     </Text>
                   </If>
-                  <Each of={g().addons || []} key={(a: any) => a.id}>
-                    {(a: any) =>
-                      g().allowMultipleQuantities ? (
-                        <View class={addonQty(a().id) > 0 ? "gap-0 " + chosenRow : "gap-0 " + plainRow}>
-                          <View
-                            role="button"
+                </View>
+                <If when={requiredMin(g()) > 0 && groupTotal(g()) < requiredMin(g())}>
+                  <Text testID={"option-min-" + g().id} class={"text-sm " + look.text.danger}>
+                    Select at least {requiredMin(g())}
+                  </Text>
+                </If>
+                <Each of={g().addons || []} key={(a: any) => a.id}>
+                  {(a: any) =>
+                    g().allowMultipleQuantities ? (
+                      <View class={addonQty(a().id) > 0 ? "gap-0 " + chosenRow : "gap-0 " + plainRow}>
+                        <View class="flex-1">
+                          <ListRow
                             testID={"option-addon-" + a().id}
                             accessibilityLabel={a().name}
-                            accessibilityState={{ selected: addonQty(a().id) > 0 }}
+                            selected={addonQty(a().id) > 0}
                             onPress={() => toggleAddon(g(), a())}
-                            class="min-h-12 flex-1 flex-row items-center justify-between py-3 pr-2"
                           >
-                            <Text class={"text-base " + look.text.primary}>{a().name}</Text>
-                            <Text class={"text-sm " + (addonQty(a().id) > 0 ? look.text.primary : look.text.secondary)}>
-                              {Number(a().price) === 0 ? "Free" : "+" + money(Number(a().price), props.decimals)}
-                            </Text>
-                          </View>
-                          <View class="flex-row items-center gap-1">
-                            <View
-                              role="button"
-                              testID={"option-addon-minus-" + a().id}
-                              accessibilityLabel={"Decrease " + a().name}
-                              onPress={() => changeAddonQty(g(), a(), -1)}
-                              class={stepper}
-                            >
-                              <Text class={"text-2xl " + look.text.primary}>−</Text>
+                            <View class="flex-1 flex-row items-center justify-between">
+                              <Text class={"text-base " + look.text.primary}>{a().name}</Text>
+                              <Text class={"text-sm " + (addonQty(a().id) > 0 ? look.text.primary : look.text.secondary)}>
+                                {Number(a().price) === 0 ? "Free" : "+" + money(Number(a().price), props.decimals)}
+                              </Text>
                             </View>
-                            <Text testID={"option-addon-qty-" + a().id} class={"w-6 text-center text-lg " + look.text.primary}>
-                              {addonQty(a().id)}
-                            </Text>
-                            <View
-                              role="button"
-                              testID={"option-addon-plus-" + a().id}
-                              accessibilityLabel={"Increase " + a().name}
-                              onPress={() => changeAddonQty(g(), a(), 1)}
-                              class={stepper}
-                            >
-                              <Text class={"text-2xl " + look.text.primary}>+</Text>
-                            </View>
-                          </View>
+                          </ListRow>
                         </View>
-                      ) : (
-                        <View
-                          role="button"
-                          testID={"option-addon-" + a().id}
-                          accessibilityLabel={a().name}
-                          accessibilityState={{ selected: addonQty(a().id) > 0 }}
-                          onPress={() => toggleAddon(g(), a())}
-                          class={addonQty(a().id) > 0 ? chosenRow : plainRow}
-                        >
+                        <View class="flex-row items-center gap-1">
+                          <Chip
+                            testID={"option-addon-minus-" + a().id}
+                            accessibilityLabel={"Decrease " + a().name}
+                            onPress={() => changeAddonQty(g(), a(), -1)}
+                          >
+                            <Text class={"text-2xl " + look.text.primary}>−</Text>
+                          </Chip>
+                          <Text testID={"option-addon-qty-" + a().id} class={"w-6 text-center text-lg " + look.text.primary}>
+                            {addonQty(a().id)}
+                          </Text>
+                          <Chip
+                            testID={"option-addon-plus-" + a().id}
+                            accessibilityLabel={"Increase " + a().name}
+                            onPress={() => changeAddonQty(g(), a(), 1)}
+                          >
+                            <Text class={"text-2xl " + look.text.primary}>+</Text>
+                          </Chip>
+                        </View>
+                      </View>
+                    ) : (
+                      <ListRow
+                        testID={"option-addon-" + a().id}
+                        accessibilityLabel={a().name}
+                        selected={addonQty(a().id) > 0}
+                        onPress={() => toggleAddon(g(), a())}
+                      >
+                        <View class="flex-1 flex-row items-center justify-between">
                           <Text class={"text-base " + look.text.primary}>{a().name}</Text>
                           <Text class={"text-sm " + (addonQty(a().id) > 0 ? look.text.primary : look.text.secondary)}>
                             {Number(a().price) === 0 ? "Free" : "+" + money(Number(a().price), props.decimals)}
                           </Text>
                         </View>
-                      )
-                    }
-                  </Each>
-                </View>
-              )}
-            </Each>
-          </View>
-        </Scroll>
-
-        <View
-          role="button"
-          testID="options-add"
-          accessibilityLabel="Add"
-          onPress={submit}
-          class={(isValid() ? look.button.primary : look.button.disabled) + " min-h-12 py-3"}
-        >
-          <Text class={"text-lg " + (isValid() ? "font-medium " + look.text.onAccent : look.text.muted)}>
-            Add · {money(liveTotal() * (props.withQtyNote === true ? quantity() : 1), props.decimals)}
-          </Text>
+                      </ListRow>
+                    )
+                  }
+                </Each>
+              </View>
+            )}
+          </Each>
         </View>
-      </DialogIn>
-    </View>
+      </Scroll>
+
+      <Button
+        variant={isValid() ? "primary" : "secondary"}
+        testID="options-add"
+        accessibilityLabel="Add"
+        onPress={submit}
+      >
+        <Text class={"text-lg " + (isValid() ? "font-medium " + look.text.onAccent : look.text.muted)}>
+          Add · {money(liveTotal() * (props.withQtyNote === true ? quantity() : 1), props.decimals)}
+        </Text>
+      </Button>
+    </Sheet>
   );
 }

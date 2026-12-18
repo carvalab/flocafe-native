@@ -1,8 +1,6 @@
-import { Text, View } from "nsgo";
-import { Input } from "nsgo/base";
-import { Sheet } from "nsgo/ui";
-import { DialogIn } from "../ui/motion";
-import { look } from "../ui/look";
+import { View } from "nsgo";
+import { Field } from "../ui/Field";
+import { Sheet } from "../ui/Sheet";
 
 type Props = {
   open: boolean;
@@ -20,43 +18,30 @@ export function PosDiscountSheet(props: Props) {
   return (
     <Sheet
       testID="pos-discount-sheet"
-      accessibilityLabel="Discount details"
+      closeTestID="pos-discount-close"
+      title="Discount details"
       open={props.open}
       onClose={props.onClose}
     >
-      <If when={props.open}>
-        <DialogIn testID="pos-discount-panel" class={"w-full max-w-lg gap-3 self-center p-4 " + look.sheet}>
-        <View class="flex-row items-center justify-between">
-          <Text class={"text-2xl font-semibold " + look.text.primary}>Discount details</Text>
-          <View
-            role="button"
-            testID="pos-discount-close"
-            accessibilityLabel="Close discount details"
-            onPress={props.onClose}
-            class={"h-11 w-11 items-center justify-center rounded-full " + look.button.secondary}
-          >
-            <Text class={"text-xl " + look.text.secondary}>×</Text>
-          </View>
-        </View>
-        <Input
+      <View testID="pos-discount-panel" class="gap-3">
+        <Field
+          label="Discount reason"
           testID="pos-discount-reason"
           value={props.reason}
           placeholder="Reason (optional)"
-          class={"py-3 " + look.input}
           onChange={({ value }: any) => props.onChangeReason(value)}
         />
         <If when={props.approval}>
-          <Input
+          <Field
+            label="Manager PIN"
             testID="pos-discount-pin"
             value={props.pin}
             placeholder="Manager PIN"
             keyboardType="number-pad"
-            class={"py-3 " + look.input}
             onChange={({ value }: any) => props.onChangePin(value)}
           />
         </If>
-        </DialogIn>
-      </If>
+      </View>
     </Sheet>
   );
 }

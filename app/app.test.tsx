@@ -486,6 +486,8 @@ test("hold order saves the cart, marks the table held and tapping the held table
   await app.press("id:hold-order");
   expect(app.value("id:pos-hold-note")).toBe("Order held for Table 1");
   expect(app.shows("id:table-held-1")).toBe(true);
+  expect(app.shows("text:4 seats · Held")).toBe(true);
+  expect(app.shows("text:4 seats · held")).toBe(false);
   // FloCafe POS restores the held items into the cart and frees the table.
   await app.press("id:table-1");
   expect(app.shows("id:qty-prod-demo-butter-chicken")).toBe(true);
