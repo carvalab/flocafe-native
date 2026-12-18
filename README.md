@@ -1,10 +1,45 @@
 # flocafe-native
 
-A native rewrite of [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) in Go and NSGo TSX. FloCafe is an offline-first point of sale for cafés, restaurants and small kitchens. This project is unofficial. It is not affiliated with or endorsed by the FloCafe maintainers. The public repository is `carvalab/flocafe-native`.
+[FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) rebuilt in Go and [NSGo TSX](https://github.com/nsgo-dev/nsgo-tsx), as an MVP for the FloCafe team. I'm one of the FloCafe maintainers. I built this so the team can judge the stack on our own app and our own data, not on a demo. It is an experiment, not a FloCafe release.
 
-It reads and writes FloCafe's SQLite schema v162, so an existing FloCafe database stays the source of truth. One binary serves the POS, the kitchen display, the waiter screen and the LAN hub.
+The UI is TSX, every rule and every write is Go, and the result is one native binary per OS. It reads and writes FloCafe's SQLite schema v162, so the same `flo.db` opens in both apps. One binary is the POS, the kitchen display, the waiter app and the LAN hub; the kitchen display also runs in a browser.
 
-Screens: every push renders all screens on macOS, Windows and Linux, in light and dark, and publishes them at <https://carvalab.github.io/flocafe-native/>, one page per iteration with the screens that changed since the one before.
+## What it shows
+
+Measured on the same Linux machine against FloCafe's Electron build (`docs/bench.md`, 7 runs, medians):
+
+| | FloCafe (Electron + Next.js) | This MVP |
+|---|---:|---:|
+| Cold start to ready | 1,765 ms | 376 ms |
+| Memory (PSS) at ready | 487 MB | 189 MB |
+| Processes | 6 | 1 |
+| Idle CPU over 30 s | 4.23% | 0% |
+| Memory after 30 min of selling on a 1-year DB (54,857 orders) | 1,034 MB | 276 MB |
+| Dashboard on that DB | 1,315 ms (6 report routes) | 49 ms |
+| What ships | 468 MB folder | 79.5 MB Linux binary (68 MB Windows, 62 to 66 MB macOS) |
+
+The bench ran when the MVP had one flow and Electron had the whole app, so part of the memory and size gap closes as features arrive. `docs/REPORT.md` explains this and gives the rest.
+
+Money is checked against FloCafe's own code. Totals, tax, split checks, voids and discounts match FloCafe's TypeScript to the cent in golden tests, kitchen tickets and receipts match byte for byte, and a whole business day matches row for row (`app/scripts/day-diff.sh`). The six most used flows take the same or fewer taps than FloCafe (`docs/flow-compare.md`), and steps that protect money stay.
+
+The audit is honest about what is missing: `docs/E2E-REPORT.md` lists 74 items that work, 36 wrong, 37 missing and 14 polish, and the table under "Features" shows the state of each area.
+
+## See the screens
+
+Every push renders all screens on macOS, Windows and Linux, in light and dark, and publishes them at <https://carvalab.github.io/flocafe-native/>. Each push gets its own page that marks the screens that changed since the one before. GitHub's runners have no live compositor, so the macOS glass and Windows Mica materials do not show there.
+
+## Read next
+
+- `docs/REPORT.md`: cost and value of a full rewrite, with the estimate and its weak points.
+- `docs/E2E-REPORT.md` and `docs/e2e/`: the end-to-end audit against FloCafe.
+- `docs/bench.md` and `docs/soak.md`: how the numbers above were measured.
+- `docs/flow-compare.md`: taps and screens per flow, FloCafe next to the MVP, with screenshots.
+- `docs/mvp-improvements.md`: what the Go side does better than FloCafe today, with paths.
+- `docs/capabilities.md`: what NSGo and NSGo TSX give, and the workarounds where they do not.
+- `docs/state-machines/`: the explicit state machines for orders, bills, cash sessions and tables.
+- `docs/lan.md`: the hub, the waiter app and the kitchen display.
+- `docs/spec/ux-polish.md`: the UI work in progress, judged by measurable gates.
+- NSGo: <https://github.com/nsgo-dev/nsgo> (docs in `docs/public/en/`). NSGo TSX: <https://github.com/nsgo-dev/nsgo-tsx>.
 
 ## Requirements
 
@@ -98,6 +133,8 @@ Auto-update is partial: it is wired and proven on Linux with a test key (`docs/i
 
 ## Not tested
 
+This list comes from the audit. Since then, CI runs the tests on Windows and macOS and renders every screen in light and dark; real hardware is still untested.
+
 <!-- not-tested:start -->
 - Windows, macOS, real printers, touch screens, two real devices, a real store DB, a real WhatsApp link, any cloud call.
 - Tablet (820x1180) and phone (390x844) layouts, dark mode screenshots.
@@ -116,11 +153,10 @@ WhatsApp uses `go.mau.fi/whatsmeow`, which pulls in `go.mau.fi/libsignal` under 
 
 ## Name and receipt line
 
-FloCafe's LICENSE (lines 1-21) is the MIT license with "Copyright (c) 2025-2026 FloCafe Contributors". It grants rights to use, copy, modify and distribute the code with the notice kept, and it has no clause about names or logos. FloCafe's README.md (lines 1-28) presents the name "FloCafe" and the website flopos.com, and its CONTRIBUTING.md (lines 1-3 and 58-64) welcomes outside contributions and forks without saying anything about the project name or the "Powered by FloPOS (flopos.com)" receipt line (FloCafe `main/printers/formatting-helpers.ts:38`; this port at `app/receipt/receipt.go:753`). On those texts alone, using the FloCafe name for this repository and printing the FloPOS line on receipts likely needs the maintainers' consent, because a copyright license does not give permission to use a project's name or branding. Ask them before the public release, or use a different name and drop or change the receipt line.
+This repository uses the FloCafe name and keeps the "Powered by FloPOS (flopos.com)" receipt line (FloCafe `main/printers/formatting-helpers.ts:38`; here `app/receipt/receipt.go:753`) because it is a maintainer's experiment for the FloCafe team. If any of it ships to stores, the team decides the name and the branding.
 
 ## Docs
 
-- `docs/E2E-REPORT.md` and `docs/e2e/*.md`: the audit against FloCafe.
 - `docs/contract.md`: schema, routes and behaviour contract.
 - `docs/publish/history-audit.md`: what was scrubbed or removed for the public export.
 - `docs/publish/publish.md`: publish steps and the post-push gitleaks check.
