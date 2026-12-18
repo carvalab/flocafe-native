@@ -123,3 +123,4 @@ sh app/scripts/copy-db.sh >/dev/null && cd app && CGO_ENABLED=0 go vet ./... \
 - 13:34 Native UI: intent+spec dfcb0b3. S0 worker session-2708cf87 (tokens, frame, motion, Login, gallery; cap 150m). After S0 merges: S1 daily, S2 back office, S3 settings in parallel (max 4 workers). CI gallery job on macos/windows after the public push.
 - 14:10 S0 merged 541fffb + gallery auth fix b301a3e. S1 (b3707683), S2 (1157ed01), S3 (c77ee3d5) started, cap 130m. CI run 50343877246 watched by background 000005. Next: merge S1-S3, lift look-candidates into look.ts, add CI gallery job, sync public repo.
 - 14:54 S1-S4 merged (41fa6ed), full check CHECK_OK. Synced to public as bfe2552 (gitleaks 0), pushed. CI run 50354506447 watched by background job. Next: download gallery-macos/windows artifacts, publish gallery for owner.
+- 15:38 CI 50359570856 green (all jobs incl. macOS tests, gallery macos+windows). Gallery published as artifact flocafe-native-gallery.

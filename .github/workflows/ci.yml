@@ -101,12 +101,10 @@ jobs:
       - name: go vet
         working-directory: app
         run: go vet ./...
-      - name: go test
-        working-directory: app
-        run: go test -count=1 ./...
       - name: nsgo check
         working-directory: app
         run: go tool nsgo check
+      # nsgo test runs every Go test of ./... too, so no separate go test step.
       - name: nsgo test
         working-directory: app
         run: go tool nsgo test
@@ -119,7 +117,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # shortcut: glycin 2.1.5 on ubuntu-latest panics under xvfb (run 50354506447); the Linux gallery runs locally; re-add when the runner image changes
+          # Linux runs in gallery-linux, inside nsgo's own CI image: on bare ubuntu-latest glycin 2.1.5 panics under xvfb (run 50354506447).
           - os: macos-latest
             target: macos
           - os: windows-latest
@@ -141,12 +139,43 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - name: Install xvfb and GTK 4
-        if: runner.os == 'Linux'
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y xvfb libgtk-4-1
+      - uses: actions/download-artifact@v8
+        with:
+          name: flo-db
+          path: app/testdata
+      - name: Run the gallery
+        working-directory: app
+        env:
+          GDK_BACKEND: x11
+          GSK_RENDERER: cairo
+        run: go tool nsgo test -target "${{ matrix.target }}" -run 'TestTSX/zz-gallery'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gallery-${{ matrix.target }}
+          path: app/.nsgo/test/screenshots
+          if-no-files-found: error
+
+  # The Linux gallery in nsgo's public CI image (Go, Node, GTK 4, xvfb, dbus,
+  # bubblewrap preinstalled), with the container options nsgo's own test.yml uses.
+  gallery-linux:
+    needs: testdb
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/nsgo-dev/ci-linux@sha256:e1697afb0a0e623358e91f5db29db75f4167fe81eb0b9d3171f58919f689db8e
+      options: --init --shm-size=2g --security-opt seccomp=unconfined --security-opt apparmor=unconfined --cap-add=SYS_ADMIN
+    defaults:
+      run:
+        shell: bash
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: app/go.mod
+          cache-dependency-path: |
+            app/go.sum
+            lan/go.sum
       - uses: actions/download-artifact@v8
         with:
           name: flo-db
@@ -158,14 +187,12 @@ jobs:
           GSK_RENDERER: cairo
         run: |
           set -euo pipefail
-          if [ "${{ matrix.target }}" = "linux" ]; then
-            xvfb-run -a go tool nsgo test -target linux -run 'TestTSX/zz-gallery'
-          else
-            go tool nsgo test -target "${{ matrix.target }}" -run 'TestTSX/zz-gallery'
-          fi
+          mkdir -p /tmp/xdg && chmod 700 /tmp/xdg
+          export XDG_RUNTIME_DIR=/tmp/xdg
+          xvfb-run -a dbus-run-session -- go tool nsgo test -target linux -run 'TestTSX/zz-gallery'
       - uses: actions/upload-artifact@v7
         with:
-          name: gallery-${{ matrix.target }}
+          name: gallery-linux
           path: app/.nsgo/test/screenshots
           if-no-files-found: error
 
