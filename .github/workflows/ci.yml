@@ -196,12 +196,78 @@ jobs:
           path: app/.nsgo/test/screenshots
           if-no-files-found: error
 
+  # Reference screenshots of each OS's own apps at 1366x768, light and dark:
+  # macOS System Settings and Finder, Windows Settings and File Explorer.
+  # Uploaded as refs-<os>; the pages job puts them next to our Settings, Pos
+  # and Orders in compare.html.
+  refs:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: macos
+          - os: windows-latest
+            target: windows
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - name: Capture macOS reference apps
+        if: matrix.target == 'macos'
+        run: bash scripts/refs/macos.sh
+      - name: Capture Windows reference apps
+        if: matrix.target == 'windows'
+        shell: pwsh
+        run: pwsh scripts/refs/windows.ps1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: refs-${{ matrix.target }}
+          path: scripts/refs/out
+          if-no-files-found: error
+
+  # The Linux reference apps in nsgo's CI image, with the same container options
+  # as gallery-linux. The image has the GTK 4 libraries but not the demo:
+  # libadwaita-1-examples ships /usr/bin/adwaita-1-demo on Ubuntu 24.04
+  # (https://packages.ubuntu.com/noble/amd64/libadwaita-1-examples/filelist).
+  refs-linux:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/nsgo-dev/ci-linux@sha256:e1697afb0a0e623358e91f5db29db75f4167fe81eb0b9d3171f58919f689db8e
+      options: --init --shm-size=2g --security-opt seccomp=unconfined --security-opt apparmor=unconfined --cap-add=SYS_ADMIN
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the libadwaita demo, xdotool and ImageMagick
+        run: |
+          set -euo pipefail
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends libadwaita-1-examples xdotool imagemagick
+      - name: Capture Linux reference apps
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/xdg && chmod 700 /tmp/xdg
+          export XDG_RUNTIME_DIR=/tmp/xdg
+          xvfb-run -a -s "-screen 0 1366x768x24" dbus-run-session -- bash scripts/refs/linux.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: refs-linux
+          path: scripts/refs/out
+          if-no-files-found: error
+
   # Every push to main adds its screens to the GitHub Pages site
   # (https://carvalab.github.io/flocafe-native/), one page per iteration with
-  # the screens that changed since the previous one. gh-pages is one orphan
-  # commit, force-pushed, so the repository does not grow with every image.
+  # the screens that changed since the previous one, and compare.html with each
+  # OS's reference apps next to ours. gh-pages is one orphan commit,
+  # force-pushed, so the repository does not grow with every image.
   pages:
-    needs: [gallery, gallery-linux]
+    needs: [gallery, gallery-linux, refs, refs-linux]
     # A gallery leg that GitHub cancels in its queue (no macOS runner came in run
     # 50366859547) must not hide the other platforms: publish what was rendered.
     if: >-
@@ -223,6 +289,13 @@ jobs:
         with:
           pattern: gallery-*
           path: art
+      # A failed or cancelled refs leg must not stop the pages publish; the
+      # compare page lists the missing references instead.
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: refs-*
+          path: refs
       - name: Add this iteration to the site
         env:
           GH_TOKEN: ${{ github.token }}
@@ -233,7 +306,7 @@ jobs:
           pip install --quiet pillow
           git clone --quiet --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" site || mkdir -p site
           rm -rf site/.git
-          python3 scripts/gallery-site.py art site "$GITHUB_RUN_ID" "$GITHUB_SHA" "$RUN_URL" "${MESSAGE%%$'\n'*}"
+          python3 scripts/gallery-site.py art site "$GITHUB_RUN_ID" "$GITHUB_SHA" "$RUN_URL" "${MESSAGE%%$'\n'*}" refs
           cd site
           git init --quiet -b gh-pages
           git add -A

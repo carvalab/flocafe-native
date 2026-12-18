@@ -14,6 +14,6 @@ small{opacity:.75}
 <script>
 window.onerror=m=>{document.getElementById("l").textContent="Error: "+m};
 fetch("iterations.json").then(r=>r.json()).then(a=>{document.getElementById("l").innerHTML=a.map((i,k)=>
- `<li><a href="${i.id}/"><b>${i.title}</b></a>${k==0?" (latest)":""}<br><small>${i.date} · ${i.sha.slice(0,7)} · ${i.screens} screens · ${i.changed==null?"first iteration":i.changed+" changed"} · <a href="${i.run}">CI run</a></small></li>`).join("")})
+ `<li><a href="${i.id}/"><b>${i.title}</b></a>${k==0?" (latest)":""}<br><small>${i.date} · ${i.sha.slice(0,7)} · ${i.screens} screens · ${i.changed==null?"first iteration":i.changed+" changed"} · <a href="${i.id}/compare.html">next to OS apps</a> · <a href="${i.run}">CI run</a></small></li>`).join("")})
 .catch(e=>{document.getElementById("l").textContent="Could not load: "+e});
 </script></body></html>
