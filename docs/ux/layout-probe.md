@@ -4,28 +4,8 @@ Known layout failures in the gallery matrix, from `go test -run TestGalleryLayou
 The probe fails on any failure not listed here; each line is:
 screen | cell (WxH-scale-scheme-state) | rule | view | rect.
 
-Matrix cells: 266. Failures: 394.
+Matrix cells: 266. Failures: 374.
 
-- KitchenCore | 1366x768-150-dark-dense | pressable-outside-window | item-served-3 | 57.0,732.0 394.5x54.0
-- KitchenCore | 1366x768-150-dark-dense | text-clipped | Served | 211.0,741.0 86.5x36.0
-- KitchenCore | 1366x768-150-light-dense | pressable-outside-window | item-served-3 | 57.0,732.0 394.5x54.0
-- KitchenCore | 1366x768-150-light-dense | text-clipped | Served | 211.0,741.0 86.5x36.0
-- KitchenCore | 1920x1080-100-dark-dense | pressable-outside-window | item-ready-8 | 57.0,1045.0 579.5x44.0
-- KitchenCore | 1920x1080-100-light-dense | pressable-outside-window | item-ready-8 | 57.0,1045.0 579.5x44.0
-- Pos | 1024x768-100-dark-dense | pressable-under-44 | pos-discount-pct | 697.0,515.0 36.0x44.0
-- Pos | 1024x768-100-light-dense | pressable-under-44 | pos-discount-pct | 697.0,515.0 36.0x44.0
-- Pos | 1366x768-100-dark-dense | pressable-under-44 | pos-discount-pct | 1039.0,515.0 36.0x44.0
-- Pos | 1366x768-100-light-dense | pressable-under-44 | pos-discount-pct | 1039.0,515.0 36.0x44.0
-- Pos | 1366x768-125-dark-dense | pressable-under-44 | pos-discount-pct | 1039.0,496.0 38.0x48.0
-- Pos | 1366x768-125-light-dense | pressable-under-44 | pos-discount-pct | 1039.0,496.0 38.0x48.0
-- Pos | 1366x768-150-dark-dense | pressable-under-44 | pos-discount-pct | 1039.0,471.0 40.5x54.0
-- Pos | 1366x768-150-light-dense | pressable-under-44 | pos-discount-pct | 1039.0,471.0 40.5x54.0
-- Pos | 1920x1080-100-dark-dense | pressable-under-44 | pos-discount-pct | 1593.0,827.0 36.0x44.0
-- Pos | 1920x1080-100-light-dense | pressable-under-44 | pos-discount-pct | 1593.0,827.0 36.0x44.0
-- PosDiscountFields | 1366x768-100-dark-dense | pressable-under-44 | pos-discount-pct | 24.0,73.0 36.0x44.0
-- PosDiscountFields | 1366x768-100-dark-empty | pressable-under-44 | pos-discount-pct | 24.0,73.0 36.0x44.0
-- PosDiscountFields | 1366x768-100-light-dense | pressable-under-44 | pos-discount-pct | 24.0,73.0 36.0x44.0
-- PosDiscountFields | 1366x768-100-light-empty | pressable-under-44 | pos-discount-pct | 24.0,73.0 36.0x44.0
 - PosDiscountSheet | 1366x768-100-dark-dense | pressable-overlap |  <> pos-discount-close | 0.0,0.0 1366.0x768.0 / 878.0,583.0 44.0x44.0
 - PosDiscountSheet | 1366x768-100-dark-dense | pressable-overlap |  <> pos-discount-sheet | 0.0,0.0 1366.0x768.0 / 0.0,541.0 1366.0x227.0
 - PosDiscountSheet | 1366x768-100-dark-dense | pressable-overlap | pos-discount-sheet <> pos-discount-close | 0.0,541.0 1366.0x227.0 / 878.0,583.0 44.0x44.0

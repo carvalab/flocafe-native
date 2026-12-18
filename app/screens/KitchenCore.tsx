@@ -1,7 +1,7 @@
 // The kitchen board: tickets by station for the chef's stations, the elapsed
 // time of each ticket that ticks, and the preparing/ready buttons. It takes a
 // hub object so the native device and the web page share it.
-import { effect, signal, Text, View } from "nsgo";
+import { effect, Scroll, signal, Text, View } from "nsgo";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
 
@@ -313,13 +313,15 @@ export function KitchenCore(props: { hub: KitchenHub }) {
         </Text>
       </If>
 
-      <View class="flex-row flex-wrap gap-4">
-        {orders().map((o) => (
-          <View class="w-full gap-4 md:w-1/2 lg:w-1/3">
-            <Ticket order={o} now={now()} busy={false} onMove={move} />
-          </View>
-        ))}
-      </View>
+      <Scroll class="flex-1">
+        <View class="flex-row flex-wrap gap-4 pb-6">
+          {orders().map((o) => (
+            <View class="w-full gap-4 md:w-1/2 lg:w-1/3">
+              <Ticket order={o} now={now()} busy={false} onMove={move} />
+            </View>
+          ))}
+        </View>
+      </Scroll>
     </View>
   );
 }

@@ -30,7 +30,7 @@ export function PosDiscountFields(props: Props) {
             testID="pos-discount-pct"
             accessibilityLabel="Percentage discount"
             onPress={() => props.onType("percentage")}
-            class={"justify-center " + (props.type === "percentage" ? look.chip.on : look.chip.off) + " rounded-lg px-3"}
+            class={"justify-center " + (props.type === "percentage" ? look.chip.on : look.chip.off) + " min-w-11 rounded-lg px-3"}
           >
             <Text class={"text-base " + (props.type === "percentage" ? look.text.onAccent : look.text.primary)}>%</Text>
           </View>

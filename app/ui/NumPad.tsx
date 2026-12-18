@@ -37,7 +37,7 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
   );
   return (
     <View class="w-full gap-2">
-      <View class="flex-row gap-2">
+      <View class="flex-row flex-wrap gap-2">
         <Each of={props.quick} key={(q: any) => val(q).label}>
           {(q: any) => (
             <View
@@ -45,7 +45,7 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
               testID={"tender-quick-" + val(q).label}
               accessibilityLabel={val(q).label}
               onPress={() => props.onKey("set:" + val(q).value)}
-              class={"min-h-12 flex-1 px-1 py-1 " + look.chip.off}
+              class={look.chip.off + " min-h-12 flex-auto px-2 py-1"}
             >
               <Text class={"text-center text-base " + look.text.primary}>{val(q).label}</Text>
               <If when={(val(q).caption ?? "") !== ""}>
