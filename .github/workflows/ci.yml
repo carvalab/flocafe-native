@@ -202,7 +202,12 @@ jobs:
   # commit, force-pushed, so the repository does not grow with every image.
   pages:
     needs: [gallery, gallery-linux]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # A gallery leg that GitHub cancels in its queue (no macOS runner came in run
+    # 50366859547) must not hide the other platforms: publish what was rendered.
+    if: >-
+      always() && github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      (needs.gallery.result == 'success' || needs.gallery-linux.result == 'success' ||
+       needs.gallery.result == 'failure')
     runs-on: ubuntu-latest
     permissions:
       contents: write
