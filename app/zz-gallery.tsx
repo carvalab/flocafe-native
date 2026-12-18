@@ -182,7 +182,7 @@ function Screen(props: { name: string }) {
           holdNote=""
           narrow={false}
           heldFor={() => undefined}
-          tableStatus={() => "Available"}
+          tableStatus={(t: any) => t.status}
           onTap={noop}
         />
       </If>

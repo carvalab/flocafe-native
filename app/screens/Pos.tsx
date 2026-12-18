@@ -509,7 +509,11 @@ export function Pos() {
   };
 
   const tapTable = (t: any) => {
-    if (t.status === "cleaning") return;
+    if (t.status === "cleaning") {
+      holdNote.set("Table " + t.number + " is being cleaned.");
+      return;
+    }
+    holdNote.set("");
     const held = heldFor(t.id);
     if (held) {
       resumeHeld(t, held);

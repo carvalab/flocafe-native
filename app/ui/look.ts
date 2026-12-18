@@ -119,11 +119,11 @@ const mac: LookTokens = {
     primary: "min-h-11 items-center justify-center rounded-lg bg-[#0066cc] px-4 py-2 text-white " + press + " dark:bg-[#0069d9]",
     secondary:
       "min-h-11 items-center justify-center rounded-lg border border-[#000000]/12 bg-white px-4 py-2 text-[#1d1d1f] active:bg-[#000000]/8 dark:border-[#ffffff]/15 dark:bg-[#3a3a3c] dark:text-[#f5f5f7] dark:active:bg-[#ffffff]/12",
-    destructive: "min-h-11 items-center justify-center rounded-lg bg-[#ff3b30] px-4 py-2 text-white " + press + " dark:bg-[#ff453a]",
-    disabled: "min-h-11 items-center justify-center rounded-lg bg-[#000000]/8 px-4 py-2 text-[#86868b] dark:bg-[#ffffff]/10 dark:text-[#8e8e93]",
+    destructive: "min-h-11 items-center justify-center rounded-lg bg-[#c4160d] px-4 py-2 text-white " + press + " dark:bg-[#ff453a] dark:text-black",
+    disabled: "min-h-11 items-center justify-center rounded-lg bg-[#000000]/8 px-4 py-2 text-[#636366] dark:bg-[#ffffff]/10 dark:text-[#b4b4b9]",
   },
   input:
-    "rounded-lg border border-[#000000]/14 bg-white px-3 py-2 text-base text-[#1d1d1f] focus:border-[#007aff] dark:border-[#ffffff]/16 dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:focus:border-[#0a84ff]",
+    "rounded-lg border border-[#86868b] bg-white px-3 py-2 text-base text-[#1d1d1f] focus:border-[#007aff] dark:border-[#85858b] dark:bg-[#1c1c1e] dark:text-[#f5f5f7] dark:focus:border-[#0a84ff]",
   chip: {
     on: "min-h-11 items-center justify-center rounded-full border border-[#0066cc] bg-[#0066cc] px-4 py-2 text-white dark:border-[#0069d9] dark:bg-[#0069d9]",
     off: "min-h-11 items-center justify-center rounded-full border border-[#000000]/14 bg-white px-4 py-2 text-[#1d1d1f] active:bg-[#000000]/8 dark:border-[#ffffff]/16 dark:bg-[#2c2c2e] dark:text-[#f5f5f7] dark:active:bg-[#ffffff]/10",
@@ -140,7 +140,7 @@ const mac: LookTokens = {
     text: "text-[#8a5a00] dark:text-[#f5c211]",
   },
   pill: {
-    neutral: "bg-[#000000]/6 text-[#6e6e73] dark:bg-[#ffffff]/10 dark:text-[#aeaeb2]",
+    neutral: "bg-[#000000]/6 text-[#636366] dark:bg-[#ffffff]/10 dark:text-[#aeaeb2]",
     success: "bg-[#34c759]/18 text-[#116329] dark:bg-[#30d158]/20 dark:text-[#7be495]",
     warning: "bg-[#ff9f0a]/16 text-[#8a5a00] dark:bg-[#ffd60a]/16 dark:text-[#ffd60a]",
     info: "bg-[#007aff]/12 text-[#0a4fa8] dark:bg-[#0a84ff]/20 dark:text-[#7dc4ff]",
@@ -148,15 +148,15 @@ const mac: LookTokens = {
   },
   dot: {
     neutral: "bg-[#86868b] dark:bg-[#8e8e93]",
-    success: "bg-[#34c759] dark:bg-[#30d158]",
-    warning: "bg-[#ff9f0a] dark:bg-[#ffd60a]",
+    success: "bg-[#248a3d] dark:bg-[#30d158]",
+    warning: "bg-[#c93400] dark:bg-[#ffd60a]",
     info: "bg-[#007aff] dark:bg-[#0a84ff]",
     danger: "bg-[#ff3b30] dark:bg-[#ff453a]",
   },
   radius: { window: "rounded-xl", card: "rounded-xl", control: "rounded-lg", pill: "rounded-full" },
   shadow: { card: "shadow-none", floating: "shadow-xl shadow-black/15 dark:shadow-black/50" },
   accent: {
-    text: "text-[#0066cc] dark:text-[#0a84ff]",
+    text: "text-[#0066cc] dark:text-[#64b2ff]",
     fill: "bg-[#0066cc] dark:bg-[#0069d9]",
     on: "text-white",
     soft: "bg-[#007aff]/12 dark:bg-[#0a84ff]/20",
@@ -165,9 +165,9 @@ const mac: LookTokens = {
   text: {
     primary: "text-[#1d1d1f] dark:text-[#f5f5f7]",
     secondary: "text-[#6e6e73] dark:text-[#aeaeb2]",
-    muted: "text-[#86868b] dark:text-[#8e8e93]",
+    muted: "text-[#6e6e73] dark:text-[#a8a8ad]",
     onAccent: "text-white dark:text-white",
-    danger: "text-[#ff3b30] dark:text-[#ff453a]",
+    danger: "text-[#c4160d] dark:text-[#ff857a]",
     success: "text-[#116329] dark:text-[#7be495]",
     warning: "text-[#8a5a00] dark:text-[#f5c211]",
   },
@@ -195,10 +195,10 @@ const win: LookTokens = {
     secondary:
       "min-h-11 items-center justify-center rounded-md border border-[#d1d1d1] bg-[#fbfbfb] px-4 py-2 text-[#1a1a1a] active:bg-[#f5f5f5] dark:border-[#4a4a4a] dark:bg-[#2d2d2d] dark:text-[#ffffff] dark:active:bg-[#383838]",
     destructive: "min-h-11 items-center justify-center rounded-md bg-[#c42b1c] px-4 py-2 text-white " + press + " dark:bg-[#ff99a4] dark:text-black",
-    disabled: "min-h-11 items-center justify-center rounded-md bg-[#000000]/6 px-4 py-2 text-[#757575] dark:bg-[#ffffff]/8 dark:text-[#a0a0a0]",
+    disabled: "min-h-11 items-center justify-center rounded-md bg-[#000000]/6 px-4 py-2 text-[#616161] dark:bg-[#ffffff]/8 dark:text-[#b0b0b0]",
   },
   input:
-    "rounded-md border border-[#d1d1d1] bg-white px-3 py-2 text-base text-[#1a1a1a] focus:border-[#005fb8] dark:border-[#4a4a4a] dark:bg-[#2b2b2b] dark:text-[#ffffff] dark:focus:border-[#60cdff]",
+    "rounded-md border border-[#858585] bg-white px-3 py-2 text-base text-[#1a1a1a] focus:border-[#005fb8] dark:border-[#7a7a7a] dark:bg-[#2b2b2b] dark:text-[#ffffff] dark:focus:border-[#60cdff]",
   chip: {
     on: "min-h-11 items-center justify-center rounded-md border border-[#005fb8] bg-[#005fb8] px-4 py-2 text-white dark:border-[#0a6ad6] dark:bg-[#0a6ad6]",
     off: "min-h-11 items-center justify-center rounded-md border border-[#d1d1d1] bg-[#fbfbfb] px-4 py-2 text-[#1a1a1a] active:bg-[#f5f5f5] dark:border-[#4a4a4a] dark:bg-[#2d2d2d] dark:text-[#ffffff] dark:active:bg-[#383838]",
@@ -219,12 +219,12 @@ const win: LookTokens = {
     success: "bg-[#0f7b0f]/12 text-[#0b5a0b] dark:bg-[#6ccb5f]/18 dark:text-[#8fd983]",
     warning: "bg-[#f59e0b]/16 text-[#8a5a00] dark:bg-[#f5c211]/16 dark:text-[#f5c211]",
     info: "bg-[#005fb8]/10 text-[#005fb8] dark:bg-[#60cdff]/16 dark:text-[#60cdff]",
-    danger: "bg-[#c42b1c]/10 text-[#c42b1c] dark:bg-[#ff99a4]/16 dark:text-[#ff99a4]",
+    danger: "bg-[#c42b1c]/10 text-[#b3261a] dark:bg-[#ff99a4]/16 dark:text-[#ff99a4]",
   },
   dot: {
     neutral: "bg-[#757575] dark:bg-[#a0a0a0]",
     success: "bg-[#0f7b0f] dark:bg-[#6ccb5f]",
-    warning: "bg-[#f59e0b] dark:bg-[#f5c211]",
+    warning: "bg-[#b45309] dark:bg-[#f5c211]",
     info: "bg-[#005fb8] dark:bg-[#60cdff]",
     danger: "bg-[#c42b1c] dark:bg-[#ff99a4]",
   },
@@ -233,16 +233,16 @@ const win: LookTokens = {
   accent: {
     text: "text-[#005fb8] dark:text-[#60cdff]",
     fill: "bg-[#005fb8] dark:bg-[#60cdff]",
-    on: "text-white dark:text-white",
+    on: "text-white dark:text-black",
     soft: "bg-[#005fb8]/10 dark:bg-[#60cdff]/16",
     border: "border-[#005fb8]/40 dark:border-[#60cdff]/50",
   },
   text: {
     primary: "text-[#1a1a1a] dark:text-[#ffffff]",
     secondary: "text-[#5d5d5d] dark:text-[#c9c9c9]",
-    muted: "text-[#757575] dark:text-[#a0a0a0]",
+    muted: "text-[#616161] dark:text-[#a0a0a0]",
     onAccent: "text-white dark:text-white",
-    danger: "text-[#c42b1c] dark:text-[#ff99a4]",
+    danger: "text-[#b3261a] dark:text-[#ff99a4]",
     success: "text-[#0b5a0b] dark:text-[#8fd983]",
     warning: "text-[#8a5a00] dark:text-[#f5c211]",
   },
@@ -270,10 +270,10 @@ const linux: LookTokens = {
     secondary:
       "min-h-11 items-center justify-center rounded-lg border border-[#000000]/12 bg-white px-4 py-2 text-[#1d1d1d] active:bg-[#000000]/6 dark:border-[#ffffff]/12 dark:bg-[#3a3a3a] dark:text-[#ffffff] dark:active:bg-[#ffffff]/8",
     destructive: "min-h-11 items-center justify-center rounded-lg bg-[#e01b24] px-4 py-2 text-white " + press + " dark:bg-[#ff7b63] dark:text-black",
-    disabled: "min-h-11 items-center justify-center rounded-lg bg-[#000000]/6 px-4 py-2 text-[#77767b] dark:bg-[#ffffff]/8 dark:text-[#9a9996]",
+    disabled: "min-h-11 items-center justify-center rounded-lg bg-[#000000]/6 px-4 py-2 text-[#5e5c64] dark:bg-[#ffffff]/8 dark:text-[#b0afac]",
   },
   input:
-    "rounded-md border border-[#000000]/14 bg-white px-3 py-2 text-base text-[#1d1d1d] focus:border-[#3584e4] dark:border-[#ffffff]/14 dark:bg-[#1e1e1e] dark:text-[#ffffff] dark:focus:border-[#78aeed]",
+    "rounded-md border border-[#888888] bg-white px-3 py-2 text-base text-[#1d1d1d] focus:border-[#3584e4] dark:border-[#7e7e7e] dark:bg-[#1e1e1e] dark:text-[#ffffff] dark:focus:border-[#78aeed]",
   chip: {
     on: "min-h-11 items-center justify-center rounded-full border border-[#1a66c4] bg-[#1a66c4] px-4 py-2 text-white dark:border-[#1c71d8] dark:bg-[#1c71d8]",
     off: "min-h-11 items-center justify-center rounded-full border border-[#000000]/12 bg-white px-4 py-2 text-[#1d1d1d] active:bg-[#000000]/6 dark:border-[#ffffff]/12 dark:bg-[#303030] dark:text-[#ffffff] dark:active:bg-[#ffffff]/8",
@@ -298,8 +298,8 @@ const linux: LookTokens = {
   },
   dot: {
     neutral: "bg-[#77767b] dark:bg-[#9a9996]",
-    success: "bg-[#2ec27e] dark:bg-[#57e389]",
-    warning: "bg-[#e5a50a] dark:bg-[#f8e45c]",
+    success: "bg-[#14704a] dark:bg-[#57e389]",
+    warning: "bg-[#8a5a00] dark:bg-[#f8e45c]",
     info: "bg-[#3584e4] dark:bg-[#78aeed]",
     danger: "bg-[#e01b24] dark:bg-[#ff7b63]",
   },
@@ -315,9 +315,9 @@ const linux: LookTokens = {
   text: {
     primary: "text-[#1d1d1d] dark:text-[#ffffff]",
     secondary: "text-[#5e5c64] dark:text-[#c0bfbc]",
-    muted: "text-[#77767b] dark:text-[#9a9996]",
+    muted: "text-[#5e5c64] dark:text-[#b0afac]",
     onAccent: "text-white dark:text-white",
-    danger: "text-[#e01b24] dark:text-[#ff7b63]",
+    danger: "text-[#b3171f] dark:text-[#ff9580]",
     success: "text-[#14704a] dark:text-[#6fe39a]",
     warning: "text-[#8a5a00] dark:text-[#f5c211]",
   },

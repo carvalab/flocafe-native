@@ -182,7 +182,6 @@ func probeCell(t *testing.T, a *nsgotest.App, c GalleryCell) []probeFailure {
 
 func TestGalleryLayoutProbe(t *testing.T) {
 	t.Helper()
-	defer func() { _ = seedGallery("base") }()
 	a, h := uxGalleryHost(t)
 	cells := galleryCells()
 	if len(cells) == 0 {

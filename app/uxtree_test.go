@@ -114,6 +114,11 @@ type uxScreen struct {
 // switch screens.
 func uxGalleryHost(t *testing.T) (*nsgotest.App, *core.Host) {
 	t.Helper()
+	// Every gallery app gets its own DB copy, so no app of it holds the shared DB.
+	if err := seedGallery("base"); err != nil {
+		t.Fatalf("gallery DB copy: %v", err)
+	}
+	t.Cleanup(func() { _ = seedGallery("shared") })
 	h := core.NewHost()
 	if err := h.SetParams(map[string]any{"screen": uxScreens[0]}); err != nil {
 		t.Fatalf("host params: %v", err)

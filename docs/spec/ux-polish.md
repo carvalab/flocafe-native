@@ -32,7 +32,28 @@ severity x usage.
 
 Thin slices from the gap list, each with a test or gate that failed before and passes after.
 
+### The component rule (owner decision, 2026-12-18)
+
+The audit's ~700 failures come from ~300 hand-made `<View role="button">` and raw inputs in
+40 screens; `app/ui` had no shared Button, Chip or Field. So the fix is a small house kit:
+
+- C0 kit: `app/ui/` NSGo TSX components (Go UI only where TSX cannot), only those the audit needs (Button, Chip, Field, ListRow,
+  Sheet, PageHeader). Each one owns its per-OS look (macOS, Windows, Linux) on `look.ts`
+  tokens, a 44 px target, a focus ring, an accessible name and AA contrast. Screens pass
+  content and intent (`variant="primary"`), never OS checks or style classes for these parts.
+- C0 tests: one test per component with nsgo-ui `pkg/contract` (keyboard, focus, roles over
+  `nsgotest`) plus our probe, a11y and contrast gates. nsgo-ui is used for tests only:
+  it has no release, is Go only and headless (checked 2026-12-18, commit `a496b4a`).
+- C0 guard: a test fails when a screen adds a hand-made control the kit covers; the
+  current ones sit in a known list that only shrinks.
+- C1+: screens move onto the kit, most-used first, after wave 1 merges. No change of a
+  testID, visible text, tap count or money-safety step.
+- Proof for later work: one sample screen built only from the kit passes every gate with
+  no extra code.
+- Draft (not sent) to nsgo-ui upstream: TSX support for its components, in `docs/upstream/`.
+
 ## Done when
 
 All A gates pass in CI, the gap list is empty or each open item says why it cannot be done
-here (real glass/Mica, touch hardware), and every task is <= FloCafe in steps and predicted time.
+here (real glass/Mica, touch hardware), every task is <= FloCafe in steps and predicted time,
+and the raw-control known list is empty.

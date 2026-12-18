@@ -151,6 +151,10 @@ This list comes from the audit. Since then, CI runs the tests on Windows and mac
 - APK on a phone (the APK was built, not installed on a device).
 <!-- not-tested:end -->
 
+## Contributing
+
+Read `CONTRIBUTING.md` first. The main rule: screens are built from the shared components in `app/ui/`, and each component owns its look on macOS, Windows and Linux. CI enforces it.
+
 ## Licensing
 
 The project is MIT. `LICENSE` keeps FloCafe's notice ("Copyright (c) 2025-2026 FloCafe Contributors") for the ported code and strings and adds "Copyright (c) 2026 Pablo Carvajal".

@@ -282,6 +282,6 @@ test("renders the gallery matrix", async () => {
       prevScheme = cell.scheme;
     }
   } finally {
-    await seed("base");
+    await seed("shared");
   }
 });

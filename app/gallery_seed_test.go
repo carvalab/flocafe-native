@@ -57,12 +57,14 @@ func copyFile(src, dst string) error {
 	return out.Close()
 }
 
-// seedGallery points FLO_DB at a fresh gallery copy for state: "base" restores
-// the DB the tests started with, "dense" seeds the A2 dense data, "empty"
+// seedGallery points FLO_DB at a fresh gallery copy for state: "base" is a plain
+// copy, "shared" points back at the DB the other tests use, "dense" seeds the A2 dense data, "empty"
 // removes products and orders, and "error" points FLO_DB at a missing file so
 // the screens show their own error banner. Every seed writes a new file and
 // never touches the shared test DB: on Windows the copy over an open DB failed
-// silently and left the later TSX tests with no tables (run 50391799241).
+// silently and left the later TSX tests with no tables (run 50391799241), and a
+// gallery app that still held the shared DB made the Windows restore test fail
+// with "being used by another process" (run 50397377122).
 func seedGallery(state string) error {
 	if galleryBasePath == "" {
 		galleryBasePath = galleryDBPath()
@@ -83,7 +85,7 @@ func seedGallery(state string) error {
 			return err
 		}
 	}
-	if state == "base" || state == "" {
+	if state == "shared" {
 		return os.Setenv("FLO_DB", galleryBasePath)
 	}
 	if state == "error" {
@@ -93,6 +95,9 @@ func seedGallery(state string) error {
 	path := filepath.Join(galleryDir, fmt.Sprintf("gallery-%d.db", gallerySeq))
 	if err := copyFile(galleryPristine, path); err != nil {
 		return err
+	}
+	if state == "base" || state == "" {
+		return os.Setenv("FLO_DB", path)
 	}
 	if err := seedGalleryFile(path, state); err != nil {
 		return err
