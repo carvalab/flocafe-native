@@ -1,0 +1,9 @@
+node_modules/
+*.db
+*.db-*
+bin/
+dist/
+.DS_Store
+bench/data/
+bench/results/*.log
+app/*/testdata/tickets/

@@ -1,0 +1,7 @@
+.nsgo/
+dist/
+*.db
+*.db-wal
+*.db-shm
+testdata/tickets/
+/app

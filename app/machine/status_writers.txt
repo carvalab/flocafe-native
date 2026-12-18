@@ -1,0 +1,2 @@
+# Files that still write a status column directly. This list must reach zero
+# when the flows move to app/machine. Do not add new entries.
