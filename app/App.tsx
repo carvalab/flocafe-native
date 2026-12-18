@@ -1,0 +1,265 @@
+import { mount, safeAreaInsets, signal, Text, token, View, windowSize } from "nsgo";
+import { Icon, IconButton, SidebarShell } from "nsgo/ui";
+import { Login } from "./screens/Login";
+import { Dashboard } from "./screens/Dashboard";
+import { Orders } from "./screens/Orders";
+import { Pos } from "./screens/Pos";
+import { Products } from "./screens/Products";
+import { Staff } from "./screens/Staff";
+import { Customers } from "./screens/Customers";
+import { Inventory } from "./screens/Inventory";
+import { Expenses } from "./screens/Expenses";
+import { Settings } from "./screens/Settings";
+import { Cash } from "./screens/Cash";
+import { Tables } from "./screens/Tables";
+import { allowed } from "app/perm";
+import { currentUserID } from "./ui/session";
+import { routeSignal, clearPOSOpen } from "./ui/navigation";
+import { getAppearance, getPosWorkflow } from "app/settings";
+import { getUpdates } from "app/updates";
+import { setAutomaticChecks, setChannel } from "nsgo/updater";
+import { applyTheme } from "./ui/theme";
+
+type Route = { id: string; label: string; icon: string; roles: string[]; perm?: string; screen: () => any };
+
+// Role map from FloCafe shared/permissions.ts and shared/role-permissions.ts.
+const ALL = ["owner", "manager", "cashier", "server", "chef"];
+const OWNER_MANAGER = ["owner", "manager"];
+const OWNER_MANAGER_CASHIER = ["owner", "manager", "cashier"];
+const SALES = ["owner", "manager", "cashier", "server"];
+
+const routes: Route[] = [
+  { id: "pos", label: "POS", icon: "shopping-cart", roles: OWNER_MANAGER_CASHIER, screen: () => <Pos /> },
+  { id: "tables", label: "Tables", icon: "layout-grid", roles: ALL, perm: "tables.view", screen: () => <Tables /> },
+  { id: "orders", label: "Orders", icon: "receipt-text", roles: SALES, screen: () => <Orders /> },
+  { id: "products", label: "Products", icon: "package", roles: OWNER_MANAGER, screen: () => <Products /> },
+  { id: "customers", label: "Customers", icon: "users", roles: SALES, screen: () => <Customers /> },
+  { id: "staff", label: "Staff", icon: "user-cog", roles: OWNER_MANAGER, screen: () => <Staff /> },
+  { id: "inventory", label: "Inventory", icon: "warehouse", roles: OWNER_MANAGER, screen: () => <Inventory /> },
+  { id: "expenses", label: "Expenses", icon: "wallet", roles: OWNER_MANAGER, screen: () => <Expenses /> },
+  { id: "dashboard", label: "Dashboard", icon: "chart-column", roles: ALL, perm: "dashboard.view", screen: () => <Dashboard /> },
+  { id: "cash", label: "Cash", icon: "banknote", roles: OWNER_MANAGER_CASHIER, screen: () => <Cash /> },
+  { id: "settings", label: "Settings", icon: "settings", roles: ALL, perm: "settings.view", screen: () => <Settings /> },
+];
+
+// railWidth is the collapsed sidebar's width, one 44 pt icon button with its padding.
+const railWidth = 64;
+// fullMinWidth is the narrowest the full sidebar drags to.
+const fullMinWidth = 200;
+
+function App() {
+  const insets = safeAreaInsets();
+  const user = signal<any>(null);
+  const route = routeSignal;
+  const openChoice = signal<any>(null);
+  const sidebarWidth = signal(240);
+  const padding = () => ({
+    paddingTop: 24 + insets().top,
+    paddingRight: 24 + insets().right,
+    paddingBottom: 24 + insets().bottom,
+    paddingLeft: 24 + insets().left,
+  });
+  // The sidebar opens by default on a wide window, collapses to an icon rail
+  // on a narrow one, and keeps the user's choice for the session.
+  const sidebarOpen = () => (openChoice() === null ? windowSize().width >= 1200 : openChoice());
+  const rowClass = (on: boolean) =>
+    on
+      ? "min-h-11 flex-row items-center gap-3 rounded-lg bg-zinc-100 px-3 py-2 dark:bg-zinc-800"
+      : "min-h-11 flex-row items-center gap-3 rounded-lg px-3 py-2 active:bg-zinc-100 dark:active:bg-zinc-800";
+  // FloCafe gates surfaces with permissions (shared/permissions.ts); the role
+  // list stays as a fallback for routes without a named permission.
+  const allowedPerm = (id: string, perm: string) => {
+    try {
+      return Boolean(allowed(id, perm));
+    } catch {
+      return false;
+    }
+  };
+  const visibleRoutes = () =>
+    routes.filter(
+      (r) =>
+        r.roles.includes(user()?.role) &&
+        ALL.includes(user()?.role) &&
+        (!r.perm || allowedPerm(String(user()?.id || currentUserID()), r.perm)),
+    );
+  const screenLabel = () => {
+    const current = visibleRoutes().find((r) => r.id === route());
+    return current ? current.label : "";
+  };
+  const autoLock = signal(0);
+  let lockTimer: any = null;
+  const clearLock = () => {
+    if (lockTimer !== null) {
+      clearTimeout(lockTimer);
+      lockTimer = null;
+    }
+  };
+  const armLock = () => {
+    clearLock();
+    if (user() === null || autoLock() <= 0) return;
+    lockTimer = setTimeout(() => {
+      lockTimer = null;
+      if (user() !== null) signOut();
+    }, autoLock() * 60_000);
+  };
+  const signIn = (u: any) => {
+    route.set("pos");
+    user.set(u);
+    const id = String(u?.id || "");
+    try {
+      applyTheme(String(getAppearance(id).themeMode || "system"));
+    } catch {}
+    try {
+      const minutes = Number(getPosWorkflow(id).autoLockMinutes || "0");
+      autoLock.set(minutes > 0 ? minutes : 0);
+    } catch {
+      autoLock.set(0);
+    }
+    try {
+      const prefs: any = getUpdates(id);
+      setAutomaticChecks(prefs.autoCheck !== false);
+      setChannel(prefs.betaChannel ? "beta" : null);
+    } catch {}
+    armLock();
+  };
+  const signOut = () => {
+    clearLock();
+    user.set(null);
+    clearPOSOpen();
+    route.set("pos");
+  };
+
+  return (
+    <View
+      class="flex-1 bg-white dark:bg-zinc-950"
+      onMouseMove={() => armLock()}
+      onTouchStartCapture={() => armLock()}
+      onPressDown={() => armLock()}
+    >
+      <If
+        when={user() === null}
+        else={
+          // The shell stays open in both states: collapsed, its width is the rail's.
+          <SidebarShell
+            testID="shell"
+            open={true}
+            onOpenChange={() => openChoice.set(!sidebarOpen())}
+            toggleAccessibilityLabel="Sidebar"
+            resizeAccessibilityLabel="Resize sidebar"
+            width={sidebarOpen() ? Math.max(sidebarWidth(), fullMinWidth) : railWidth}
+            onWidthChange={({ width }: any) => {
+              if (sidebarOpen()) sidebarWidth.set(Math.max(width, fullMinWidth));
+            }}
+            defaultWidth={240}
+            // Plain props remake the shell and remount the screen: the rail
+            // width fits the shell's 64 pt minimum, and the full width is
+            // clamped to fullMinWidth in the app above.
+            minWidth={railWidth}
+            maxWidth={320}
+            header={[
+              <Text
+                testID="screen-title"
+                role="header"
+                class="text-base font-semibold text-zinc-900 dark:text-zinc-100"
+              >
+                {screenLabel()}
+              </Text>,
+            ]}
+            // The state switch sits in its own If region: a signal read in a
+            // shell slot remakes the shell and remounts the screen.
+            sidebar={[
+              <If
+                when={sidebarOpen()}
+                else={
+                  <View testID="sidebar" class="items-center gap-1 px-2 pt-2">
+                    {visibleRoutes().map((r) => (
+                      <IconButton
+                        testID={"nav-" + r.id}
+                        icon={r.icon}
+                        accessibilityLabel={r.label}
+                        size={44}
+                        iconSize={20}
+                        selected={route() === r.id}
+                        onPress={() => route.set(r.id)}
+                      />
+                    ))}
+                  </View>
+                }
+              >
+                <View testID="sidebar" class="gap-1 px-2 pt-2">
+                  <Text role="header" class="px-2 py-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+                    FloCafe
+                  </Text>
+                  {visibleRoutes().map((r) => (
+                    <View
+                      testID={"nav-" + r.id}
+                      role="button"
+                      accessibilityLabel={r.label}
+                      accessibilityState={{ selected: route() === r.id }}
+                      onPress={() => route.set(r.id)}
+                      class={rowClass(route() === r.id)}
+                    >
+                      <Icon name={r.icon} size={18} color={token("accent")} />
+                      <Text class="text-base text-zinc-900 dark:text-zinc-100">{r.label}</Text>
+                    </View>
+                  ))}
+                </View>
+              </If>,
+            ]}
+            sidebarFooter={[
+              <If
+                when={sidebarOpen()}
+                else={
+                  <View class="flex-1 items-center">
+                    <IconButton
+                      testID="sign-out"
+                      icon="log-out"
+                      accessibilityLabel="Sign out"
+                      size={44}
+                      iconSize={20}
+                      onPress={signOut}
+                    />
+                  </View>
+                }
+              >
+                <>
+                  <View class="flex-1">
+                    <Text testID="signed-in-user" class="text-base font-medium text-zinc-900 dark:text-zinc-100">
+                      {user()?.name}
+                    </Text>
+                  </View>
+                  <View
+                    role="button"
+                    testID="sign-out"
+                    accessibilityLabel="Sign out"
+                    onPress={signOut}
+                    class="min-h-11 items-center justify-center rounded-md px-3 py-2 active:bg-zinc-200 dark:active:bg-zinc-800"
+                  >
+                    <Text class="text-base text-zinc-600 dark:text-zinc-300">Sign out</Text>
+                  </View>
+                </>
+              </If>,
+            ]}
+            content={[
+              <View class="flex-1 gap-6 p-6">
+                <Each of={[route()]} key={(id) => id}>
+                  {(id) => {
+                    const current = visibleRoutes().find((r) => r.id === id()) ?? routes[0];
+                    const Screen = current.screen;
+                    return <Screen />;
+                  }}
+                </Each>
+              </View>,
+            ]}
+          />
+        }
+      >
+        <View class="flex-1" style={padding()}>
+          <Login onSignIn={signIn} />
+        </View>
+      </If>
+    </View>
+  );
+}
+
+mount(App);
