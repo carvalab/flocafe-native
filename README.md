@@ -20,6 +20,14 @@ Measured on the same Linux machine against FloCafe's Electron build (`docs/bench
 
 The bench ran when the MVP had one flow and Electron had the whole app, so part of the memory and size gap closes as features arrive. `docs/REPORT.md` explains this and gives the rest.
 
+### Memory over a shift
+
+![Memory over a 30-minute shift on the 1-year database](docs/img/soak.svg)
+
+Both apps ran the same scripted shift for 30 minutes on a copy of a 1-year database (54,857 orders): open a table, add items, pay cash, again and again. FloCafe went from 450 MB to 1,034 MB, about 134 MB more every 10 minutes, and it was still climbing at the end. The MVP went from 241 MB to 276 MB and did more than twice the work in the same time (751 sales against 341). Details and the script to run it again are in `docs/soak.md`.
+
+The 30-minute run stopped at about 1 GB. On my machine, a longer FloCafe session kept growing past 4 GB, and the PC ran out of memory and rebooted. The MVP ran all week on the same machine and the same data, through hundreds of test runs, and never came near that. The longer FloCafe number is what I saw, not a logged measurement; at the measured rate, FloCafe would pass 4 GB after about 4 hours.
+
 Money is checked against FloCafe's own code. Totals, tax, split checks, voids and discounts match FloCafe's TypeScript to the cent in golden tests, kitchen tickets and receipts match byte for byte, and a whole business day matches row for row (`app/scripts/day-diff.sh`). The six most used flows take the same or fewer taps than FloCafe (`docs/flow-compare.md`), and steps that protect money stay.
 
 The audit is honest about what is missing: `docs/E2E-REPORT.md` lists 74 items that work, 36 wrong, 37 missing and 14 polish, and the table under "Features" shows the state of each area.
