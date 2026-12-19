@@ -19,7 +19,7 @@ Order of choice (`docs/ux/kit-audit.md` section 3 and its Decision):
 5. Never import `Button` from `nsgo/ui` in a screen; use `app/ui/Button`.
 
 Every screen is built from the components in `app/ui/`: Button, Chip, Field, ListRow,
-Sheet, PageHeader, NumPad and ErrorBanner.
+NavRow, Sheet, PageHeader, NumPad, ErrorBanner and Switch.
 
 - The components are NSGo TSX (`.tsx` files). Write all UI you can in TSX. A Go (NSGo)
   UI component is only for an extreme case TSX cannot do; write the reason in the PR.
@@ -39,6 +39,100 @@ component fixes every screen that uses it, and a new screen is right from the st
 How CI holds the rule: a guard test fails when a screen adds a hand-made control. The
 controls that exist today are on its known list, and that list may only get shorter.
 The plan and the gates are in `docs/spec/ux-polish.md`.
+
+## Add a screen or a settings tab
+
+### A settings tab
+
+A settings tab is a section of `app/screens/Settings.tsx`, not a route
+(`docs/intent/usage-25.md`, "Rules for every slice"). Do not add it to `routes`
+in `app/App.tsx`.
+
+1. Put the tab in its own file `app/screens/<Name>SettingsTab.tsx`. Copy the
+   width and card from a neighbour: root `class="max-w-2xl gap-4"` and
+   `look.card` (`app/screens/AccountSettingsTab.tsx:30`,
+   `app/screens/PrivacySettingsTab.tsx:46`).
+2. Mount it in `app/screens/Settings.tsx` with 3 edits: the import line, one
+   entry `{ id: "<id>", label: "<label>" }` in `sections` (lines 200-221), and
+   one `<If when={section() === "<id>"}><YourTab /></If>` block in the content
+   column. The `sections` array is the nav order beside the 224 px list.
+   Place the tab next to its related section.
+3. Follow a neighbouring tab for initial values, testIDs (`<tab>-...`) and Save
+   behavior: local `signal` state plus a status text, and a Go call only when
+   the tab saves data (`app/screens/UpdatesSettingsTab.tsx`,
+   `app/screens/PrivacySettingsTab.tsx`).
+
+### Every place the gallery and gates need a screen
+
+Add the screen name to all of these, in the same places a settings tab name
+appears:
+
+- `app/zz-gallery.tsx`: import it and add an `<If when={name === "<Screen>"}>`
+  branch in `Screen`. A settings tab renders as
+  `<Settings section="<id>" />`, never alone, so the probe measures the real
+  frame beside the section list (`app/screens/Settings.tsx`).
+- `app/zz-gallery.test.tsx`: the `screens` list.
+- `app/gallery_seed.go`: `galleryOtherScreens` (or `galleryTopScreens` for a
+  full-window task screen with states and actions).
+- `app/uxtree_test.go`: the `uxScreens` list, which feeds both `TestA11yGallery`
+  (`app/a11y_gate_test.go`) and `TestGalleryLayoutProbe`
+  (`app/gallery_probe_test.go`).
+- `app/a11y.test.tsx`: the `screens` list.
+- A TSX test in `app/<name>.test.tsx` with `nsgo/test` (`open`, `press`,
+  `expect`), like `app/updates-tab.test.tsx` and
+  `app/settings-tabs.test.tsx` (`docs/intent/usage-25.md`).
+
+### Kit components
+
+Use the components in `app/ui/` (see `docs/ux/kit.md` for props and tests):
+Button, Chip, Field, ListRow, NavRow, Sheet, PageHeader, NumPad, ErrorBanner
+and Switch. `Switch` is the On/Off settings row: `label`, `detail`, `checked`,
+`onChange`, `testID`, `stateTestID`, `disabled`
+(`app/ui/Switch.tsx`, `docs/ux/kit.md`). A screen never checks the OS or sets
+the per-OS look (`CONTRIBUTING.md`, `docs/ux/raw-controls.md`).
+
+### Known lists
+
+The known lists may only shrink. Fix the screen; do not add an entry to make a
+new screen or tab pass.
+
+- `docs/ux/a11y.md` and `a11yKnown` in `app/a11y_gate_test.go`: no env switch;
+  edit by hand only to remove entries that no longer fail. A stale entry fails
+  `TestA11yGallery` with "fixed: remove it from a11yKnown and docs/ux/a11y.md".
+  Keep `Totals:` in `docs/ux/a11y.md` equal to the count.
+- `docs/ux/layout-probe.md`: `GALLERY_PROBE_UPDATE=1 go test -run
+  TestGalleryLayoutProbe ./...` from `app/` rewrites the list
+  (`app/gallery_probe_test.go:10`). Use it only when failures go away; a new
+  line is a real flaw to fix. A stale line now fails the probe test.
+- `docs/ux/raw-controls.md`: no env switch; edit by hand to lower a count when
+  a screen drops a hand-made control (`app/raw_controls_test.go`).
+- Ceilings for all three lists are in `app/known_lists_test.go`. Lower a
+  ceiling when its list shrinks. Raising one is a review decision, made in the
+  pull request.
+
+### Full check
+
+From the repo root, with the FloCafe checkout at `$HOME/Work/FloCafe` (or set
+`FLOCAFE_DIR`; `app/scripts/copy-db.sh`), run the full check
+(`docs/night-plan.md`, "Full check", plus the README check in
+`scripts/readme-features.py`):
+
+```sh
+set -o pipefail; export GOFLAGS=-p=4 FLOCAFE_DIR=${FLOCAFE_DIR:-$HOME/Work/FloCafe}
+H="systemd-run --user --scope -q -p MemoryMax=2G -p MemorySwapMax=0 --"
+sh app/scripts/copy-db.sh >/dev/null && cd app && CGO_ENABLED=0 go vet ./... \
+  && $H env CGO_ENABLED=0 go test -count=1 ./... \
+  && go tool nsgo check && $H go tool nsgo test \
+  && for s in settings-roundtrip catalog-roundtrip staff-customers-roundtrip inventory-expenses-roundtrip pos-actions-roundtrip orders-dashboard-oracle golden-cash-sessions-1y whatsapp-roundtrip tax-roundtrip tables-roundtrip backup-roundtrip pos-sort-roundtrip access-roundtrip loyalty-roundtrip day-diff lan-e2e; do
+    $H sh scripts/$s.sh >"/tmp/$$-$s.log" 2>&1 || { echo "$s FAIL"; tail -20 "/tmp/$$-$s.log"; exit 1; }
+  done \
+  && cd .. && test -z "$(~/.pi/agent/check-file-cap.sh 8a2f9dd)" \
+  && python3 scripts/readme-features.py --check \
+  && test -z "$(gofmt -l app | rg -v '\.nsgo')" \
+  && test -z "$(git status --short)" && echo CHECK_OK
+```
+
+The check must print `CHECK_OK`.
 
 ## Native look
 

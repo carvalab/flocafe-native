@@ -5,21 +5,13 @@ import { host, mount, platform, Scroll, setColorScheme, signal, Text, View } fro
 import { kitchenTickets, setFontScale } from "app/gallerytest";
 import { look } from "./ui/look";
 import { setSessionUser } from "./ui/session";
-import { AccountSettingsTab } from "./screens/AccountSettingsTab";
-import { AppearanceSettingsTab } from "./screens/AppearanceSettingsTab";
 import { Cash } from "./screens/Cash";
-import { CountersSettingsTab } from "./screens/CountersSettingsTab";
 import { Customers } from "./screens/Customers";
 import { Dashboard } from "./screens/Dashboard";
-import { DataSettingsTab } from "./screens/DataSettingsTab";
-import { DiscountsSettingsTab } from "./screens/DiscountsSettingsTab";
 import { Expenses } from "./screens/Expenses";
 import { Inventory } from "./screens/Inventory";
 import { KitchenCore } from "./screens/KitchenCore";
 import { Login } from "./screens/Login";
-import { LoyaltySettingsTab } from "./screens/LoyaltySettingsTab";
-import { MobileAccessSettingsTab } from "./screens/MobileAccessSettingsTab";
-import { OrderFlowSettingsTab } from "./screens/OrderFlowSettingsTab";
 import { Orders } from "./screens/Orders";
 import { PaymentMethodsSection } from "./screens/PaymentMethodsSection";
 import { PosCartLine } from "./screens/PosCartLine";
@@ -29,21 +21,16 @@ import { PosDiscountSheet } from "./screens/PosDiscountSheet";
 import { PosPaid } from "./screens/PosPaid";
 import { PosTablePicker } from "./screens/PosTablePicker";
 import { Pos } from "./screens/Pos";
-import { PosWorkflowSettingsTab } from "./screens/PosWorkflowSettingsTab";
-import { PrivacySettingsTab } from "./screens/PrivacySettingsTab";
 import { ProductOptionsSheet } from "./screens/ProductOptionsSheet";
 import { Products } from "./screens/Products";
-import { QrMenuSettingsTab } from "./screens/QrMenuSettingsTab";
 import { RecipeSection } from "./screens/RecipeSection";
 import { RoleGate } from "./screens/Role";
-import { ServerAppSettingsTab } from "./screens/ServerAppSettingsTab";
 import { Settings } from "./screens/Settings";
 import { Split } from "./screens/Split";
 import { Staff } from "./screens/Staff";
 import { StationsSection } from "./screens/StationsSection";
 import { Tables } from "./screens/Tables";
 import { TaxSection } from "./screens/TaxSection";
-import { UpdatesSettingsTab } from "./screens/UpdatesSettingsTab";
 import { Waiter } from "./screens/Waiter";
 import { WhatsAppSection } from "./screens/WhatsAppSection";
 
@@ -112,26 +99,26 @@ const kitchenHub: any = {
 function Screen(props: { name: string }) {
   const name = props.name;
   return (
-    // Settings tabs sit in the Settings screen's Scroll (screens/Settings.tsx), so
-    // the gallery shows them in one too; else the probe sees overflow users never do.
+    // Settings tabs render inside Settings (screens/Settings.tsx), their real
+    // frame beside the section list, so the probe measures what users see.
     <View testID={"gallery-screen-" + name} class="flex-1">
       {/* Probe fixture (content_past_window_test.go), not in the matrix: taller than the window, no Scroll. */}
       <If when={name === "ProbeOverflow"}><View testID="probe-overflow" class="h-[1200px] w-40" /></If>
-      <If when={name === "AccountSettingsTab"}><Scroll class="flex-1"><AccountSettingsTab /></Scroll></If>
-      <If when={name === "AppearanceSettingsTab"}><Scroll class="flex-1"><AppearanceSettingsTab /></Scroll></If>
+      <If when={name === "AccountSettingsTab"}><Settings section="account" /></If>
+      <If when={name === "AppearanceSettingsTab"}><Settings section="appearance" /></If>
       <If when={name === "Cash"}><Cash /></If>
-      <If when={name === "CountersSettingsTab"}><Scroll class="flex-1"><CountersSettingsTab /></Scroll></If>
+      <If when={name === "CountersSettingsTab"}><Settings section="counters" /></If>
       <If when={name === "Customers"}><Customers /></If>
       <If when={name === "Dashboard"}><Dashboard /></If>
-      <If when={name === "DataSettingsTab"}><Scroll class="flex-1"><DataSettingsTab /></Scroll></If>
-      <If when={name === "DiscountsSettingsTab"}><Scroll class="flex-1"><DiscountsSettingsTab /></Scroll></If>
+      <If when={name === "DataSettingsTab"}><Settings section="data" /></If>
+      <If when={name === "DiscountsSettingsTab"}><Settings section="discounts" /></If>
       <If when={name === "Expenses"}><Expenses /></If>
       <If when={name === "Inventory"}><Inventory /></If>
       <If when={name === "Kitchen" || name === "KitchenCore"}><KitchenCore hub={kitchenHub} /></If>
       <If when={name === "Login"}><Login onSignIn={noop} /></If>
-      <If when={name === "LoyaltySettingsTab"}><Scroll class="flex-1"><LoyaltySettingsTab /></Scroll></If>
-      <If when={name === "MobileAccessSettingsTab"}><Scroll class="flex-1"><MobileAccessSettingsTab /></Scroll></If>
-      <If when={name === "OrderFlowSettingsTab"}><Scroll class="flex-1"><OrderFlowSettingsTab /></Scroll></If>
+      <If when={name === "LoyaltySettingsTab"}><Settings section="loyalty" /></If>
+      <If when={name === "MobileAccessSettingsTab"}><Settings section="mobile-access" /></If>
+      <If when={name === "OrderFlowSettingsTab"}><Settings section="orderflow" /></If>
       <If when={name === "Orders" || name === "OrderDetail"}><Orders /></If>
       <If when={name === "PaymentMethodsSection"}><PaymentMethodsSection /></If>
       <If when={name === "PosCartLine"}>
@@ -191,8 +178,8 @@ function Screen(props: { name: string }) {
         />
       </If>
       <If when={name === "Pos" || name === "PosPay"}><Pos /></If>
-      <If when={name === "PosWorkflowSettingsTab"}><Scroll class="flex-1"><PosWorkflowSettingsTab /></Scroll></If>
-      <If when={name === "PrivacySettingsTab"}><Scroll class="flex-1"><PrivacySettingsTab /></Scroll></If>
+      <If when={name === "PosWorkflowSettingsTab"}><Settings section="pos-workflow" /></If>
+      <If when={name === "PrivacySettingsTab"}><Settings section="privacy" /></If>
       <If when={name === "ProductOptionsSheet"}>
         <ProductOptionsSheet
           product={{ name: "Butter Chicken", price: 320 }}
@@ -208,7 +195,7 @@ function Screen(props: { name: string }) {
         />
       </If>
       <If when={name === "Products"}><Products /></If>
-      <If when={name === "QrMenuSettingsTab"}><Scroll class="flex-1"><QrMenuSettingsTab /></Scroll></If>
+      <If when={name === "QrMenuSettingsTab"}><Settings section="qr-menu" /></If>
       <If when={name === "RecipeSection"}>
         <RecipeSection
           items={recipeItems}
@@ -220,14 +207,14 @@ function Screen(props: { name: string }) {
         />
       </If>
       <If when={name === "Role"}><RoleGate initial="" /></If>
-      <If when={name === "ServerAppSettingsTab"}><Scroll class="flex-1"><ServerAppSettingsTab /></Scroll></If>
+      <If when={name === "ServerAppSettingsTab"}><Settings section="server-app" /></If>
       <If when={name === "Settings"}><Settings /></If>
       <If when={name === "Split"}><Split billID={1} onClose={noop} /></If>
       <If when={name === "Staff"}><Staff /></If>
       <If when={name === "StationsSection"}><StationsSection /></If>
       <If when={name === "Tables"}><Tables /></If>
       <If when={name === "TaxSection"}><TaxSection /></If>
-      <If when={name === "UpdatesSettingsTab"}><Scroll class="flex-1"><UpdatesSettingsTab /></Scroll></If>
+      <If when={name === "UpdatesSettingsTab"}><Settings section="updates" /></If>
       <If when={name === "Waiter"}><Waiter onSignOut={noop} /></If>
       <If when={name === "WhatsAppSection"}><WhatsAppSection /></If>
     </View>

@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"image"
 	"math"
+	"sort"
 	"testing"
 	"time"
 
@@ -29,73 +30,52 @@ import (
 // entry is recorded in docs/ux/a11y.md. A failure not listed here fails the
 // gate.
 var a11yKnown = map[string]bool{
-	"AppearanceSettingsTab|testID=appearance-category-sort|label":            true,
-	"AppearanceSettingsTab|testID=appearance-item-sort|label":                true,
-	"AppearanceSettingsTab|testID=appearance-layout-cards|focus-ring":        true,
-	"AppearanceSettingsTab|testID=appearance-layout-split|focus-ring":        true,
-	"AppearanceSettingsTab|testID=appearance-theme-dark|focus-ring":          true,
-	"AppearanceSettingsTab|testID=appearance-theme-light|focus-ring":         true,
-	"AppearanceSettingsTab|testID=appearance-theme-system|focus-ring":        true,
-	"DataSettingsTab|testID=data-create-backup|focus-ring":                   true,
-	"DataSettingsTab|testID=data-export|focus-ring":                          true,
-	"DataSettingsTab|testID=data-local-backup-now|focus-ring":                true,
-	"DiscountsSettingsTab|testID=discounts-max-pct|input-label":              true,
-	"DiscountsSettingsTab|testID=discounts-mode|label":                       true,
-	"DiscountsSettingsTab|testID=discounts-save|focus-ring":                  true,
-	"LoyaltySettingsTab|testID=loyalty-apply|focus-ring":                     true,
-	"LoyaltySettingsTab|testID=loyalty-percent|input-label":                  true,
-	"LoyaltySettingsTab|testID=loyalty-save|focus-ring":                      true,
-	"MobileAccessSettingsTab|testID=mobile-cloud-register|focus-ring":        true,
-	"OrderFlowSettingsTab|testID=orderflow-order-prefix|input-label":         true,
-	"OrderFlowSettingsTab|testID=orderflow-save|focus-ring":                  true,
-	"PaymentMethodsSection|testID=payment-add|focus-ring":                    true,
-	"PaymentMethodsSection|testID=payment-new-name|input-label":              true,
-	"PaymentMethodsSection|testID=split-checks-toggle|focus-ring":            true,
-	"PosWorkflowSettingsTab|testID=pos-auto-lock|label":                      true,
-	"PosWorkflowSettingsTab|testID=pos-refund-window|label":                  true,
-	"PrivacySettingsTab|testID=privacy-level-anonymous|focus-ring":           true,
-	"PrivacySettingsTab|testID=privacy-level-full|focus-ring":                true,
-	"PrivacySettingsTab|testID=privacy-level-off|focus-ring":                 true,
-	"QrMenuSettingsTab|testID=qr-menu-download|focus-ring":                   true,
-	"QrMenuSettingsTab|testID=qr-menu-print|focus-ring":                      true,
-	"QrMenuSettingsTab|testID=qr-menu-publish|focus-ring":                    true,
-	"ServerAppSettingsTab|testID=server-app-refresh|focus-ring":              true,
-	"Settings|testID=settings-address|input-label":                           true,
-	"Settings|testID=settings-currency|input-label":                          true,
-	"Settings|testID=settings-name|input-label":                              true,
-	"Settings|testID=settings-nav-account|focus-ring":                        true,
-	"Settings|testID=settings-nav-appearance|focus-ring":                     true,
-	"Settings|testID=settings-nav-business|focus-ring":                       true,
-	"Settings|testID=settings-nav-counters|focus-ring":                       true,
-	"Settings|testID=settings-nav-data|focus-ring":                           true,
-	"Settings|testID=settings-nav-discounts|focus-ring":                      true,
-	"Settings|testID=settings-nav-kitchen|focus-ring":                        true,
-	"Settings|testID=settings-nav-loyalty|focus-ring":                        true,
-	"Settings|testID=settings-nav-mobile-access|focus-ring":                  true,
-	"Settings|testID=settings-nav-orderflow|focus-ring":                      true,
-	"Settings|testID=settings-nav-payment|focus-ring":                        true,
-	"Settings|testID=settings-nav-pos-workflow|focus-ring":                   true,
-	"Settings|testID=settings-nav-printer|focus-ring":                        true,
-	"Settings|testID=settings-nav-privacy|focus-ring":                        true,
-	"Settings|testID=settings-nav-qr-menu|focus-ring":                        true,
-	"Settings|testID=settings-nav-server-app|focus-ring":                     true,
-	"Settings|testID=settings-nav-stations|focus-ring":                       true,
-	"Settings|testID=settings-nav-tax|focus-ring":                            true,
-	"Settings|testID=settings-nav-updates -> testID=settings-save|tab-order": true,
-	"Settings|testID=settings-nav-updates|focus-ring":                        true,
-	"Settings|testID=settings-nav-whatsapp|focus-ring":                       true,
-	"Settings|testID=settings-phone|input-label":                             true,
-	"Settings|testID=settings-save|focus-ring":                               true,
-	"StationsSection|testID=kot-language|label":                              true,
-	"StationsSection|testID=station-add|focus-ring":                          true,
-	"TaxSection|testID=tax-mode-manual|focus-ring":                           true,
-	"TaxSection|testID=tax-mode-official|focus-ring":                         true,
-	"TaxSection|testID=tax-mode-off|focus-ring":                              true,
-	"TaxSection|testID=tax-save|focus-ring":                                  true,
-	"UpdatesSettingsTab|testID=updates-check|focus-ring":                     true,
-	"WhatsAppSection|testID=whatsapp-ack|focus-ring":                         true,
-	"WhatsAppSection|testID=whatsapp-enable|focus-ring":                      true,
-	"DataSettingsTab|testID=data-pin-open|focus-ring":                        true,
+	"AppearanceSettingsTab|testID=appearance-category-sort|label":     true,
+	"AppearanceSettingsTab|testID=appearance-item-sort|label":         true,
+	"AppearanceSettingsTab|testID=appearance-layout-cards|focus-ring": true,
+	"AppearanceSettingsTab|testID=appearance-layout-split|focus-ring": true,
+	"AppearanceSettingsTab|testID=appearance-theme-dark|focus-ring":   true,
+	"AppearanceSettingsTab|testID=appearance-theme-light|focus-ring":  true,
+	"AppearanceSettingsTab|testID=appearance-theme-system|focus-ring": true,
+	"DataSettingsTab|testID=data-create-backup|focus-ring":            true,
+	"DataSettingsTab|testID=data-export|focus-ring":                   true,
+	"DataSettingsTab|testID=data-local-backup-now|focus-ring":         true,
+	"DiscountsSettingsTab|testID=discounts-max-pct|input-label":       true,
+	"DiscountsSettingsTab|testID=discounts-mode|label":                true,
+	"DiscountsSettingsTab|testID=discounts-save|focus-ring":           true,
+	"LoyaltySettingsTab|testID=loyalty-apply|focus-ring":              true,
+	"LoyaltySettingsTab|testID=loyalty-percent|input-label":           true,
+	"LoyaltySettingsTab|testID=loyalty-save|focus-ring":               true,
+	"MobileAccessSettingsTab|testID=mobile-cloud-register|focus-ring": true,
+	"OrderFlowSettingsTab|testID=orderflow-order-prefix|input-label":  true,
+	"OrderFlowSettingsTab|testID=orderflow-save|focus-ring":           true,
+	"PaymentMethodsSection|testID=payment-add|focus-ring":             true,
+	"PaymentMethodsSection|testID=payment-new-name|input-label":       true,
+	"PaymentMethodsSection|testID=split-checks-toggle|focus-ring":     true,
+	"PosWorkflowSettingsTab|testID=pos-auto-lock|label":               true,
+	"PosWorkflowSettingsTab|testID=pos-refund-window|label":           true,
+	"PrivacySettingsTab|testID=privacy-level-anonymous|focus-ring":    true,
+	"PrivacySettingsTab|testID=privacy-level-full|focus-ring":         true,
+	"PrivacySettingsTab|testID=privacy-level-off|focus-ring":          true,
+	"QrMenuSettingsTab|testID=qr-menu-download|focus-ring":            true,
+	"QrMenuSettingsTab|testID=qr-menu-print|focus-ring":               true,
+	"QrMenuSettingsTab|testID=qr-menu-publish|focus-ring":             true,
+	"Settings|testID=settings-address|input-label":                    true,
+	"Settings|testID=settings-currency|input-label":                   true,
+	"Settings|testID=settings-name|input-label":                       true,
+
+	"Settings|testID=settings-phone|input-label":         true,
+	"Settings|testID=settings-save|focus-ring":           true,
+	"StationsSection|testID=kot-language|label":          true,
+	"StationsSection|testID=station-add|focus-ring":      true,
+	"TaxSection|testID=tax-mode-manual|focus-ring":       true,
+	"TaxSection|testID=tax-mode-official|focus-ring":     true,
+	"TaxSection|testID=tax-mode-off|focus-ring":          true,
+	"TaxSection|testID=tax-save|focus-ring":              true,
+	"UpdatesSettingsTab|testID=updates-check|focus-ring": true,
+	"WhatsAppSection|testID=whatsapp-ack|focus-ring":     true,
+	"WhatsAppSection|testID=whatsapp-enable|focus-ring":  true,
+	"DataSettingsTab|testID=data-pin-open|focus-ring":    true,
 }
 
 // a11yElement names a view for the report: its testID, else its role, label,
@@ -155,9 +135,11 @@ func a11yStops(views []uxView) []uxView {
 func TestA11yGallery(t *testing.T) {
 	a, h := uxGalleryHost(t)
 	var failures []string
+	seenKnown := map[string]bool{}
 	add := func(screen, element, rule, detail string) {
 		key := a11yKey(screen, element, rule)
 		if a11yKnown[key] {
+			seenKnown[key] = true
 			return
 		}
 		failures = append(failures, key+" :: "+detail)
@@ -230,14 +212,8 @@ func TestA11yGallery(t *testing.T) {
 			if prev != nil {
 				if prevView, ok := byID[prev.ID]; ok {
 					if uxViewOf(prevView).Frame == prevFrame {
-						rule := ""
-						if cur.Frame.Y < prev.Frame.Y-8 {
-							rule = "tab-order"
-						} else if math.Abs(cur.Frame.Y-prev.Frame.Y) <= 8 && cur.Frame.X < prev.Frame.X-0.5 {
-							rule = "tab-order"
-						}
-						if rule != "" {
-							add(name, a11yElement(*prev)+" -> "+a11yElement(*cur), rule,
+						if tabOrderBroken(prev.Frame, cur.Frame) {
+							add(name, a11yElement(*prev)+" -> "+a11yElement(*cur), "tab-order",
 								fmt.Sprintf("Tab goes from (%.0f,%.0f) to (%.0f,%.0f)", prev.Frame.X, prev.Frame.Y, cur.Frame.X, cur.Frame.Y))
 						}
 					}
@@ -245,6 +221,16 @@ func TestA11yGallery(t *testing.T) {
 			}
 			prev, prevFrame = cur, cur.Frame
 		}
+	}
+	var stale []string
+	for key := range a11yKnown {
+		if !seenKnown[key] {
+			stale = append(stale, key)
+		}
+	}
+	sort.Strings(stale)
+	for _, key := range stale {
+		t.Errorf("fixed: remove it from a11yKnown and docs/ux/a11y.md: %s", key)
 	}
 	for _, f := range failures {
 		t.Logf("A11Y_FAILURE %s", f)
@@ -372,4 +358,14 @@ func TestA11yFocusRingPixels(t *testing.T) {
 	if len(failures) > 0 {
 		t.Errorf("%d focus-ring pixel failures not in docs/ux/a11y.md known list", len(failures))
 	}
+}
+
+// tabOrderBroken says whether Tab from prev to cur leaves reading order: up in
+// the same column, or left in the same row. Up to the top of the next column,
+// which starts right of prev, is reading order (a sidebar, then its content).
+func tabOrderBroken(prev, cur uxFrame) bool {
+	if cur.Y < prev.Y-8 {
+		return cur.X < prev.X+prev.W
+	}
+	return math.Abs(cur.Y-prev.Y) <= 8 && cur.X < prev.X-0.5
 }

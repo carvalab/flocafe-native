@@ -590,7 +590,7 @@ func TestGalleryLayoutProbe(t *testing.T) {
 		}
 	}
 	if stale > 0 {
-		t.Logf("gallery probe: %d known failures no longer fail; update %s", stale, probeDocPath)
+		t.Errorf("gallery probe: %d known failures no longer fail; update %s (run GALLERY_PROBE_UPDATE=1 go test -run TestGalleryLayoutProbe ./...)", stale, probeDocPath)
 	}
 	if newCount > 0 {
 		slices.Sort(newLines)

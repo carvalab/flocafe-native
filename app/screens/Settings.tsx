@@ -33,10 +33,11 @@ import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
 import { Switch } from "../ui/Switch";
+import { NavRow } from "../ui/NavRow";
+import { Button } from "../ui/Button";
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
 const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
-const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
 const optOn = "min-h-12 flex-row items-center px-4 py-3 " + look.row + " " + look.card + " " + look.accent.border + " " + look.accent.soft;
 const optOff = "min-h-12 flex-row items-center px-4 py-3 " + look.row + " " + look.card;
 
@@ -45,7 +46,7 @@ const paperWidths = ["cols-32", "cols-36", "cols-40", "cols-42", "cols-44", "col
   label: v.slice(5) + " columns",
 }));
 
-export function Settings() {
+export function Settings(props: { section?: string } = {}) {
   const name = signal("");
   const address = signal("");
   const phone = signal("");
@@ -218,7 +219,7 @@ export function Settings() {
     { id: "data", label: "Data" },
     { id: "updates", label: "Updates" },
   ];
-  const section = signal("business");
+  const section = signal(props.section || "business");
   const narrowOpen = signal(false);
   const narrow = () => windowSize().width < 900;
   const pickSection = (id: string) => {
@@ -228,9 +229,6 @@ export function Settings() {
   const savesHere = () =>
     (section() === "business" || section() === "kitchen" || section() === "printer") &&
     (!narrow() || narrowOpen());
-  const navOn = look.sidebarRowActive;
-  const navOff = look.sidebarRow;
-  const navText = (on: boolean) => (on ? "text-base font-medium " : "text-base ") + look.text.primary;
 
   return (
     <View class="flex-1 gap-4">
@@ -245,16 +243,12 @@ export function Settings() {
               <View class={"gap-0.5 p-2 " + look.card}>
                 <Each of={sections} key={(s: any) => s.id}>
                   {(s: any) => (
-                    <View
-                      role="button"
+                    <NavRow
                       testID={"settings-nav-" + s().id}
-                      accessibilityLabel={s().label}
-                      accessibilityState={{ selected: !narrow() && section() === s().id }}
+                      label={s().label}
+                      selected={!narrow() && section() === s().id}
                       onPress={() => pickSection(s().id)}
-                      class={!narrow() && section() === s().id ? navOn : navOff}
-                    >
-                      <Text class={navText(!narrow() && section() === s().id)}>{s().label}</Text>
-                    </View>
+                    />
                   )}
                 </Each>
               </View>
@@ -266,15 +260,14 @@ export function Settings() {
           <Scroll class="flex-1">
             <View testID="settings-content" class="max-w-2xl gap-4 pb-6">
               <If when={narrow()}>
-                <View
-                  role="button"
+                <Button
+                  variant="link"
                   testID="settings-nav-back"
                   accessibilityLabel="Back to settings sections"
                   onPress={() => narrowOpen.set(false)}
-                  class={linkRow}
                 >
-                  <Text class={"text-base font-medium " + look.accent.text}>‹ Settings</Text>
-                </View>
+                  ‹ Settings
+                </Button>
               </If>
               <If when={savesHere()}>
                 <View class="flex-row items-center justify-end gap-3">
@@ -444,17 +437,15 @@ export function Settings() {
                 {printerState()}
               </Text>
             </If>
-            <View
-              role="button"
+            <Button
+              variant="link"
               testID="settings-advanced"
               accessibilityLabel="Advanced printer options"
+              expanded={advanced()}
               onPress={() => advanced.set(!advanced())}
-              class={linkRow}
             >
-              <Text class={"text-base font-medium " + look.accent.text}>
-                {advanced() ? "Hide advanced" : "Advanced"}
-              </Text>
-            </View>
+              {advanced() ? "Hide advanced" : "Advanced"}
+            </Button>
             <If when={advanced()}>
               <View class={"gap-3 p-4 " + look.well}>
                 <View class="flex-row gap-3">

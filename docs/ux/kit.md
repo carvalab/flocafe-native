@@ -121,11 +121,22 @@ panel. That is the reason `nsgo-ui`'s `PatternDialog` cannot be used yet
 `look.text.primary`. Covers the 10 existing titles and gap G12 (9 screens
 have none).
 
+### `Switch` (`app/ui/Switch.tsx`)
+
+`label: string` (required, visible and the accessible name fallback),
+`detail?: string` (second line under the label), `checked: boolean`,
+`onChange: (checked: boolean) => void`, `testID?`, `stateTestID?` (on the
+row view), `accessibilityLabel?`, `disabled?`. A settings row with a real
+OS switch (nsgo `Switch` through `app/kit/switch.go`; `docs/ux/kit-audit.md`
+row `Switch`), 44 px per row, focus ring, role and checked state on the
+switch.
+
 All six components the audit asked for are needed: `Button` (300 raw
 buttons), `Chip` (37 chips plus helper chips), `Field` (105 raw inputs),
 `ListRow` (79 row/link tags), `Sheet` (4 sheets plus a dialog card),
 `PageHeader` (10 titles, G12). No `Select` component is added: screens use
-`nsgo/ui` `Select`, not a hand-made control.
+`nsgo/ui` `Select`, not a hand-made control. `Switch` is the kit's On/Off row
+and `NavRow` is the sidebar and settings section row.
 
 ## Tests and gates
 
