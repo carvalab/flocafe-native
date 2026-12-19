@@ -276,15 +276,9 @@ export function Settings(props: { section?: string } = {}) {
                       {status()}
                     </Text>
                   </If>
-                  <View
-                    role="button"
-                    testID="settings-save"
-                    accessibilityLabel="Save changes"
-                    onPress={save}
-                    class={"min-h-12 px-4 " + look.button.primary}
-                  >
-                    <Text class={"text-base font-medium " + look.text.onAccent}>Save changes</Text>
-                  </View>
+                  <Button variant="primary" testID="settings-save" onPress={save}>
+                    Save changes
+                  </Button>
                 </View>
               </If>
               <If when={section() === "business"}>

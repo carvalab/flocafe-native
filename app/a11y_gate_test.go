@@ -65,7 +65,6 @@ var a11yKnown = map[string]bool{
 	"Settings|testID=settings-name|input-label":                       true,
 
 	"Settings|testID=settings-phone|input-label":         true,
-	"Settings|testID=settings-save|focus-ring":           true,
 	"StationsSection|testID=kot-language|label":          true,
 	"StationsSection|testID=station-add|focus-ring":      true,
 	"TaxSection|testID=tax-mode-manual|focus-ring":       true,
