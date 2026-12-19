@@ -5,6 +5,19 @@ CI checks them, so a pull request that breaks one does not pass.
 
 ## UI: use the shared components
 
+Order of choice (`docs/ux/kit-audit.md` section 3 and its Decision):
+
+1. Use an `nsgo/ui` component directly if it gives the OS look, 44 px target,
+   focus ring, accessible name and AA contrast. Set the look with the nsgo `Theme`
+   (one per OS, set from Go) and `ui.SetAdapt`.
+2. If upstream is close but misses one of those, wrap it thinly in `app/ui/` and
+   add the missing part in the wrapper.
+3. Only if no upstream component fits, write our own part in `app/ui/`.
+4. Before adding or wrapping, cite the upstream file and line in the PR
+   (`docs/ux/kit-audit.md` row). A "not possible" claim without the source line is
+   rejected.
+5. Never import `Button` from `nsgo/ui` in a screen; use `app/ui/Button`.
+
 Every screen is built from the components in `app/ui/`: Button, Chip, Field, ListRow,
 Sheet, PageHeader, NumPad and ErrorBanner.
 

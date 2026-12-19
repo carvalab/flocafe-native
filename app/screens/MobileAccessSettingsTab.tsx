@@ -1,9 +1,10 @@
 import { signal, Text, View } from "nsgo";
-import { Button, Image } from "nsgo/ui";
+import { Image } from "nsgo/ui";
 import { getMobileAccess, registerCloud, setCloudSync } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 
 const card = "gap-4 p-5 " + look.card;
 const row = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
@@ -92,21 +93,15 @@ export function MobileAccessSettingsTab() {
             <Text testID="mobile-cloud-state" class={"text-base font-medium " + look.text.primary}>
               {cloud().connected ? "Connected to FloAdmin" : "Registered, reconnecting"}
             </Text>
-            <View
-              role="button"
+            <Switch
               testID="mobile-cloud-sync"
+              stateTestID="mobile-cloud-sync-state"
+              label="Enable bill sync"
+              detail="Send closed bills to FloAdmin."
               accessibilityLabel="Enable bill sync"
-              onPress={() => canManageCloud() && toggleSync()}
-              class={row}
-            >
-              <View class="flex-1 gap-1">
-                <Text class={"text-base " + look.text.primary}>Enable bill sync</Text>
-                <Text class={"text-sm " + look.text.secondary}>Send closed bills to FloAdmin.</Text>
-              </View>
-              <Text testID="mobile-cloud-sync-state" class={"text-base font-medium " + (cloud().syncEnabled ? look.accent.text : look.text.muted)}>
-                {cloud().syncEnabled ? "On" : "Off"}
-              </Text>
-            </View>
+              checked={Boolean(cloud().syncEnabled)}
+              onChange={() => canManageCloud() && toggleSync()}
+            />
           </If>
           <If when={status() !== ""}>
             <Text testID="mobile-access-status" class={"text-sm " + look.text.secondary}>{status()}</Text>

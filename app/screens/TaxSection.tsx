@@ -1,10 +1,11 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import { getTaxConfig, saveTaxConfig } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 import { Button as KitButton } from "../ui/Button";
 
 const actionLink = "min-h-11 justify-center px-3 py-3 " + look.row;
@@ -432,21 +433,14 @@ export function TaxSection() {
             <Text class={"text-base font-medium " + look.accent.text}>Add group</Text>
           </View>
 
-          <View
-            role="button"
+          <Switch
             testID="tax-inclusive-toggle"
-            accessibilityLabel="Prices include tax"
-            onPress={() => inclusive.set(!inclusive())}
-            class={optRow}
-          >
-            <View class="flex-1 gap-1">
-              <Text class={"text-base " + look.text.primary}>Prices include tax</Text>
-              <Text class={"text-sm " + look.text.secondary}>On: menu prices are tax inclusive. Off: tax is added at checkout.</Text>
-            </View>
-            <Text testID="tax-inclusive-state" class={"text-base font-medium " + (inclusive() ? look.accent.text : look.text.muted)}>
-              {inclusive() ? "On" : "Off"}
-            </Text>
-          </View>
+            stateTestID="tax-inclusive-state"
+            label="Prices include tax"
+            detail="On: menu prices are tax inclusive. Off: tax is added at checkout."
+            checked={inclusive()}
+            onChange={(on: boolean) => inclusive.set(on)}
+          />
 
           <View class={look.separator} />
           <View class="gap-2">

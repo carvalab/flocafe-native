@@ -15,9 +15,9 @@ test("data tab toggles local backup, sets Master PIN, makes and restores a backu
   await signIn(app);
   await app.press("id:settings-nav-data");
   expect(app.shows("id:data-section")).toBe(true);
-  expect(app.value("id:data-local-toggle-state")).toBe("On");
+  expect(app.shows("id:data-local-toggle-state >> state:checked")).toBe(true);
   await app.press("id:data-local-toggle");
-  expect(app.value("id:data-local-toggle-state")).toBe("Off");
+  expect(app.shows("id:data-local-toggle-state >> state:unchecked")).toBe(true);
   expect(app.value("id:data-status")).toBe("Saved");
   await app.press("id:data-local-toggle");
 
@@ -68,16 +68,16 @@ test("updates tab saves auto-check and beta channel and triggers a check", async
   await signIn(app);
   await app.press("id:settings-nav-updates");
   expect(app.shows("id:updates-section")).toBe(true);
-  expect(app.value("id:updates-auto-check-state")).toBe("On");
+  expect(app.shows("id:updates-auto-check-state >> state:checked")).toBe(true);
   await app.press("id:updates-auto-check");
-  expect(app.value("id:updates-auto-check-state")).toBe("Off");
+  expect(app.shows("id:updates-auto-check-state >> state:unchecked")).toBe(true);
   expect(app.value("id:updates-note")).toBe("Saved");
-  expect(app.value("id:updates-beta-state")).toBe("Off");
+  expect(app.shows("id:updates-beta-state >> state:unchecked")).toBe(true);
   await app.press("id:updates-beta");
-  expect(app.value("id:updates-beta-state")).toBe("On");
+  expect(app.shows("id:updates-beta-state >> state:checked")).toBe(true);
   await app.press("id:updates-check");
   expect(app.value("id:updates-note")).toBe("Checking for updates");
   await app.press("id:updates-auto-check");
-  expect(app.value("id:updates-auto-check-state")).toBe("On");
+  expect(app.shows("id:updates-auto-check-state >> state:checked")).toBe(true);
   await app.press("id:sign-out");
 });

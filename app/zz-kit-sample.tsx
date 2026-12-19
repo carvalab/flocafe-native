@@ -10,6 +10,7 @@ import { ListRow } from "./ui/ListRow";
 import { Sheet } from "./ui/Sheet";
 import { PageHeader } from "./ui/PageHeader";
 import { NavRow } from "./ui/NavRow";
+import { Switch } from "./ui/Switch";
 
 function Sample() {
   const name = signal("");
@@ -17,6 +18,7 @@ function Sample() {
   const count = signal(0);
   const sheetOpen = signal(false);
   const blocked = signal(0);
+  const notify = signal(false);
   return (
     <View testID="kit-sample-screen" class={"flex-1 gap-3 p-6 " + look.page}>
       <PageHeader testID="sample-title">Kitchen sample</PageHeader>
@@ -104,15 +106,26 @@ function Sample() {
       <Text testID="sample-count" class={"text-base " + look.text.secondary}>
         {"Pressed " + count()}
       </Text>
-      <Button
-        variant="secondary"
-        testID="sample-sheet-open"
-        expanded={sheetOpen()}
-        accessibilityLabel="Open sample sheet"
-        onPress={() => sheetOpen.set(!sheetOpen())}
-      >
-        Open sheet
-      </Button>
+      <View class="flex-row items-center gap-3">
+        <Button
+          variant="secondary"
+          testID="sample-sheet-open"
+          expanded={sheetOpen()}
+          accessibilityLabel="Open sample sheet"
+          onPress={() => sheetOpen.set(!sheetOpen())}
+        >
+          Open sheet
+        </Button>
+        <View class="flex-1">
+          <Switch
+            testID="sample-switch"
+            stateTestID="sample-switch-state"
+            label="Kitchen display"
+            checked={notify()}
+            onChange={(on: boolean) => notify.set(on)}
+          />
+        </View>
+      </View>
       <Sheet
         open={sheetOpen()}
         onClose={() => sheetOpen.set(false)}

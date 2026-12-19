@@ -56,6 +56,11 @@ func readRawControlsKnown(t *testing.T) map[string]rawCounts {
 	}
 	known := map[string]rawCounts{}
 	for _, raw := range strings.Split(strings.ReplaceAll(string(data), "\r", ""), "\n") {
+		trimmed := strings.TrimSpace(raw)
+		if strings.Contains(trimmed, "|") && !strings.HasPrefix(raw, "| app/screens/") &&
+			!strings.HasPrefix(trimmed, "| File |") && !strings.HasPrefix(trimmed, "|---") {
+			t.Fatalf("%s: malformed row %q: must start with | app/screens/<name> |", rawControlsDoc, raw)
+		}
 		if !strings.HasPrefix(raw, "| app/screens/") {
 			continue
 		}
@@ -145,6 +150,154 @@ func TestRawControlsFixLines(t *testing.T) {
 	for _, c := range rawControlChecks {
 		if !strings.Contains(c.fix, "app/ui") {
 			t.Errorf("check %s: fix hint %q must point to app/ui", c.name, c.fix)
+		}
+	}
+}
+
+var nsgoUIImportRe = regexp.MustCompile(`import\s*\{([^}]*)\}\s*from\s*"nsgo/ui"`)
+
+// readNsgoUIAllowlist reads the names under "## nsgo/ui allowlist" in
+// docs/ux/kit-audit.md: the upstream nsgo/ui parts a screen may import.
+func readNsgoUIAllowlist(t *testing.T) map[string]bool {
+	t.Helper()
+	data, err := os.ReadFile("../docs/ux/kit-audit.md")
+	if err != nil {
+		t.Fatalf("read ../docs/ux/kit-audit.md: %v", err)
+	}
+	doc := string(data)
+	const marker = "## nsgo/ui allowlist"
+	i := strings.Index(doc, marker)
+	if i < 0 {
+		t.Fatalf("docs/ux/kit-audit.md has no %q section", marker)
+	}
+	rest := doc[i+len(marker):]
+	if j := strings.Index(rest, "\n## "); j >= 0 {
+		rest = rest[:j]
+	}
+	allowed := map[string]bool{}
+	for _, line := range strings.Split(rest, "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "- `") || !strings.HasSuffix(line, "`") {
+			continue
+		}
+		allowed[strings.TrimSuffix(strings.TrimPrefix(line, "- `"), "`")] = true
+	}
+	if len(allowed) == 0 {
+		t.Fatalf("docs/ux/kit-audit.md %q lists no allowed names", marker)
+	}
+	return allowed
+}
+
+// TestNsgoUIImportsAllowlist keeps screens and app roots on the allowlist of
+// upstream nsgo/ui parts the per-OS theme styles; every other control comes
+// from app/ui/ (docs/ux/kit-audit.md).
+func TestNsgoUIImportsAllowlist(t *testing.T) {
+	allowed := readNsgoUIAllowlist(t)
+	files, err := filepath.Glob("screens/*.tsx")
+	if err != nil {
+		t.Fatalf("glob screens/*.tsx: %v", err)
+	}
+	roots, err := filepath.Glob("*.tsx")
+	if err != nil {
+		t.Fatalf("glob *.tsx: %v", err)
+	}
+	checked := 0
+	for _, file := range append(files, roots...) {
+		if strings.HasSuffix(file, ".test.tsx") {
+			continue
+		}
+		src, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatalf("read %s: %v", file, err)
+		}
+		for _, m := range nsgoUIImportRe.FindAllStringSubmatch(string(src), -1) {
+			for _, name := range strings.Split(m[1], ",") {
+				name = strings.TrimSpace(name)
+				if name != "" && !allowed[name] {
+					t.Errorf("%s imports %s from nsgo/ui; not on the allowlist in docs/ux/kit-audit.md (use app/ui/)", file, name)
+				}
+				checked++
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatalf("no nsgo/ui imports found to check")
+	}
+}
+
+// TestKitAuditMatrixHasEveryKitFile fails when app/ui/ gains a .tsx with no
+// row in the recommendation matrix of docs/ux/kit-audit.md.
+func TestKitAuditMatrixHasEveryKitFile(t *testing.T) {
+	data, err := os.ReadFile("../docs/ux/kit-audit.md")
+	if err != nil {
+		t.Fatalf("read ../docs/ux/kit-audit.md: %v", err)
+	}
+	doc := string(data)
+	const start = "## 3. Recommendation matrix"
+	i := strings.Index(doc, start)
+	if i < 0 {
+		t.Fatalf("docs/ux/kit-audit.md has no %q section", start)
+	}
+	sec := doc[i+len(start):]
+	if j := strings.Index(sec, "\n## "); j >= 0 {
+		sec = sec[:j]
+	}
+	rows := map[string]bool{}
+	for _, line := range strings.Split(sec, "\n") {
+		if !strings.HasPrefix(line, "| `") {
+			continue
+		}
+		name := strings.TrimSpace(strings.Split(strings.Trim(line, "|"), "|")[0])
+		name = strings.Trim(name, "`")
+		rows[strings.TrimSuffix(name, ".tsx")] = true
+	}
+	files, err := filepath.Glob("ui/*.tsx")
+	if err != nil {
+		t.Fatalf("glob ui/*.tsx: %v", err)
+	}
+	for _, file := range files {
+		base := strings.TrimSuffix(filepath.Base(file), ".tsx")
+		if !rows[base] {
+			t.Errorf("%s has no row in the %q matrix of docs/ux/kit-audit.md", file, start)
+		}
+	}
+}
+
+// TestKitRulesDocs keeps the kit decision (docs/ux/kit-audit.md) and the
+// order of choice in CONTRIBUTING.md in step with each other.
+func TestKitRulesDocs(t *testing.T) {
+	contrib, err := os.ReadFile("../CONTRIBUTING.md")
+	if err != nil {
+		t.Fatalf("read ../CONTRIBUTING.md: %v", err)
+	}
+	for _, want := range []string{
+		"Use an `nsgo/ui` component directly",
+		"wrap it thinly in `app/ui/`",
+		"Only if no upstream component fits",
+		"cite the upstream file and line",
+		"Never import `Button` from `nsgo/ui`",
+	} {
+		if !strings.Contains(string(contrib), want) {
+			t.Errorf("CONTRIBUTING.md: order of choice is missing %q", want)
+		}
+	}
+	audit, err := os.ReadFile("../docs/ux/kit-audit.md")
+	if err != nil {
+		t.Fatalf("read ../docs/ux/kit-audit.md: %v", err)
+	}
+	const marker = "## Decision"
+	i := strings.Index(string(audit), marker)
+	if i < 0 {
+		t.Fatalf("docs/ux/kit-audit.md has no %q section", marker)
+	}
+	decision := string(audit)[i:]
+	for _, want := range []string{
+		"Adopted now", "per-OS Theme", "<TitleBar>", "Switch",
+		"Deferred", "Button", "Chip", "Field",
+		"Kept", "Sheet", "NumPad", "PageHeader", "ErrorBanner", "accent.ts",
+	} {
+		if !strings.Contains(decision, want) {
+			t.Errorf("docs/ux/kit-audit.md Decision: missing %q", want)
 		}
 	}
 }

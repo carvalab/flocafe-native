@@ -3,7 +3,7 @@
 // FloCafe rules: WhatsAppEnableCard.tsx requires the acknowledgement checkbox
 // before enable; main/routes/whatsapp.ts:72-79 stores whatsapp_filter_groups.
 import { signal, Text, View } from "nsgo";
-import { Button, Image, Spinner } from "nsgo/ui";
+import { Image, Spinner } from "nsgo/ui";
 import {
   cancelPairing,
   connectQR,
@@ -17,6 +17,7 @@ import {
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 import { Button as KitButton } from "../ui/Button";
 
 const switchRow = "min-h-11 flex-row items-center justify-between gap-3 px-3 py-2 " + look.row;
@@ -266,21 +267,15 @@ export function WhatsAppSection() {
             </KitButton>
             <If when={advanced()}>
               <View class={"gap-3 p-3 " + look.well}>
-                <View
-                  role="button"
+                <Switch
                   testID="whatsapp-filter-groups"
+                  stateTestID="whatsapp-filter-groups-state"
+                  label="Ignore group messages"
+                  detail="Only direct messages go to the inbox."
                   accessibilityLabel="Toggle group message filter"
-                  onPress={toggleFilterGroups}
-                  class={switchRow}
-                >
-                  <View class="flex-1 gap-1">
-                    <Text class={"text-base " + look.text.primary}>Ignore group messages</Text>
-                    <Text class={"text-sm " + look.text.secondary}>Only direct messages go to the inbox.</Text>
-                  </View>
-                  <Text testID="whatsapp-filter-groups-state" class={"text-base font-medium " + (status().filterGroups ? look.accent.text : look.text.muted)}>
-                    {status().filterGroups ? "On" : "Off"}
-                  </Text>
-                </View>
+                  checked={Boolean(status().filterGroups)}
+                  onChange={() => toggleFilterGroups()}
+                />
                 <View
                   role="button"
                   testID="whatsapp-disable"

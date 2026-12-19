@@ -23,6 +23,7 @@ import (
 	_ "app/data"
 	_ "app/expenses"
 	_ "app/inventory"
+	_ "app/kit"
 	_ "app/kitchen"
 	_ "app/loyalty"
 	_ "app/orders"
@@ -107,7 +108,12 @@ func main() {
 	if err := updater.Configure(cfg); err != nil {
 		fmt.Fprintln(os.Stderr, "updater:", err)
 	}
-	nsgo.Run(root,
+	theme, err := nsgoThemeForGOOS(runtime.GOOS)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "theme:", err)
+		os.Exit(1)
+	}
+	nsgo.Run(withTheme(root, theme),
 		nsgo.WindowSize(1280, 800),
 		nsgo.WindowMaximized(),
 		nsgo.WindowMaterial(windowMaterial()),

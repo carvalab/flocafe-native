@@ -5,6 +5,7 @@ import { getServerApp, revokeServerAppDevice, saveServerApp } from "app/settings
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 
 const card = "gap-4 p-5 " + look.card;
 const row = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
@@ -97,18 +98,13 @@ export function ServerAppSettingsTab() {
         <Text class={"text-xl font-semibold " + look.text.primary}>Server app</Text>
         <Text class={"text-sm " + look.text.secondary}>Let service staff open a mobile order pad for tableside ordering.</Text>
         <View class={look.separator} />
-        <View
-          role="button"
+        <Switch
           testID="server-app-enabled"
-          accessibilityLabel="Server app"
-          onPress={() => save({ enabled: !enabled(), billPrinting: billPrinting() })}
-          class={row}
-        >
-          <Text class={"flex-1 text-base " + look.text.primary}>Server app</Text>
-          <Text testID="server-app-enabled-state" class={"text-base font-medium " + (enabled() ? look.accent.text : look.text.muted)}>
-            {enabled() ? "On" : "Off"}
-          </Text>
-        </View>
+          stateTestID="server-app-enabled-state"
+          label="Server app"
+          checked={enabled()}
+          onChange={(on: boolean) => save({ enabled: on, billPrinting: billPrinting() })}
+        />
         <If when={status() !== ""}>
           <Text testID="server-app-status" class={"text-sm " + look.accent.text}>{status()}</Text>
         </If>
@@ -122,21 +118,14 @@ export function ServerAppSettingsTab() {
 
       <If when={enabled()}>
         <View class={card}>
-          <View
-            role="button"
+          <Switch
             testID="server-app-bill-printing"
-            accessibilityLabel="Server bill printing"
-            onPress={() => save({ enabled: enabled(), billPrinting: !billPrinting() })}
-            class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
-          >
-            <View class="flex-1 gap-1">
-              <Text class={"text-base " + look.text.primary}>Server bill printing</Text>
-              <Text class={"text-sm " + look.text.secondary}>Let staff print a customer bill from the tableside terminal.</Text>
-            </View>
-            <Text testID="server-app-bill-printing-state" class={"text-base font-medium " + (billPrinting() ? look.accent.text : look.text.muted)}>
-              {billPrinting() ? "On" : "Off"}
-            </Text>
-          </View>
+            stateTestID="server-app-bill-printing-state"
+            label="Server bill printing"
+            detail="Let staff print a customer bill from the tableside terminal."
+            checked={billPrinting()}
+            onChange={(on: boolean) => save({ enabled: enabled(), billPrinting: on })}
+          />
         </View>
 
         <View class={card}>

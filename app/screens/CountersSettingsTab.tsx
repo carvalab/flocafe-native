@@ -1,10 +1,11 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import { deleteCounter, getCounters, saveCounter, setMultiCounter } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 
 const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
 
@@ -101,18 +102,15 @@ export function CountersSettingsTab() {
           <If when={status() !== ""}>
             <Text testID="counters-status" class={"text-base " + look.text.secondary}>{status()}</Text>
           </If>
-          <View
-            role="button"
-            testID="counters-enabled"
-            accessibilityLabel="Named counters"
-            onPress={() => run(() => setMultiCounter(currentUserID(), !enabled()), "Saved")}
-            class={"min-h-11 px-4 " + (enabled() ? look.chip.on : look.chip.off)}
-          >
-            <Text testID="counters-enabled-state" class={"text-base font-medium " + (enabled() ? look.text.onAccent : look.text.primary)}>
-              {enabled() ? "On" : "Off"}
-            </Text>
-          </View>
         </View>
+        <Switch
+          testID="counters-enabled"
+          stateTestID="counters-enabled-state"
+          label="Named counters"
+          accessibilityLabel="Named counters"
+          checked={enabled()}
+          onChange={(on: boolean) => run(() => setMultiCounter(currentUserID(), on), "Saved")}
+        />
       </View>
 
       <If when={enabled()}>
@@ -183,18 +181,14 @@ export function CountersSettingsTab() {
                 value={role()}
                 onChange={({ value }: any) => role.set(value)}
               />
-              <View
-                role="button"
+              <Switch
                 testID="counter-active"
+                stateTestID="counter-active-state"
+                label="Active"
                 accessibilityLabel="Counter active"
-                onPress={() => active.set(!active())}
-                class={switchRow}
-              >
-                <Text class={"text-base " + look.text.primary}>Active</Text>
-                <Text testID="counter-active-state" class={"text-base font-medium " + (active() ? look.accent.text : look.text.muted)}>
-                  {active() ? "On" : "Off"}
-                </Text>
-              </View>
+                checked={active()}
+                onChange={(on: boolean) => active.set(on)}
+              />
               <View class="flex-row justify-end gap-3">
                 <View
                   role="button"

@@ -3,6 +3,7 @@ import { getPrivacy, savePrivacy } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 
 const levels = [
   { value: "full", label: "Full", hint: "Link usage to your store account." },
@@ -71,21 +72,15 @@ export function PrivacySettingsTab() {
           </Each>
         </View>
         <View class={look.separator} />
-        <View
-          role="button"
+        <Switch
           testID="privacy-diagnostics"
+          stateTestID="privacy-diagnostics-state"
+          label="Store diagnostics"
+          detail="Send crash reports so support can fix faults."
           accessibilityLabel="Store diagnostics"
-          onPress={() => save({ analyticsLevel: level(), diagnosticsConsent: !diagnostics() })}
-          class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
-        >
-          <View class="flex-1 gap-1">
-            <Text class={"text-base " + look.text.primary}>Store diagnostics</Text>
-            <Text class={"text-sm " + look.text.secondary}>Send crash reports so support can fix faults.</Text>
-          </View>
-          <Text testID="privacy-diagnostics-state" class={"text-base font-medium " + (diagnostics() ? look.accent.text : look.text.muted)}>
-            {diagnostics() ? "On" : "Off"}
-          </Text>
-        </View>
+          checked={diagnostics()}
+          onChange={(on: boolean) => save({ analyticsLevel: level(), diagnosticsConsent: on })}
+        />
       </View>
     </View>
   );

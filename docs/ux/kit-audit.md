@@ -192,17 +192,59 @@ xvfb-run -a dbus-run-session -- env KIT_AUDIT_REFS="$PWD/../refs" \
 | `Field` | **wrap** nsgo `Field` (`nsgo-src/ui/field.go:13`) | upstream field already draws native well/border/placeholder; wrapper keeps label above, accessible name and 44 px; theme carries colours | ~20 (44 -> ~24) | `FormField` label-left row is not our layout; screens keep label-above |
 | `ListRow` | **wrap** only for rows with `Title`/`Subtitle`; keep ours where rows need `children` | selected fill is hardcoded (`listrow.go:237`), so theme cannot carry `look.accent.soft`; upstream has no 44 px min height | ~0-15 | mixture of two row components in screens; `docs/ux/specimen-sheet.md` row crop changes |
 | `NavRow` | **wrap** nsgo `SidebarButton`/`Sidebar` | rows, selected fill, focus ring, accent icon already upstream (`sidebar.go:313-323`); keep Windows accent pill as wrapper overlay | ~18 (48 -> ~30) | Windows pill is ours; unless upstream adds it, it stays kit-only |
+| `Switch` | **adopt** nsgo `Switch` (`nsgo-src/ui/switch.go`) through the Go seam `app/kit/switch.go` | `setAdapt({ system: "auto" })` gives `NSSwitch` on macOS (`core.SystemSwitch`); the drawn switch takes no TSX `style`, so the seam adds the 44 px target and `ui.FocusRing` (`ui/switch.go:47`: 56x36 hit area, no ring) | n/a (new: replaced 23 On/Off rows) | Go seam follows `ui.Switch` fields; drop it when nsgo-tsx passes `style`/`focusStyle` |
 | `Sheet` | **keep** | upstream backdrop is pressable and the panel has no role/name (`docs/ux/kit.md`, `nsgo-src/ui/sheet.go:28`); structure, not theme | 0 | stays our a11y gap: no modal focus trap (`docs/ux/kit.md`) |
 | `NumPad` | **keep** | no upstream keypad; nearest is a spinner (`nsgo-src/ui/numberinput.go:19`) | 0 | none new |
 | `PageHeader` | **keep** | `NavHeader` is a nav bar; per-OS type ramp is not a theme role (`nsgo-src/core/theme.go:142`) | 0 | none new |
 | `ErrorBanner` | **keep** | `role="alert"` + `errorText` Go-code mapping is domain logic; upstream `Badge` is a capsule | 0 | none new |
 | `look.ts` | **split**: colours + radius + fonts -> nsgo `Theme` set per OS from Go; keep structural tokens | `ParseTheme` carries every colour role and radius (`theme.go:271`); class strings, shadows, glass, motion have no role | ~110 of 451 | moving colour roles into a theme file adds a runtime theme (no per-OS Go setup exists today); `app/ui/accent.ts` colour parsing must read `token()` instead of look.ts classes |
 | `accent.ts` | **keep** the AA guard; source of accent already upstream | upstream `applySystemAccent` flips ink, not 4.5:1 (`systemaccent.go:39`); white on `#007aff` = 4.02 | 0 | none new |
+| `motion.tsx` | **keep** | no `nsgo/ui` part; a thin wrapper on NSGo `createMotion` and `reduceMotion` with `look.motion` durations (`app/ui/motion.tsx:11`) | 0 | none new |
 
 Plan: start with `Button` and `look.ts` colours (highest churn, highest
 lines, 140 uses), then `Chip` and `Field`.
 
-## 4. Proposed rule and guard changes (proposals only, not edited)
+## nsgo/ui allowlist
+
+Screens (`app/screens/*.tsx`) and the app roots (`app/*.tsx`) may import from `nsgo/ui` only these upstream parts, which the per-OS `Theme` and NSGo itself fully style. Every other control comes from `app/ui/`. The guard is `TestNsgoUIImportsAllowlist` in `app/raw_controls_test.go`.
+
+- `Select`
+- `Image`
+- `Spinner`
+- `SidebarShell`
+
+## Decision
+
+ADR for this audit. **Status:** Accepted. **Date:** 2026-12-19.
+
+**Context.** Our kit in `app/ui/` rebuilt controls that `nsgo/ui` may already
+give, and the app set no nsgo `Theme`, so every upstream part (`Select`,
+`Spinner`, `SidebarShell`, `<TitleBar>`, `Switch`) drew NSGo's default look
+beside our `look.ts` kit. Section 3 compares each part at the source; section 2
+records the spike test and its limits.
+
+**Decision.**
+
+- **Adopted now:** per-OS Theme (nsgo `Theme`) built from `app/ui/look.ts` in Go and set
+  with `Scope.SetTheme` at the root of `app/main.go` and `app/kds_web.go`
+  (`app/nsgo_theme.go`; guard `app/nsgo_theme_test.go`); upstream `<TitleBar>`
+  from `nsgo/base` (commit `2077532`); upstream `Switch` (a worker is adding it
+  now).
+- **Deferred:** wrapping `Button`, `Chip` and `Field` until the spike's pixel
+  numbers run in CI (`TestKitAuditSpikeShots`, `docs/ux/kit-audit.md` section 2).
+  Reason: about 100 lines saved against 140 call sites and changed roles
+  (`Button` takes `text`/`label`, not children; `ToggleButton` renders a toggle
+  role; `Field` keeps label-above in a wrapper), and the local Linux captures
+  were all black, so no deltaE proves the look yet.
+- **Kept:** `Sheet`, `NumPad`, `PageHeader`, `ErrorBanner`, `accent.ts`, for the
+  reasons in the section 3 matrix.
+
+**Consequences.** The `nsgo/ui` parts on the allowlist follow the per-OS palette
+through the theme; every other control stays in `app/ui/`. The `Button`, `Chip`
+and `Field` wraps stay open until CI reports their deltaE. The `AGENTS.md` line
+is added by the lead, not by this change.
+
+## 4. Rule and guard changes (landed: CONTRIBUTING order of choice and the guards in `app/raw_controls_test.go`; the AGENTS.md line is added by the lead)
 
 ### `CONTRIBUTING.md` (replace "UI: use the shared components")
 Add an order of choice before the kit sentence:

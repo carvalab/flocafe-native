@@ -6,6 +6,7 @@ package main
 
 import (
 	"embed"
+	"runtime"
 
 	_ "app/chrome" // ui/accent.ts and ui/Button.tsx read systemAccent()
 
@@ -20,5 +21,9 @@ var kdsSrc embed.FS
 var KdsRoot = compiler.App(kdsSrc, "Kds.tsx")
 
 func main() {
-	nsgo.Run(KdsRoot)
+	theme, err := nsgoThemeForGOOS(runtime.GOOS)
+	if err != nil {
+		panic(err)
+	}
+	nsgo.Run(withTheme(KdsRoot, theme))
 }

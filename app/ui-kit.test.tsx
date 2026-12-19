@@ -77,6 +77,16 @@ test("ListRow presses", async () => {
   expect(app.shows("Pressed 2")).toBe(true);
 });
 
+test("Switch row toggles with one tap and reports its checked state", async () => {
+  const app = await openSample("linux");
+  expect(app.shows("role:switch Kitchen display")).toBe(true);
+  expect(app.shows("id:sample-switch-state >> state:unchecked")).toBe(true);
+  await app.press("text:Kitchen display");
+  expect(app.shows("id:sample-switch-state >> state:checked")).toBe(true);
+  await app.press("id:sample-switch");
+  expect(app.shows("id:sample-switch-state >> state:unchecked")).toBe(true);
+});
+
 test("Sheet opens, labels its dialog, closes on the close button and on Escape", async () => {
   const app = await openSample("linux");
   expect(app.shows("id:sample-sheet")).toBe(false);

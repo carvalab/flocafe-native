@@ -85,11 +85,11 @@ test("settings kitchen section saves KOT options and previews the ticket", async
   await signIn(app);
   await app.press("id:nav-settings");
   await app.press("id:settings-nav-kitchen");
-  expect(app.value("id:settings-kds-enabled-state")).toBe("On");
-  expect(app.value("id:settings-kot-enabled-state")).toBe("On");
-  expect(app.value("id:settings-kot-auto-state")).toBe("Off");
+  expect(app.shows("id:settings-kds-enabled-state >> state:checked")).toBe(true);
+  expect(app.shows("id:settings-kot-enabled-state >> state:checked")).toBe(true);
+  expect(app.shows("id:settings-kot-auto-state >> state:unchecked")).toBe(true);
   await app.press("id:settings-kot-auto");
-  expect(app.value("id:settings-kot-auto-state")).toBe("On");
+  expect(app.shows("id:settings-kot-auto-state >> state:checked")).toBe(true);
   await app.press("id:settings-kot-preview-button");
   expect(app.shows("id:kot-preview")).toBe(true);
   expect(app.value("id:kot-preview-note")).toBe("Kitchen ticket preview updated");
@@ -97,7 +97,7 @@ test("settings kitchen section saves KOT options and previews the ticket", async
   expect(app.value("id:settings-status")).toBe("Saved");
   await app.press("id:settings-kot-auto");
   await app.press("id:settings-save");
-  expect(app.value("id:settings-kot-auto-state")).toBe("Off");
+  expect(app.shows("id:settings-kot-auto-state >> state:unchecked")).toBe(true);
   await app.press("id:sign-out");
 });
 

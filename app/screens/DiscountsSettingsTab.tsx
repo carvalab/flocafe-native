@@ -1,10 +1,11 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import { getDiscounts, saveDiscounts } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
@@ -118,21 +119,15 @@ export function DiscountsSettingsTab() {
         </If>
         <If when={mode() !== "none"}>
           <View class={look.separator} />
-          <View
-            role="button"
+          <Switch
             testID="discounts-approval"
+            stateTestID="discounts-approval-state"
+            label="Discounts need approval"
+            detail="Staff ask a manager before a discount is applied."
             accessibilityLabel="Discount needs approval"
-            onPress={() => approval.set(!approval())}
-            class={switchRow}
-          >
-            <View class="flex-1 gap-1">
-              <Text class={"text-base " + look.text.primary}>Discounts need approval</Text>
-              <Text class={"text-sm " + look.text.secondary}>Staff ask a manager before a discount is applied.</Text>
-            </View>
-            <Text testID="discounts-approval-state" class={"text-base font-medium " + (approval() ? look.accent.text : look.text.muted)}>
-              {approval() ? "On" : "Off"}
-            </Text>
-          </View>
+            checked={approval()}
+            onChange={(on: boolean) => approval.set(on)}
+          />
         </If>
       </View>
     </View>

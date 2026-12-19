@@ -1,10 +1,10 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button } from "nsgo/ui";
 import { applyGlobalRate, getLoyalty, globalRateCandidates, saveLoyalty } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
 
@@ -88,23 +88,15 @@ export function LoyaltySettingsTab() {
 
       <View class={card}>
         <Text class={"text-xl font-semibold " + look.text.primary}>Loyalty Program</Text>
-        <View
-          role="button"
+        <Switch
           testID="loyalty-enabled"
+          stateTestID="loyalty-enabled-state"
+          label="Enable loyalty"
+          detail="Customers earn points based on the loyalty earning rate of each item in the cart."
           accessibilityLabel="Enable loyalty"
-          onPress={() => save({ ...current(), loyaltyEnabled: !enabled() })}
-          class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
-        >
-          <View class="flex-1 gap-1">
-            <Text class={"text-base " + look.text.primary}>Enable loyalty</Text>
-            <Text class={"text-sm " + look.text.secondary}>
-              Customers earn points based on the loyalty earning rate of each item in the cart.
-            </Text>
-          </View>
-          <Text testID="loyalty-enabled-state" class={"text-base font-medium " + (enabled() ? look.accent.text : look.text.muted)}>
-            {enabled() ? "On" : "Off"}
-          </Text>
-        </View>
+          checked={enabled()}
+          onChange={(on: boolean) => save({ ...current(), loyaltyEnabled: on })}
+        />
         <If when={enabled()}>
           <View class={look.separator} />
           <View class="gap-2">

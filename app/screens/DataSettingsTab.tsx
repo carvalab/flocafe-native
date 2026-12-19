@@ -1,6 +1,6 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import {
   connectCloud,
   createBackup,
@@ -27,6 +27,7 @@ import {
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 import { Button as KitButton } from "../ui/Button";
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
@@ -246,18 +247,15 @@ export function DataSettingsTab() {
               Keep backups in {local().directory || "Documents/FloCafe/Backups"} (last {local().retention} kept).
             </Text>
           </View>
-          <View
-            role="button"
-            testID="data-local-toggle"
-            accessibilityLabel="Automatic local backups"
-            onPress={() => run(() => setLocalBackup(currentUserID(), !local().enabled), "Saved")}
-            class={link}
-          >
-            <Text testID="data-local-toggle-state" class={"text-base font-medium " + (local().enabled ? look.accent.text : look.text.muted)}>
-              {local().enabled ? "On" : "Off"}
-            </Text>
-          </View>
         </View>
+        <Switch
+          testID="data-local-toggle"
+          stateTestID="data-local-toggle-state"
+          label="Automatic local backups"
+          accessibilityLabel="Automatic local backups"
+          checked={local().enabled}
+          onChange={(on: boolean) => run(() => setLocalBackup(currentUserID(), on), "Saved")}
+        />
         <Text testID="data-local-last" class={"text-sm " + look.text.secondary}>
           {local().lastBackupAt ? "Last local backup: " + local().lastBackupAt : "No local backups yet."}
         </Text>
@@ -678,17 +676,13 @@ export function DataSettingsTab() {
               placeholder="Path to flo-export-….json"
               onChange={({ value }: any) => importPath.set(value)}
             />
-            <View
-              role="button"
+            <Switch
               testID="data-import-overwrite"
-              onPress={() => importOverwrite.set(!importOverwrite())}
-              class={switchRow}
-            >
-              <Text class={"text-base " + look.text.primary}>Replace all data</Text>
-              <Text testID="data-import-overwrite-state" class={"text-base font-medium " + (importOverwrite() ? look.accent.text : look.text.muted)}>
-                {importOverwrite() ? "On" : "Off"}
-              </Text>
-            </View>
+              stateTestID="data-import-overwrite-state"
+              label="Replace all data"
+              checked={importOverwrite()}
+              onChange={(on: boolean) => importOverwrite.set(on)}
+            />
             <View
               role="button"
               testID="data-import"

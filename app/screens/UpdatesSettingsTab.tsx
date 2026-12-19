@@ -1,5 +1,5 @@
 import { appInfo, effect, signal, Text, View } from "nsgo";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import {
   capability,
   checkForUpdate,
@@ -11,6 +11,7 @@ import { getUpdates, saveUpdates } from "app/updates";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 
 const card = "gap-4 p-5 " + look.card;
 const row = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
@@ -136,50 +137,28 @@ export function UpdatesSettingsTab() {
         >
           <Text class={"text-base " + look.text.primary}>Check for updates</Text>
         </View>
-        {/* The update state comes from NSGo's updater; read it so changes track. */}
-        {String(Boolean(updaterState().available))}
       </View>
 
       <View class={card}>
-        <View class={row}>
-          <View class="flex-1 gap-1">
-            <Text class={"text-base font-medium " + look.text.primary}>Check for updates automatically</Text>
-            <Text class={"text-sm " + look.text.secondary}>Check quietly when the app starts and once a day.</Text>
-          </View>
-          <View
-            role="button"
-            testID="updates-auto-check"
-            accessibilityLabel="Check for updates automatically"
-            onPress={() => save(!autoCheck(), beta())}
-            class={"min-h-11 px-4 " + (autoCheck() ? look.chip.on : look.chip.off)}
-          >
-            <Text testID="updates-auto-check-state" class={"text-base font-medium " + (autoCheck() ? look.text.onAccent : look.text.primary)}>
-              {autoCheck() ? "On" : "Off"}
-            </Text>
-          </View>
-        </View>
+        <Switch
+          testID="updates-auto-check"
+          stateTestID="updates-auto-check-state"
+          label="Check for updates automatically"
+          detail="Check quietly when the app starts and once a day."
+          checked={autoCheck()}
+          onChange={(on: boolean) => save(on, beta())}
+        />
       </View>
 
       <View class={card}>
-        <View class={row}>
-          <View class="flex-1 gap-1">
-            <Text class={"text-base font-medium " + look.text.primary}>Beta channel</Text>
-            <Text class={"text-sm " + look.text.secondary}>
-              Get early releases before they graduate to the stable channel.
-            </Text>
-          </View>
-          <View
-            role="button"
-            testID="updates-beta"
-            accessibilityLabel="Beta channel"
-            onPress={() => save(autoCheck(), !beta())}
-            class={"min-h-11 px-4 " + (beta() ? look.chip.on : look.chip.off)}
-          >
-            <Text testID="updates-beta-state" class={"text-base font-medium " + (beta() ? look.text.onAccent : look.text.primary)}>
-              {beta() ? "On" : "Off"}
-            </Text>
-          </View>
-        </View>
+        <Switch
+          testID="updates-beta"
+          stateTestID="updates-beta-state"
+          label="Beta channel"
+          detail="Get early releases before they graduate to the stable channel."
+          checked={beta()}
+          onChange={(on: boolean) => save(autoCheck(), on)}
+        />
         <Text class={"text-sm " + look.text.secondary}>
           Beta releases may be less stable. Switch back to stable at any time.
         </Text>

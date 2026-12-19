@@ -22,7 +22,7 @@ test("settings tax section saves manual groups and overrides", async () => {
   expect(app.shows("id:tax-group-0")).toBe(true);
   await app.type("id:tax-comp-value-0-0", "10");
   await app.press("id:tax-inclusive-toggle");
-  expect(app.value("id:tax-inclusive-state")).toBe("On");
+  expect(app.shows("id:tax-inclusive-state >> state:checked")).toBe(true);
   await app.press("id:tax-save");
   expect(app.value("id:tax-status")).toBe("Saved");
   expect(app.shows("id:tax-error")).toBe(false);

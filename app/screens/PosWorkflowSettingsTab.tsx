@@ -4,6 +4,7 @@ import { getPosWorkflow, savePosWorkflow } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
 
@@ -87,42 +88,30 @@ export function PosWorkflowSettingsTab() {
           />
         </View>
         <View class={look.separator} />
-        <View
-          role="button"
+        <Switch
           testID="pos-scheduled-orders"
+          stateTestID="pos-scheduled-orders-state"
+          label="Scheduled orders"
+          detail="Take orders for a later time."
           accessibilityLabel="Scheduled orders"
-          onPress={() => save({ ...current(), scheduledOrdersEnabled: !scheduled() })}
-          class={row}
-        >
-          <View class="flex-1 gap-1">
-            <Text class={"text-base " + look.text.primary}>Scheduled orders</Text>
-            <Text class={"text-sm " + look.text.secondary}>Take orders for a later time.</Text>
-          </View>
-          <Text testID="pos-scheduled-orders-state" class={"text-base font-medium " + (scheduled() ? look.accent.text : look.text.muted)}>
-            {scheduled() ? "On" : "Off"}
-          </Text>
-        </View>
+          checked={scheduled()}
+          onChange={(on: boolean) => save({ ...current(), scheduledOrdersEnabled: on })}
+        />
       </View>
 
       <View class={card}>
         <Text class={"text-base font-semibold " + look.text.primary}>Refunds</Text>
         <Text class={"text-sm " + look.text.secondary}>The owner can always refund. Staff need a manager inside the window.</Text>
         <View class={look.separator} />
-        <View
-          role="button"
+        <Switch
           testID="pos-refund-manager"
+          stateTestID="pos-refund-manager-state"
+          label="Manager refunds"
+          detail="A manager approves a staff refund."
           accessibilityLabel="Manager refunds"
-          onPress={() => save({ ...current(), refundManagerEnabled: !refundManager() })}
-          class={row}
-        >
-          <View class="flex-1 gap-1">
-            <Text class={"text-base " + look.text.primary}>Manager refunds</Text>
-            <Text class={"text-sm " + look.text.secondary}>A manager approves a staff refund.</Text>
-          </View>
-          <Text testID="pos-refund-manager-state" class={"text-base font-medium " + (refundManager() ? look.accent.text : look.text.muted)}>
-            {refundManager() ? "On" : "Off"}
-          </Text>
-        </View>
+          checked={refundManager()}
+          onChange={(on: boolean) => save({ ...current(), refundManagerEnabled: on })}
+        />
         <View class="gap-2">
           <Text class={fieldLabel}>Refund window</Text>
           <Select

@@ -1,6 +1,5 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button } from "nsgo/ui";
 import { deletePaymentMethod, listPaymentMethods, savePaymentMethod } from "app/payments";
 import { setSplitChecksEnabled, splitChecksEnabled } from "app/settings";
 import { currentUserID } from "../ui/session";

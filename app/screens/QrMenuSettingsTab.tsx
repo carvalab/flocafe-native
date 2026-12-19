@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsgo";
-import { Button, Image } from "nsgo/ui";
+import { Image } from "nsgo/ui";
 import {
   downloadQRMenu,
   getQRMenu,

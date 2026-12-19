@@ -25,8 +25,8 @@ test("settings WhatsApp section enables after acknowledgement and toggles group 
   expect(app.value("id:whatsapp-state")).toBe("Disconnected");
   expect(app.shows("id:whatsapp-connect")).toBe(true);
   await app.press("id:whatsapp-advanced");
-  expect(app.value("id:whatsapp-filter-groups-state")).toBe("On");
+  expect(app.shows("id:whatsapp-filter-groups-state >> state:checked")).toBe(true);
   await app.press("id:whatsapp-filter-groups");
-  expect(app.value("id:whatsapp-filter-groups-state")).toBe("Off");
+  expect(app.shows("id:whatsapp-filter-groups-state >> state:unchecked")).toBe(true);
   expect(app.value("id:whatsapp-note")).toBe("Saved");
 });

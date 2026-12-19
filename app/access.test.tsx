@@ -44,21 +44,21 @@ test("Server app tab toggles settings and lists paired devices", async () => {
   await signIn(app);
   await app.press("id:settings-nav-server-app");
   expect(app.shows("id:server-app-section")).toBe(true);
-  expect(app.value("id:server-app-enabled-state")).toBe("On");
-  expect(app.value("id:server-app-bill-printing-state")).toBe("Off");
+  expect(app.shows("id:server-app-enabled-state >> state:checked")).toBe(true);
+  expect(app.shows("id:server-app-bill-printing-state >> state:unchecked")).toBe(true);
   await app.press("id:server-app-bill-printing");
-  expect(app.value("id:server-app-bill-printing-state")).toBe("On");
+  expect(app.shows("id:server-app-bill-printing-state >> state:checked")).toBe(true);
   expect(app.value("id:server-app-status")).toBe("Saved");
   await app.press("id:server-app-enabled");
-  expect(app.value("id:server-app-enabled-state")).toBe("Off");
+  expect(app.shows("id:server-app-enabled-state >> state:unchecked")).toBe(true);
   expect(app.shows("id:server-app-hidden-hint")).toBe(true);
   await app.press("id:server-app-enabled");
-  expect(app.value("id:server-app-enabled-state")).toBe("On");
+  expect(app.shows("id:server-app-enabled-state >> state:checked")).toBe(true);
   expect(app.shows("id:server-app-devices-empty")).toBe(true);
   await app.press("id:server-app-refresh");
   expect(String(app.value("id:server-app-mdns-url")).startsWith("https://")).toBe(true);
   // Put the default back the way the test found it.
   await app.press("id:server-app-bill-printing");
-  expect(app.value("id:server-app-bill-printing-state")).toBe("Off");
+  expect(app.shows("id:server-app-bill-printing-state >> state:unchecked")).toBe(true);
   await app.press("id:sign-out");
 });

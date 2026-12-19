@@ -1,10 +1,11 @@
 import { signal, Text, View } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Select } from "nsgo/ui";
+import { Select } from "nsgo/ui";
 import { getOrderFlow, saveOrderFlow } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 import { Button as KitButton } from "../ui/Button";
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
@@ -132,38 +133,24 @@ export function OrderFlowSettingsTab() {
           />
         </View>
         <View class={look.separator} />
-        <View
-          role="button"
+        <Switch
           testID="orderflow-reset-daily"
-          accessibilityLabel="Restart order numbers every day"
-          onPress={() => toggle("daily")}
-          class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
-        >
-          <View class="flex-1 gap-1">
-            <Text class={"text-base " + look.text.primary}>Restart every day</Text>
-            <Text class={"text-sm " + look.text.secondary}>Numbering starts again at 1 each day.</Text>
-          </View>
-          <Text testID="orderflow-reset-daily-state" class={"text-base font-medium " + (resetDaily() ? look.accent.text : look.text.muted)}>
-            {resetDaily() ? "On" : "Off"}
-          </Text>
-        </View>
+          stateTestID="orderflow-reset-daily-state"
+          label="Restart every day"
+          detail="Numbering starts again at 1 each day."
+          checked={resetDaily()}
+          onChange={() => toggle("daily")}
+        />
         <If when={!resetDaily()}>
           <View class={look.separator} />
-          <View
-            role="button"
+          <Switch
             testID="orderflow-include-date"
-            accessibilityLabel="Put the date in order numbers"
-            onPress={() => toggle("date")}
-            class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
-          >
-            <View class="flex-1 gap-1">
-              <Text class={"text-base " + look.text.primary}>Include the date</Text>
-              <Text class={"text-sm " + look.text.secondary}>The number carries the day it was made.</Text>
-            </View>
-            <Text testID="orderflow-include-date-state" class={"text-base font-medium " + (includeDate() ? look.accent.text : look.text.muted)}>
-              {includeDate() ? "On" : "Off"}
-            </Text>
-          </View>
+            stateTestID="orderflow-include-date-state"
+            label="Include the date"
+            detail="The number carries the day it was made."
+            checked={includeDate()}
+            onChange={() => toggle("date")}
+          />
         </If>
       </View>
 
@@ -201,20 +188,13 @@ export function OrderFlowSettingsTab() {
           </View>
           <If when={resetPeriod() === "never"}>
             <View class={look.separator} />
-            <View
-              role="button"
+            <Switch
               testID="orderflow-include-period"
-              accessibilityLabel="Put the period in invoice numbers"
-              onPress={() => toggle("period")}
-              class={"min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row}
-            >
-              <View class="flex-1 gap-1">
-                <Text class={"text-base " + look.text.primary}>Include the period</Text>
-              </View>
-              <Text testID="orderflow-include-period-state" class={"text-base font-medium " + (includePeriod() ? look.accent.text : look.text.muted)}>
-                {includePeriod() ? "On" : "Off"}
-              </Text>
-            </View>
+              stateTestID="orderflow-include-period-state"
+              label="Include the period"
+              checked={includePeriod()}
+              onChange={() => toggle("period")}
+            />
           </If>
           <If when={resetPeriod() === "financial_year"}>
             <View class="flex-row gap-3">

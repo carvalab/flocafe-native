@@ -1,6 +1,6 @@
 import { Scroll, signal, Text, View, windowSize } from "nsgo";
 import { Input } from "nsgo/base";
-import { Button, Image, Select } from "nsgo/ui";
+import { Image, Select } from "nsgo/ui";
 import {
   getSettings,
   kotPreview,
@@ -32,6 +32,7 @@ import { ServerAppSettingsTab } from "./ServerAppSettingsTab";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Switch } from "../ui/Switch";
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
 const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
@@ -322,55 +323,32 @@ export function Settings() {
               <If when={section() === "kitchen"}>
           <View class={"gap-4 p-5 " + look.card}>
             <Text class={"text-xl font-semibold " + look.text.primary}>Kitchen</Text>
-            <View
-              role="button"
+            <Switch
               testID="settings-kds-enabled"
-              accessibilityLabel="Kitchen display"
-              onPress={() => kdsEnabled.set(!kdsEnabled())}
-              class={switchRow}
-            >
-              <View class="flex-1 gap-1">
-                <Text class={"text-base " + look.text.primary}>Kitchen display (KDS)</Text>
-                <Text class={"text-sm " + look.text.secondary}>Show orders on the kitchen screen.</Text>
-              </View>
-              <Text testID="settings-kds-enabled-state" class={"text-base font-medium " + (kdsEnabled() ? look.accent.text : look.text.muted)}>
-                {kdsEnabled() ? "On" : "Off"}
-              </Text>
-            </View>
+              stateTestID="settings-kds-enabled-state"
+              label="Kitchen display (KDS)"
+              detail="Show orders on the kitchen screen."
+              checked={kdsEnabled()}
+              onChange={(on: boolean) => kdsEnabled.set(on)}
+            />
             <View class={look.separator} />
-            <View
-              role="button"
+            <Switch
               testID="settings-kot-enabled"
-              accessibilityLabel="Kitchen tickets"
-              onPress={() => kotEnabled.set(!kotEnabled())}
-              class={switchRow}
-            >
-              <View class="flex-1 gap-1">
-                <Text class={"text-base " + look.text.primary}>Kitchen tickets (KOT)</Text>
-                <Text class={"text-sm " + look.text.secondary}>Print a ticket for the kitchen when items are sent.</Text>
-              </View>
-              <Text testID="settings-kot-enabled-state" class={"text-base font-medium " + (kotEnabled() ? look.accent.text : look.text.muted)}>
-                {kotEnabled() ? "On" : "Off"}
-              </Text>
-            </View>
+              stateTestID="settings-kot-enabled-state"
+              label="Kitchen tickets (KOT)"
+              detail="Print a ticket for the kitchen when items are sent."
+              checked={kotEnabled()}
+              onChange={(on: boolean) => kotEnabled.set(on)}
+            />
             <View class={look.separator} />
-            <View
-              role="button"
+            <Switch
               testID="settings-kot-auto"
-              accessibilityLabel="Auto-print kitchen tickets"
-              onPress={() => autoPrintKot.set(!autoPrintKot())}
-              class={switchRow}
-            >
-              <View class="flex-1 gap-1">
-                <Text class={kotEnabled() ? ("text-base " + look.text.primary) : ("text-base " + look.text.muted)}>
-                  Auto-print tickets
-                </Text>
-                <Text class={"text-sm " + look.text.secondary}>Print a KOT when an order is placed or items are added.</Text>
-              </View>
-              <Text testID="settings-kot-auto-state" class={"text-base font-medium " + (autoPrintKot() && kotEnabled() ? look.accent.text : look.text.muted)}>
-                {autoPrintKot() && kotEnabled() ? "On" : "Off"}
-              </Text>
-            </View>
+              stateTestID="settings-kot-auto-state"
+              label="Auto-print tickets"
+              detail="Print a KOT when an order is placed or items are added."
+              checked={autoPrintKot() && kotEnabled()}
+              onChange={() => autoPrintKot.set(!autoPrintKot())}
+            />
             <View class={look.separator} />
             <View class="gap-2">
               <Text class={fieldLabel}>Kitchen printer</Text>

@@ -10,23 +10,18 @@ goes down and this list was not lowered. The list only shrinks.
 | File | role="button" | raw input | OS checks |
 |---|---:|---:|---:|
 | app/screens/AppearanceSettingsTab.tsx | 2 | 0 | 0 |
-| app/screens/CountersSettingsTab.tsx | 7 | 1 | 0 |
-| app/screens/DataSettingsTab.tsx | 27 | 11 | 0 |
-| app/screens/DiscountsSettingsTab.tsx | 2 | 2 | 0 |
- 17 | 11 | 0 |
- 14 | 8 | 0 |
-| app/screens/LoyaltySettingsTab.tsx | 3 | 1 | 0 |
-| app/screens/MobileAccessSettingsTab.tsx | 2 | 0 | 0 |
-| app/screens/OrderFlowSettingsTab.tsx | 4 | 5 | 0 |
+| app/screens/CountersSettingsTab.tsx | 5 | 1 | 0 |
+| app/screens/DataSettingsTab.tsx | 25 | 11 | 0 |
+| app/screens/DiscountsSettingsTab.tsx | 1 | 2 | 0 |
+| app/screens/LoyaltySettingsTab.tsx | 2 | 1 | 0 |
+| app/screens/MobileAccessSettingsTab.tsx | 1 | 0 | 0 |
+| app/screens/OrderFlowSettingsTab.tsx | 1 | 5 | 0 |
 | app/screens/PaymentMethodsSection.tsx | 8 | 2 | 0 |
-| app/screens/PosWorkflowSettingsTab.tsx | 2 | 0 | 0 |
-| app/screens/PrivacySettingsTab.tsx | 2 | 0 | 0 |
+| app/screens/PrivacySettingsTab.tsx | 1 | 0 | 0 |
 | app/screens/QrMenuSettingsTab.tsx | 4 | 0 | 0 |
- 4 | 1 | 0 |
-| app/screens/ServerAppSettingsTab.tsx | 4 | 0 | 0 |
-| app/screens/Settings.tsx | 10 | 6 | 0 |
- 17 | 1 | 0 |
+| app/screens/ServerAppSettingsTab.tsx | 2 | 0 | 0 |
+| app/screens/Settings.tsx | 7 | 6 | 0 |
 | app/screens/StationsSection.tsx | 9 | 1 | 0 |
-| app/screens/TaxSection.tsx | 13 | 3 | 0 |
-| app/screens/UpdatesSettingsTab.tsx | 3 | 0 | 0 |
-| app/screens/WhatsAppSection.tsx | 7 | 0 | 0 |
+| app/screens/TaxSection.tsx | 12 | 3 | 0 |
+| app/screens/UpdatesSettingsTab.tsx | 1 | 0 | 0 |
+| app/screens/WhatsAppSection.tsx | 6 | 0 | 0 |
