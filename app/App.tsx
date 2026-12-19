@@ -1,6 +1,6 @@
 import { mount, safeAreaInsets, signal, Text, View, windowSize } from "nsgo";
 import { SidebarShell } from "nsgo/ui";
-import { titleBar } from "nsgo/desktop";
+import { TitleBar } from "nsgo/base";
 import { Login } from "./screens/Login";
 import { Dashboard } from "./screens/Dashboard";
 import { Orders } from "./screens/Orders";
@@ -57,35 +57,8 @@ function App() {
   const route = routeSignal;
   const openChoice = signal<any>(null);
   const sidebarWidth = signal(look.sidebarWidth);
-  const headerBounds = signal<any>(null);
   // Shell chrome follows the window material: clear while it shows through.
   const chrome = () => chromeLook(showsMaterial());
-  // The header clears the window controls where it overlaps them, with the
-  // same inset rule as nsgo's <TitleBar> (nsgo-tsx desktop.go titleBarInsets).
-  // The shell already pads its own header, so these insets are zero there.
-  const titleBarPad = () => {
-    const area = titleBar();
-    const b = headerBounds();
-    if (b === null || (area.left === 0 && area.right === 0)) return {};
-    if (b.origin.y >= area.height || b.origin.y + b.size.height <= 0) return {};
-    const rightGap = windowSize().width - (b.origin.x + b.size.width);
-    const left = Math.max(area.left - b.origin.x, 0);
-    const right = Math.max(area.right - rightGap, 0);
-    if (left === 0 && right === 0) return {};
-    return { paddingLeft: left, paddingRight: right };
-  };
-  const setHeaderBounds = (b: any) => {
-    const prev = headerBounds();
-    if (
-      prev !== null &&
-      prev.origin.x === b.origin.x &&
-      prev.origin.y === b.origin.y &&
-      prev.size.width === b.size.width &&
-      prev.size.height === b.size.height
-    )
-      return;
-    headerBounds.set(b);
-  };
   const padding = () => ({
     paddingTop: 24 + insets().top,
     paddingRight: 24 + insets().right,
@@ -187,16 +160,17 @@ function App() {
             minWidth={railWidth}
             maxWidth={320}
             header={[
-              <View
+              // Upstream <TitleBar> keeps clear of the window controls only where it meets
+              // them, from its place in the window (nsgo-tsx pkg/tsx/desktop.go titleBarFace).
+              <TitleBar
                 testID="title-bar"
                 class={"flex-1 self-stretch flex-row items-center " + chrome().titleBar}
-                style={{ ...chrome().style, ...titleBarPad() }}
-                onLayout={(e: any) => setHeaderBounds(e.bounds)}
+                style={chrome().style}
               >
                 <Text testID="screen-title" role="header" class={"text-base font-semibold " + look.text.primary}>
                   {screenLabel()}
                 </Text>
-              </View>,
+              </TitleBar>,
             ]}
             // The state switch sits in its own If region: a signal read in a
             // shell slot remakes the shell and remounts the screen.

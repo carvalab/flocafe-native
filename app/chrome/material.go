@@ -6,6 +6,8 @@
 package chrome
 
 import (
+	"fmt"
+
 	"app/internal/fn"
 
 	"github.com/nsgo-dev/nsgo/core"
@@ -15,5 +17,17 @@ import (
 func init() {
 	fn.RegisterLocal("app/chrome", map[string]any{
 		"showsMaterial": func(cx *core.Scope) bool { return desktop.ShowsMaterial(cx) },
+		"systemAccent":  SystemAccent,
 	})
+}
+
+// SystemAccent is the accent the OS reports as #rrggbb, or "" where it reports
+// none (core Env.AccentColor is 0). TSX token("accent") cannot tell the two
+// apart: without a system accent it is nsgo's default blue (core/theme.go).
+func SystemAccent(cx *core.Scope) string {
+	c := cx.Env().AccentColor()
+	if c == 0 {
+		return ""
+	}
+	return fmt.Sprintf("#%06x", uint32(c)>>8)
 }

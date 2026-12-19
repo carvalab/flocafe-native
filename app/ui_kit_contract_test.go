@@ -251,3 +251,20 @@ func TestKitAccentFollowsSystemAccent(t *testing.T) {
 		t.Fatalf("light system accent #ffd60a: primary button = %#x, want fallback %#x", got, fallback)
 	}
 }
+
+// With no system accent, the theme's focus and accent are nsgo's default blue
+// (core/theme.go), not the OS's: the kit keeps the per-OS look.ts focus ring
+// (Linux #3584e4, Adwaita) and fill. With a system accent, the focus follows it.
+func TestKitFocusKeepsOSRingWithoutSystemAccent(t *testing.T) {
+	a := kitSampleHost(t, core.OSLinux)
+	a.Focus("id:sample-primary")
+	a.Settle()
+	if got := a.Animated("id:sample-primary").Outline.Color; got != 0x3584e4ff {
+		t.Fatalf("no system accent: focus outline = %#x, want look.ts Linux #3584e4ff", got)
+	}
+	a.SetAccentColor(core.RGB(0x0064e1))
+	a.Settle()
+	if got := a.Animated("id:sample-primary").Outline.Color; got != 0x0064e1ff {
+		t.Fatalf("system accent #0064e1: focus outline = %#x, want #0064e1ff", got)
+	}
+}

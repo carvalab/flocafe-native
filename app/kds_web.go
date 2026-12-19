@@ -7,6 +7,8 @@ package main
 import (
 	"embed"
 
+	_ "app/chrome" // ui/accent.ts and ui/Button.tsx read systemAccent()
+
 	"github.com/nsgo-dev/nsgo"
 	"github.com/nsgo-dev/nsgo-tsx/pkg/compiler"
 )

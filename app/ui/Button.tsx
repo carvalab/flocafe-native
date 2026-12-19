@@ -1,5 +1,6 @@
 import { colorScheme, Text, token, View } from "nsgo";
 import { look, lookFor, type LookTokens } from "./look";
+import { systemAccent } from "app/chrome";
 import { colorClass, contrast, currentAccent, hexOf, parseColor } from "./accent";
 
 type Variant = "primary" | "secondary" | "destructive" | "plain" | "link";
@@ -39,7 +40,9 @@ export function focusRingFor(os: string, dark: boolean, themeFocus: string | und
 }
 
 export function kitFocus(os: string, dark: boolean) {
-  return focusRingFor(os, dark, token("focus") as string | undefined);
+  // The palette focus is derived from the OS accent only when the OS reports one
+  // (nsgo core/systemaccent.go); else it is nsgo's default blue, not the OS ring.
+  return focusRingFor(os, dark, systemAccent() !== "" ? (token("focus") as string | undefined) : undefined);
 }
 
 const variantClasses: Record<string, string> = {

@@ -1,4 +1,5 @@
-import { colorScheme, token } from "nsgo";
+import { colorScheme } from "nsgo";
+import { systemAccent } from "app/chrome";
 import { look, type LookTokens } from "./look";
 
 // Colour math for the kit's runtime accent and focus guards (WCAG 2.2).
@@ -128,5 +129,7 @@ export function accentFor(accent: string | undefined, scheme: "light" | "dark", 
 
 // currentAccent reads the system accent and the active scheme.
 export function currentAccent(): AccentTokens {
-  return accentFor(token("accent") as string | undefined, colorScheme(), look);
+  // Only a real OS accent: without one, token("accent") is nsgo's default blue.
+  const sys = systemAccent();
+  return accentFor(sys !== "" ? sys : undefined, colorScheme(), look);
 }

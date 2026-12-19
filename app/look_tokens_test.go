@@ -810,8 +810,10 @@ func TestAppSidebarWidthReadsLook(t *testing.T) {
 	}
 }
 
-// D6 item 6: the app header reads the window's title bar area from the TSX
-// titleBar() accessor (pkg/types/desktop.d.ts:13-15) for its padding, and
+// D6 item 6: the app header is upstream <TitleBar> (nsgo/base, nsgo-tsx
+// pkg/tsx/desktop.go titleBarFace), which clears the window controls from its
+// place in the window; a hand-made copy read its frame in its parent and padded
+// for the traffic lights the sidebar already holds. And
 // look.ts has no unused titleBarHeight tokens (nsgo ShellHeaderHeight owns
 // the shell header height).
 func TestAppHeaderReadsTitleBarAndDropsHeight(t *testing.T) {
@@ -819,8 +821,8 @@ func TestAppHeaderReadsTitleBarAndDropsHeight(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read App.tsx: %v", err)
 	}
-	if !strings.Contains(string(app), `from "nsgo/desktop"`) || !strings.Contains(string(app), "titleBar()") {
-		t.Errorf("App.tsx must read titleBar() from nsgo/desktop")
+	if !strings.Contains(string(app), "<TitleBar") || strings.Contains(string(app), "titleBar()") {
+		t.Errorf("App.tsx must use upstream <TitleBar> from nsgo/base, not pad from titleBar() itself")
 	}
 	look, err := os.ReadFile("ui/look.ts")
 	if err != nil {

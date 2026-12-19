@@ -64,7 +64,11 @@ let outDir = args[2]
 try? FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
 
 let app = NSApplication.shared
-app.setActivationPolicy(.accessory)
+// Regular policy and finishLaunching, as nsgo's native window tests do
+// (internal/platform/macos/panels_native_test.go:35-36): an app that never
+// finishes launching cannot become active, so no window of it becomes key.
+app.setActivationPolicy(.regular)
+app.finishLaunching()
 let appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
 app.appearance = appearance
 
@@ -277,8 +281,13 @@ for part in parts {
         // macos.go:1365): macOS 14's activate() is asynchronous and may be refused.
         app.activate(ignoringOtherApps: true)
         win.makeKeyAndOrderFront(nil)
-        for _ in 0..<40 where !(app.isActive && win.isKeyWindow) {
-            RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
+        // Activation completes only once the app handles its events (nsgo
+        // windowsession_test.go:58), so pump them, not only the run loop.
+        let settle = Date(timeIntervalSinceNow: 4)
+        while !(app.isActive && win.isKeyWindow) && Date() < settle {
+            if let e = app.nextEvent(matching: .any, until: Date(timeIntervalSinceNow: 0.05), inMode: .default, dequeue: true) {
+                app.sendEvent(e)
+            }
         }
         if !win.isKeyWindow {
             FileHandle.standardError.write("macos-controls: \(part.name) \(state): window is not key, the default button draws inactive\n".data(using: .utf8)!)
