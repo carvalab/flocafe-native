@@ -1,5 +1,6 @@
 import { signal, Text, View } from "nsgo";
-import { Button, Image } from "nsgo/ui";
+import { Image } from "nsgo/ui";
+import { Button } from "../ui/Button";
 import { getServerApp, revokeServerAppDevice, saveServerApp } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
@@ -139,8 +140,15 @@ export function ServerAppSettingsTab() {
         </View>
 
         <View class={card}>
-          <Text class={"text-base font-semibold " + look.text.primary}>Tableside ordering</Text>
-          <Text class={"text-sm " + look.text.secondary}>Pair servers' phones or tablets on your local network.</Text>
+          <View class="flex-row items-start justify-between gap-3">
+            <View class="min-w-0 flex-1 gap-1">
+              <Text class={"text-base font-semibold " + look.text.primary}>Tableside ordering</Text>
+              <Text class={"text-sm " + look.text.secondary}>Pair servers' phones or tablets on your local network.</Text>
+            </View>
+            <Button variant="secondary" testID="server-app-refresh" accessibilityLabel="Refresh URLs" onPress={refresh}>
+              Refresh URLs
+            </Button>
+          </View>
           <If when={!hubRunning()}>
             <Text testID="server-app-hub-off" class={"text-sm " + look.text.secondary}>The hub is not running.</Text>
           </If>
@@ -171,15 +179,6 @@ export function ServerAppSettingsTab() {
               {info().mdnsUrl}
             </Text>
           </If>
-          <View
-            role="button"
-            testID="server-app-refresh"
-            accessibilityLabel="Refresh URLs"
-            onPress={refresh}
-            class={"min-h-12 self-start px-4 " + look.button.secondary}
-          >
-            <Text class={"text-base " + look.text.primary}>Refresh URLs</Text>
-          </View>
         </View>
 
         <View class={card}>

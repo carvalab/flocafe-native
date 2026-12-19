@@ -23,7 +23,7 @@ goes down and this list was not lowered. The list only shrinks.
 | app/screens/PrivacySettingsTab.tsx | 2 | 0 | 0 |
 | app/screens/QrMenuSettingsTab.tsx | 4 | 0 | 0 |
  4 | 1 | 0 |
-| app/screens/ServerAppSettingsTab.tsx | 5 | 0 | 0 |
+| app/screens/ServerAppSettingsTab.tsx | 4 | 0 | 0 |
 | app/screens/Settings.tsx | 10 | 6 | 0 |
  17 | 1 | 0 |
 | app/screens/StationsSection.tsx | 9 | 1 | 0 |

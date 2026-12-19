@@ -145,8 +145,12 @@ static void capture(GtkWidget *win, GtkWidget *content, const char *path, int w,
     if (node == NULL) settle();
   }
   if (node == NULL) {
-    fprintf(stderr, "gtk-controls: empty snapshot for %s\n", path);
-    exit(1);
+    // shortcut: an older GTK (CI's) can give no node for one crop; skip that pair
+    // (specimen.html lists it as missing) instead of losing every other crop.
+    fprintf(stderr, "gtk-controls: empty snapshot for %s, skipped\n", path);
+    gsk_renderer_unrealize(r);
+    g_object_unref(r);
+    return;
   }
   graphene_rect_t rect = GRAPHENE_RECT_INIT(0, 0, w, h);
   GdkTexture *tex = gsk_renderer_render_texture(r, node, &rect);

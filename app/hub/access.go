@@ -81,7 +81,11 @@ type ServerAppInfo struct {
 	Port      int
 }
 
-func localIPv4s() []string {
+// LocalIPv4s returns the host's LAN IPv4 addresses. Tests and the gallery
+// replace it to fix the list the Server App tab shows.
+var LocalIPv4s = findLocalIPv4s
+
+func findLocalIPv4s() []string {
 	ifaces, err := net.Interfaces()
 	if err != nil {
 		return nil
@@ -147,7 +151,7 @@ func (h *Hub) listenPort() int {
 // (main/routes/server-app-info.ts:20-38).
 func (h *Hub) ServerAppInfo() ServerAppInfo {
 	port := h.listenPort()
-	ips := localIPv4s()
+	ips := LocalIPv4s()
 	if len(ips) == 0 {
 		ips = []string{"127.0.0.1"}
 	}

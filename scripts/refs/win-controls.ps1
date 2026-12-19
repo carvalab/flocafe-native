@@ -46,8 +46,8 @@ function New-Control($part, $state) {
     }
     'field-empty' {
       $c = New-Object System.Windows.Controls.TextBox; $c.Width = 220
+      # WPF on .NET Framework (Windows PowerShell 5.1) has no placeholder property: an empty box.
       $c.Text = ''
-      $c.SetValue([System.Windows.Controls.TextBox]::HelperTextProperty, 'Your name')
     }
     'field-filled' {
       $c = New-Object System.Windows.Controls.TextBox; $c.Width = 220; $c.Text = 'Ada'

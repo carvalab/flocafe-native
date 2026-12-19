@@ -15,12 +15,16 @@ import (
 
 	_ "github.com/ncruces/go-sqlite3/driver"
 	"github.com/nsgo-dev/nsgo/core"
+
+	"app/hub"
 )
 
 func init() {
 	galleryHooks.Seed = seedGallery
 	galleryHooks.Kitchen = galleryKitchenTickets
 	galleryHooks.SetFontScale = setGalleryFontScale
+	// The gallery shows a fixed Wi-Fi plus Ethernet address pair on every host.
+	hub.LocalIPv4s = func() []string { return []string{"192.168.1.20", "10.0.0.5"} }
 }
 
 func setGalleryFontScale(cx *core.Scope, scale float64) {
