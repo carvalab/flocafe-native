@@ -19,11 +19,11 @@ type Props = {
 // the role, checked state and focus ring (app/kit/switch.go).
 export function Switch(props: Props) {
   const control = signal<any>(null);
-  const off = props.disabled === true;
+  const off = () => props.disabled === true;
   return (
     <View testID={props.stateTestID} class={"min-h-11 flex-row items-center justify-between gap-3 px-3 py-2 " + look.row}>
       <View labelFor={control()} class="min-h-11 flex-1 justify-center gap-1">
-        <Text class={"text-base " + (off ? look.text.muted : look.text.primary)}>{props.label}</Text>
+        <Text class={"text-base " + (off() ? look.text.muted : look.text.primary)}>{props.label}</Text>
         {props.detail ? <Text class={"text-sm " + look.text.secondary}>{props.detail}</Text> : null}
       </View>
       <KitSwitch
@@ -31,9 +31,9 @@ export function Switch(props: Props) {
         testID={props.testID}
         accessibilityLabel={props.accessibilityLabel || props.label}
         checked={props.checked}
-        disabled={off}
+        disabled={off()}
         onChange={({ checked }: any) => {
-          if (!off) props.onChange(checked);
+          if (!off()) props.onChange(checked);
         }}
       />
     </View>

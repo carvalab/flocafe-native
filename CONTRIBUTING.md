@@ -101,6 +101,11 @@ and Switch. `Switch` is the On/Off settings row: `label`, `detail`, `checked`,
 (`app/ui/Switch.tsx`, `docs/ux/kit.md`). A screen never checks the OS or sets
 the per-OS look (`CONTRIBUTING.md`, `docs/ux/raw-controls.md`).
 
+A component body runs once. Never copy a prop into a plain `const` at the top
+(`const on = props.selected`): it keeps its first value, and the look stops
+following the state. Read the prop where you use it, or write
+`const on = () => props.selected`. `app/live_props_test.go` checks this.
+
 ### Known lists
 
 The known lists may only shrink. Fix the screen; do not add an entry to make a

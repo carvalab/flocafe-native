@@ -81,7 +81,7 @@ function buttonTextClass(variant: string, disabled: boolean) {
 // 44 px target, its focus ring, its accessible name (failed back to its
 // text) and its AA colours. Screens pass content and intent only.
 export function Button(props: Props) {
-  const variant = props.variant || "secondary";
+  const variant = () => props.variant || "secondary";
   return (
     <View
       role="button"
@@ -97,11 +97,11 @@ export function Button(props: Props) {
       }
       onPress={props.disabled === true ? undefined : props.onPress}
       onFocus={props.onFocus}
-      class={buttonClass(variant, props.disabled === true)}
+      class={buttonClass(variant(), props.disabled === true)}
       focusStyle={kitFocus(look.os, colorScheme() === "dark")}
     >
       {typeof props.children === "string" ? (
-        <Text class={buttonTextClass(variant, props.disabled === true)}>{props.children}</Text>
+        <Text class={buttonTextClass(variant(), props.disabled === true)}>{props.children}</Text>
       ) : props.children}
     </View>
   );

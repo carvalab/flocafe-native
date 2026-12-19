@@ -96,8 +96,7 @@ function Ticket(props: {
   busy: boolean;
   onMove: (item: KitchenItem, status: string) => void;
 }) {
-  const minutes = props.now - createdMs(props.order.createdAt);
-  const late = minutes >= 15 * 60000;
+  const late = () => props.now - createdMs(props.order.createdAt) >= 15 * 60000;
   return (
     <View
       testID={"ticket-" + props.order.id}
@@ -110,7 +109,7 @@ function Ticket(props: {
         <Text
           testID={"ticket-time-" + props.order.id}
           class={
-            "text-lg font-semibold " + (late ? look.text.danger : look.text.secondary)
+            "text-lg font-semibold " + (late() ? look.text.danger : look.text.secondary)
           }
         >
           {elapsedText(props.order.createdAt, props.now)}

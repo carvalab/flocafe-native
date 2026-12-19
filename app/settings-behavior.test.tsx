@@ -29,6 +29,10 @@ test("settings navigation lists sections, shows one at a time, and narrow is lis
   expect(app.shows("id:payment-methods-section")).toBe(true);
   await app.press("id:settings-nav-stations");
   expect(app.shows("id:stations-section")).toBe(true);
+  // The highlight follows the selection, in the section list and the sidebar.
+  expect(app.count("id:settings-nav >> state:selected >> text:Kitchen stations")).toBe(1);
+  expect(app.count("id:settings-nav >> state:selected >> text:Store details")).toBe(0);
+  expect(app.count("state:selected >> text:POS")).toBe(0);
   await app.press("id:sign-out");
 
   const narrow = await open("App.tsx", { width: 390, height: 844 });
