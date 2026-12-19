@@ -17,12 +17,13 @@ specimen/<os>-<scheme>-<part>-<state>.png, plus iterations.json and a root
 index.html. The showcase-<name>.png shots of the newest run go to
 <site>/showcase as JPEGs with their showcase.json list.
 """
-import datetime, json, pathlib, shutil, sys, tempfile
+import datetime, json, pathlib, re, shutil, sys, tempfile
 from PIL import Image
 
 KEEP = 10  # about 30 MB per iteration with the A2 matrix; GitHub Pages caps a site at 1 GB
 OSES = ("macos", "windows", "linux")
 SIG = (48, 30)  # small grayscale print of each screenshot, to compare iterations
+SPECIMEN_MARGIN = 24  # app/specimen.ts SPECIMEN_MARGIN: the specimen window adds this on each side
 COMPARE_SCREENS = ("Settings", "Pos", "Orders")
 # The reference app shown next to our screens for each OS; any other ref app on
 # that OS is listed below it.
@@ -249,6 +250,40 @@ def mean_delta_e(a, b):
     return total / (w * h)
 
 
+def specimen_sizes():
+    # Part crop sizes (points) from app/specimen.ts, the one table the kit
+    # specimen test and the native samples share.
+    src = (pathlib.Path(__file__).resolve().parent.parent / "app" / "specimen.ts").read_text()
+    return {m.group(1): (int(m.group(2)), int(m.group(3)))
+            for m in re.finditer(r'part:\s*"([^"]+)"[^}]*?width:\s*(\d+),\s*height:\s*(\d+)', src)}
+
+
+def crop_specimen(im, size):
+    # The kit window is the crop size plus SPECIMEN_MARGIN on each side
+    # (app/zz-gallery-specimen.test.tsx); crop the centre back to the part so
+    # no window corner or edge is in the crop. Native crops already are the
+    # part size.
+    w, h = size
+    sx = im.width / (w + 2 * SPECIMEN_MARGIN)
+    sy = im.height / (h + 2 * SPECIMEN_MARGIN)
+    if abs(sx - sy) > 0.02 or sx < 1:
+        return im  # already the part size, no window margin around it
+    cw, ch = round(w * sx), round(h * sy)
+    x, y = (im.width - cw) // 2, (im.height - ch) // 2
+    return im.crop((x, y, x + cw, y + ch))
+
+
+def flat_colour(im):
+    # True when every pixel is within deltaE 2 of the first pixel: a broken
+    # capture (all black, all one colour) has no usable distance number.
+    ref = srgb_to_lab(im.getpixel((0, 0)))
+    for _, px in im.getcolors(maxcolors=im.width * im.height) or []:
+        lab = srgb_to_lab(px)
+        if ((lab[0] - ref[0]) ** 2 + (lab[1] - ref[1]) ** 2 + (lab[2] - ref[2]) ** 2) ** 0.5 > 2:
+            return False
+    return True
+
+
 def write_specimens(out, shots, refs_dir):
     # D5 specimen sheet: every specimen-<part>-<state>.png next to the OS's own
     # native-<part>-<state>.png of the same name, at 2x, with one deltaE each.
@@ -256,6 +291,7 @@ def write_specimens(out, shots, refs_dir):
     ours = {(o, c, s[len("specimen-"):]): p for (o, c, s), p in shots.items() if s.startswith("specimen-")}
     refs = {(o, c, s[len("native-"):]): p for (o, c, s), p in refshots.items() if s.startswith("native-")}
     data = {"oses": [], "pairs": [], "missing": [], "total_dE": None}
+    sizes = specimen_sizes()
     (out / "specimen").mkdir(exist_ok=True)
     for key in sorted(ours):
         o, c, name = key
@@ -266,6 +302,12 @@ def write_specimens(out, shots, refs_dir):
             data["missing"].append({"os": o, "scheme": c, "pair": name, "reason": "no native reference"})
             continue
         a, b = Image.open(ours[key]).convert("RGB"), Image.open(ref).convert("RGB")
+        size = sizes.get(name.rsplit("-", 1)[0])
+        if size is not None:
+            a = crop_specimen(a, size)
+        if flat_colour(b):
+            data["missing"].append({"os": o, "scheme": c, "pair": name, "reason": "blank native crop"})
+            continue
         # 2x: the smaller crop is the 1x size, so both scale to twice it; a
         # 2x macOS capture then needs no scaling at all against a 1x one.
         w2, h2 = 2 * min(a.width, b.width), 2 * min(a.height, b.height)
@@ -317,6 +359,11 @@ def write_showcase(site, shots, run_url, sha, date):
 
 
 def self_test():
+    def marked(path, bg, size):
+        im = Image.new("RGB", size, bg)
+        im.paste((250, 250, 250), (0, 0, max(1, size[0] // 3), max(1, size[1] // 3)))
+        im.save(path)
+
     with tempfile.TemporaryDirectory() as d:
         tmp = pathlib.Path(d)
         art, site = tmp / "art", tmp / "site"
@@ -347,17 +394,25 @@ def self_test():
 
         # D5 specimen: one kit crop against the OS's own control, same name.
         ours = art / "gallery-linux" / "linux" / "light" / "specimen-button-primary-rest.png"
-        Image.new("RGB", (60, 30), (20, 100, 200)).save(ours)
+        marked(ours, (20, 100, 200), (60, 30))
         refp = tmp / "refs" / "refs-linux" / "linux" / "light" / "native-button-primary-rest.png"
         refp.parent.mkdir(parents=True, exist_ok=True)
-        Image.new("RGB", (120, 60), (20, 100, 200)).save(refp)  # 2x capture, same colour
-        # A second pair that differs, and a third the OS has no control for.
+        marked(refp, (20, 100, 200), (60, 30))  # same image, so deltaE 0
+        # A second pair that differs, a third with a broken flat native crop
+        # and a fourth the OS has no control for.
         Image.new("RGB", (60, 30), (20, 100, 200)).save(
             art / "gallery-linux/linux/light/specimen-chip-on-rest.png")
-        Image.new("RGB", (60, 30), (240, 240, 240)).save(
-            tmp / "refs" / "refs-linux" / "linux" / "light" / "native-chip-on-rest.png")
+        marked(tmp / "refs" / "refs-linux" / "linux" / "light" / "native-chip-on-rest.png",
+               (240, 240, 240), (60, 30))
         Image.new("RGB", (60, 30), (20, 100, 200)).save(
             art / "gallery-linux/linux/light/specimen-row-rest.png")
+        Image.new("RGB", (60, 30), (20, 100, 200)).save(
+            art / "gallery-linux/linux/light/specimen-page-header-rest.png")
+        Image.new("RGB", (60, 30), (0, 0, 0)).save(
+            tmp / "refs" / "refs-linux" / "linux" / "light" / "native-page-header-rest.png")
+        # The crop rule: a window with the 24 px margin crops to the part size.
+        assert crop_specimen(Image.new("RGB", (180 + 48, 72 + 48)), (180, 72)).size == (180, 72)
+        assert crop_specimen(Image.new("RGB", (360 + 96, 144 + 96)), (180, 72)).size == (360, 144)
         sp = tmp / "specimen-out"
         (sp / "specimen").mkdir(parents=True)
         data = write_specimens(sp, collect(art), tmp / "refs")
@@ -370,16 +425,19 @@ def self_test():
         assert pair.size == (120 * 2 + 12, 60), pair.size
         assert by_pair["button-primary-rest"]["dE"] == 0, by_pair["button-primary-rest"]
         assert by_pair["chip-on-rest"]["dE"] > 20, by_pair["chip-on-rest"]
-        assert data["missing"] == [{"os": "linux", "scheme": "light", "pair": "row-rest", "reason": "no native reference"}], data["missing"]
+        assert data["missing"] == [
+            {"os": "linux", "scheme": "light", "pair": "page-header-rest", "reason": "blank native crop"},
+            {"os": "linux", "scheme": "light", "pair": "row-rest", "reason": "no native reference"},
+        ], data["missing"]
+        assert not (sp / "specimen" / "linux-light-page-header-rest.png").exists()
         sd = json.loads((sp / "specimen.json").read_text())
         assert sd["pairs"][0]["ours"] == "specimen/linux-light-button-primary-rest.png", sd
         assert (sp / "specimen.html").read_text().count("specimen.json") == 1
         # A dark crop of the same part is its own pair, not a second light one.
         dark_ref = tmp / "refs" / "refs-linux" / "linux" / "dark"
         dark_ref.mkdir(parents=True, exist_ok=True)
-        Image.new("RGB", (60, 30), (20, 20, 20)).save(
-            art / "gallery-linux" / "linux" / "dark" / "specimen-button-primary-rest.png")
-        Image.new("RGB", (60, 30), (20, 20, 20)).save(dark_ref / "native-button-primary-rest.png")
+        marked(art / "gallery-linux" / "linux" / "dark" / "specimen-button-primary-rest.png", (20, 20, 20), (60, 30))
+        marked(dark_ref / "native-button-primary-rest.png", (20, 20, 20), (60, 30))
         data = write_specimens(sp, collect(art), tmp / "refs")
         assert {p["pair"] + "/" + p["scheme"] for p in data["pairs"]} == {
             "button-primary-rest/light", "chip-on-rest/light", "button-primary-rest/dark"}, data

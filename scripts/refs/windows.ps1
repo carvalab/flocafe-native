@@ -156,10 +156,12 @@ foreach ($scheme in @('light', 'dark')) {
   Save-Window $h (Join-Path $dir 'FileExplorer.png')
   Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
 
-  # Native control crops for the D5 specimen sheet (scripts/refs/win-controls.ps1):
-  # WPF's own controls in the same crop sizes as app/specimen.ts, saved as
-  # $dir/native-<part>-<state>.png. WPF needs Windows PowerShell 5.1.
-  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/refs/win-controls.ps1 -Scheme $scheme -Out $dir
-  if ($LASTEXITCODE -ne 0) { throw "windows.ps1: win-controls.ps1 failed for $scheme" }
+  # Native control crops for the D5 specimen sheet (scripts/refs/win-controls/):
+  # WPF's own controls with the .NET 9 Fluent theme in the same crop sizes as
+  # app/specimen.ts, saved as $dir/native-<part>-<state>.png. Built by the ci
+  # step "Build the Fluent native control app".
+  $exe = Join-Path (Get-Location) 'scripts/refs/win-controls/bin/Release/net9.0-windows/win-controls.exe'
+  & $exe -Scheme $scheme -Out $dir
+  if ($LASTEXITCODE -ne 0) { throw "windows.ps1: win-controls failed for $scheme" }
 }
 Get-ChildItem -Recurse $out

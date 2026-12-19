@@ -2,6 +2,7 @@ node_modules/
 *.db
 *.db-*
 bin/
+obj/
 dist/
 .DS_Store
 bench/data/

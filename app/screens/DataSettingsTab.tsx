@@ -27,9 +27,9 @@ import {
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Button as KitButton } from "../ui/Button";
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
-const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
 const switchRow = "min-h-11 flex-row items-center justify-between gap-3 px-3 py-2 " + look.row;
 const rule = "border-t " + look.separatorBorder;
 
@@ -629,17 +629,15 @@ export function DataSettingsTab() {
       </View>
 
       <View class={card}>
-        <View
-          role="button"
+        <KitButton
+          variant="link"
           testID="data-advanced"
           accessibilityLabel="Advanced data options"
+          expanded={advanced()}
           onPress={() => advanced.set(!advanced())}
-          class={linkRow}
         >
-          <Text class={"text-base font-medium " + look.accent.text}>
-            {advanced() ? "Hide advanced" : "Advanced"}
-          </Text>
-        </View>
+          {advanced() ? "Hide advanced" : "Advanced"}
+        </KitButton>
         <If when={advanced()}>
           <View class="gap-3">
             <Text class={"text-base font-medium " + look.text.primary}>Restore from file</Text>

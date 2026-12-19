@@ -232,6 +232,13 @@ jobs:
       - name: Capture macOS reference apps
         if: matrix.target == 'macos'
         run: bash scripts/refs/macos.sh
+      # windows-latest (Windows Server 2025) ships the .NET 9 SDK, so dotnet
+      # builds the WPF Fluent sampler with no setup-dotnet step:
+      # https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md
+      - name: Build the Fluent native control app
+        if: matrix.target == 'windows'
+        shell: pwsh
+        run: dotnet build scripts/refs/win-controls -c Release
       - name: Capture Windows reference apps
         if: matrix.target == 'windows'
         shell: pwsh

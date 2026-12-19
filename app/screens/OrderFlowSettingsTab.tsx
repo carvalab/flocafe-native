@@ -5,7 +5,7 @@ import { getOrderFlow, saveOrderFlow } from "app/settings";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
-const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
+import { Button as KitButton } from "../ui/Button";
 
 const fieldLabel = "text-sm font-medium " + look.text.secondary;
 
@@ -167,17 +167,15 @@ export function OrderFlowSettingsTab() {
         </If>
       </View>
 
-      <View
-        role="button"
+      <KitButton
+        variant="link"
         testID="orderflow-advanced"
         accessibilityLabel="Advanced numbering options"
+        expanded={advanced()}
         onPress={() => advanced.set(!advanced())}
-        class={linkRow}
       >
-        <Text class={"text-base font-medium " + look.accent.text}>
-          {advanced() ? "Hide advanced" : "Advanced"}
-        </Text>
-      </View>
+        {advanced() ? "Hide advanced" : "Advanced"}
+      </KitButton>
 
       <If when={advanced()}>
         <View class={card}>

@@ -314,6 +314,58 @@ func probeBlankBand(scroll *nsgotest.View, raw []*nsgotest.View) *probeFailure {
 	}
 }
 
+// probeContentPastWindow fails when laid-out content runs past the window edge
+// with no scroll view that can reach it on that axis. A fully clipped pressable
+// leaves the view tree, so the rule checks every view's frame, not only shown
+// controls. Each outermost offender is reported once.
+func probeContentPastWindow(win uxFrame, raw []*nsgotest.View) []*probeFailure {
+	var out []*probeFailure
+	for _, root := range raw {
+		if root.Parent != nil {
+			continue
+		}
+		var walk func(v *nsgotest.View, scrollV, scrollH, overV, overH bool)
+		walk = func(v *nsgotest.View, scrollV, scrollH, overV, overH bool) {
+			if v.Style.Hidden {
+				return
+			}
+			fr := probeFrame(v)
+			ovV := fr.H > 0 && (fr.Y < -0.5 || fr.Y+fr.H > win.H+0.5)
+			ovH := fr.W > 0 && (fr.X < -0.5 || fr.X+fr.W > win.W+0.5)
+			reportV := ovV && !scrollV && !overV
+			reportH := ovH && !scrollH && !overH
+			if reportV || reportH {
+				var parts []string
+				if reportV {
+					parts = append(parts, fmt.Sprintf("%.0f px tall in %.0f px window", fr.H, win.H))
+				}
+				if reportH {
+					parts = append(parts, fmt.Sprintf("%.0f px wide in %.0f px window", fr.W, win.W))
+				}
+				detail := strings.Join(parts, " and ")
+				if label := probeSanitize(probeLabel(v)); label != "" {
+					detail = label + ": " + detail
+				}
+				out = append(out, &probeFailure{
+					Rule:   "content-past-window",
+					Detail: detail,
+					Rect:   probeRect(fr.X, fr.Y, fr.W, fr.H),
+				})
+			}
+			// A scroll view protects its descendants on its own axis, not itself.
+			nextScrollV := scrollV || (v.Kind == nsgotest.KindScroll && !v.Scroll.Horizontal)
+			nextScrollH := scrollH || (v.Kind == nsgotest.KindScroll && v.Scroll.Horizontal)
+			nextOverV := overV || (ovV && !scrollV)
+			nextOverH := overH || (ovH && !scrollH)
+			for _, c := range v.Children {
+				walk(c, nextScrollV, nextScrollH, nextOverV, nextOverH)
+			}
+		}
+		walk(root, false, false, false, false)
+	}
+	return out
+}
+
 // probeHasInnerSurface reports whether v has an ancestor strictly below stop
 // that draws a surface.
 func probeHasInnerSurface(v, stop *nsgotest.View) bool {
@@ -437,6 +489,11 @@ func probeCell(t *testing.T, a *nsgotest.App, c GalleryCell) []probeFailure {
 		if f := probeBlankBand(sv, raw); f != nil {
 			add(f.Rule, f.Detail, f.Rect)
 		}
+	}
+	// Content taller or wider than the window outside a scroll view is cut
+	// off by the window edge (G20).
+	for _, f := range probeContentPastWindow(win, raw) {
+		add(f.Rule, f.Detail, f.Rect)
 	}
 	return out
 }

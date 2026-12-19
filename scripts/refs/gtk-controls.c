@@ -11,6 +11,9 @@
 //          /tmp/gtk-controls <out>/light
 // The sheet has no Linux reference for "sheet" state rest: libadwaita 1.5
 // (Ubuntu 24.04) has no bottom sheet widget (AdwBottomSheet is newer).
+// Each window is the part's crop size plus MARGIN on each side, and the centre
+// is cropped back to the crop size, so the window's rounded corner and edge
+// stay out of the crop (same rule as app/specimen.ts and the other OS samples).
 #include <adwaita.h>
 #include <gsk/gsk.h>
 #include <gsk/gskcairorenderer.h>
@@ -35,6 +38,9 @@ static const Part parts[] = {
     {"page-header", {"rest", NULL}, 260, 80},
     {"numpad-key", {"rest", "hover", "focus", NULL}, 96, 80},
 };
+
+// app/specimen.ts SPECIMEN_MARGIN: extra points on each side of the part.
+#define MARGIN 24
 
 static GtkWidget *state_widget = NULL; // the widget the state is set on
 static GtkWidget *focus_widget = NULL;
@@ -115,6 +121,7 @@ static void settle(void) {
 }
 
 static void capture(GtkWidget *win, GtkWidget *content, const char *path, int w, int h) {
+  const int ww = w + 2 * MARGIN, wh = h + 2 * MARGIN;
   settle();
   // Wait for the first frame, so the widget is mapped and styled.
   gint64 end = g_get_monotonic_time() + 5 * G_USEC_PER_SEC;
@@ -139,7 +146,7 @@ static void capture(GtkWidget *win, GtkWidget *content, const char *path, int w,
   for (int try = 0; try < 20 && node == NULL; try++) {
     GdkPaintable *p = gtk_widget_paintable_new(win);
     GtkSnapshot *snap = gtk_snapshot_new();
-    gdk_paintable_snapshot(p, snap, w, h);
+    gdk_paintable_snapshot(p, snap, ww, wh);
     node = gtk_snapshot_free_to_node(snap);
     g_object_unref(p);
     if (node == NULL) settle();
@@ -152,12 +159,28 @@ static void capture(GtkWidget *win, GtkWidget *content, const char *path, int w,
     g_object_unref(r);
     return;
   }
-  graphene_rect_t rect = GRAPHENE_RECT_INIT(0, 0, w, h);
+  graphene_rect_t rect = GRAPHENE_RECT_INIT(0, 0, ww, wh);
   GdkTexture *tex = gsk_renderer_render_texture(r, node, &rect);
-  if (tex == NULL || !gdk_texture_save_to_png(tex, path)) {
+  if (tex == NULL || gdk_texture_get_width(tex) != ww || gdk_texture_get_height(tex) != wh) {
+    fprintf(stderr, "gtk-controls: could not render %s\n", path);
+    exit(1);
+  }
+  // Crop the centre to the part's crop size (MARGIN on each side).
+  gsize stride = (gsize)ww * 4, out_stride = (gsize)w * 4;
+  guchar *pixels = g_malloc(stride * wh), *out = g_malloc(out_stride * h);
+  gdk_texture_download(tex, pixels, stride);
+  for (int y = 0; y < h; y++)
+    memcpy(out + (gsize)y * out_stride,
+           pixels + (gsize)(y + MARGIN) * stride + (gsize)MARGIN * 4, out_stride);
+  g_free(pixels);
+  GBytes *bytes = g_bytes_new_take(out, out_stride * h);
+  GdkTexture *crop = gdk_memory_texture_new(w, h, gdk_texture_get_format(tex), bytes, out_stride);
+  g_bytes_unref(bytes);
+  if (crop == NULL || !gdk_texture_save_to_png(crop, path)) {
     fprintf(stderr, "gtk-controls: could not write %s\n", path);
     exit(1);
   }
+  g_object_unref(crop);
   g_object_unref(tex);
   gsk_render_node_unref(node);
   gsk_renderer_unrealize(r);
@@ -175,7 +198,7 @@ int main(int argc, char **argv) {
     for (int s = 0; pt->states[s] != NULL; s++) {
       GtkWidget *win = gtk_window_new();
       gtk_window_set_decorated(GTK_WINDOW(win), FALSE);
-      gtk_window_set_default_size(GTK_WINDOW(win), pt->w, pt->h);
+      gtk_window_set_default_size(GTK_WINDOW(win), pt->w + 2 * MARGIN, pt->h + 2 * MARGIN);
       GtkWidget *content = build(pt->part, pt->states[s], pt->w, pt->h);
       gtk_window_set_child(GTK_WINDOW(win), content);
       gtk_window_present(GTK_WINDOW(win));

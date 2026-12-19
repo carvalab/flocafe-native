@@ -4,6 +4,22 @@
 // <out-dir>/native-<part>-<state>.png. Built with swiftc on the macOS runner
 // by scripts/refs/macos.sh (CI only; not part of the app).
 //
+// Capture: a layer-backed AppKit control does not draw through
+// bitmapImageRepForCachingDisplay + cacheDisplay; the window has to be captured
+// as WindowServer composites it (nsgo's own macOS test host notes this in
+// internal/platform/macos/testsurface.go: "WindowServer keeps the Core
+// Animation effects ... that an AppKit cacheDisplayInRect: redraw omits").
+// ScreenCaptureKit's current-process API needs no Screen Recording permission:
+// https://developer.apple.com/documentation/screencapturekit/scshareablecontent/getcurrentprocessshareablecontent(completionhandler:)
+// https://developer.apple.com/documentation/screencapturekit/scscreenshotmanager/captureimage(contentfilter:configuration:completionhandler:)
+// https://developer.apple.com/documentation/screencapturekit/sccontentfilter/init(desktopindependentwindow:)
+// CGWindowListCreateImage (deprecated in macOS 14) is the fallback:
+// https://developer.apple.com/documentation/coregraphics/1554888-cgwindowlistcreateimage
+//
+// Window: the part's crop size plus MARGIN on each side, cropped back to the
+// crop size in the centre, so the window's rounded corner and edge are not in
+// the crop (same rule as app/specimen.ts and the other OS samples).
+//
 // States: rest, focus (the window's first responder), disabled (isEnabled =
 // false), selected (segmented control selectedSegment, NSButton state). Hover
 // and the sidebar NSOutlineView row and the sheet are not captured here:
@@ -13,6 +29,10 @@
 //
 // Usage: macos-controls <0|1 light or dark> <out-dir>
 import AppKit
+import ScreenCaptureKit
+
+// app/specimen.ts SPECIMEN_MARGIN: extra points on each side of the part.
+let margin = 24
 
 struct Part {
     let name: String
@@ -54,9 +74,11 @@ func label(_ text: String, size: CGFloat, weight: NSFont.Weight = .regular) -> N
     return l
 }
 
-// control makes the native control for one part and state in a w x h view.
+// control makes the native control for one part and state in a w x h area
+// centred in the window, which is (w + 2*margin) x (h + 2*margin) points.
 func control(part: String, state: String, w: Int, h: Int) -> NSView {
-    let box = NSView(frame: NSRect(x: 0, y: 0, width: w, height: h))
+    let bw = CGFloat(w + 2 * margin), bh = CGFloat(h + 2 * margin)
+    let box = NSView(frame: NSRect(x: 0, y: 0, width: bw, height: bh))
     box.wantsLayer = true
     // The window's own background shows through, as the app's page does.
 
@@ -65,7 +87,7 @@ func control(part: String, state: String, w: Int, h: Int) -> NSView {
         if let ww = width { f.size.width = ww }
         if let hh = height { f.size.height = hh }
         v.frame = f
-        v.frame.origin = NSPoint(x: (CGFloat(w) - f.width) / 2, y: (CGFloat(h) - f.height) / 2)
+        v.frame.origin = NSPoint(x: (bw - f.width) / 2, y: (bh - f.height) / 2)
         box.addSubview(v)
     }
 
@@ -81,7 +103,6 @@ func control(part: String, state: String, w: Int, h: Int) -> NSView {
         }
         place(b)
         if state == "disabled" { b.isEnabled = false }
-        if state == "focus" { b.window?.makeFirstResponder(b) }
         return box
     }
     if part.hasPrefix("chip-") {
@@ -90,7 +111,6 @@ func control(part: String, state: String, w: Int, h: Int) -> NSView {
         seg.sizeToFit()
         place(seg)
         if state == "disabled" { seg.isEnabled = false }
-        if state == "focus" { seg.window?.makeFirstResponder(seg) }
         return box
     }
     if part.hasPrefix("field-") {
@@ -100,12 +120,11 @@ func control(part: String, state: String, w: Int, h: Int) -> NSView {
         f.isBezeled = true
         f.stringValue = part == "field-filled" ? "Ada" : ""
         f.placeholderString = part == "field-empty" ? "Your name" : nil
-        caption.frame.origin = NSPoint(x: (CGFloat(w) - f.frame.width) / 2, y: CGFloat(h) / 2 + 2)
-        f.frame.origin = NSPoint(x: (CGFloat(w) - f.frame.width) / 2, y: CGFloat(h) / 2 - 26)
+        caption.frame.origin = NSPoint(x: (bw - f.frame.width) / 2, y: bh / 2 + 2)
+        f.frame.origin = NSPoint(x: (bw - f.frame.width) / 2, y: bh / 2 - 26)
         box.addSubview(caption)
         box.addSubview(f)
         if state == "disabled" { f.isEnabled = false }
-        if state == "focus" { f.window?.makeFirstResponder(f) }
         return box
     }
     if part == "page-header" {
@@ -115,28 +134,144 @@ func control(part: String, state: String, w: Int, h: Int) -> NSView {
     return box
 }
 
+// Reply carries the completion handler's result back to the main thread.
+final class Reply: @unchecked Sendable {
+    private let lock = NSLock()
+    private var image: CGImage?
+    private var message: String?
+
+    func set(image: CGImage?, message: String?) {
+        lock.lock()
+        self.image = image
+        self.message = message
+        lock.unlock()
+    }
+
+    func get() -> (CGImage?, String?) {
+        lock.lock()
+        defer { lock.unlock() }
+        return (image, message)
+    }
+}
+
+// waitReply waits for a completion handler while the run loop keeps turning.
+func waitReply(_ done: DispatchSemaphore, seconds: Double) -> Bool {
+    let deadline = Date(timeIntervalSinceNow: seconds)
+    while Date() < deadline {
+        if done.wait(timeout: .now()) == .success { return true }
+        RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: 0.005))
+    }
+    return done.wait(timeout: .now()) == .success
+}
+
+// captureScreenCaptureKit captures this process's own window at its backing
+// resolution, with no Screen Recording permission.
+func captureScreenCaptureKit(_ win: NSWindow) -> (CGImage?, String?) {
+    let number = CGWindowID(win.windowNumber)
+    let frame = win.frame
+    let scale = win.backingScaleFactor
+    let reply = Reply()
+    let done = DispatchSemaphore(value: 0)
+    SCShareableContent.getCurrentProcessShareableContent { content, error in
+        if let error = error {
+            reply.set(image: nil, message: "\(error)")
+            done.signal()
+            return
+        }
+        guard let content = content,
+              let scWin = content.windows.first(where: { $0.windowID == number }) else {
+            reply.set(image: nil, message: "own window \(number) is not in the process content")
+            done.signal()
+            return
+        }
+        let filter = SCContentFilter(desktopIndependentWindow: scWin)
+        let config = SCStreamConfiguration()
+        config.width = Int((frame.width * scale).rounded())
+        config.height = Int((frame.height * scale).rounded())
+        config.showsCursor = false
+        config.ignoreShadowsSingleWindow = true
+        SCScreenshotManager.captureImage(contentFilter: filter, configuration: config) { image, error in
+            if let error = error {
+                reply.set(image: nil, message: "\(error)")
+            } else if let image = image {
+                reply.set(image: image, message: nil)
+            } else {
+                reply.set(image: nil, message: "no image")
+            }
+            done.signal()
+        }
+    }
+    guard waitReply(done, seconds: 5) else {
+        return (nil, "ScreenCaptureKit timed out")
+    }
+    return reply.get()
+}
+
+// captureWindowList is the fallback: the window's on-screen composite by its
+// window number, at backing resolution, without its frame.
+func captureWindowList(_ win: NSWindow) -> CGImage? {
+    let number = CGWindowID(win.windowNumber)
+    return CGWindowListCreateImage(.null, .optionIncludingWindow, number, [.boundsIgnoreFraming, .bestResolution])
+}
+
+// captureCrop waits for the window to composite, captures it and crops the
+// centre to the part's crop size.
+func captureCrop(_ win: NSWindow, w: Int, h: Int) -> (CGImage?, String) {
+    let totalW = CGFloat(w + 2 * margin), totalH = CGFloat(h + 2 * margin)
+    var last = "no attempt"
+    for _ in 0..<25 {
+        win.displayIfNeeded()
+        RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.08))
+        var (image, message) = captureScreenCaptureKit(win)
+        if image == nil {
+            image = captureWindowList(win)
+            if image == nil { continue } else { message = nil }
+        }
+        guard let img = image else { continue }
+        let sx = CGFloat(img.width) / totalW, sy = CGFloat(img.height) / totalH
+        guard abs(sx - sy) < 0.05, sx >= 1 else {
+            last = "capture \(img.width)x\(img.height) does not match the \(Int(totalW))x\(Int(totalH)) window"
+            continue
+        }
+        let cw = Int((CGFloat(w) * sx).rounded()), ch = Int((CGFloat(h) * sy).rounded())
+        let rect = CGRect(x: (img.width - cw) / 2, y: (img.height - ch) / 2, width: cw, height: ch)
+        if let crop = img.cropping(to: rect) {
+            return (crop, "")
+        }
+        last = message ?? "crop failed"
+    }
+    return (nil, last)
+}
+
 for part in parts {
     for state in part.states {
         let win = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: part.w, height: part.h),
+            contentRect: NSRect(x: 0, y: 0, width: part.w + 2 * margin, height: part.h + 2 * margin),
             styleMask: [.borderless], backing: .buffered, defer: false)
         win.isReleasedWhenClosed = false
         win.appearance = appearance
-        win.backgroundColor = NSColor.windowBackgroundColor
+        win.backgroundColor = .windowBackgroundColor
+        win.hasShadow = false
         let content = control(part: part.name, state: state, w: part.w, h: part.h)
         win.contentView = content
         win.orderFrontRegardless()
         win.makeKey()
+        if #available(macOS 14.0, *) {
+            app.activate()
+        } else {
+            app.activate(ignoringOtherApps: true)
+        }
         if state == "focus", let first = content.subviews.first(where: { $0.acceptsFirstResponder }) {
             win.makeFirstResponder(first)
         }
         content.layoutSubtreeIfNeeded()
         content.displayIfNeeded()
-        guard let rep = content.bitmapImageRepForCachingDisplay(in: content.bounds) else {
-            FileHandle.standardError.write("macos-controls: no bitmap for \(part.name) \(state)\n".data(using: .utf8)!)
+        let (crop, why) = captureCrop(win, w: part.w, h: part.h)
+        guard let image = crop else {
+            FileHandle.standardError.write("macos-controls: no capture for \(part.name) \(state): \(why)\n".data(using: .utf8)!)
             exit(1)
         }
-        content.cacheDisplay(in: content.bounds, to: rep)
+        let rep = NSBitmapImageRep(cgImage: image)
         guard let png = rep.representation(using: .png, properties: [:]) else {
             FileHandle.standardError.write("macos-controls: no PNG for \(part.name) \(state)\n".data(using: .utf8)!)
             exit(1)
@@ -149,5 +284,6 @@ for part in parts {
             exit(1)
         }
         win.orderOut(nil)
+        RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.02))
     }
 }

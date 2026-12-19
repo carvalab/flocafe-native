@@ -24,7 +24,7 @@ const variantClasses: Record<string, string> = {
   secondary: look.button.secondary,
   destructive: look.button.destructive,
   plain: "min-h-11 items-center justify-center rounded-lg px-3 py-2 active:opacity-70",
-  link: "min-h-11 items-center justify-center px-1 py-2 active:opacity-70",
+  link: "min-h-11 self-start items-center justify-center px-1 py-2 active:opacity-70",
 };
 
 function buttonClass(variant: string, disabled: boolean) {

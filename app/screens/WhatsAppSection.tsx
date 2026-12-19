@@ -17,6 +17,7 @@ import {
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Button as KitButton } from "../ui/Button";
 
 const switchRow = "min-h-11 flex-row items-center justify-between gap-3 px-3 py-2 " + look.row;
 const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
@@ -254,17 +255,15 @@ export function WhatsAppSection() {
             <Text class={"text-sm " + look.text.secondary}>
               Sends receipts and messages from the linked phone. The session is kept in this computer's data folder.
             </Text>
-            <View
-              role="button"
+            <KitButton
+              variant="link"
               testID="whatsapp-advanced"
               accessibilityLabel="Advanced WhatsApp options"
+              expanded={advanced()}
               onPress={() => advanced.set(!advanced())}
-              class={linkRow}
             >
-              <Text class={"text-base font-medium " + look.accent.text}>
-                {advanced() ? "Hide advanced" : "Advanced"}
-              </Text>
-            </View>
+              {advanced() ? "Hide advanced" : "Advanced"}
+            </KitButton>
             <If when={advanced()}>
               <View class={"gap-3 p-3 " + look.well}>
                 <View

@@ -1,8 +1,10 @@
 // Specimen entry for app/zz-gallery-specimen.test.tsx: one kit part of
 // app/ui/ in one state, on the page colour, in a window the test sizes to the
-// crop (app/specimen.ts). The specimen test saves
+// crop plus SPECIMEN_MARGIN on each side (app/specimen.ts). The margin keeps
+// the window's corner and edge outside the crop. The specimen test saves
 // <os>/<scheme>/specimen-<part>-<state>.png from it.
 import { host, mount, platform, setColorScheme, signal, Text, View } from "nsgo";
+import { SPECIMEN_MARGIN } from "./specimen";
 import { Button } from "./ui/Button";
 import { Chip } from "./ui/Chip";
 import { Field } from "./ui/Field";
@@ -36,7 +38,7 @@ function Specimen(props: { name: string; state: string }) {
   const n = props.name;
   const s = props.state;
   return (
-    <View testID="specimen-root" class={"relative flex-1 items-center justify-center " + look.page}>
+    <View testID="specimen-root" class={"relative flex-1 items-center justify-center " + look.page} style={{ padding: SPECIMEN_MARGIN }}>
       <If when={n === "button-primary"}>
         <Button variant="primary" testID="spec-control" accessibilityLabel="Specimen" disabled={s === "disabled"} onPress={noop}>
           Save

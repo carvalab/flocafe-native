@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Native Windows control crops for the D5 specimen sheet
+       (docs/spec/ux-polish.md): WPF on .NET 9 with the Fluent theme, built by
+       the refs CI job on windows-latest. The Windows 2025 runner image ships
+       the .NET 9 SDK (9.0.321), so no setup-dotnet step is needed:
+       https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>win-controls</AssemblyName>
+    <RootNamespace>WinControls</RootNamespace>
+    <!-- Setting ThemeMode in code is experimental in .NET 9 and raises error
+         WPF0001; the docs say to suppress it:
+         https://learn.microsoft.com/en-us/dotnet/desktop/wpf/whats-new/net90 -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+</Project>

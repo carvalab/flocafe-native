@@ -8,17 +8,23 @@ Measuring tool for `docs/spec/ux-polish.md` D5, following `docs/ux/native-look.m
 - `app/specimen.ts`: the parts and states table, with the crop size (points) of
   each part.
 - `app/zz-specimen.tsx`: renders one kit part of `app/ui/` in one state, on the
-  page colour, in a window the test sizes to the crop.
+  page colour, inside a window the test sizes to the part's crop plus
+  `SPECIMEN_MARGIN` (24 px) on each side.
 - `app/zz-gallery-specimen.test.tsx`: renders every part in every state the
   `nsgo/test` API can drive (rest, hover, focus, selected, disabled), light
   and dark, and saves `<os>/<scheme>/specimen-<part>-<state>.png`. Its name
   starts with `zz-gallery`, so the gallery CI jobs run it.
 - `scripts/refs/gtk-controls.c`, `scripts/refs/macos-controls.swift`,
-  `scripts/refs/win-controls.ps1`: the OS's own controls for the same parts
-  and states, saved as `refs/<os>/<scheme>/native-<part>-<state>.png` by the
-  `refs-*` jobs. CI only; not part of the app.
+  `scripts/refs/win-controls/` (WPF on .NET 9 with the Fluent theme): the OS's
+  own controls for the same parts and states, saved as
+  `refs/<os>/<scheme>/native-<part>-<state>.png` by the `refs-*` jobs. CI only;
+  not part of the app.
 - `scripts/gallery-site.py`: writes `<id>/specimen.html`, each pair side by
-  side at 2x with one mean deltaE.
+  side at 2x with one mean deltaE. It crops the centre of our specimen window
+  back to the part's crop size (same 24 px margin rule the native samples
+  use), so no window corner or edge is in a crop. A native crop that is one
+  flat colour (every pixel within deltaE 2 of the first) is listed in
+  `missing` as "blank native crop" and gives no number.
 
 ## Distance number: mean CIE76 deltaE
 
@@ -105,11 +111,19 @@ draft issue.
   locally at GTK 4.24.2 / libadwaita 1.10.0, light and dark, 32 crops each.
   Build/run on the CI image (libadwaita 1.5) is not checked yet.
 - macOS: `scripts/refs/macos.sh` builds `scripts/refs/macos-controls.swift`
-  with `swiftc`. Not run locally (`swiftc` is not on this machine).
-- Windows: `scripts/refs/windows.ps1` calls `scripts/refs/win-controls.ps1`
-  with Windows PowerShell 5.1 (WPF). WinUI 3 Gallery is not installed: it is
-  a Store MSIX and its controls cannot be put in one state on demand. Not run
-  locally (no Windows).
+  with `swiftc`. The crop is a ScreenCaptureKit capture of our own window
+  (current-process content, no Screen Recording permission), with
+  `CGWindowListCreateImage` as the fallback; AppKit's `cacheDisplay` does not
+  draw layer-backed controls and gave black crops in run 50432202753. Not run
+  locally (`swiftc` is not on this machine).
+- Windows: `scripts/refs/windows.ps1` calls the built
+  `scripts/refs/win-controls/` app; CI builds it with `dotnet build -c Release`
+  on windows-latest (Windows Server 2025 ships the .NET 9 SDK). The Fluent
+  theme comes from `Application.ThemeMode`; the primary button uses Fluent's
+  `AccentButtonStyle` (the Windows accent). WPF's Fluent TextBox has no
+  placeholder, so `field-empty` is an empty box. WinUI 3 Gallery is not
+  installed: it is a Store MSIX and its controls cannot be put in one state on
+  demand. Not run locally (no Windows).
 - Missing native pairs, listed by `specimen.html`: `sheet` on all three OSes
   (no native sample sheet); macOS and Windows `hover` (their toolkit has no
   API to set hover without a real pointer); macOS `row` (a source-list row

@@ -1,12 +1,14 @@
 // Specimen sheet for the D5 depth and material gate (docs/spec/ux-polish.md):
 // every kit part of app/ui/ in every state the nsgo/test API can drive, light
 // and dark, saved as <os>/<scheme>/specimen-<part>-<state>.png. The window is
-// sized to the crop (app/specimen.ts), so the screenshot is the crop.
+// the crop plus SPECIMEN_MARGIN on each side (app/specimen.ts), so its rounded
+// corner and edge stay outside the crop; scripts/gallery-site.py crops the
+// centre back to the part size before it compares.
 // scripts/gallery-site.py puts each crop next to the OS's own control
 // (refs/<os>/<scheme>/native-<part>-<state>.png) with one distance number.
 // Headless the screenshot call only checks its path, so the suite stays fast.
 import { expect, open, test } from "nsgo/test";
-import { specimenParts } from "./specimen";
+import { SPECIMEN_MARGIN, specimenParts } from "./specimen";
 
 // The OS and look the app itself runs as, posted by zz-specimen.tsx: the test
 // file's own platform is the headless host (ios), also under -target.
@@ -15,8 +17,8 @@ let appLook = "";
 async function appOS(): Promise<string> {
   if (appLook !== "") return appLook;
   const app = await open("zz-specimen.tsx", {
-    width: specimenParts[0].width,
-    height: specimenParts[0].height,
+    width: specimenParts[0].width + 2 * SPECIMEN_MARGIN,
+    height: specimenParts[0].height + 2 * SPECIMEN_MARGIN,
     host: { params: { part: specimenParts[0].part, state: "rest" }, handlers: { env: null } },
   });
   await app.waitFor("id:specimen-root");
@@ -43,19 +45,21 @@ for (const scheme of ["light", "dark"] as const) {
     const os = await appOS();
     const first = specimenParts[0];
     const app = await open("zz-specimen.tsx", {
-      width: first.width,
-      height: first.height,
+      width: first.width + 2 * SPECIMEN_MARGIN,
+      height: first.height + 2 * SPECIMEN_MARGIN,
       colorScheme: scheme,
       host: { params: { part: first.part, state: "rest" } },
     });
-    let w = first.width;
-    let h = first.height;
+    let w = first.width + 2 * SPECIMEN_MARGIN;
+    let h = first.height + 2 * SPECIMEN_MARGIN;
     let rev = 0;
     for (const p of specimenParts) {
-      if (p.width !== w || p.height !== h) {
-        await app.setViewport(p.width, p.height);
-        w = p.width;
-        h = p.height;
+      const vw = p.width + 2 * SPECIMEN_MARGIN;
+      const vh = p.height + 2 * SPECIMEN_MARGIN;
+      if (vw !== w || vh !== h) {
+        await app.setViewport(vw, vh);
+        w = vw;
+        h = vh;
       }
       for (const state of p.states) {
         rev++;

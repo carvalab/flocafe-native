@@ -1,7 +1,7 @@
 // Gallery entry for app/zz-gallery.test.tsx: renders one screen of the app by
 // the name the test sends over the host channel, with the owner signed in.
 // Headless it proves every screen mounts; with -target it saves a PNG.
-import { host, mount, platform, setColorScheme, signal, Text, View } from "nsgo";
+import { host, mount, platform, Scroll, setColorScheme, signal, Text, View } from "nsgo";
 import { kitchenTickets, setFontScale } from "app/gallerytest";
 import { look } from "./ui/look";
 import { setSessionUser } from "./ui/session";
@@ -112,22 +112,26 @@ const kitchenHub: any = {
 function Screen(props: { name: string }) {
   const name = props.name;
   return (
+    // Settings tabs sit in the Settings screen's Scroll (screens/Settings.tsx), so
+    // the gallery shows them in one too; else the probe sees overflow users never do.
     <View testID={"gallery-screen-" + name} class="flex-1">
-      <If when={name === "AccountSettingsTab"}><AccountSettingsTab /></If>
-      <If when={name === "AppearanceSettingsTab"}><AppearanceSettingsTab /></If>
+      {/* Probe fixture (content_past_window_test.go), not in the matrix: taller than the window, no Scroll. */}
+      <If when={name === "ProbeOverflow"}><View testID="probe-overflow" class="h-[1200px] w-40" /></If>
+      <If when={name === "AccountSettingsTab"}><Scroll class="flex-1"><AccountSettingsTab /></Scroll></If>
+      <If when={name === "AppearanceSettingsTab"}><Scroll class="flex-1"><AppearanceSettingsTab /></Scroll></If>
       <If when={name === "Cash"}><Cash /></If>
-      <If when={name === "CountersSettingsTab"}><CountersSettingsTab /></If>
+      <If when={name === "CountersSettingsTab"}><Scroll class="flex-1"><CountersSettingsTab /></Scroll></If>
       <If when={name === "Customers"}><Customers /></If>
       <If when={name === "Dashboard"}><Dashboard /></If>
-      <If when={name === "DataSettingsTab"}><DataSettingsTab /></If>
-      <If when={name === "DiscountsSettingsTab"}><DiscountsSettingsTab /></If>
+      <If when={name === "DataSettingsTab"}><Scroll class="flex-1"><DataSettingsTab /></Scroll></If>
+      <If when={name === "DiscountsSettingsTab"}><Scroll class="flex-1"><DiscountsSettingsTab /></Scroll></If>
       <If when={name === "Expenses"}><Expenses /></If>
       <If when={name === "Inventory"}><Inventory /></If>
       <If when={name === "Kitchen" || name === "KitchenCore"}><KitchenCore hub={kitchenHub} /></If>
       <If when={name === "Login"}><Login onSignIn={noop} /></If>
-      <If when={name === "LoyaltySettingsTab"}><LoyaltySettingsTab /></If>
-      <If when={name === "MobileAccessSettingsTab"}><MobileAccessSettingsTab /></If>
-      <If when={name === "OrderFlowSettingsTab"}><OrderFlowSettingsTab /></If>
+      <If when={name === "LoyaltySettingsTab"}><Scroll class="flex-1"><LoyaltySettingsTab /></Scroll></If>
+      <If when={name === "MobileAccessSettingsTab"}><Scroll class="flex-1"><MobileAccessSettingsTab /></Scroll></If>
+      <If when={name === "OrderFlowSettingsTab"}><Scroll class="flex-1"><OrderFlowSettingsTab /></Scroll></If>
       <If when={name === "Orders" || name === "OrderDetail"}><Orders /></If>
       <If when={name === "PaymentMethodsSection"}><PaymentMethodsSection /></If>
       <If when={name === "PosCartLine"}>
@@ -187,8 +191,8 @@ function Screen(props: { name: string }) {
         />
       </If>
       <If when={name === "Pos" || name === "PosPay"}><Pos /></If>
-      <If when={name === "PosWorkflowSettingsTab"}><PosWorkflowSettingsTab /></If>
-      <If when={name === "PrivacySettingsTab"}><PrivacySettingsTab /></If>
+      <If when={name === "PosWorkflowSettingsTab"}><Scroll class="flex-1"><PosWorkflowSettingsTab /></Scroll></If>
+      <If when={name === "PrivacySettingsTab"}><Scroll class="flex-1"><PrivacySettingsTab /></Scroll></If>
       <If when={name === "ProductOptionsSheet"}>
         <ProductOptionsSheet
           product={{ name: "Butter Chicken", price: 320 }}
@@ -204,7 +208,7 @@ function Screen(props: { name: string }) {
         />
       </If>
       <If when={name === "Products"}><Products /></If>
-      <If when={name === "QrMenuSettingsTab"}><QrMenuSettingsTab /></If>
+      <If when={name === "QrMenuSettingsTab"}><Scroll class="flex-1"><QrMenuSettingsTab /></Scroll></If>
       <If when={name === "RecipeSection"}>
         <RecipeSection
           items={recipeItems}
@@ -216,14 +220,14 @@ function Screen(props: { name: string }) {
         />
       </If>
       <If when={name === "Role"}><RoleGate initial="" /></If>
-      <If when={name === "ServerAppSettingsTab"}><ServerAppSettingsTab /></If>
+      <If when={name === "ServerAppSettingsTab"}><Scroll class="flex-1"><ServerAppSettingsTab /></Scroll></If>
       <If when={name === "Settings"}><Settings /></If>
       <If when={name === "Split"}><Split billID={1} onClose={noop} /></If>
       <If when={name === "Staff"}><Staff /></If>
       <If when={name === "StationsSection"}><StationsSection /></If>
       <If when={name === "Tables"}><Tables /></If>
       <If when={name === "TaxSection"}><TaxSection /></If>
-      <If when={name === "UpdatesSettingsTab"}><UpdatesSettingsTab /></If>
+      <If when={name === "UpdatesSettingsTab"}><Scroll class="flex-1"><UpdatesSettingsTab /></Scroll></If>
       <If when={name === "Waiter"}><Waiter onSignOut={noop} /></If>
       <If when={name === "WhatsAppSection"}><WhatsAppSection /></If>
     </View>
