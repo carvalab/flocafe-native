@@ -138,7 +138,7 @@ const mac: LookTokens = {
     title: "text-[22px] font-normal",
     screenTitle: "text-[17px] font-semibold",
   },
-  focusRing: { width: 2, offset: 2, light: "#007aff", dark: "#0a84ff", innerLight: "", innerDark: "" },
+  focusRing: { width: 3, offset: 0, light: "#007aff", dark: "#0a84ff", innerLight: "", innerDark: "" }, // AppKit hugs the bezel: no gap (specimen refs-macos)
   sidebarWidth: 210,
   window: "bg-[#f7f7f7] dark:bg-[#252525]",
   page: "bg-[#f7f7f7] dark:bg-[#252525]",

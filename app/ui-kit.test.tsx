@@ -321,12 +321,14 @@ test("Windows focus visual has the 2 px outer ring and the 1 px page-colour inne
     expect(f.boxShadow[0].spread).toBe(1);
     expect(f.boxShadow[0].color).toBe(dark ? "#202020" : "#f3f3f3");
   }
-  // macOS and Linux keep the single outline ring.
+  // macOS and Linux keep the single outline ring. On macOS it hugs the control,
+  // 3 pt wide with no gap, as the AppKit ring in the refs-macos specimen does.
   for (const os of ["macos", "linux"]) {
     for (const dark of [false, true]) {
       const f: any = focusRingFor(os, dark, undefined);
       expect(f.boxShadow).toBe(undefined);
-      expect(f.outlineWidth).toBe(2);
+      expect(f.outlineWidth).toBe(os === "macos" ? 3 : 2);
+      if (os === "macos") expect(f.outlineOffset).toBe(0);
     }
   }
 });
