@@ -1,5 +1,6 @@
-import { colorScheme, Text, View } from "nsgo";
-import { look, lookFor } from "./look";
+import { colorScheme, Text, token, View } from "nsgo";
+import { look, lookFor, type LookTokens } from "./look";
+import { colorClass, contrast, currentAccent, hexOf, parseColor } from "./accent";
 
 type Variant = "primary" | "secondary" | "destructive" | "plain" | "link";
 
@@ -13,20 +14,35 @@ type Props = {
   children?: any;
 };
 
-// The focus ring token in look.ts (D0 focus ring row, contrast-gated).
-// Windows also draws the WinUI 1 px inner ring in the page colour
+// focusRingFor resolves the kit focus ring: the theme's focus colour
+// (token("focus"), nsgo core/theme.go Palette.Focus) when it is set and its
+// opaque hue clears 3:1 on page and card (WCAG 2.2 non-text), else the
+// per-OS look.focusRing value. The palette fades the focus colour, and D0
+// noted the faded accent fails 3:1 on page, so the hue is used opaque.
+// Windows keeps the WinUI 1 px inner ring in the page colour
 // (FocusVisualPrimaryThickness 2, FocusVisualSecondaryThickness 1); the
 // nsgo-tsx focusStyle has one outline, so that inner ring is a 1 px box
 // shadow just under the outline.
-export function kitFocus(os: string, dark: boolean) {
-  const r = lookFor(os).focusRing;
-  const s: Record<string, any> = { outlineWidth: r.width, outlineColor: dark ? r.dark : r.light, outlineOffset: r.offset };
+export function focusRingFor(os: string, dark: boolean, themeFocus: string | undefined, t: LookTokens = lookFor(os)) {
+  const r = t.focusRing;
+  const scheme = dark ? "dark" : "light";
+  let color = dark ? r.dark : r.light;
+  const focus = parseColor(themeFocus);
+  if (focus) {
+    const page = colorClass(t.page, scheme, "bg-");
+    const card = colorClass(t.card, scheme, "bg-");
+    if (page && card && contrast(focus, page) >= 3 && contrast(focus, card) >= 3) color = hexOf(focus);
+  }
+  const s: Record<string, any> = { outlineWidth: r.width, outlineColor: color, outlineOffset: r.offset };
   if (r.innerLight !== "") s.boxShadow = [{ spread: 1, color: dark ? r.innerDark : r.innerLight }];
   return s;
 }
 
+export function kitFocus(os: string, dark: boolean) {
+  return focusRingFor(os, dark, token("focus") as string | undefined);
+}
+
 const variantClasses: Record<string, string> = {
-  primary: look.button.primary,
   secondary: look.button.secondary,
   destructive: look.button.destructive,
   plain: look.button.plain,
@@ -35,6 +51,7 @@ const variantClasses: Record<string, string> = {
 
 function buttonClass(variant: string, disabled: boolean) {
   if (disabled) return look.button.disabled + " min-w-11";
+  if (variant === "primary") return currentAccent().primary + " min-w-11";
   return (variantClasses[variant] || look.button.secondary) + " min-w-11";
 }
 
@@ -48,11 +65,12 @@ function tokenTextClasses(classes: string) {
 }
 
 function buttonTextClass(variant: string, disabled: boolean) {
-  if (disabled) return look.type.body + " " + tokenTextClasses(look.button.disabled);
-  if (variant === "link") return look.type.body + " underline " + look.accent.text;
-  if (variant === "primary") return look.type.body + " font-medium " + tokenTextClasses(look.button.primary);
-  if (variant === "destructive") return look.type.body + " font-medium " + tokenTextClasses(look.button.destructive);
-  return look.type.body + " font-medium " + look.text.primary;
+  const weight = look.button.label;
+  if (disabled) return look.type.body + " " + weight + " " + tokenTextClasses(look.button.disabled);
+  if (variant === "link") return look.type.body + " " + weight + " underline " + currentAccent().text;
+  if (variant === "primary") return look.type.body + " " + weight + " " + tokenTextClasses(currentAccent().primary);
+  if (variant === "destructive") return look.type.body + " " + weight + " " + tokenTextClasses(look.button.destructive);
+  return look.type.body + " " + weight + " " + look.text.primary;
 }
 
 // The shared button: variant selects the per-OS look, the button owns the

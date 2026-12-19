@@ -1,5 +1,6 @@
 import { mount, safeAreaInsets, signal, Text, View, windowSize } from "nsgo";
 import { SidebarShell } from "nsgo/ui";
+import { titleBar } from "nsgo/desktop";
 import { Login } from "./screens/Login";
 import { Dashboard } from "./screens/Dashboard";
 import { Orders } from "./screens/Orders";
@@ -13,13 +14,14 @@ import { Settings } from "./screens/Settings";
 import { Cash } from "./screens/Cash";
 import { Tables } from "./screens/Tables";
 import { allowed } from "app/perm";
+import { showsMaterial } from "app/chrome";
 import { currentUserID } from "./ui/session";
 import { routeSignal, clearPOSOpen } from "./ui/navigation";
 import { getAppearance, getPosWorkflow } from "app/settings";
 import { getUpdates } from "app/updates";
 import { setAutomaticChecks, setChannel } from "nsgo/updater";
 import { applyTheme } from "./ui/theme";
-import { look } from "./ui/look";
+import { look, chromeLook } from "./ui/look";
 import { NavRow } from "./ui/NavRow";
 
 type Route = { id: string; label: string; icon: string; roles: string[]; perm?: string; screen: () => any };
@@ -55,6 +57,35 @@ function App() {
   const route = routeSignal;
   const openChoice = signal<any>(null);
   const sidebarWidth = signal(look.sidebarWidth);
+  const headerBounds = signal<any>(null);
+  // Shell chrome follows the window material: clear while it shows through.
+  const chrome = () => chromeLook(showsMaterial());
+  // The header clears the window controls where it overlaps them, with the
+  // same inset rule as nsgo's <TitleBar> (nsgo-tsx desktop.go titleBarInsets).
+  // The shell already pads its own header, so these insets are zero there.
+  const titleBarPad = () => {
+    const area = titleBar();
+    const b = headerBounds();
+    if (b === null || (area.left === 0 && area.right === 0)) return {};
+    if (b.origin.y >= area.height || b.origin.y + b.size.height <= 0) return {};
+    const rightGap = windowSize().width - (b.origin.x + b.size.width);
+    const left = Math.max(area.left - b.origin.x, 0);
+    const right = Math.max(area.right - rightGap, 0);
+    if (left === 0 && right === 0) return {};
+    return { paddingLeft: left, paddingRight: right };
+  };
+  const setHeaderBounds = (b: any) => {
+    const prev = headerBounds();
+    if (
+      prev !== null &&
+      prev.origin.x === b.origin.x &&
+      prev.origin.y === b.origin.y &&
+      prev.size.width === b.size.width &&
+      prev.size.height === b.size.height
+    )
+      return;
+    headerBounds.set(b);
+  };
   const padding = () => ({
     paddingTop: 24 + insets().top,
     paddingRight: 24 + insets().right,
@@ -158,8 +189,9 @@ function App() {
             header={[
               <View
                 testID="title-bar"
-                class={"flex-1 self-stretch flex-row items-center " + (look.os === "linux" ? look.titleBarFallback : look.titleBar)}
-                style={look.os === "linux" ? undefined : look.glassStyle}
+                class={"flex-1 self-stretch flex-row items-center " + chrome().titleBar}
+                style={{ ...chrome().style, ...titleBarPad() }}
+                onLayout={(e: any) => setHeaderBounds(e.bounds)}
               >
                 <Text testID="screen-title" role="header" class={"text-base font-semibold " + look.text.primary}>
                   {screenLabel()}
@@ -172,7 +204,7 @@ function App() {
               <If
                 when={sidebarOpen()}
                 else={
-                  <View testID="sidebar" class={"flex-1 items-center gap-1 px-2 pt-2 " + look.sidebar}>
+                  <View testID="sidebar" class={"flex-1 items-center gap-1 px-2 pt-2 " + chrome().sidebar}>
                     {visibleRoutes().map((r) => (
                       <NavRow
                         testID={"nav-" + r.id}
@@ -186,7 +218,7 @@ function App() {
                   </View>
                 }
               >
-                <View testID="sidebar" class={"flex-1 gap-1 px-2 pt-2 " + look.sidebar}>
+                <View testID="sidebar" class={"flex-1 gap-1 px-2 pt-2 " + chrome().sidebar}>
                   <Text role="header" class={"px-2 py-1 text-xs font-semibold " + look.text.secondary}>
                     FloCafe
                   </Text>

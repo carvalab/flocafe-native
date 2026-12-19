@@ -207,3 +207,47 @@ func TestKitHoverFillApplies(t *testing.T) {
 		t.Fatalf("macos hover = %#x, want rest %#x", got, rest)
 	}
 }
+
+// D6 item 7: button label weight follows the OS toolkit. WinUI 3's Button
+// sets FontWeight Normal (Button_themeresources.xaml:164,307), AppKit's
+// NSButton uses the system font regular, and libadwaita's buttons set
+// font-weight: bold (_buttons.scss:24).
+func TestKitButtonLabelWeight(t *testing.T) {
+	for _, tc := range []struct {
+		os   core.OS
+		name string
+		want core.FontWeight
+	}{
+		{core.OSMacOS, "macos", core.FontWeightNormal},
+		{core.OSWindows, "windows", core.FontWeightNormal},
+		{core.OSLinux, "linux", core.FontWeightBold},
+	} {
+		a := kitSampleHost(t, tc.os)
+		v := a.Find("text:Save")
+		if v.TextStyle.Font.Weight != tc.want {
+			t.Errorf("%s Save label weight = %v, want %v", tc.name, v.TextStyle.Font.Weight, tc.want)
+		}
+	}
+}
+
+// D6 item 2: at runtime the kit accent follows the system accent
+// (nsgo.Env.AccentColor -> core/systemaccent.go -> token("accent")), and a
+// light accent (#ffd60a) falls back to the checked look.ts accent because
+// white text on it fails 4.5:1.
+func TestKitAccentFollowsSystemAccent(t *testing.T) {
+	a := kitSampleHost(t, core.OSLinux)
+	const fallback core.Color = 0x1c71d8ff
+	if got := a.Animated("id:sample-primary").Background; got != fallback {
+		t.Fatalf("no system accent: primary button = %#x, want look.ts %#x", got, fallback)
+	}
+	a.SetAccentColor(core.RGB(0x0064e1))
+	a.Settle()
+	if got := a.Animated("id:sample-primary").Background; got != 0x0064e1ff {
+		t.Fatalf("system accent #0064e1: primary button = %#x, want #0064e1ff", got)
+	}
+	a.SetAccentColor(core.RGB(0xffd60a))
+	a.Settle()
+	if got := a.Animated("id:sample-primary").Background; got != fallback {
+		t.Fatalf("light system accent #ffd60a: primary button = %#x, want fallback %#x", got, fallback)
+	}
+}

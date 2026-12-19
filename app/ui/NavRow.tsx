@@ -1,7 +1,8 @@
-import { colorScheme, Text, token, View } from "nsgo";
+import { colorScheme, Text, View } from "nsgo";
 import { Icon } from "nsgo/ui";
 import { look } from "./look";
 import { kitFocus } from "./Button";
+import { currentAccent } from "./accent";
 
 type Props = {
   testID?: string;
@@ -35,12 +36,12 @@ export function NavRow(props: Props) {
         <View testID={props.testID ? props.testID + "-pill" : undefined} class={look.sidebarSelection} />
       </If>
       <If when={props.icon !== undefined}>
-        <Icon name={props.icon} size={compact ? 20 : 18} color={on && look.os === "macos" ? "#ffffff" : token("accent")} />
+        <Icon name={props.icon} size={compact ? 20 : 18} color={currentAccent().icon} />
       </If>
-      {/* The row's own text colour token paints the label, so a selected
-          macOS row is white on the accent fill. */}
+      {/* The label stays in the normal text colour, selected or not
+          (nsgo ui/sidebar.go:313-323). */}
       <If when={!compact}>
-        <Text class="text-base">{props.label}</Text>
+        <Text class={"text-base " + look.text.primary}>{props.label}</Text>
       </If>
     </View>
   );

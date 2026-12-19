@@ -1,6 +1,7 @@
 import { colorScheme, Text, View } from "nsgo";
 import { look } from "./look";
 import { kitFocus } from "./Button";
+import { currentAccent } from "./accent";
 
 type Props = {
   selected?: boolean;
@@ -23,14 +24,14 @@ export function Chip(props: Props) {
       accessibilityState={{ selected: props.selected === true, disabled: props.disabled === true }}
       onPress={props.disabled === true ? undefined : props.onPress}
       class={
-        (props.selected === true ? look.chip.on : look.chip.off) +
+        (props.selected === true ? currentAccent().chipOn : look.chip.off) +
         " min-w-11" +
         (props.disabled === true ? " opacity-50" : "")
       }
       focusStyle={kitFocus(look.os, colorScheme() === "dark")}
     >
       {typeof props.children === "string" ? (
-        <Text class={look.type.body + " " + (props.selected === true ? "font-medium " + look.text.onAccent : look.text.primary)}>
+        <Text class={look.type.body + " " + (props.selected === true ? "font-medium " + currentAccent().on : look.text.primary)}>
           {props.children}
         </Text>
       ) : props.children}

@@ -17,6 +17,7 @@ import (
 	_ "app/auth"
 	_ "app/cashsessions"
 	_ "app/catalog"
+	_ "app/chrome"
 	_ "app/customers"
 	_ "app/dashboard"
 	_ "app/data"

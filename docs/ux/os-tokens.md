@@ -140,10 +140,10 @@ Numbers allow 1 px, colours allow 2 deltaE.
     "separatorBorder.border.dark": "#ffffff/5",
     "sidebarRow.radius": "10px",
     "sidebarRow.minHeight": "44px",
-    "sidebarRowActive.bg.light": "#0064e1",
-    "sidebarRowActive.bg.dark": "#0059d1",
-    "sidebarRowActive.text.light": "#ffffff",
-    "sidebarRowActive.text.dark": "#ffffff",
+    "sidebarRowActive.bg.light": "#1d1d1f/10",
+    "sidebarRowActive.bg.dark": "#f5f5f7/10",
+    "sidebarRowActive.text.light": "#1d1d1f",
+    "sidebarRowActive.text.dark": "#f5f5f7",
     "sidebarRowActive.radius": "10px",
     "sidebarRowActive.minHeight": "44px",
     "row.minHeight": "44px",
@@ -159,7 +159,6 @@ Numbers allow 1 px, colours allow 2 deltaE.
     "input.size": "13px",
     "input.leading": "16px",
     "radius.control.radius": "8px",
-    "titleBarHeight": "44px",
     "sidebarWidth": "210px",
     "focusRing.width": "2px",
     "focusRing.offset": "2px",
@@ -207,7 +206,6 @@ Numbers allow 1 px, colours allow 2 deltaE.
     "input.py": "5px",
     "input.size": "14px",
     "input.leading": "20px",
-    "titleBarHeight": "32px",
     "sidebarWidth": "320px",
     "focusRing.width": "2px",
     "focusRing.offset": "1px",
@@ -238,8 +236,8 @@ Numbers allow 1 px, colours allow 2 deltaE.
     "separatorBorder.border.dark": "#ffffff/15",
     "sidebarRow.radius": "9px",
     "sidebarRow.minHeight": "44px",
-    "sidebarRowActive.bg.light": "#000000/8",
-    "sidebarRowActive.bg.dark": "#000000/35",
+    "sidebarRowActive.bg.light": "#1d1d1d/10",
+    "sidebarRowActive.bg.dark": "#ffffff/10",
     "sidebarRowActive.text.light": "#1d1d1d",
     "sidebarRowActive.text.dark": "#ffffff",
     "sidebarRowActive.radius": "9px",
@@ -265,7 +263,6 @@ Numbers allow 1 px, colours allow 2 deltaE.
     "input.px": "9px",
     "input.size": "11pt",
     "input.leading": "140%",
-    "titleBarHeight": "47px",
     "sidebarWidth": "280px",
     "focusRing.width": "2px",
     "focusRing.offset": "-2px",
@@ -352,3 +349,40 @@ Rules that win over a source value, as in the D1 block:
   "macos": {}
 }
 ```
+
+## D6 native shell polish
+
+Changes from `docs/ux/nsgo-references.md` (2026-12-19). The D1 block above is
+updated where these change a committed token:
+
+- **Selected sidebar row (macOS, Linux).** nsgo `ui/sidebar.go:313-323`:
+  selected `Background: Alpha(colors.Text(), 0.1)`, label in the text colour,
+  icon tinted accent when not set. macOS `sidebarRowActive` drops the accent
+  fill: `#1d1d1f/10` light, `#f5f5f7/10` dark, text `#1d1d1f` / `#f5f5f7`.
+  Linux uses `#1d1d1d/10` light and `#ffffff/10` dark (fixes Linux dark, where
+  `#000000/35` made the row darker than the sidebar while GNOME makes it
+  lighter). Windows keeps `SubtleFillColorSecondary` and the 3 x 16 accent pill.
+- **Button label weight.** WinUI 3 `Button` sets `FontWeight Normal`
+  (`controls/dev/CommonStyles/Button_themeresources.xaml:164,307` at
+  `b1196857`); AppKit `NSButton` uses the system font regular; libadwaita
+  `_buttons.scss:24` sets `font-weight: bold`. `look.button.label` is
+  `font-normal` on macOS and Windows, `font-bold` on Linux.
+- **Focus ring.** `kitFocus` reads `token("focus")` (nsgo
+  `core/theme.go` `Palette.Focus`). The palette fades the focus colour
+  (`accent.Faded(0.55)` light, `0.8` dark), and the D0 Linux note records that
+  a 50 % accent fails 3:1 on page, so the hue is used opaque and only when it
+  clears 3:1 on page and card; else `look.focusRing`. Windows keeps the 2 px
+  outer ring plus the 1 px page-colour inner ring.
+- **System accent.** `accentFor` in `app/ui/accent.ts` reads `token("accent")`
+  (nsgo `core/systemaccent.go` `applySystemAccent`). AA guard: the accent fills
+  a primary button or selected chip only when white label text on it clears
+  4.5:1, and is accent text/icon only when it clears 4.5:1 on page and card;
+  else the checked `look.ts` colour stays. Hover follows `applySystemAccent`
+  (black 12 % over the accent in light, white 12 % in dark).
+- **Window material.** `chromeLook` clears the sidebar and title bar fill and
+  CSS blur while `desktop.ShowsMaterial(cx)` is true (nsgo
+  `ui/shell.go:33-39` `Chrome()` returns 0 then), via the `app/chrome` bridge.
+- **Header and window controls.** App.tsx reads `titleBar()`
+  (`nsgo-tsx pkg/types/desktop.d.ts:13-15`) for the header's control-clearance
+  padding. The unused `titleBarHeight` tokens (44 / 32 / 47) are dropped:
+  nsgo `ui/shell.go:12-24` `ShellHeaderHeight` owns the shell header height.

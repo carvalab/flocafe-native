@@ -809,3 +809,24 @@ func TestAppSidebarWidthReadsLook(t *testing.T) {
 		}
 	}
 }
+
+// D6 item 6: the app header reads the window's title bar area from the TSX
+// titleBar() accessor (pkg/types/desktop.d.ts:13-15) for its padding, and
+// look.ts has no unused titleBarHeight tokens (nsgo ShellHeaderHeight owns
+// the shell header height).
+func TestAppHeaderReadsTitleBarAndDropsHeight(t *testing.T) {
+	app, err := os.ReadFile("App.tsx")
+	if err != nil {
+		t.Fatalf("read App.tsx: %v", err)
+	}
+	if !strings.Contains(string(app), `from "nsgo/desktop"`) || !strings.Contains(string(app), "titleBar()") {
+		t.Errorf("App.tsx must read titleBar() from nsgo/desktop")
+	}
+	look, err := os.ReadFile("ui/look.ts")
+	if err != nil {
+		t.Fatalf("read ui/look.ts: %v", err)
+	}
+	if strings.Contains(string(look), "titleBarHeight") {
+		t.Errorf("ui/look.ts still has an unused titleBarHeight token")
+	}
+}

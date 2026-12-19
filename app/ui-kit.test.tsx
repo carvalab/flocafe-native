@@ -4,7 +4,8 @@
 // because nsgo/test v0.2.0 has no bounds query.
 import { expect, open, test } from "nsgo/test";
 import { looks } from "./ui/look";
-import { kitFocus } from "./ui/Button";
+import { focusRingFor, kitFocus } from "./ui/Button";
+import { accentFor } from "./ui/accent";
 
 async function openSample(platform: "macos" | "windows" | "linux") {
   const app = await open("zz-kit-sample.tsx", { width: 1280, height: 800, platform });
@@ -301,7 +302,8 @@ test("Linux secondary button and chip carry the flat libadwaita fill and no bord
 // (FocusVisualPrimaryThickness 2, FocusVisualSecondaryThickness 1).
 test("Windows focus visual has the 2 px outer ring and the 1 px page-colour inner ring", async () => {
   for (const dark of [false, true]) {
-    const f: any = kitFocus("windows", dark);
+    // No theme focus colour: the per-OS WinUI ring (text primary outer).
+    const f: any = focusRingFor("windows", dark, undefined);
     expect(f.outlineWidth).toBe(2);
     expect(f.outlineColor).toBe(dark ? "#ffffff" : "#000000");
     expect(f.outlineOffset).toBe(1);
@@ -312,11 +314,32 @@ test("Windows focus visual has the 2 px outer ring and the 1 px page-colour inne
   // macOS and Linux keep the single outline ring.
   for (const os of ["macos", "linux"]) {
     for (const dark of [false, true]) {
-      const f: any = kitFocus(os, dark);
+      const f: any = focusRingFor(os, dark, undefined);
       expect(f.boxShadow).toBe(undefined);
       expect(f.outlineWidth).toBe(2);
     }
   }
+});
+
+// D6 item 5: kitFocus uses token("focus") when set and its opaque hue clears
+// 3:1 on page and card (WCAG 2.2 non-text), else the per-OS ring. Windows
+// keeps its 2-ring style.
+test("focus ring uses the palette focus token when it is set and AA-safe, else the per-OS ring", async () => {
+  // The default palette focus is the accent faded to 55 % light / 80 % dark;
+  // the opaque hue clears 3:1 on page and card.
+  expect((focusRingFor("linux", false, "#007aff8c") as any).outlineColor).toBe("#007aff");
+  expect((focusRingFor("linux", true, "#0a84ffcc") as any).outlineColor).toBe("#0a84ff");
+  // A light accent focus fails 3:1 on the light page: keep the look.ts ring.
+  expect((focusRingFor("linux", false, "#ffd60acc") as any).outlineColor).toBe(looks.linux.focusRing.light);
+  // No token at all: the per-OS value.
+  expect((focusRingFor("macos", false, undefined) as any).outlineColor).toBe(looks.macos.focusRing.light);
+  // Windows keeps the inner page-colour ring with the palette focus hue.
+  const w: any = focusRingFor("windows", false, "#007aff8c");
+  expect(w.outlineColor).toBe("#007aff");
+  expect(w.outlineOffset).toBe(1);
+  expect(w.boxShadow.length).toBe(1);
+  expect(w.boxShadow[0].spread).toBe(1);
+  expect(w.boxShadow[0].color).toBe("#f3f3f3");
 });
 
 // Focus ring colours come from look.focusRing, checked against page for 3:1
@@ -335,4 +358,61 @@ test("kit focus rings clear 3:1 on page and card on every OS", async () => {
     }
   }
   expect(failures).toEqual([]);
+});
+
+// D6 item 3: the selected sidebar row on macOS and Linux is a quiet tint of
+// the text colour at 10 %, with the label in the normal text colour and the
+// accent on the icon only (nsgo ui/sidebar.go:313-323). Windows keeps its
+// subtle fill and the 3 x 16 accent pill.
+test("selected sidebar row is a quiet text tint on macOS and Linux; Windows keeps its fill", async () => {
+  const failures: string[] = [];
+  for (const os of ["macos", "linux"] as const) {
+    for (const scheme of ["light", "dark"] as const) {
+      const t = looks[os];
+      const bg = need(t.sidebarRowActive, scheme, "bg-", "sidebarRowActive");
+      const fg = need(t.sidebarRowActive, scheme, "text-", "sidebarRowActive");
+      const primary = need(t.text.primary, scheme, "text-", "text.primary");
+      const sameRgb = bg.r === primary.r && bg.g === primary.g && bg.b === primary.b;
+      if (!sameRgb || Math.abs(bg.a - 0.1) > 0.005) {
+        failures.push(os + " " + scheme + " selected fill is not the text colour at 10 %");
+      }
+      if (fg.r !== primary.r || fg.g !== primary.g || fg.b !== primary.b) {
+        failures.push(os + " " + scheme + " selected label is not the normal text colour");
+      }
+    }
+  }
+  const win = looks.windows;
+  for (const want of ["bg-black/[0.035]", "dark:bg-white/[0.06]"]) {
+    if (!win.sidebarRowActive.includes(want)) failures.push("windows selected fill lacks " + want);
+  }
+  if (!win.sidebarSelection.includes("w-[3px]") || !win.sidebarSelection.includes("h-4")) {
+    failures.push("windows selected pill is not 3 x 16 px: " + win.sidebarSelection);
+  }
+  expect(failures).toEqual([]);
+});
+
+// D6 item 2: the kit accent follows the OS accent via token("accent")
+// (nsgo core/systemaccent.go). The guard keeps AA: a fill is used only when
+// white label text on it clears 4.5:1, and the accent as text only when it
+// clears 4.5:1 on page and card; else the checked look.ts colour stays.
+test("kit accent follows a normal system accent and falls back to look.ts for a light accent", async () => {
+  for (const os of ["macos", "windows", "linux"] as const) {
+    const t = looks[os];
+    const normal = accentFor("#0064e1ff", "light", t);
+    if (!normal.primary.includes("bg-[#0064e1]")) throw new Error(os + " normal primary: " + normal.primary);
+    if (!normal.chipOn.includes("bg-[#0064e1]")) throw new Error(os + " normal chip: " + normal.chipOn);
+    if (!normal.text.includes("text-[#0064e1]")) throw new Error(os + " normal text: " + normal.text);
+    if (!normal.on.includes("text-white")) throw new Error(os + " normal on: " + normal.on);
+    // #ffd60a with white text is 1.5:1 and on the light page 1.5:1: both fail.
+    const light = accentFor("#ffd60aff", "light", t);
+    expect(light.primary).toBe(t.button.primary);
+    expect(light.chipOn).toBe(t.chip.on);
+    expect(light.text).toBe(t.accent.text);
+    expect(light.on).toBe(t.text.onAccent);
+    // In dark mode the light accent still fails white text (1.5:1), but as
+    // text on the dark page and card it clears 4.5:1.
+    const dark = accentFor("#ffd60aff", "dark", t);
+    expect(dark.primary).toBe(t.button.primary);
+    expect(dark.text).toBe("text-[#ffd60a]");
+  }
 });
