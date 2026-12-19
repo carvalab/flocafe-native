@@ -674,3 +674,138 @@ func TestLookTokensMatchD1CommittedValues(t *testing.T) {
 func lookFormatColor(c lookRGBA) string {
 	return fmt.Sprintf("#%02x%02x%02x/%.3g", int(c.r+0.5), int(c.g+0.5), int(c.b+0.5), c.a)
 }
+
+// d5HoverBlock reads the json fence under "## D5 hover values" in os-tokens.md.
+func d5HoverBlock(t *testing.T) map[string]map[string]string {
+	t.Helper()
+	data, err := os.ReadFile(osTokensDoc)
+	if err != nil {
+		t.Fatalf("read %s: %v", osTokensDoc, err)
+	}
+	doc := string(data)
+	idx := strings.Index(doc, "## D5 hover values")
+	if idx < 0 {
+		t.Fatalf("%s has no '## D5 hover values' section", osTokensDoc)
+	}
+	rest := doc[idx:]
+	start := strings.Index(rest, "```json")
+	if start < 0 {
+		t.Fatalf("no ```json block under '## D5 hover values' in %s", osTokensDoc)
+	}
+	rest = rest[start+len("```json"):]
+	end := strings.Index(rest, "```")
+	if end < 0 {
+		t.Fatalf("unclosed json block in %s", osTokensDoc)
+	}
+	var block map[string]map[string]string
+	if err := json.Unmarshal([]byte(rest[:end]), &block); err != nil {
+		t.Fatalf("parse D5 hover json block: %v", err)
+	}
+	return block
+}
+
+// lookHoverClasses keeps the hover variants of classes and drops the hover
+// variant name, so lookColorOf reads them as resting colours.
+func lookHoverClasses(classes string) string {
+	var out []string
+	for _, raw := range strings.Fields(classes) {
+		parts := strings.Split(raw, ":")
+		if len(parts) < 2 {
+			continue
+		}
+		hover, keep := false, []string{}
+		for _, v := range parts[:len(parts)-1] {
+			if v == "hover" {
+				hover = true
+			} else {
+				keep = append(keep, v)
+			}
+		}
+		if hover {
+			out = append(out, strings.Join(append(keep, parts[len(parts)-1]), ":"))
+		}
+	}
+	return strings.Join(out, " ")
+}
+
+// TestLookHoverTokensMatchD5Values checks the hover fills of the kit tokens
+// against the D5 hover table (docs/ux/os-tokens.md). macOS has no hover.
+func TestLookHoverTokensMatchD5Values(t *testing.T) {
+	block := d5HoverBlock(t)
+	objects := lookObjects(t)
+	var failures []string
+	for _, osName := range []string{"macos", "windows", "linux"} {
+		obj := objects[osName]
+		expected, ok := block[osName]
+		if !ok {
+			failures = append(failures, osName+": missing from D5 hover block")
+			continue
+		}
+		for key, want := range expected {
+			i := strings.LastIndex(key, ".hover.")
+			if i < 0 {
+				failures = append(failures, fmt.Sprintf("%s %s: key must end .hover.light or .hover.dark", osName, key))
+				continue
+			}
+			tokenPath, scheme := key[:i], strings.TrimPrefix(key[i:], ".hover.")
+			v, ok := lookGet(obj, tokenPath)
+			if !ok {
+				failures = append(failures, fmt.Sprintf("%s %s: look.ts has no token %s", osName, key, tokenPath))
+				continue
+			}
+			classes, ok := v.(string)
+			if !ok {
+				failures = append(failures, fmt.Sprintf("%s %s: token %s is not a class string", osName, key, tokenPath))
+				continue
+			}
+			got, ok := lookColorOf(lookHoverClasses(classes), scheme, "bg")
+			if !ok {
+				failures = append(failures, fmt.Sprintf("%s %s: no hover bg colour for %s in %q", osName, key, scheme, classes))
+				continue
+			}
+			wantC, err := lookParseExpectedColor(want)
+			if err != nil {
+				failures = append(failures, fmt.Sprintf("%s %s: %v", osName, key, err))
+				continue
+			}
+			if de := lookDeltaE(got, wantC); de > 2 || math.Abs(got.a-wantC.a) > 0.02 {
+				failures = append(failures, fmt.Sprintf("%s %s: got %s, want %s (deltaE %.1f)", osName, key, lookFormatColor(got), want, de))
+			}
+		}
+		if osName != "macos" {
+			continue
+		}
+		for _, token := range []string{"button.primary", "button.secondary", "button.destructive", "button.plain", "chip.on", "chip.off", "row", "sidebarRow"} {
+			v, ok := lookGet(obj, token)
+			classes, _ := v.(string)
+			if !ok || lookHoverClasses(classes) != "" {
+				failures = append(failures, fmt.Sprintf("macos %s: hover class present or token missing; macOS keeps rest", token))
+			}
+		}
+	}
+	if len(failures) > 0 {
+		t.Fatalf("%d D5 hover token mismatches:\n%s", len(failures), strings.Join(failures, "\n"))
+	}
+}
+
+// App.tsx reads the sidebar width from look.ts (D5 step 5): the width signal
+// starts at look.sidebarWidth and the shell takes it as its default width.
+// Title bar height is not wired: nsgo v0.7.0 ui.SidebarShell has no header
+// height prop (ShellHeaderHeight = max(ui.HeaderHeight 48, window controls)).
+func TestAppSidebarWidthReadsLook(t *testing.T) {
+	data, err := os.ReadFile("App.tsx")
+	if err != nil {
+		t.Fatalf("read App.tsx: %v", err)
+	}
+	src := string(data)
+	for _, want := range []string{"signal(look.sidebarWidth)", "defaultWidth={look.sidebarWidth}"} {
+		if !strings.Contains(src, want) {
+			t.Errorf("App.tsx: want %q", want)
+		}
+	}
+	for _, old := range []string{"signal(240)", "defaultWidth={240}"} {
+		if strings.Contains(src, old) {
+			t.Errorf("App.tsx still hard-codes %q", old)
+		}
+	}
+}

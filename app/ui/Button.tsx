@@ -14,16 +14,22 @@ type Props = {
 };
 
 // The focus ring token in look.ts (D0 focus ring row, contrast-gated).
+// Windows also draws the WinUI 1 px inner ring in the page colour
+// (FocusVisualPrimaryThickness 2, FocusVisualSecondaryThickness 1); the
+// nsgo-tsx focusStyle has one outline, so that inner ring is a 1 px box
+// shadow just under the outline.
 export function kitFocus(os: string, dark: boolean) {
   const r = lookFor(os).focusRing;
-  return { outlineWidth: r.width, outlineColor: dark ? r.dark : r.light, outlineOffset: r.offset };
+  const s: Record<string, any> = { outlineWidth: r.width, outlineColor: dark ? r.dark : r.light, outlineOffset: r.offset };
+  if (r.innerLight !== "") s.boxShadow = [{ spread: 1, color: dark ? r.innerDark : r.innerLight }];
+  return s;
 }
 
 const variantClasses: Record<string, string> = {
   primary: look.button.primary,
   secondary: look.button.secondary,
   destructive: look.button.destructive,
-  plain: "min-h-11 items-center justify-center rounded-lg px-3 py-2 active:opacity-70",
+  plain: look.button.plain,
   link: "min-h-11 self-start items-center justify-center px-1 py-2 active:opacity-70",
 };
 

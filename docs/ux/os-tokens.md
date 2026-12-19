@@ -210,9 +210,11 @@ Numbers allow 1 px, colours allow 2 deltaE.
     "titleBarHeight": "32px",
     "sidebarWidth": "320px",
     "focusRing.width": "2px",
-    "focusRing.offset": "3px",
+    "focusRing.offset": "1px",
     "focusRing.light": "#000000",
-    "focusRing.dark": "#ffffff"
+    "focusRing.dark": "#ffffff",
+    "focusRing.innerLight": "#f3f3f3",
+    "focusRing.innerDark": "#202020"
   },
   "linux": {
     "type.body.size": "11pt",
@@ -255,6 +257,10 @@ Numbers allow 1 px, colours allow 2 deltaE.
     "chip.on.bg.light": "#1c71d8",
     "chip.on.bg.dark": "#1c71d8",
     "chip.on.radius": "9px",
+    "button.secondary.bg.light": "#1d1d1d/10",
+    "button.secondary.bg.dark": "#ffffff/10",
+    "chip.off.bg.light": "#1d1d1d/10",
+    "chip.off.bg.dark": "#ffffff/10",
     "input.radius": "9px",
     "input.px": "9px",
     "input.size": "11pt",
@@ -266,5 +272,83 @@ Numbers allow 1 px, colours allow 2 deltaE.
     "focusRing.light": "#3584e4",
     "focusRing.dark": "#78aeed"
   }
+}
+```
+
+## D5 hover values
+
+Hover fills of the interactive kit parts, each from the OS toolkit's own
+value (D5 step 2). Sources read in this run (2026-12-19):
+
+- WinUI 3 `Common_themeresources_any.xaml` at `b1196857f2061d25126f65486eaa0c6bd29de32e`:
+  `ControlFillColorSecondary` #80F9F9F9 light ([L226](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources_any.xaml#L226))
+  and #15FFFFFF dark ([L16](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources_any.xaml#L16));
+  `SubtleFillColorSecondary` #09000000 light ([L236](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources_any.xaml#L236))
+  and #0FFFFFFF dark ([L26](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources_any.xaml#L26));
+  `AccentFillColorSecondaryBrush` is the accent fill at `Opacity="0.9"`
+  ([light L339](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources_any.xaml#L339), [dark L129](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources_any.xaml#L129)).
+- libadwaita 1.9.4: raised button fill `color-mix(in srgb, currentColor 10%, transparent)` and hover 15 % ([_buttons.scss L1-L2](https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.4/src/stylesheet/widgets/_buttons.scss#L1-L2));
+  flat control and list/sidebar row hover `$hover_color` = currentColor 7 % ([_colors.scss L268](https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.4/src/stylesheet/_colors.scss#L268), used in [_sidebars.scss L122](https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.4/src/stylesheet/widgets/_sidebars.scss#L122) and [_lists.scss L52](https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.4/src/stylesheet/widgets/_lists.scss#L52));
+  opaque (accent) button hover paints currentColor 10 % (white) over the fill ([_buttons.scss L163](https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.4/src/stylesheet/widgets/_buttons.scss#L161)).
+- macOS AppKit: push buttons and sidebar rows have no hover change; macOS keeps the rest look.
+
+Linux flat controls (D5 step 2): `button.secondary` and `chip.off` take the
+toolkit's flat fill `color-mix(in srgb, currentColor 10%, transparent)`
+([_buttons.scss L1](https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.4/src/stylesheet/widgets/_buttons.scss#L1))
+with no border; `currentColor` is `text.primary` (`#1d1d1d` light, `#ffffff`
+dark). Pressed is `$button_active_color`, currentColor 30 % ([_buttons.scss L3](https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.4/src/stylesheet/widgets/_buttons.scss#L3)).
+The D1 block carries the rest fill (`button.secondary.bg`, `chip.off.bg`).
+
+Windows focus visual (D5 step 4): the 2 px outer ring is `FocusVisualPrimaryThickness` ([WinUI](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.frameworkelement.focusvisualprimarythickness?view=windows-app-sdk-2.0))
+in the text primary colour, and the 1 px inner ring is `FocusVisualSecondaryThickness`
+([WinUI](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.frameworkelement.focusvisualsecondarythickness?view=windows-app-sdk-2.0))
+in the page colour (`#f3f3f3` light, `#202020` dark). One outline cannot draw
+both rings, so the outer ring sits at offset 1 and the inner ring is a 1 px
+box shadow (`focusRing.innerLight`/`innerDark`). The Windows offset in the D1
+block moves from 3 to 1 to fit the inner ring.
+
+Rules that win over a source value, as in the D1 block:
+- Linux accent-filled parts (primary button, selected chip): libadwaita's white 10 % overlay takes white text to 4.05:1, below AA. The hover darkens the accent fill 10 % instead (`#1966c2`, 5.66:1). The `currentColor` of a Linux row is `text.primary` (`#1d1d1d` light, `#ffffff` dark).
+- Windows destructive button: WinUI has no destructive style; it uses the same 0.9 step as `AccentFillColorSecondary` (white text 4.96:1 light, black text 8.70:1 dark).
+
+```json
+{
+  "windows": {
+    "button.primary.hover.light": "#0067c0/90",
+    "button.primary.hover.dark": "#4cc2ff/90",
+    "button.secondary.hover.light": "#f9f9f9/50",
+    "button.secondary.hover.dark": "#ffffff/8",
+    "button.destructive.hover.light": "#c42b1c/90",
+    "button.destructive.hover.dark": "#ff99a4/90",
+    "button.plain.hover.light": "#000000/3.5",
+    "button.plain.hover.dark": "#ffffff/6",
+    "chip.on.hover.light": "#0067c0/90",
+    "chip.on.hover.dark": "#4cc2ff/90",
+    "chip.off.hover.light": "#f9f9f9/50",
+    "chip.off.hover.dark": "#ffffff/8",
+    "row.hover.light": "#000000/3.5",
+    "row.hover.dark": "#ffffff/6",
+    "sidebarRow.hover.light": "#000000/3.5",
+    "sidebarRow.hover.dark": "#ffffff/6"
+  },
+  "linux": {
+    "button.primary.hover.light": "#1966c2",
+    "button.primary.hover.dark": "#1966c2",
+    "button.secondary.hover.light": "#1d1d1d/15",
+    "button.secondary.hover.dark": "#ffffff/15",
+    "button.destructive.hover.light": "#ca1820",
+    "button.destructive.hover.dark": "#e66f59",
+    "button.plain.hover.light": "#1d1d1d/7",
+    "button.plain.hover.dark": "#ffffff/7",
+    "chip.on.hover.light": "#1966c2",
+    "chip.on.hover.dark": "#1966c2",
+    "chip.off.hover.light": "#1d1d1d/15",
+    "chip.off.hover.dark": "#ffffff/15",
+    "row.hover.light": "#1d1d1d/7",
+    "row.hover.dark": "#ffffff/7",
+    "sidebarRow.hover.light": "#1d1d1d/7",
+    "sidebarRow.hover.dark": "#ffffff/7"
+  },
+  "macos": {}
 }
 ```

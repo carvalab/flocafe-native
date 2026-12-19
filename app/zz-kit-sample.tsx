@@ -9,6 +9,7 @@ import { Field } from "./ui/Field";
 import { ListRow } from "./ui/ListRow";
 import { Sheet } from "./ui/Sheet";
 import { PageHeader } from "./ui/PageHeader";
+import { NavRow } from "./ui/NavRow";
 
 function Sample() {
   const name = signal("");
@@ -26,6 +27,24 @@ function Sample() {
         <Chip testID="sample-chip-dosa" selected={category() === "dosa"} onPress={() => category.set("dosa")}>
           Dosa
         </Chip>
+        <View testID="sample-nav" class="flex-row items-center gap-2">
+          <View class="w-48">
+            <NavRow
+              testID="sample-nav-selected"
+              icon="settings"
+              label="Nav selected"
+              selected={true}
+              onPress={() => count.set(count() + 1000)}
+            />
+          </View>
+          <NavRow
+            testID="sample-nav-compact"
+            icon="package"
+            label="Nav compact"
+            compact={true}
+            onPress={() => count.set(count() + 100)}
+          />
+        </View>
       </View>
       <Text testID="sample-category" class={"text-base " + look.text.secondary}>
         {"Category " + category()}

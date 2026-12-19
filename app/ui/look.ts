@@ -22,6 +22,9 @@ export type LookTokens = {
     offset: number;
     light: string;
     dark: string;
+    // 1 px inner ring in the page colour, Windows only (WinUI focus visual).
+    innerLight: string;
+    innerDark: string;
   };
   // Shell metrics read by App.tsx and the title bar when wired.
   sidebarWidth: number;
@@ -36,12 +39,17 @@ export type LookTokens = {
   titleBarFallback: string;
   sidebarRow: string;
   sidebarRowActive: string;
+  // Selected-row indicator of the navigation pane; empty where the OS
+  // marks selection with the row fill alone (Windows draws the WinUI
+  // accent pill).
+  sidebarSelection: string;
   card: string;
   row: string;
   button: {
     primary: string;
     secondary: string;
     destructive: string;
+    plain: string;
     disabled: string;
   };
   input: string;
@@ -127,7 +135,7 @@ const mac: LookTokens = {
     title: "text-[22px] font-normal",
     screenTitle: "text-[17px] font-semibold",
   },
-  focusRing: { width: 2, offset: 2, light: "#007aff", dark: "#0a84ff" },
+  focusRing: { width: 2, offset: 2, light: "#007aff", dark: "#0a84ff", innerLight: "", innerDark: "" },
   sidebarWidth: 210,
   titleBarHeight: 44,
   window: "bg-[#f7f7f7] dark:bg-[#252525]",
@@ -140,6 +148,7 @@ const mac: LookTokens = {
     "min-h-11 flex-row items-center gap-3 rounded-[10px] px-3 py-2 text-[#1d1d1f] active:bg-[#000000]/10 dark:text-[#f5f5f7] dark:active:bg-[#ffffff]/10",
   sidebarRowActive:
     "min-h-11 flex-row items-center gap-3 rounded-[10px] bg-[#0064e1] px-3 py-2 text-white dark:bg-[#0059d1] dark:text-white",
+  sidebarSelection: "",
   card: "rounded-xl border-none bg-[#f7f7f7] dark:bg-[#252525]",
   row: "min-h-11 rounded-lg px-3 py-2 active:bg-[#000000]/8 dark:active:bg-[#ffffff]/10",
   button: {
@@ -147,6 +156,8 @@ const mac: LookTokens = {
     secondary:
       "min-h-11 items-center justify-center rounded-lg border border-[#000000]/12 bg-white px-4 py-2 text-[#1d1d1f] active:bg-[#000000]/8 dark:border-[#ffffff]/15 dark:bg-[#3a3a3c] dark:text-[#f5f5f7] dark:active:bg-[#ffffff]/12",
     destructive: "min-h-11 items-center justify-center rounded-lg bg-[#c4160d] px-4 py-2 text-white " + press + " dark:bg-[#ff453a] dark:text-black",
+    // AppKit push buttons have no hover change; macOS keeps rest.
+    plain: "min-h-11 items-center justify-center rounded-lg px-3 py-2 active:opacity-70",
     disabled: "min-h-11 items-center justify-center rounded-lg bg-[#000000]/8 px-4 py-2 text-[#636366] dark:bg-[#ffffff]/10 dark:text-[#b4b4b9]",
   },
   input:
@@ -213,7 +224,7 @@ const win: LookTokens = {
     title: "text-[28px] leading-9 font-semibold",
     screenTitle: "text-[28px] leading-9 font-semibold",
   },
-  focusRing: { width: 2, offset: 3, light: "#000000", dark: "#ffffff" },
+  focusRing: { width: 2, offset: 1, light: "#000000", dark: "#ffffff", innerLight: "#f3f3f3", innerDark: "#202020" },
   sidebarWidth: 320,
   titleBarHeight: 32,
   window: "bg-[#f3f3f3] dark:bg-[#202020]",
@@ -223,26 +234,30 @@ const win: LookTokens = {
   titleBar: "bg-[#f3f3f3]/80 backdrop-blur-2xl backdrop-saturate-150 dark:bg-[#202020]/80",
   titleBarFallback: "bg-[#f3f3f3] dark:bg-[#202020]",
   sidebarRow:
-    "min-h-11 flex-row items-center gap-3 rounded px-3 py-2 text-[#1a1a1a] active:bg-[#000000]/6 dark:text-[#ffffff] dark:active:bg-[#ffffff]/8",
+    "relative min-h-11 flex-row items-center gap-3 rounded px-3 py-2 text-[#1a1a1a] hover:bg-black/[0.035] active:bg-[#000000]/6 dark:text-[#ffffff] dark:hover:bg-white/[0.06] dark:active:bg-[#ffffff]/8",
   sidebarRowActive:
-    "min-h-11 flex-row items-center gap-3 rounded bg-black/[0.035] px-3 py-2 text-[#1a1a1a] dark:bg-white/[0.06] dark:text-[#ffffff]",
+    "relative min-h-11 flex-row items-center gap-3 rounded bg-black/[0.035] px-3 py-2 text-[#1a1a1a] dark:bg-white/[0.06] dark:text-[#ffffff]",
+  // WinUI NavigationView selection indicator: short accent pill at the left.
+  sidebarSelection: "absolute left-0 h-4 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#4cc2ff]",
   card: "rounded-lg border border-[#e5e5e5] bg-[#fbfbfb] dark:border-[#1d1d1d] dark:bg-[#2b2b2b]",
-  row: "rounded px-3 py-2 active:bg-[#000000]/6 dark:active:bg-[#ffffff]/8",
+  row: "rounded px-3 py-2 hover:bg-black/[0.035] active:bg-[#000000]/6 dark:hover:bg-white/[0.06] dark:active:bg-[#ffffff]/8",
   button: {
     primary:
-      "min-h-11 items-center justify-center rounded bg-[#0067c0] px-[11px] py-[5px] text-white " + press + " dark:bg-[#4cc2ff] dark:text-black",
+      "min-h-11 items-center justify-center rounded bg-[#0067c0] px-[11px] py-[5px] text-white hover:bg-[#0067c0]/90 " + press + " dark:bg-[#4cc2ff] dark:text-black dark:hover:bg-[#4cc2ff]/90",
     secondary:
-      "min-h-11 items-center justify-center rounded border border-[#d1d1d1] bg-[#fbfbfb] px-[11px] py-[5px] text-[#1a1a1a] active:bg-[#f5f5f5] dark:border-[#4a4a4a] dark:bg-[#2d2d2d] dark:text-[#ffffff] dark:active:bg-[#383838]",
+      "min-h-11 items-center justify-center rounded border border-[#d1d1d1] bg-[#fbfbfb] px-[11px] py-[5px] text-[#1a1a1a] hover:bg-[#f9f9f9]/50 active:bg-[#f5f5f5] dark:border-[#4a4a4a] dark:bg-[#2d2d2d] dark:text-[#ffffff] dark:hover:bg-[#ffffff]/8 dark:active:bg-[#383838]",
     destructive:
-      "min-h-11 items-center justify-center rounded bg-[#c42b1c] px-[11px] py-[5px] text-white " + press + " dark:bg-[#ff99a4] dark:text-black",
+      "min-h-11 items-center justify-center rounded bg-[#c42b1c] px-[11px] py-[5px] text-white hover:bg-[#c42b1c]/90 " + press + " dark:bg-[#ff99a4] dark:text-black dark:hover:bg-[#ff99a4]/90",
+    plain:
+      "min-h-11 items-center justify-center rounded px-3 py-2 hover:bg-black/[0.035] active:opacity-70 dark:hover:bg-white/[0.06]",
     disabled:
       "min-h-11 items-center justify-center rounded bg-[#000000]/6 px-[11px] py-[5px] text-[#616161] dark:bg-[#ffffff]/8 dark:text-[#b0b0b0]",
   },
   input:
     "rounded border border-[#858585] bg-white px-[10px] py-[5px] text-sm leading-5 text-[#1a1a1a] focus:border-[#0067c0] dark:border-[#7a7a7a] dark:bg-[#2b2b2b] dark:text-[#ffffff] dark:focus:border-[#4cc2ff]",
   chip: {
-    on: "min-h-11 items-center justify-center rounded border border-[#0067c0] bg-[#0067c0] px-4 py-2 text-white dark:border-[#4cc2ff] dark:bg-[#4cc2ff] dark:text-black",
-    off: "min-h-11 items-center justify-center rounded border border-[#d1d1d1] bg-[#fbfbfb] px-4 py-2 text-[#1a1a1a] active:bg-[#f5f5f5] dark:border-[#4a4a4a] dark:bg-[#2d2d2d] dark:text-[#ffffff] dark:active:bg-[#383838]",
+    on: "min-h-11 items-center justify-center rounded border border-[#0067c0] bg-[#0067c0] px-4 py-2 text-white hover:bg-[#0067c0]/90 dark:border-[#4cc2ff] dark:bg-[#4cc2ff] dark:text-black dark:hover:bg-[#4cc2ff]/90",
+    off: "min-h-11 items-center justify-center rounded border border-[#d1d1d1] bg-[#fbfbfb] px-4 py-2 text-[#1a1a1a] hover:bg-[#f9f9f9]/50 active:bg-[#f5f5f5] dark:border-[#4a4a4a] dark:bg-[#2d2d2d] dark:text-[#ffffff] dark:hover:bg-[#ffffff]/8 dark:active:bg-[#383838]",
   },
   sheet: "rounded-lg border border-[#e5e5e5] bg-[#f9f9f9] shadow-xl shadow-black/15 dark:border-[#3a3a3a] dark:bg-[#2b2b2b] dark:shadow-black/50",
   dialog: "rounded-lg border border-[#e5e5e5] bg-[#f9f9f9] shadow-xl shadow-black/15 dark:border-[#3a3a3a] dark:bg-[#2b2b2b] dark:shadow-black/50",
@@ -301,7 +316,7 @@ const linux: LookTokens = {
     title: "text-[24px] font-extrabold",
     screenTitle: "text-[24px] font-extrabold",
   },
-  focusRing: { width: 2, offset: -2, light: "#3584e4", dark: "#78aeed" },
+  focusRing: { width: 2, offset: -2, light: "#3584e4", dark: "#78aeed", innerLight: "", innerDark: "" },
   sidebarWidth: 280,
   titleBarHeight: 47,
   window: "bg-[#fafafb] dark:bg-[#222226]",
@@ -311,26 +326,34 @@ const linux: LookTokens = {
   titleBar: "bg-[#ebebeb]/85 dark:bg-[#272727]/85",
   titleBarFallback: "bg-[#ebebeb] dark:bg-[#272727]",
   sidebarRow:
-    "min-h-11 flex-row items-center gap-3 rounded-[9px] px-3 py-2 text-[#1d1d1d] active:bg-[#000000]/8 dark:text-[#ffffff] dark:active:bg-[#ffffff]/8",
+    "min-h-11 flex-row items-center gap-3 rounded-[9px] px-3 py-2 text-[#1d1d1d] hover:bg-[#1d1d1d]/7 active:bg-[#000000]/8 dark:text-[#ffffff] dark:hover:bg-[#ffffff]/7 dark:active:bg-[#ffffff]/8",
   sidebarRowActive:
     "min-h-11 flex-row items-center gap-3 rounded-[9px] bg-[#000000]/8 px-3 py-2 text-[#1d1d1d] dark:bg-black/35 dark:text-[#ffffff]",
+  sidebarSelection: "",
   card: "rounded-xl border border-[#000000]/10 bg-white dark:border-[#ffffff]/10 dark:bg-[#303030]",
-  row: "rounded-[9px] px-3 py-2 active:bg-[#000000]/6 dark:active:bg-[#ffffff]/8",
+  row: "rounded-[9px] px-3 py-2 hover:bg-[#1d1d1d]/7 active:bg-[#000000]/6 dark:hover:bg-[#ffffff]/7 dark:active:bg-[#ffffff]/8",
   button: {
     // Adwaita #3584e4 with white text is 3.77:1, below AA; keep #1c71d8 (4.77:1).
-    primary: "min-h-11 items-center justify-center rounded-[9px] bg-[#1c71d8] px-[10px] py-[5px] text-white " + press + " dark:bg-[#1c71d8]",
+    // Hover: libadwaita lightens the accent 10 % (white overlay); white text then is 4.05:1,
+    // below AA, so hover darkens the fill 10 % instead (#1966c2, 5.66:1).
+    primary: "min-h-11 items-center justify-center rounded-[9px] bg-[#1c71d8] px-[10px] py-[5px] text-white hover:bg-[#1966c2] " + press + " dark:bg-[#1c71d8] dark:hover:bg-[#1966c2]",
+    // Flat libadwaita fill: color-mix(in srgb, currentColor 10%, transparent)
+    // (_buttons.scss L1), no border; hover 15 % and pressed 30 % are the
+    // toolkit's $button_hover_color and $button_active_color.
     secondary:
-      "min-h-11 items-center justify-center rounded-[9px] border border-[#000000]/12 bg-white px-[10px] py-[5px] text-[#1d1d1d] active:bg-[#000000]/6 dark:border-[#ffffff]/12 dark:bg-[#3a3a3a] dark:text-[#ffffff] dark:active:bg-[#ffffff]/8",
+      "min-h-11 items-center justify-center rounded-[9px] bg-[#1d1d1d]/10 px-[10px] py-[5px] text-[#1d1d1d] hover:bg-[#1d1d1d]/15 active:bg-[#1d1d1d]/30 dark:bg-[#ffffff]/10 dark:text-[#ffffff] dark:hover:bg-[#ffffff]/15 dark:active:bg-[#ffffff]/30",
     destructive:
-      "min-h-11 items-center justify-center rounded-[9px] bg-[#e01b24] px-[10px] py-[5px] text-white " + press + " dark:bg-[#ff7b63] dark:text-black",
+      "min-h-11 items-center justify-center rounded-[9px] bg-[#e01b24] px-[10px] py-[5px] text-white hover:bg-[#ca1820] " + press + " dark:bg-[#ff7b63] dark:text-black dark:hover:bg-[#e66f59]",
+    plain:
+      "min-h-11 items-center justify-center rounded-[9px] px-3 py-2 hover:bg-[#1d1d1d]/7 active:opacity-70 dark:hover:bg-[#ffffff]/7",
     disabled:
       "min-h-11 items-center justify-center rounded-[9px] bg-[#000000]/6 px-[10px] py-[5px] text-[#5e5c64] dark:bg-[#ffffff]/8 dark:text-[#b0afac]",
   },
   input:
     "rounded-[9px] border border-[#888888] bg-white px-[9px] py-2 text-[11pt] leading-[140%] text-[#1d1d1d] focus:border-[#3584e4] dark:border-[#7e7e7e] dark:bg-[#1e1e1e] dark:text-[#ffffff] dark:focus:border-[#78aeed]",
   chip: {
-    on: "min-h-11 items-center justify-center rounded-[9px] border border-[#1c71d8] bg-[#1c71d8] px-4 py-2 text-white dark:border-[#1c71d8] dark:bg-[#1c71d8]",
-    off: "min-h-11 items-center justify-center rounded-[9px] border border-[#000000]/12 bg-white px-4 py-2 text-[#1d1d1d] active:bg-[#000000]/6 dark:border-[#ffffff]/12 dark:bg-[#303030] dark:text-[#ffffff] dark:active:bg-[#ffffff]/8",
+    on: "min-h-11 items-center justify-center rounded-[9px] border border-[#1c71d8] bg-[#1c71d8] px-4 py-2 text-white hover:bg-[#1966c2] dark:border-[#1c71d8] dark:bg-[#1c71d8] dark:hover:bg-[#1966c2]",
+    off: "min-h-11 items-center justify-center rounded-[9px] bg-[#1d1d1d]/10 px-4 py-2 text-[#1d1d1d] hover:bg-[#1d1d1d]/15 active:bg-[#1d1d1d]/30 dark:bg-[#ffffff]/10 dark:text-[#ffffff] dark:hover:bg-[#ffffff]/15 dark:active:bg-[#ffffff]/30",
   },
   sheet: "rounded-2xl border border-[#000000]/12 bg-[#fafafa] shadow-xl shadow-black/15 dark:border-[#ffffff]/12 dark:bg-[#303030] dark:shadow-black/50",
   dialog: "rounded-2xl border border-[#000000]/12 bg-[#fafafa] shadow-xl shadow-black/15 dark:border-[#ffffff]/12 dark:bg-[#303030] dark:shadow-black/50",

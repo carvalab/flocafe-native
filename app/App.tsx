@@ -1,5 +1,5 @@
-import { mount, safeAreaInsets, signal, Text, token, View, windowSize } from "nsgo";
-import { Icon, IconButton, SidebarShell } from "nsgo/ui";
+import { mount, safeAreaInsets, signal, Text, View, windowSize } from "nsgo";
+import { SidebarShell } from "nsgo/ui";
 import { Login } from "./screens/Login";
 import { Dashboard } from "./screens/Dashboard";
 import { Orders } from "./screens/Orders";
@@ -20,6 +20,7 @@ import { getUpdates } from "app/updates";
 import { setAutomaticChecks, setChannel } from "nsgo/updater";
 import { applyTheme } from "./ui/theme";
 import { look } from "./ui/look";
+import { NavRow } from "./ui/NavRow";
 
 type Route = { id: string; label: string; icon: string; roles: string[]; perm?: string; screen: () => any };
 
@@ -53,7 +54,7 @@ function App() {
   const user = signal<any>(null);
   const route = routeSignal;
   const openChoice = signal<any>(null);
-  const sidebarWidth = signal(240);
+  const sidebarWidth = signal(look.sidebarWidth);
   const padding = () => ({
     paddingTop: 24 + insets().top,
     paddingRight: 24 + insets().right,
@@ -63,7 +64,6 @@ function App() {
   // The sidebar opens by default on a wide window, collapses to an icon rail
   // on a narrow one, and keeps the user's choice for the session.
   const sidebarOpen = () => (openChoice() === null ? windowSize().width >= 1200 : openChoice());
-  const rowClass = (on: boolean) => (on ? look.sidebarRowActive : look.sidebarRow);
   // FloCafe gates surfaces with permissions (shared/permissions.ts); the role
   // list stays as a fallback for routes without a named permission.
   const allowedPerm = (id: string, perm: string) => {
@@ -149,7 +149,7 @@ function App() {
             onWidthChange={({ width }: any) => {
               if (sidebarOpen()) sidebarWidth.set(Math.max(width, fullMinWidth));
             }}
-            defaultWidth={240}
+            defaultWidth={look.sidebarWidth}
             // Plain props remake the shell and remount the screen: the rail
             // width fits the shell's 64 pt minimum, and the full width is
             // clamped to fullMinWidth in the app above.
@@ -174,13 +174,12 @@ function App() {
                 else={
                   <View testID="sidebar" class={"flex-1 items-center gap-1 px-2 pt-2 " + look.sidebar}>
                     {visibleRoutes().map((r) => (
-                      <IconButton
+                      <NavRow
                         testID={"nav-" + r.id}
                         icon={r.icon}
-                        accessibilityLabel={r.label}
-                        size={44}
-                        iconSize={20}
+                        label={r.label}
                         selected={route() === r.id}
+                        compact={true}
                         onPress={() => route.set(r.id)}
                       />
                     ))}
@@ -192,17 +191,13 @@ function App() {
                     FloCafe
                   </Text>
                   {visibleRoutes().map((r) => (
-                    <View
+                    <NavRow
                       testID={"nav-" + r.id}
-                      role="button"
-                      accessibilityLabel={r.label}
-                      accessibilityState={{ selected: route() === r.id }}
+                      icon={r.icon}
+                      label={r.label}
+                      selected={route() === r.id}
                       onPress={() => route.set(r.id)}
-                      class={rowClass(route() === r.id)}
-                    >
-                      <Icon name={r.icon} size={18} color={token("accent")} />
-                      <Text class={"text-base " + look.text.primary}>{r.label}</Text>
-                    </View>
+                    />
                   ))}
                 </View>
               </If>,
@@ -212,14 +207,7 @@ function App() {
                 when={sidebarOpen()}
                 else={
                   <View class="flex-1 items-center">
-                    <IconButton
-                      testID="sign-out"
-                      icon="log-out"
-                      accessibilityLabel="Sign out"
-                      size={44}
-                      iconSize={20}
-                      onPress={signOut}
-                    />
+                    <NavRow testID="sign-out" icon="log-out" label="Sign out" compact={true} onPress={signOut} />
                   </View>
                 }
               >
@@ -229,15 +217,7 @@ function App() {
                       {user()?.name}
                     </Text>
                   </View>
-                  <View
-                    role="button"
-                    testID="sign-out"
-                    accessibilityLabel="Sign out"
-                    onPress={signOut}
-                    class={look.sidebarRow}
-                  >
-                    <Text class={"text-base " + look.text.secondary}>Sign out</Text>
-                  </View>
+                  <NavRow testID="sign-out" label="Sign out" onPress={signOut} />
                 </>
               </If>,
             ]}

@@ -42,10 +42,10 @@ Matrix cells: 284. Failures: 126.
 - DiscountsSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - DiscountsSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - DiscountsSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
-- Inventory | 1366x768-100-dark-dense | narrow-canvas | content 584 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
-- Inventory | 1366x768-100-dark-empty | narrow-canvas | content 584 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
-- Inventory | 1366x768-100-light-dense | narrow-canvas | content 584 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
-- Inventory | 1366x768-100-light-empty | narrow-canvas | content 584 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-dark-dense | narrow-canvas | content 582 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-dark-empty | narrow-canvas | content 582 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-light-dense | narrow-canvas | content 582 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-light-empty | narrow-canvas | content 582 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
 - LoyaltySettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - LoyaltySettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - LoyaltySettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
@@ -92,8 +92,8 @@ Matrix cells: 284. Failures: 126.
 - PrivacySettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - PrivacySettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - PrivacySettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
-- Products | 1366x768-100-dark-empty | narrow-canvas | content 393 of 1318 px (70% blank) | 24.0,24.0 1318.0x720.0
-- Products | 1366x768-100-light-empty | narrow-canvas | content 393 of 1318 px (70% blank) | 24.0,24.0 1318.0x720.0
+- Products | 1366x768-100-dark-empty | narrow-canvas | content 391 of 1318 px (70% blank) | 24.0,24.0 1318.0x720.0
+- Products | 1366x768-100-light-empty | narrow-canvas | content 391 of 1318 px (70% blank) | 24.0,24.0 1318.0x720.0
 - QrMenuSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - QrMenuSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - QrMenuSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0

@@ -13,8 +13,8 @@
 // https://developer.apple.com/documentation/screencapturekit/scshareablecontent/getcurrentprocessshareablecontent(completionhandler:)
 // https://developer.apple.com/documentation/screencapturekit/scscreenshotmanager/captureimage(contentfilter:configuration:completionhandler:)
 // https://developer.apple.com/documentation/screencapturekit/sccontentfilter/init(desktopindependentwindow:)
-// CGWindowListCreateImage (deprecated in macOS 14) is the fallback:
-// https://developer.apple.com/documentation/coregraphics/1554888-cgwindowlistcreateimage
+// The fallback is the system screencapture tool by window id (`-l`, `-o` no
+// shadow): CGWindowListCreateImage is unavailable in the macOS 15+ SDK.
 //
 // Window: the part's crop size plus MARGIN on each side, cropped back to the
 // crop size in the centre, so the window's rounded corner and edge are not in
@@ -29,6 +29,7 @@
 //
 // Usage: macos-controls <0|1 light or dark> <out-dir>
 import AppKit
+import ImageIO
 import ScreenCaptureKit
 
 // app/specimen.ts SPECIMEN_MARGIN: extra points on each side of the part.
@@ -208,10 +209,18 @@ func captureScreenCaptureKit(_ win: NSWindow) -> (CGImage?, String?) {
 }
 
 // captureWindowList is the fallback: the window's on-screen composite by its
-// window number, at backing resolution, without its frame.
+// window number, through /usr/sbin/screencapture, without its shadow.
 func captureWindowList(_ win: NSWindow) -> CGImage? {
-    let number = CGWindowID(win.windowNumber)
-    return CGWindowListCreateImage(.null, .optionIncludingWindow, number, [.boundsIgnoreFraming, .bestResolution])
+    let path = NSTemporaryDirectory() + "macos-controls-\(win.windowNumber).png"
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+    p.arguments = ["-x", "-o", "-l", String(win.windowNumber), path]
+    guard (try? p.run()) != nil else { return nil }
+    p.waitUntilExit()
+    defer { try? FileManager.default.removeItem(atPath: path) }
+    guard p.terminationStatus == 0,
+          let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil) else { return nil }
+    return CGImageSourceCreateImageAtIndex(src, 0, nil)
 }
 
 // captureCrop waits for the window to composite, captures it and crops the

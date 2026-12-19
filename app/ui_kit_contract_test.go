@@ -177,3 +177,33 @@ func TestKitSampleContract(t *testing.T) {
 		})
 	}
 }
+
+// The hover fill a kit control draws comes from its look.ts token: the
+// pointer over the primary Button changes its background on Windows and
+// Linux to the D5 hover colour, and leaves it on macOS.
+func TestKitHoverFillApplies(t *testing.T) {
+	for _, tc := range []struct {
+		os   core.OS
+		name string
+		want core.Color
+	}{{core.OSWindows, "windows", 0x0067c0e6}, {core.OSLinux, "linux", 0x1966c2ff}} {
+		a := kitSampleHost(t, tc.os)
+		rest := a.Animated("id:sample-primary").Background
+		a.Hover("id:sample-primary")
+		a.Settle()
+		got := a.Animated("id:sample-primary").Background
+		if got == rest {
+			t.Fatalf("%s: hover left the primary button at %#x", tc.name, rest)
+		}
+		if got != tc.want {
+			t.Fatalf("linux hover = %#x, want %#x", got, tc.want)
+		}
+	}
+	a := kitSampleHost(t, core.OSMacOS)
+	rest := a.Animated("id:sample-primary").Background
+	a.Hover("id:sample-primary")
+	a.Settle()
+	if got := a.Animated("id:sample-primary").Background; got != rest {
+		t.Fatalf("macos hover = %#x, want rest %#x", got, rest)
+	}
+}

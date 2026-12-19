@@ -4,6 +4,7 @@
 // because nsgo/test v0.2.0 has no bounds query.
 import { expect, open, test } from "nsgo/test";
 import { looks } from "./ui/look";
+import { kitFocus } from "./ui/Button";
 
 async function openSample(platform: "macos" | "windows" | "linux") {
   const app = await open("zz-kit-sample.tsx", { width: 1280, height: 800, platform });
@@ -46,8 +47,8 @@ test("Button variants press and update the screen", async () => {
 
 test("Button is reachable with Tab and activates with Return", async () => {
   const app = await openSample("macos");
-  // Stops before the primary button: two chips, the field, two rows.
-  for (let i = 0; i < 5; i++) await app.keyboard.press("Tab");
+  // Stops before the primary button: two chips, two nav rows, the field, two rows.
+  for (let i = 0; i < 7; i++) await app.keyboard.press("Tab");
   await app.keyboard.press("Return");
   expect(app.shows("Pressed 1")).toBe(true);
 });
@@ -227,6 +228,95 @@ test("kit token pairs meet WCAG 2.2 AA on every OS in light and dark", async () 
     }
   }
   expect(failures).toEqual([]);
+});
+
+// D5 item 3: NavRow is the sidebar navigation row: full row with icon and
+// label, or the compact icon rail row; it keeps its testID, label and tap,
+// and the selected row shows the Windows accent pill (WinUI NavigationView)
+// on Windows only.
+test("NavRow presses, keeps its label and shows the Windows selected pill", async () => {
+  for (const platform of ["macos", "windows", "linux"] as const) {
+    const app = await openSample(platform);
+    expect(app.shows("role:button Nav selected")).toBe(true);
+    expect(app.shows("role:button Nav compact")).toBe(true);
+    expect(app.shows("id:sample-nav-selected")).toBe(true);
+    expect(app.shows("id:sample-nav-compact")).toBe(true);
+    // The pill is a Windows-only child of a selected row.
+    expect(app.shows("id:sample-nav-selected-pill")).toBe(platform === "windows");
+    expect(app.shows("id:sample-nav-compact-pill")).toBe(false);
+    await app.press("id:sample-nav-selected");
+    expect(app.shows("Pressed 1000")).toBe(true);
+    await app.press("id:sample-nav-compact");
+    expect(app.shows("Pressed 1100")).toBe(true);
+  }
+});
+
+// D5 hover (docs/ux/os-tokens.md "D5 hover values"): every interactive kit
+// part has a per-OS hover fill in light and dark; macOS AppKit parts keep
+// their rest look (push buttons and sidebar rows have no hover change).
+test("kit hover fills follow the OS: Windows and Linux hover, macOS keeps rest", async () => {
+  const parts = (t: any): [string, string][] => [
+    ["button.primary", t.button.primary],
+    ["button.secondary", t.button.secondary],
+    ["button.destructive", t.button.destructive],
+    ["button.plain", t.button.plain],
+    ["chip.on", t.chip.on],
+    ["chip.off", t.chip.off],
+    ["row", t.row],
+    ["sidebarRow", t.sidebarRow],
+  ];
+  const failures: string[] = [];
+  for (const [name, classes] of parts(looks.macos)) {
+    if (classes.split(/\s+/).some((u) => u.includes("hover:"))) failures.push("macos " + name + " has a hover class");
+  }
+  for (const os of ["windows", "linux"] as const) {
+    for (const [name, classes] of parts(looks[os])) {
+      const utils = classes.split(/\s+/);
+      const light = utils.some((u) => u.startsWith("hover:bg-"));
+      const dark = utils.some((u) => u.startsWith("dark:hover:bg-"));
+      if (!light || !dark) failures.push(os + " " + name + " hover light=" + light + " dark=" + dark + " in " + classes);
+    }
+  }
+  expect(failures).toEqual([]);
+});
+
+// D5 item 2: on Linux the secondary button and the unselected chip are the
+// flat libadwaita fill, color-mix(in srgb, currentColor 10%, transparent)
+// (_buttons.scss L1), with no hairline border, light and dark.
+test("Linux secondary button and chip carry the flat libadwaita fill and no border", async () => {
+  const t = looks.linux;
+  for (const [name, classes] of [["button.secondary", t.button.secondary], ["chip.off", t.chip.off]] as [string, string][]) {
+    const utils = classes.split(/\s+/);
+    if (utils.some((u) => u.split(":").pop()!.startsWith("border"))) {
+      throw new Error("linux " + name + " still has a border class: " + classes);
+    }
+    for (const want of ["bg-[#1d1d1d]/10", "dark:bg-[#ffffff]/10"]) {
+      if (!utils.includes(want)) throw new Error("linux " + name + " lacks " + want + ": " + classes);
+    }
+  }
+});
+
+// D5 item 4: Windows draws the WinUI focus visual: a 2 px outer ring in the
+// text primary colour and a 1 px inner ring in the page colour
+// (FocusVisualPrimaryThickness 2, FocusVisualSecondaryThickness 1).
+test("Windows focus visual has the 2 px outer ring and the 1 px page-colour inner ring", async () => {
+  for (const dark of [false, true]) {
+    const f: any = kitFocus("windows", dark);
+    expect(f.outlineWidth).toBe(2);
+    expect(f.outlineColor).toBe(dark ? "#ffffff" : "#000000");
+    expect(f.outlineOffset).toBe(1);
+    expect(f.boxShadow.length).toBe(1);
+    expect(f.boxShadow[0].spread).toBe(1);
+    expect(f.boxShadow[0].color).toBe(dark ? "#202020" : "#f3f3f3");
+  }
+  // macOS and Linux keep the single outline ring.
+  for (const os of ["macos", "linux"]) {
+    for (const dark of [false, true]) {
+      const f: any = kitFocus(os, dark);
+      expect(f.boxShadow).toBe(undefined);
+      expect(f.outlineWidth).toBe(2);
+    }
+  }
 });
 
 // Focus ring colours come from look.focusRing, checked against page for 3:1
