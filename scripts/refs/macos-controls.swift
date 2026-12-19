@@ -273,11 +273,15 @@ for part in parts {
         let content = control(part: part.name, state: state, w: part.w, h: part.h)
         win.contentView = content
         win.orderFrontRegardless()
-        win.makeKey()
-        if #available(macOS 14.0, *) {
-            app.activate()
-        } else {
-            app.activate(ignoringOtherApps: true)
+        // The deprecated call, as nsgo's activateApp does (internal/platform/macos/
+        // macos.go:1365): macOS 14's activate() is asynchronous and may be refused.
+        app.activate(ignoringOtherApps: true)
+        win.makeKeyAndOrderFront(nil)
+        for _ in 0..<40 where !(app.isActive && win.isKeyWindow) {
+            RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
+        }
+        if !win.isKeyWindow {
+            FileHandle.standardError.write("macos-controls: \(part.name) \(state): window is not key, the default button draws inactive\n".data(using: .utf8)!)
         }
         if state == "focus", let first = content.subviews.first(where: { $0.acceptsFirstResponder }) {
             win.makeFirstResponder(first)
