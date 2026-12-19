@@ -135,6 +135,15 @@ for (const scheme of ["light", "dark"] as const) {
       expect(app.shows("id:orders-error")).toBe(false);
       expect(app.shows("id:orders-empty")).toBe(false);
       expect(countTexts(app, /ORD-\d{4}/)).toBeGreaterThanOrEqual(10);
+
+      // 7. Settings: the section list (kit NavRow) and a tab with switches.
+      await app.press("id:nav-settings");
+      await app.waitFor("id:settings-nav-orderflow");
+      await app.press("id:settings-nav-orderflow");
+      await app.waitFor("id:orderflow-section");
+      await app.screenshot(os + "/" + scheme + "/showcase-settings");
+      expect(app.shows("id:orderflow-error")).toBe(false);
+      expect(app.shows("id:orderflow-reset-daily")).toBe(true);
     } finally {
       await seed("shared");
     }
