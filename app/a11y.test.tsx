@@ -73,14 +73,12 @@ const interactive = [
 const known: Record<string, number> = {
   "Cash": 1,
   "DiscountsSettingsTab": 1,
-  "Expenses": 2,
   "LoyaltySettingsTab": 1,
   "OrderFlowSettingsTab": 1,
   "PaymentMethodsSection": 1,
   "PosCustomerPicker": 1,
   "PosDiscountFields": 1,
   "PosDiscountSheet": 2,
-  "RecipeSection": 1,
   "Settings": 4,
   "Waiter": 1,
 };

@@ -11,9 +11,10 @@ each OS's own apps). The site keeps the newest KEEP iterations, each in
 <site>/<id>/: index.html, compare.html (our Settings, Pos and Orders next to
 the reference app in the same scheme), pair/<os>-<stem>.jpg (light and dark),
 compare/<os>-<scheme>-<Screen>.jpg (ours and reference), plus iterations.json
-and a root index.html.
+and a root index.html. The showcase-<name>.png shots of the newest run go to
+<site>/showcase as JPEGs with their showcase.json list.
 """
-import datetime, json, pathlib, shutil, sys
+import datetime, json, pathlib, shutil, sys, tempfile
 from PIL import Image
 
 KEEP = 10  # about 30 MB per iteration with the A2 matrix; GitHub Pages caps a site at 1 GB
@@ -155,6 +156,69 @@ def write_compare(out, shots, names, refs_dir):
     return compare
 
 
+# write_showcase saves the public showcase shots of this run: every
+# showcase-<name>.png of the gallery artifacts becomes
+# <site>/showcase/<os>-<scheme>-<name>.jpg (1600 px wide at most, quality 85)
+# and <os>-<scheme>-<name>@800.jpg, and showcase.json lists what the folder
+# holds. A shot the run lacks keeps its earlier entry.
+def write_showcase(site, shots, run_url, sha, date):
+    found = sorted((k, p) for k, p in shots.items() if k[2].startswith("showcase-"))
+    if not found:
+        return 0
+    out = pathlib.Path(site) / "showcase"
+    out.mkdir(parents=True, exist_ok=True)
+    index_path = out / "showcase.json"
+    entries = {}
+    if index_path.exists():
+        for e in json.loads(index_path.read_text()):
+            entries[(e["os"], e["scheme"], e["name"])] = e
+    for (os_, scheme, stem), p in found:
+        name = stem[len("showcase-"):]
+        im = Image.open(p).convert("RGB")
+        if im.width > 1600:
+            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        big, small = f"{os_}-{scheme}-{name}.jpg", f"{os_}-{scheme}-{name}@800.jpg"
+        im.save(out / big, quality=85)
+        im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS).save(out / small, quality=85)
+        entries[(os_, scheme, name)] = {
+            "os": os_, "scheme": scheme, "name": name, "w": im.width, "h": im.height,
+            "file": big, "file800": small, "run": run_url, "sha": sha, "date": date,
+        }
+    index_path.write_text(json.dumps([entries[k] for k in sorted(entries)], indent=1))
+    return len(found)
+
+
+def self_test():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        art, site = tmp / "art", tmp / "site"
+        for scheme, stem, size in [("light", "showcase-pos", (2000, 1250)), ("dark", "showcase-pos", (1440, 900)), ("light", "Pos", (800, 500))]:
+            p = art / "gallery-linux" / "linux" / scheme / (stem + ".png")
+            p.parent.mkdir(parents=True, exist_ok=True)
+            Image.new("RGB", size, (30, 90, 160)).save(p)
+        n = write_showcase(site, collect(art), "https://run/1", "sha-1", "2026-01-01 00:00 UTC")
+        assert n == 2, n
+        out = site / "showcase"
+        assert Image.open(out / "linux-light-pos.jpg").size == (1600, 1000)
+        assert Image.open(out / "linux-light-pos@800.jpg").size == (800, 500)
+        assert Image.open(out / "linux-dark-pos.jpg").size == (1440, 900)
+        assert not (out / "linux-light-Pos.jpg").exists()
+        got = json.loads((out / "showcase.json").read_text())
+        assert [e["scheme"] for e in got] == ["dark", "light"], got
+        e = got[0]
+        assert sorted(e) == sorted(["os", "scheme", "name", "w", "h", "file", "file800", "run", "sha", "date"]), sorted(e)
+        assert (e["os"], e["name"], e["w"], e["h"]) == ("linux", "pos", 1440, 900), e
+        assert e["file"] == "linux-dark-pos.jpg" and e["file800"] == "linux-dark-pos@800.jpg", e
+        assert e["run"] == "https://run/1" and e["sha"] == "sha-1" and e["date"] == "2026-01-01 00:00 UTC", e
+        # A later run that only brings light updates light and keeps dark.
+        n = write_showcase(site, {("linux", "light", "showcase-pos"): art / "gallery-linux/linux/light/showcase-pos.png"},
+                           "https://run/2", "sha-2", "2026-01-02 00:00 UTC")
+        assert n == 1, n
+        by = {e["scheme"]: e for e in json.loads((out / "showcase.json").read_text())}
+        assert by["light"]["run"] == "https://run/2" and by["dark"]["run"] == "https://run/1", by
+    print("gallery-site: self-test ok")
+
+
 def main(art, site, it, sha, run_url, title, refs_dir=None):
     site = pathlib.Path(site)
     shots = collect(art)
@@ -198,6 +262,7 @@ def main(art, site, it, sha, run_url, title, refs_dir=None):
     (out / "meta.json").write_text(json.dumps(meta))
     shutil.copy(pathlib.Path(__file__).with_name("gallery-site.html"), out / "index.html")
     compare = write_compare(out, shots, names, refs_dir)
+    write_showcase(site, shots, run_url, sha, meta["date"])
     iters.insert(0, {k: meta[k] for k in ("id", "sha", "run", "title", "date")} |
                  {"changed": len(diff) if prev else None, "screens": len(names)})
     for old in iters[KEEP:]:
@@ -212,6 +277,9 @@ def main(art, site, it, sha, run_url, title, refs_dir=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (7, 8):
+    if sys.argv[1:] == ["--self-test"]:
+        self_test()
+    elif len(sys.argv) not in (7, 8):
         sys.exit(__doc__)
-    main(*sys.argv[1:])
+    else:
+        main(*sys.argv[1:])

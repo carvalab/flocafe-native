@@ -1,7 +1,8 @@
 import { Text, View } from "nsgo";
-import { Input } from "nsgo/base";
 import { Select } from "nsgo/ui";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Field } from "../ui/Field";
 
 const units = [
   { value: "each", label: "each" },
@@ -10,7 +11,6 @@ const units = [
   { value: "ml", label: "ml" },
   { value: "l", label: "l" },
 ];
-const field = look.input + " min-h-11 py-3";
 
 type Props = {
   items: () => any[];
@@ -53,9 +53,9 @@ export function RecipeSection(props: Props) {
     <View testID="recipe-section" class={"gap-3 p-4 " + look.card}>
       <View class="flex-row items-center justify-between gap-2">
         <Text class={"text-base font-semibold " + look.text.primary}>Recipe</Text>
-        <View role="button" testID="recipe-add" accessibilityLabel="Add ingredient" onPress={addRow} class={look.button.secondary}>
-          <Text class={"text-base font-medium " + look.text.primary}>Add ingredient</Text>
-        </View>
+        <Button variant="secondary" testID="recipe-add" accessibilityLabel="Add ingredient" onPress={addRow}>
+          Add ingredient
+        </Button>
       </View>
       <If when={props.items().length === 0}>
         <Text testID="recipe-empty" class={"text-base " + look.text.secondary}>
@@ -68,6 +68,7 @@ export function RecipeSection(props: Props) {
             <View class="gap-1">
               <Text class={"text-sm font-medium " + look.text.secondary}>Ingredient</Text>
               <Select
+                accessibilityLabel="Ingredient"
                 style={{ height: 44, fontSize: 16 } as any}
                 testID={"recipe-supply-" + it().key}
                 options={supplyOptions(it().supplyID)}
@@ -76,10 +77,9 @@ export function RecipeSection(props: Props) {
               />
             </View>
             <View class="flex-row items-end gap-2">
-              <View class="w-32 gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Quantity</Text>
-                <Input
-                  class={field}
+              <View class="w-32">
+                <Field
+                  label="Quantity"
                   testID={"recipe-quantity-" + it().key}
                   value={it().quantity}
                   keyboardType="decimal-pad"
@@ -89,6 +89,7 @@ export function RecipeSection(props: Props) {
               <View class="w-32 gap-1">
                 <Text class={"text-sm font-medium " + look.text.secondary}>Unit</Text>
                 <Select
+                  accessibilityLabel="Unit"
                   style={{ height: 44, fontSize: 16 } as any}
                   testID={"recipe-unit-" + it().key}
                   options={units}
@@ -97,27 +98,23 @@ export function RecipeSection(props: Props) {
                 />
               </View>
             </View>
-            <View
-              role="button"
-              testID={"recipe-remove-" + it().key}
-              accessibilityLabel="Remove ingredient"
-              onPress={() => removeRow(it().key)}
-              class={look.row + " min-h-11 justify-center self-start px-3"}
-            >
-              <Text class={"text-base " + look.text.danger}>Remove ingredient</Text>
+            <View class="flex-row">
+              <Button variant="plain" testID={"recipe-remove-" + it().key} accessibilityLabel="Remove ingredient" onPress={() => removeRow(it().key)}>
+                <Text class={"text-base " + look.text.danger}>Remove ingredient</Text>
+              </Button>
             </View>
           </View>
         )}
       </Each>
       <View class="flex-row flex-wrap items-center gap-2 pt-1">
         <If when={props.hasRecipe()}>
-          <View role="button" testID="recipe-delete" accessibilityLabel="Remove recipe" onPress={props.onDelete} class={look.button.secondary}>
-            <Text class={"text-base font-medium " + look.text.primary}>Remove recipe</Text>
-          </View>
+          <Button variant="secondary" testID="recipe-delete" accessibilityLabel="Remove recipe" onPress={props.onDelete}>
+            Remove recipe
+          </Button>
         </If>
-        <View role="button" testID="recipe-save" accessibilityLabel="Save recipe" onPress={props.onSave} class={look.button.primary}>
-          <Text class={"text-base font-medium " + look.text.onAccent}>Save recipe</Text>
-        </View>
+        <Button variant="primary" testID="recipe-save" accessibilityLabel="Save recipe" onPress={props.onSave}>
+          Save recipe
+        </Button>
       </View>
     </View>
   );

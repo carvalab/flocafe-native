@@ -1,5 +1,4 @@
 import { Scroll, signal, Text, View } from "nsgo";
-import { Input } from "nsgo/base";
 import { Select } from "nsgo/ui";
 import {
   getExpenseContext,
@@ -15,6 +14,11 @@ import { currentUserID } from "../ui/session";
 import { money, appDecimals, appSymbol, refreshMoneyFormat } from "../ui/money";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { ListRow } from "../ui/ListRow";
+import { PageHeader } from "../ui/PageHeader";
 
 const statuses = [
   { value: "active", label: "Active" },
@@ -31,8 +35,6 @@ const paymentMethods = [
 ];
 
 const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
-const field = look.input + " min-h-11 py-3";
-const row = look.row + " min-h-16 px-4 py-3 rounded-none";
 
 function majorInput(minor: number, decimals: number): string {
   return (Number(minor || 0) / Math.pow(10, decimals)).toFixed(decimals);
@@ -263,6 +265,7 @@ export function Expenses() {
 
   return (
     <View testID="expenses-screen" class="flex-1 gap-4">
+      <PageHeader>Expenses</PageHeader>
       <If when={error() !== ""}>
         <ErrorBanner testID="expenses-error" text={error()} />
       </If>
@@ -274,58 +277,46 @@ export function Expenses() {
 
       <If when={mode() === "list"}>
         <View class="flex-row flex-wrap items-center justify-end gap-2">
-          <View
-            role="button"
+          <Chip
             testID="expenses-range-month"
             accessibilityLabel="This month"
+            selected={from() === (context()?.monthStart || "") && to() === (context()?.businessDate || "")}
             onPress={() => setRange("month")}
-            class={from() === (context()?.monthStart || "") && to() === (context()?.businessDate || "") ? look.chip.on : look.chip.off}
           >
-            <Text
-              class={
-                "text-base font-medium " +
-                (from() === (context()?.monthStart || "") && to() === (context()?.businessDate || "")
-                  ? look.text.onAccent
-                  : look.text.primary)
-              }
-            >
-              This month
-            </Text>
-          </View>
-          <View role="button" testID="expenses-range-week" accessibilityLabel="7 days" onPress={() => setRange("week")} class={look.chip.off}>
-            <Text class={"text-base font-medium " + look.text.primary}>7 days</Text>
-          </View>
-          <View role="button" testID="expenses-range-today" accessibilityLabel="Today" onPress={() => setRange("today")} class={look.chip.off}>
-            <Text class={"text-base font-medium " + look.text.primary}>Today</Text>
-          </View>
-          <View role="button" testID="expenses-categories" accessibilityLabel="Categories" onPress={() => startCategory()} class={look.button.secondary}>
-            <Text class={"text-base font-medium " + look.text.primary}>Categories</Text>
-          </View>
-          <View role="button" testID="expenses-add" accessibilityLabel="Add expense" onPress={startNew} class={look.button.primary}>
-            <Text class={"text-base font-medium " + look.text.onAccent}>Add expense</Text>
-          </View>
+            This month
+          </Chip>
+          <Chip testID="expenses-range-week" accessibilityLabel="7 days" onPress={() => setRange("week")}>
+            7 days
+          </Chip>
+          <Chip testID="expenses-range-today" accessibilityLabel="Today" onPress={() => setRange("today")}>
+            Today
+          </Chip>
+          <Button variant="secondary" testID="expenses-categories" accessibilityLabel="Categories" onPress={() => startCategory()}>
+            Categories
+          </Button>
+          <Button variant="primary" testID="expenses-add" accessibilityLabel="Add expense" onPress={startNew}>
+            Add expense
+          </Button>
         </View>
 
         <View class="flex-row flex-wrap items-end gap-3">
-          <View class="w-40 gap-1">
-            <Text class={"text-sm font-medium " + look.text.secondary}>From</Text>
-            <Input class={field} testID="expenses-from" value={from()} onChange={({ value }: any) => from.set(value)} />
+          <View class="w-40">
+            <Field label="From" testID="expenses-from" value={from()} onChange={({ value }: any) => from.set(value)} />
           </View>
-          <View class="w-40 gap-1">
-            <Text class={"text-sm font-medium " + look.text.secondary}>To</Text>
-            <Input class={field} testID="expenses-to" value={to()} onChange={({ value }: any) => to.set(value)} />
+          <View class="w-40">
+            <Field label="To" testID="expenses-to" value={to()} onChange={({ value }: any) => to.set(value)} />
           </View>
           <View class="w-48 gap-1">
             <Text class={"text-sm font-medium " + look.text.secondary}>Category</Text>
-            <Select style={{ height: 44, fontSize: 16, width: 192 } as any} testID="expenses-category-filter" options={catOptions()} value={filterCat()} onChange={({ value }: any) => { filterCat.set(value); reload(); }} />
+            <Select accessibilityLabel="Category" style={{ height: 44, fontSize: 16, width: 192 } as any} testID="expenses-category-filter" options={catOptions()} value={filterCat()} onChange={({ value }: any) => { filterCat.set(value); reload(); }} />
           </View>
           <View class="w-44 gap-1">
             <Text class={"text-sm font-medium " + look.text.secondary}>Status</Text>
-            <Select style={{ height: 44, fontSize: 16, width: 176 } as any} testID="expenses-status-filter" options={statuses} value={filterStatus()} onChange={({ value }: any) => { filterStatus.set(value); reload(); }} />
+            <Select accessibilityLabel="Status" style={{ height: 44, fontSize: 16, width: 176 } as any} testID="expenses-status-filter" options={statuses} value={filterStatus()} onChange={({ value }: any) => { filterStatus.set(value); reload(); }} />
           </View>
-          <View role="button" testID="expenses-apply" accessibilityLabel="Apply dates" onPress={reload} class={look.button.secondary}>
-            <Text class={"text-base font-medium " + look.text.primary}>Apply dates</Text>
-          </View>
+          <Button variant="secondary" testID="expenses-apply" accessibilityLabel="Apply dates" onPress={reload}>
+            Apply dates
+          </Button>
         </View>
 
         <View class={"flex-row overflow-hidden " + look.card}>
@@ -366,29 +357,29 @@ export function Expenses() {
                     <If when={i() > 0}>
                       <View class={"mx-4 " + look.separator} />
                     </If>
-                    <View
-                      role="button"
+                    <ListRow
                       testID={"expense-row-" + e().id}
                       accessibilityLabel={"Edit " + e().description}
                       onPress={() => startEdit(e())}
-                      class={row + " flex-row items-center justify-between gap-3"}
                     >
-                      <View class="flex-1 gap-1">
-                        <Text class={"text-base font-medium " + look.text.primary}>{e().description}</Text>
-                        <Text class={"text-sm " + look.text.secondary}>
-                          {e().categoryName} · {e().incurredOn}
-                        </Text>
+                      <View class="min-h-14 flex-1 flex-row items-center justify-between gap-3">
+                        <View class="flex-1 gap-1">
+                          <Text class={"text-base font-medium " + look.text.primary}>{e().description}</Text>
+                          <Text class={"text-sm " + look.text.secondary}>
+                            {e().categoryName} · {e().incurredOn}
+                          </Text>
+                        </View>
+                        <View class="items-end gap-1">
+                          <Text class={"text-base font-medium tabular-nums " + look.text.primary}>
+                            {money(major(e().amountMinor), dec())}
+                          </Text>
+                          <Text testID={"expense-paid-" + e().id} class={"text-sm tabular-nums " + look.text.secondary}>
+                            Paid {money(major(e().paidMinor), dec())} · Balance {money(major(e().dueMinor ?? 0), dec())}
+                          </Text>
+                          <Text testID={"expense-status-" + e().id} class={pill}>{expenseStatusLabel(e())}</Text>
+                        </View>
                       </View>
-                      <View class="items-end gap-1">
-                        <Text class={"text-base font-medium tabular-nums " + look.text.primary}>
-                          {money(major(e().amountMinor), dec())}
-                        </Text>
-                        <Text testID={"expense-paid-" + e().id} class={"text-sm tabular-nums " + look.text.secondary}>
-                          Paid {money(major(e().paidMinor), dec())} · Balance {money(major(e().dueMinor ?? 0), dec())}
-                        </Text>
-                        <Text testID={"expense-status-" + e().id} class={pill}>{expenseStatusLabel(e())}</Text>
-                      </View>
-                    </View>
+                    </ListRow>
                   </View>
                 )}
               </Each>
@@ -412,30 +403,19 @@ export function Expenses() {
               </If>
               <View class="gap-1">
                 <Text class={"text-sm font-medium " + look.text.secondary}>Category</Text>
-                <Select style={{ height: 44, fontSize: 16 } as any} testID="expense-category" options={expenseCatOptions()} value={eCat()} onChange={({ value }: any) => eCat.set(value)} />
+                <Select accessibilityLabel="Category" style={{ height: 44, fontSize: 16 } as any} testID="expense-category" options={expenseCatOptions()} value={eCat()} onChange={({ value }: any) => eCat.set(value)} />
               </View>
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Description</Text>
-                <Input class={field} testID="expense-description" value={eDesc()} onChange={({ value }: any) => eDesc.set(value)} />
-              </View>
+              <Field label="Description" testID="expense-description" value={eDesc()} onChange={({ value }: any) => eDesc.set(value)} />
               <View class="flex-row gap-3">
-                <View class="flex-1 gap-1">
-                  <Text class={"text-sm font-medium " + look.text.secondary}>Amount ({sym()})</Text>
-                  <Input class={field} testID="expense-amount" value={eAmount()} onChange={({ value }: any) => eAmount.set(value)} />
+                <View class="flex-1">
+                  <Field label={"Amount (" + sym() + ")"} testID="expense-amount" value={eAmount()} onChange={({ value }: any) => eAmount.set(value)} />
                 </View>
-                <View class="flex-1 gap-1">
-                  <Text class={"text-sm font-medium " + look.text.secondary}>Date</Text>
-                  <Input class={field} testID="expense-date" value={eDate()} onChange={({ value }: any) => eDate.set(value)} />
+                <View class="flex-1">
+                  <Field label="Date" testID="expense-date" value={eDate()} onChange={({ value }: any) => eDate.set(value)} />
                 </View>
               </View>
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Payee</Text>
-                <Input class={field} testID="expense-payee" value={ePayee()} onChange={({ value }: any) => ePayee.set(value)} />
-              </View>
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Notes</Text>
-                <Input class={field} testID="expense-notes" value={eNotes()} onChange={({ value }: any) => eNotes.set(value)} />
-              </View>
+              <Field label="Payee" testID="expense-payee" value={ePayee()} onChange={({ value }: any) => ePayee.set(value)} />
+              <Field label="Notes" testID="expense-notes" value={eNotes()} onChange={({ value }: any) => eNotes.set(value)} />
               <If when={eID() !== ""}>
                 <View class={"gap-2 p-4 " + look.card}>
                   <Text testID="expense-balance-note" class={"text-sm " + look.text.secondary}>
@@ -445,42 +425,32 @@ export function Expenses() {
                     <Text class={"text-sm " + look.text.muted}>Reverse payments before voiding or replacing.</Text>
                   </If>
                   <If when={editExpense()?.status === "active" && (editExpense()?.dueMinor ?? 0) > 0}>
-                    <View
-                      role="button"
-                      testID="expense-record-payment"
-                      accessibilityLabel="Record payment"
-                      onPress={() => startPayment(editExpense())}
-                      class={look.button.primary}
-                    >
-                      <Text class={"text-base font-medium " + look.text.onAccent}>Record payment</Text>
-                    </View>
+                    <Button variant="primary" testID="expense-record-payment" accessibilityLabel="Record payment" onPress={() => startPayment(editExpense())}>
+                      Record payment
+                    </Button>
                   </If>
                 </View>
-                <View class="gap-1">
-                  <Text class={"text-sm font-medium " + look.text.secondary}>Reason (required to edit or void)</Text>
-                  <Input class={field} testID="expense-reason" value={eReason()} onChange={({ value }: any) => eReason.set(value)} />
-                </View>
+                <Field label="Reason (required to edit or void)" testID="expense-reason" value={eReason()} onChange={({ value }: any) => eReason.set(value)} />
               </If>
             </View>
           </Scroll>
           <View class="flex-row flex-wrap items-center gap-2">
             <If when={eID() !== ""}>
-              <View role="button" testID="expense-void" accessibilityLabel="Void expense" onPress={remove} class={look.button.secondary}>
-                <Text class={"text-base font-medium " + look.text.primary}>Void expense</Text>
-              </View>
+              <Button variant="secondary" testID="expense-void" accessibilityLabel="Void expense" onPress={remove}>
+                Void expense
+              </Button>
             </If>
-            <View role="button" testID="expense-cancel" accessibilityLabel="Cancel" onPress={() => mode.set("list")} class={look.button.secondary}>
-              <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
-            </View>
-            <View
-              role="button"
+            <Button variant="secondary" testID="expense-cancel" accessibilityLabel="Cancel" onPress={() => mode.set("list")}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
               testID="expense-save"
               accessibilityLabel={eID() === "" ? "Save expense" : "Save replacement"}
               onPress={save}
-              class={look.button.primary}
             >
-              <Text class={"text-base font-medium " + look.text.onAccent}>{eID() === "" ? "Save expense" : "Save replacement"}</Text>
-            </View>
+              {eID() === "" ? "Save expense" : "Save replacement"}
+            </Button>
           </View>
         </View>
       </If>
@@ -492,26 +462,20 @@ export function Expenses() {
             {editExpense()?.description} · Balance {money(major(editExpense()?.dueMinor ?? 0), dec())}
           </Text>
           <View class="gap-3">
-            <View class="gap-1">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Amount ({sym()})</Text>
-              <Input class={field} testID="expense-payment-amount" value={pAmount()} onChange={({ value }: any) => pAmount.set(value)} />
-            </View>
+            <Field label={"Amount (" + sym() + ")"} testID="expense-payment-amount" value={pAmount()} onChange={({ value }: any) => pAmount.set(value)} />
             <View class="gap-1">
               <Text class={"text-sm font-medium " + look.text.secondary}>Method</Text>
-              <Select style={{ height: 44, fontSize: 16 } as any} testID="expense-payment-method" options={paymentMethods} value={pMethod()} onChange={({ value }: any) => pMethod.set(value)} />
+              <Select accessibilityLabel="Method" style={{ height: 44, fontSize: 16 } as any} testID="expense-payment-method" options={paymentMethods} value={pMethod()} onChange={({ value }: any) => pMethod.set(value)} />
             </View>
-            <View class="gap-1">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Reference (optional)</Text>
-              <Input class={field} testID="expense-payment-reference" value={pReference()} onChange={({ value }: any) => pReference.set(value)} />
-            </View>
+            <Field label="Reference (optional)" testID="expense-payment-reference" value={pReference()} onChange={({ value }: any) => pReference.set(value)} />
           </View>
           <View class="flex-row flex-wrap items-center gap-2">
-            <View role="button" testID="expense-payment-cancel" accessibilityLabel="Back" onPress={() => mode.set("expense")} class={look.button.secondary}>
-              <Text class={"text-base font-medium " + look.text.primary}>Back</Text>
-            </View>
-            <View role="button" testID="expense-payment-save" accessibilityLabel="Record payment" onPress={submitPayment} class={look.button.primary}>
-              <Text class={"text-base font-medium " + look.text.onAccent}>Record payment</Text>
-            </View>
+            <Button variant="secondary" testID="expense-payment-cancel" accessibilityLabel="Back" onPress={() => mode.set("expense")}>
+              Back
+            </Button>
+            <Button variant="primary" testID="expense-payment-save" accessibilityLabel="Record payment" onPress={submitPayment}>
+              Record payment
+            </Button>
           </View>
         </View>
       </If>
@@ -523,20 +487,11 @@ export function Expenses() {
           </Text>
           <Scroll class="flex-1">
             <View class="gap-3 pb-3">
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Name</Text>
-                <Input class={field} testID="category-name" value={cName()} onChange={({ value }: any) => cName.set(value)} />
-              </View>
-              <View
-                role="button"
-                testID="category-active"
-                accessibilityLabel="Toggle category active"
-                onPress={() => cActive.set(!cActive())}
-                class={(cActive() ? look.chip.on : look.chip.off) + " self-start"}
-              >
-                <Text class={"text-base font-medium " + (cActive() ? look.text.onAccent : look.text.primary)}>
+              <Field label="Name" testID="category-name" value={cName()} onChange={({ value }: any) => cName.set(value)} />
+              <View class="flex-row">
+                <Chip testID="category-active" accessibilityLabel="Toggle category active" selected={cActive()} onPress={() => cActive.set(!cActive())}>
                   {cActive() ? "Active" : "Inactive"}
-                </Text>
+                </Chip>
               </View>
               <Text class={"text-sm font-medium " + look.text.secondary}>Categories</Text>
               <If when={categories().length > 0}>
@@ -547,18 +502,14 @@ export function Expenses() {
                       <If when={i() > 0}>
                         <View class={"mx-4 " + look.separator} />
                       </If>
-                      <View
-                        role="button"
-                        testID={"expense-cat-row-" + c().id}
-                        accessibilityLabel={"Edit category " + c().name}
-                        onPress={() => startCategory(c())}
-                        class={look.row + " min-h-12 flex-row items-center justify-between gap-2 px-4 py-2 rounded-none"}
-                      >
-                        <Text class={"text-base " + look.text.primary}>{c().name}</Text>
-                        <If when={!c().active}>
-                          <Text class={pill}>Inactive</Text>
-                        </If>
-                      </View>
+                      <ListRow testID={"expense-cat-row-" + c().id} accessibilityLabel={"Edit category " + c().name} onPress={() => startCategory(c())}>
+                        <View class="min-h-12 flex-1 flex-row items-center justify-between gap-2">
+                          <Text class={"text-base " + look.text.primary}>{c().name}</Text>
+                          <If when={!c().active}>
+                            <Text class={pill}>Inactive</Text>
+                          </If>
+                        </View>
+                      </ListRow>
                     </View>
                   )}
                 </Each>
@@ -567,12 +518,12 @@ export function Expenses() {
             </View>
           </Scroll>
           <View class="flex-row flex-wrap items-center gap-2">
-            <View role="button" testID="category-cancel" accessibilityLabel="Back" onPress={() => mode.set("list")} class={look.button.secondary}>
-              <Text class={"text-base font-medium " + look.text.primary}>Back</Text>
-            </View>
-            <View role="button" testID="category-save" accessibilityLabel="Save category" onPress={saveCategory} class={look.button.primary}>
-              <Text class={"text-base font-medium " + look.text.onAccent}>Save category</Text>
-            </View>
+            <Button variant="secondary" testID="category-cancel" accessibilityLabel="Back" onPress={() => mode.set("list")}>
+              Back
+            </Button>
+            <Button variant="primary" testID="category-save" accessibilityLabel="Save category" onPress={saveCategory}>
+              Save category
+            </Button>
           </View>
         </View>
       </If>

@@ -1,5 +1,4 @@
 import { Scroll, signal, Text, View } from "nsgo";
-import { Input } from "nsgo/base";
 import { equalShares, getCheck, payPartWithMethod, planItems, splitCheck } from "app/split";
 import { listPaymentMethods } from "app/payments";
 import { splitChecksEnabled } from "app/settings";
@@ -7,11 +6,10 @@ import { money, appDecimals, refreshMoneyFormat } from "../ui/money";
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
-
-const chipClass = (on: boolean) => "px-5 py-3 " + (on ? look.chip.on : look.chip.off);
-const chipText = (on: boolean) => "text-base " + (on ? look.text.onAccent : look.text.primary);
-const stepper = "h-11 w-11 px-0 " + look.chip.off;
-const payButton = "min-h-11 justify-center px-5 py-3 " + look.button.primary;
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { PageHeader } from "../ui/PageHeader";
 
 export function Split(props: { billID: number; onClose: () => void }) {
   refreshMoneyFormat();
@@ -152,16 +150,10 @@ export function Split(props: { billID: number; onClose: () => void }) {
     <Scroll testID="split-screen" class="max-w-3xl flex-1">
       <View class="gap-4 pb-6">
       <View class="flex-row items-center justify-between">
-        <View
-          role="button"
-          testID="split-back"
-          accessibilityLabel="Back to payment"
-          onPress={() => props.onClose()}
-          class={"min-h-11 justify-center px-4 py-3 " + look.row}
-        >
+        <Button variant="plain" testID="split-back" accessibilityLabel="Back to payment" onPress={() => props.onClose()}>
           <Text class={"text-base " + look.text.secondary}>Payment</Text>
-        </View>
-        <Text role="header" class={"text-3xl font-semibold " + look.text.primary}>Split check</Text>
+        </Button>
+        <PageHeader>Split check</PageHeader>
         <View class="w-24" />
       </View>
 
@@ -172,17 +164,14 @@ export function Split(props: { billID: number; onClose: () => void }) {
       <View class="flex-row flex-wrap gap-2">
         <Each of={paymentMethods()} key={(m: any) => m.key}>
           {(m: any) => (
-            <View
-              role="button"
+            <Chip
               testID={"split-method-" + m().key}
               accessibilityLabel={"Pay by " + m().label}
+              selected={methodKey() === m().key}
               onPress={() => methodKey.set(m().key)}
-              class={chipClass(methodKey() === m().key)}
             >
-              <Text class={chipText(methodKey() === m().key)}>
-                {m().label}
-              </Text>
-            </View>
+              {m().label}
+            </Chip>
           )}
         </Each>
       </View>
@@ -214,70 +203,42 @@ export function Split(props: { billID: number; onClose: () => void }) {
 
       <If when={!isSplit()}>
         <View class="flex-row gap-2">
-          <View
-            role="button"
+          <Chip
             testID="split-mode-equal"
+            selected={mode() === "equal" && !more()}
             onPress={() => { mode.set("equal"); more.set(false); }}
-            class={chipClass(mode() === "equal" && !more())}
           >
-            <Text class={chipText(mode() === "equal" && !more())}>Equal</Text>
-          </View>
-          <View
-            role="button"
-            testID="split-more"
-            onPress={() => more.set(!more())}
-            class={chipClass(more())}
-          >
-            <Text class={chipText(more())}>More</Text>
-          </View>
+            Equal
+          </Chip>
+          <Chip testID="split-more" selected={more()} onPress={() => more.set(!more())}>
+            More
+          </Chip>
         </View>
       </If>
 
       <If when={!isSplit() && more()}>
         <View class="flex-row gap-2">
           <If when={checksEnabled()}>
-            <View
-              role="button"
-              testID="split-mode-items"
-              onPress={() => mode.set("items")}
-              class={chipClass(mode() === "items")}
-            >
-              <Text class={chipText(mode() === "items")}>By item</Text>
-            </View>
+            <Chip testID="split-mode-items" selected={mode() === "items"} onPress={() => mode.set("items")}>
+              By item
+            </Chip>
           </If>
-          <View
-            role="button"
-            testID="split-mode-amount"
-            onPress={() => mode.set("amount")}
-            class={chipClass(mode() === "amount")}
-          >
-            <Text class={chipText(mode() === "amount")}>By amount</Text>
-          </View>
+          <Chip testID="split-mode-amount" selected={mode() === "amount"} onPress={() => mode.set("amount")}>
+            By amount
+          </Chip>
         </View>
       </If>
 
       <If when={!isSplit() && !paid() && mode() === "equal" && !more()}>
         <View class="flex-row items-center gap-3">
           <Text class={"text-base " + look.text.primary}>Equal parts</Text>
-          <View
-            role="button"
-            testID="split-count-minus"
-            accessibilityLabel="Fewer parts"
-            onPress={() => stepCount(-1)}
-            class={stepper}
-          >
+          <Button variant="secondary" testID="split-count-minus" accessibilityLabel="Fewer parts" onPress={() => stepCount(-1)}>
             <Text class={"text-2xl " + look.text.primary}>−</Text>
-          </View>
+          </Button>
           <Text testID="split-count" class={"w-8 text-center text-lg " + look.text.primary}>{equalCount()}</Text>
-          <View
-            role="button"
-            testID="split-count-plus"
-            accessibilityLabel="More parts"
-            onPress={() => stepCount(1)}
-            class={stepper}
-          >
+          <Button variant="secondary" testID="split-count-plus" accessibilityLabel="More parts" onPress={() => stepCount(1)}>
             <Text class={"text-2xl " + look.text.primary}>+</Text>
-          </View>
+          </Button>
         </View>
       </If>
 
@@ -297,8 +258,8 @@ export function Split(props: { billID: number; onClose: () => void }) {
                   </Each>
                 </View>
                 <If when={canSplitAgain(p())}>
-                  <View
-                    role="button"
+                  <Button
+                    variant="secondary"
                     testID={"split-part-again-" + p().index}
                     accessibilityLabel={"Split " + p().label + " again"}
                     onPress={() => {
@@ -308,21 +269,19 @@ export function Split(props: { billID: number; onClose: () => void }) {
                       mode.set("items");
                       error.set("");
                     }}
-                    class={"mr-2 min-h-11 justify-center px-4 py-3 " + look.button.secondary}
                   >
-                    <Text class={"text-base font-medium " + look.text.primary}>Split again</Text>
-                  </View>
+                    Split again
+                  </Button>
                 </If>
                 <If when={p().paymentStatus !== "paid" && p().balance > 0}>
-                  <View
-                    role="button"
+                  <Button
+                    variant="primary"
                     testID={"split-part-pay-" + p().index}
                     accessibilityLabel={"Pay " + selectedMethod().label + " " + p().label}
                     onPress={() => pay(p().billID, p().balance)}
-                    class={payButton}
                   >
-                    <Text class={"text-base font-medium " + look.text.onAccent}>Pay {selectedMethod().label}</Text>
-                  </View>
+                    {"Pay " + selectedMethod().label}
+                  </Button>
                 </If>
                 <If when={p().paymentStatus === "paid"}>
                   <Text class={"text-base font-medium " + look.text.success}>Paid</Text>
@@ -342,15 +301,14 @@ export function Split(props: { billID: number; onClose: () => void }) {
                   <Text class={"text-base font-medium " + look.text.primary}>{p().label}</Text>
                   <Text testID={"split-share-" + p().key} class={"text-lg font-semibold " + look.text.primary}>{fmt(p().amount)}</Text>
                 </View>
-                <View
-                  role="button"
+                <Button
+                  variant="primary"
                   testID={"split-pay-" + p().key}
                   accessibilityLabel={"Pay " + selectedMethod().label + " " + p().label}
                   onPress={() => pay(props.billID, p().amount)}
-                  class={payButton}
                 >
-                  <Text class={"text-base font-medium " + look.text.onAccent}>Pay {selectedMethod().label}</Text>
-                </View>
+                  {"Pay " + selectedMethod().label}
+                </Button>
               </View>
             )}
           </Each>
@@ -366,25 +324,13 @@ export function Split(props: { billID: number; onClose: () => void }) {
           </If>
           <View class="flex-row items-center gap-3">
             <Text class={"text-base " + look.text.primary}>Parts</Text>
-            <View
-              role="button"
-              testID="split-count-minus"
-              accessibilityLabel="Fewer parts"
-              onPress={() => stepCount(-1)}
-              class={stepper}
-            >
+            <Button variant="secondary" testID="split-count-minus" accessibilityLabel="Fewer parts" onPress={() => stepCount(-1)}>
               <Text class={"text-2xl " + look.text.primary}>−</Text>
-            </View>
+            </Button>
             <Text testID="split-count" class={"w-8 text-center text-lg " + look.text.primary}>{count()}</Text>
-            <View
-              role="button"
-              testID="split-count-plus"
-              accessibilityLabel="More parts"
-              onPress={() => stepCount(1)}
-              class={stepper}
-            >
+            <Button variant="secondary" testID="split-count-plus" accessibilityLabel="More parts" onPress={() => stepCount(1)}>
               <Text class={"text-2xl " + look.text.primary}>+</Text>
-            </View>
+            </Button>
           </View>
           <Each of={itemPlans()} key={(p: any) => p.label}>
             {(p: any) => (
@@ -398,64 +344,47 @@ export function Split(props: { billID: number; onClose: () => void }) {
               </View>
             )}
           </Each>
-          <View
-            role="button"
-            testID="split-create"
-            accessibilityLabel="Create checks"
-            onPress={doSplitItems}
-            class={look.button.primary + " min-h-14 py-4"}
-          >
-            <Text class={"text-lg font-medium " + look.text.onAccent}>Create {count()} checks</Text>
-          </View>
+          <Button variant="primary" testID="split-create" accessibilityLabel="Create checks" onPress={doSplitItems}>
+            {"Create " + count() + " checks"}
+          </Button>
           <If when={resplitID() !== 0}>
-            <View
-              role="button"
+            <Button
+              variant="plain"
               testID="split-again-cancel"
               accessibilityLabel="Cancel split again"
               onPress={() => { resplitID.set(0); resplitLabel.set(""); count.set(2); }}
-              class={"min-h-11 items-center justify-center py-3 " + look.row}
             >
               <Text class={"text-base " + look.text.secondary}>Cancel</Text>
-            </View>
+            </Button>
           </If>
         </View>
       </If>
 
       <If when={!isSplit() && !paid() && mode() === "amount"}>
         <View class="gap-3">
-          <Text class={"text-base " + look.text.primary}>
-            Amount to pay by {selectedMethod().label}
-          </Text>
-          <Input
-            class={"py-3 text-xl " + look.input}
+          <Field
+            label={"Amount to pay by " + selectedMethod().label}
             testID="split-amount"
             value={amount()}
             keyboardType="decimal-pad"
             placeholder={String(balance())}
             onChange={({ value }: any) => amount.set(value)}
           />
-          <View
-            role="button"
+          <Button
+            variant="primary"
             testID="split-pay-amount"
             accessibilityLabel={"Pay this amount by " + selectedMethod().label}
             onPress={() => pay(props.billID, Number(amount() || "0"))}
-            class={look.button.primary + " min-h-14 py-4"}
           >
-            <Text class={"text-lg font-medium " + look.text.onAccent}>Pay {selectedMethod().label}</Text>
-          </View>
+            {"Pay " + selectedMethod().label}
+          </Button>
         </View>
       </If>
 
       <If when={isSplit() && view()?.parts?.length > 0}>
-        <View
-          role="button"
-          testID="split-done"
-          accessibilityLabel="Back to payment"
-          onPress={() => props.onClose()}
-          class={"min-h-11 items-center justify-center py-3 " + look.row}
-        >
+        <Button variant="plain" testID="split-done" accessibilityLabel="Back to payment" onPress={() => props.onClose()}>
           <Text class={"text-base " + look.text.secondary}>Back to payment</Text>
-        </View>
+        </Button>
       </If>
       </View>
     </Scroll>

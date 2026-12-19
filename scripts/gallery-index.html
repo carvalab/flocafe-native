@@ -1,19 +1,396 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FloCafe native: gallery iterations</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloCafe native: the café POS as one small program</title>
+<meta name="description" content="An unofficial native rebuild of FloCafe: one Go program, the same flo.db, the look of macOS, Windows and Linux, and measured numbers next to the Electron app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark}
-body{margin:0 auto;max-width:860px;padding:16px;font:15px -apple-system,system-ui,"Segoe UI",sans-serif}
-a{color:#0a6ad6}
-li{padding:10px 0;border-bottom:1px solid #8884;list-style:none}
-ul{padding:0}
-small{opacity:.75}
-</style></head><body>
-<h1>FloCafe native: screens per iteration</h1>
-<p>Each push to <a href="https://github.com/carvalab/flocafe-native">carvalab/flocafe-native</a> renders every screen on macOS, Windows and Linux, light and dark, in CI. Unofficial; not by the FloCafe team.</p>
-<ul id="l"><li>Loading…</li></ul>
+:root{
+  --bg:#e8e8e3;--surface:#dcdcd6;--ink:#181715;--muted:#55544e;
+  --accent:#3646f5;--accent-ink:#fff;--field:#181715;--field-ink:#e8e8e3;--field-soft:#a9a8a0;
+  --m:clamp(20px,4vw,56px);--gap:24px;
+  --s-small:clamp(.875rem,.85rem + .1vw,.9375rem);
+  --s-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --s-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --s-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --s-hero:clamp(3.25rem,1.6rem + 3.6vw,4.75rem);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--s-body)/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0}
+p{margin:0}
+.wrap{padding-inline:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;transition:transform .15s var(--ease),background-color .15s}
+.btn:hover{background:#2433d8}
+.btn:active{transform:scale(.97)}
+.link{font-weight:600;transition:opacity .15s}
+.link:hover{opacity:.75}
+.num{font-variant-numeric:tabular-nums}
+.soft{color:var(--muted)}
+section{scroll-margin-top:24px}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:24px}
+nav .word{font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px}
+nav .word svg{width:22px;height:22px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:var(--s-small)}
+nav ul a{text-decoration:none}
+nav ul a:hover{text-decoration:underline}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column}
+.hero-body{flex:1;display:grid;grid-template-columns:5fr 7fr;column-gap:clamp(32px,4vw,64px);align-items:stretch}
+.hero-text{padding-top:clamp(24px,6vh,88px);align-self:start}
+.hero h1{font-size:var(--s-hero)}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line>span{display:block;animation:rise .9s var(--ease) both}
+.line:nth-child(2)>span{animation-delay:.11s}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero .lede{max-width:40ch;margin-top:32px;font-size:var(--s-lead);line-height:1.35;animation:fade .6s .5s both}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:32px;animation:fade .6s .6s both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.stage{position:relative;margin-right:calc(var(--m) * -1);margin-top:8px;min-height:560px;background:var(--accent);
+  clip-path:polygon(0 72px,96px 0,100% 0,100% 100%,0 100%);padding:clamp(40px,3.5vw,56px) 0 clamp(24px,3vw,40px) clamp(28px,3vw,48px);overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.picker{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:20px;padding-right:var(--m);font:600 14px/1 Archivo,system-ui,sans-serif}
+.seg{display:inline-flex;background:rgba(0,0,0,.28);padding:3px;border-radius:9px}
+.seg button{all:unset;cursor:pointer;padding:9px 12px;border-radius:7px;color:#fff;min-height:20px;transition:background-color .15s,color .15s,transform .12s}
+.seg button:hover{background:rgba(255,255,255,.16)}
+.seg button:active{transform:scale(.96)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.shot{position:relative;width:calc(100% - var(--m));aspect-ratio:1440/900;background:#0003}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;transition:opacity .35s}
+.shot img.out{opacity:0}
+.cap{margin:14px 0 0;padding-right:var(--m);font-size:var(--s-small);color:#fff}
+
+/* numbers: dark field */
+.field{background:var(--field);color:var(--field-ink)}
+.field{overflow-x:clip}
+.soak{position:relative;min-height:92svh;padding-top:clamp(64px,10vh,120px);display:flex;flex-direction:column}
+.soak .fig{font-size:clamp(5rem,2rem + 9vw,10.5rem);line-height:.9;letter-spacing:-.04em}
+.soak .claim{font-size:var(--s-lead);margin-top:16px;max-width:30ch}
+.soak .vs{color:var(--field-soft);margin-top:12px;max-width:52ch}
+.bars{flex:1;display:grid;grid-template-columns:repeat(11,1fr);gap:8px;align-items:end;margin-top:48px;min-height:340px}
+.pair{position:relative;display:flex;align-items:end;gap:3px;height:100%;outline:none}
+.bar{flex:1;background:#3a3934;transition:filter .15s}
+.bar.n{background:var(--accent)}
+.pair:hover .bar,.pair:focus-visible .bar{filter:brightness(1.35)}
+.pair:focus-visible{outline:2px solid var(--field-ink);outline-offset:4px}
+.val{position:absolute;bottom:calc(var(--h) + 8px);left:0;font-size:clamp(1rem,.8rem + .6vw,1.5rem);white-space:nowrap}
+.pair .tip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 0px);top:-8px;height:max-content;background:var(--field-ink);color:var(--ink);font-size:14px;padding:6px 9px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
+.pair:hover .tip,.pair:focus-visible .tip{opacity:1}
+.pair:nth-child(-n+3) .tip{left:0;transform:none}
+.pair:nth-last-child(-n+3) .tip{left:auto;right:0;transform:none}
+.axis{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;padding:10px 0 28px;font-size:var(--s-small);color:var(--field-soft)}
+.key{display:flex;gap:24px;margin-top:20px;font-size:var(--s-small)}
+.key i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:#3a3934}
+.key .kn i{background:var(--accent)}
+
+/* proof tiles */
+.proof{padding-block:clamp(120px,14vw,200px) 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:var(--surface);padding:24px 24px 48px;min-height:220px;display:flex;flex-direction:column;gap:16px}
+.tile b{font-weight:400;font-size:clamp(2.5rem,1.6rem + 2.2vw,3.75rem);letter-spacing:-.03em;line-height:1}
+.tile p{font-size:var(--s-body)}
+.tile .soft{display:block;font-size:var(--s-small);margin-top:6px}
+.tile.head{grid-column:span 2;background:var(--accent);color:#fff}
+.tile.head h2{font-size:var(--s-head);max-width:12ch}
+.tile.head p{max-width:46ch}
+.fair{margin-top:28px;max-width:64ch}
+
+/* looks */
+.looks{padding-block:clamp(120px,14vw,200px) 0}
+.looks .intro{grid-column:1/span 4}
+.looks h2{font-size:var(--s-head)}
+.looks .intro p{margin-top:24px}
+.looks .intro .link{display:inline-block;margin-top:24px}
+.crops{grid-column:5/span 8;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.crops figure{margin:0;min-width:0}
+.crop{aspect-ratio:3/4;overflow:hidden;background:var(--surface)}
+.crop img{width:900px;max-width:none;height:auto}
+.crops figcaption{margin-top:14px;font-size:var(--s-small)}
+.crops figcaption b{display:block;font-size:var(--s-body);font-weight:600}
+
+/* day */
+.day{padding-block:clamp(120px,14vw,200px) clamp(96px,9vw,140px)}
+.day>h2{font-size:var(--s-head);margin-bottom:64px}
+.step{row-gap:20px;margin-bottom:96px}
+.step:last-child{margin-bottom:0}
+.step .fact{grid-column:1/span 3;font-size:var(--s-small);color:var(--muted)}
+.step .fact b{display:block;font-size:clamp(2.25rem,1.5rem + 2vw,3.25rem);font-weight:400;letter-spacing:-.03em;line-height:1;margin-bottom:10px;color:var(--ink)}
+.step .stage-p{grid-column:4/span 7;font-size:var(--s-body);line-height:1.6;color:var(--muted);max-width:62ch}
+.stage-p strong{color:var(--ink);font-weight:600}
+.ev{grid-column:4/span 9;overflow:hidden;aspect-ratio:1440/900;background:var(--surface)}
+.ev img{width:100%;height:auto}
+
+/* status list */
+.status{padding-block:clamp(96px,9vw,140px)}
+.status .intro{grid-column:1/span 4}
+.status h2{font-size:var(--s-head)}
+.status .intro p{margin-top:24px}
+.rows{grid-column:6/span 6}
+.group{margin-bottom:40px}
+.group h3{font-size:var(--s-body);letter-spacing:0;color:var(--field-soft);margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:24px;align-items:baseline;min-height:40px;padding-block:7px}
+.row span:first-child{display:flex;gap:10px;align-items:baseline}
+.row span:last-child{font-size:var(--s-small);color:var(--field-soft);text-align:right;flex-shrink:0}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;align-self:center;background:#7c7b74}
+.dot.ok{background:var(--accent)}
+.dot.no{background:#e8e8e3}
+
+/* iterations */
+.its{padding-block:clamp(96px,9vw,140px) 0}
+.its .intro{grid-column:1/span 4}
+.its h2{font-size:var(--s-head)}
+.its .intro p{margin-top:24px}
+.its ul{grid-column:5/span 8;list-style:none;margin:0;padding:0}
+.its li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:16px 0;transition:background-color .15s}
+.its li+li{margin-top:8px}
+.its li:first-child{background:var(--surface);padding:20px;margin-bottom:8px}
+.its li a.t{font-weight:600;text-decoration:none}
+.its li a.t:hover{text-decoration:underline}
+.its li .meta{font-size:var(--s-small);color:var(--muted);text-align:right;white-space:nowrap}
+.its li .more{grid-column:1/-1;font-size:var(--s-small);display:flex;gap:20px;flex-wrap:wrap}
+
+footer{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:baseline;padding:30svh var(--m) 30px;font-size:var(--s-small)}
+footer .c{display:flex;gap:24px}
+footer .r{text-align:right;color:var(--muted)}
+footer .l{color:var(--muted)}
+
+/* entrances (only when JS runs) */
+.js .rv>*{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.in>*{opacity:1;transform:none}
+.js .rv.in>*:nth-child(2){transition-delay:.08s}
+.js .rv.in>*:nth-child(3){transition-delay:.16s}
+.js .rv.in>*:nth-child(4){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv>*{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:1100px){
+  .hero-body{grid-template-columns:1fr}
+  .stage{margin-top:48px}
+  .hero .lede{max-width:44ch}
+}
+@media (max-width:900px){
+  nav ul{display:none}
+  .stage{margin-left:calc(var(--m) * -1);clip-path:polygon(0 48px,72px 0,100% 0,100% 100%,0 100%);padding:48px 0 24px 20px;min-height:420px}
+  .shot{width:720px}
+  .looks .intro,.crops,.step .fact,.step .stage-p,.ev,.status .intro,.rows,.its .intro,.its ul{grid-column:1/-1}
+  .seg{flex-wrap:wrap}
+  .picker{padding-right:20px}
+  .ev{aspect-ratio:4/3}
+  .ev img{width:190%;max-width:none}
+  .step{margin-bottom:64px}
+  .crops{margin-top:40px;grid-template-columns:1fr;gap:32px}
+  .crop{aspect-ratio:4/3}
+  .rows,.its ul{margin-top:40px}
+  .tiles{grid-template-columns:1fr 1fr;gap:6px}
+  .tile{min-height:170px;padding:18px 18px 44px}
+  .cap{padding-right:20px}
+  .tile.head{grid-column:1/-1;min-height:0}
+  .bars{grid-template-columns:repeat(11,1fr);gap:4px;min-height:260px}
+  .axis{gap:4px;font-size:12px}
+  .axis span:nth-child(even){visibility:hidden}
+  .val{display:none}
+  footer{grid-template-columns:1fr;gap:8px;padding-top:20svh}
+  footer .r{text-align:left}
+}
+</style>
+</head>
+<body>
+<header class="hero wrap" id="top">
+  <nav aria-label="Main">
+    <a class="word" href="#top"><svg viewBox="0 0 88 88" aria-hidden="true"><path fill="#3646f5" d="M14 8 62 22 70 42 46 52 56 80 22 60Z"/></svg>FloCafe native</a>
+    <ul>
+      <li><a href="#screens">Screens</a></li>
+      <li><a href="#numbers">Numbers</a></li>
+      <li><a href="#day">A day</a></li>
+      <li><a href="#status">Status</a></li>
+      <li><a href="#gallery">Every push</a></li>
+    </ul>
+  </nav>
+  <div class="hero-body">
+  <div class="hero-text">
+    <h1><span class="line"><span>FloCafe, rebuilt</span></span><span class="line"><span>as a native app</span></span></h1>
+    <p class="lede">The same café point of sale, as one small Go program. It opens your flo.db as it is, and it looks at home on macOS, Windows and Linux.</p>
+    <div class="acts">
+      <a class="btn" href="https://github.com/carvalab/flocafe-native/blob/main/docs/REPORT.md">Read the report</a>
+      <a class="link" href="https://github.com/carvalab/flocafe-native">Source on GitHub</a>
+    </div>
+  </div>
+  <div class="stage" id="screens">
+    <div class="picker" data-ui role="group" aria-label="Choose what the screenshot shows">
+      <div class="seg" role="group" aria-label="System" data-k="os"><button data-v="macos">macOS</button><button data-v="windows">Windows</button><button data-v="linux">Linux</button></div>
+      <div class="seg" role="group" aria-label="Look" data-k="scheme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
+      <div class="seg" role="group" aria-label="Screen" data-k="name"><button data-v="pos">Counter</button><button data-v="pay">Pay</button><button data-v="kitchen">Kitchen</button><button data-v="tables">Tables</button><button data-v="dashboard">Day</button><button data-v="orders">Orders</button></div>
+    </div>
+    <div class="shot" data-ui><img id="shot" src="showcase/macos-light-pos.jpg" width="1440" height="900" alt="The FloCafe native counter screen on macOS, light"></div>
+    <p class="cap" id="cap" aria-live="polite">macOS, light. Taken by CI on a real macOS runner at every push.</p>
+  </div>
+  </div>
+</header>
+
+<main>
+<section class="field" id="numbers" aria-labelledby="soak-h">
+  <div class="soak wrap">
+    <div class="rv">
+      <h2 class="fig num" id="soak-h">276 MB</h2>
+      <p class="claim">after 30 minutes of sales on a year of orders.</p>
+      <p class="vs">The Electron app ran the same loop on the same 54,857 orders and grew from 450 MB to 1,034 MB. Memory is PSS, sampled every 3 minutes.</p>
+    </div>
+    <div class="bars" id="bars" data-ui role="img" aria-label="Memory over 30 minutes. Electron grows from 450 to 1,054 megabytes; native grows from 241 to 276 megabytes."></div>
+    <div class="axis num" aria-hidden="true"><span>0 min</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span><span>27</span><span>30</span></div>
+    <div class="key" aria-hidden="true"><span><i></i>Electron (FloCafe today)</span><span class="kn"><i></i>Native</span></div>
+  </div>
+</section>
+
+<section class="proof wrap" aria-labelledby="proof-h">
+  <div class="tiles rv">
+    <div class="tile head"><h2 id="proof-h">Same machine, same data</h2><p>Both apps, one Linux PC, the same harness, 7 runs each. The middle run counts.</p></div>
+    <div class="tile"><b class="num">376 ms</b><p>from launch to ready. <span class="soft">Electron: 1,765 ms.</span></p></div>
+    <div class="tile"><b class="num">189 MB</b><p>of memory once ready. <span class="soft">Electron: 487 MB.</span></p></div>
+    <div class="tile"><b class="num">1</b><p>process. <span class="soft">Electron: 6.</span></p></div>
+    <div class="tile"><b class="num">0%</b><p>CPU while it waits. <span class="soft">Electron: 4.2%.</span></p></div>
+    <div class="tile"><b class="num">79.5 MB</b><p>one file to ship. <span class="soft">Electron: a 468 MB folder.</span></p></div>
+    <div class="tile"><b class="num">49 ms</b><p>dashboard on a year of orders. <span class="soft">FloCafe's 6 report routes: 1,315 ms.</span></p></div>
+  </div>
+  <p class="fair">Fair warning: start, memory, process and CPU were measured when the native app had its first flow only, against the whole Electron app. The program has grown since, so part of that gap will close. The 30-minute run and the size are from the fuller app. <a class="link" href="https://github.com/carvalab/flocafe-native/blob/main/docs/bench.md">How it was measured</a></p>
+</section>
+
+<section class="looks wrap" aria-labelledby="looks-h">
+  <div class="grid">
+    <div class="intro rv">
+      <h2 id="looks-h">One layout, three homes</h2>
+      <p>The screens are written once, in TSX. Each system gets its own window frame, type, controls and accent, so the app looks like it belongs next to Finder, Explorer or Files.</p>
+      <a class="link" id="cmp" href="compare.html">See it next to each system's own apps</a>
+    </div>
+    <div class="crops rv">
+      <figure><div class="crop"><img data-crop="macos" src="showcase/macos-light-pos.jpg" width="1440" height="900" alt="The counter on macOS: sidebar and system blue" loading="lazy"></div><figcaption><b>macOS</b>Traffic lights, a translucent sidebar, the system type and the system blue.</figcaption></figure>
+      <figure><div class="crop"><img data-crop="windows" src="showcase/windows-light-pos.jpg" width="1440" height="900" alt="The counter on Windows 11" loading="lazy"></div><figcaption><b>Windows 11</b>Fluent controls, caption buttons, the system type and the Mica backdrop.</figcaption></figure>
+      <figure><div class="crop"><img data-crop="linux" src="showcase/linux-light-pos.jpg" width="1440" height="900" alt="The counter on Linux" loading="lazy"></div><figcaption><b>Linux</b>An Adwaita header bar, rounded controls and the GNOME blue.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="day wrap" id="day" aria-labelledby="day-h">
+  <h2 id="day-h" class="rv"><span>A day at the café</span></h2>
+  <div class="grid step rv">
+    <p class="fact"><b>Same taps</b>or fewer than FloCafe, for each timed task, checked by CI.</p>
+    <p class="stage-p"><strong>At the counter,</strong> a tap adds a dish to the table's order. Hold it, send it to the kitchen, or take the money. The steps that keep the cash right stay where FloCafe has them.</p>
+    <div class="ev"><img src="showcase/macos-light-pos.jpg" width="1440" height="900" alt="The counter with a table's order and the Pay button" loading="lazy"></div>
+  </div>
+  <div class="grid step rv">
+    <p class="fact"><b>Byte for byte</b>the same receipt FloCafe prints for the same sale.</p>
+    <p class="stage-p"><strong>To take payment,</strong> pick cash or card, type the amount or tap a quick note, and split the bill when a table asks.</p>
+    <div class="ev"><img src="showcase/linux-light-pay.jpg" width="1440" height="900" alt="The payment screen" loading="lazy"></div>
+  </div>
+  <div class="grid step rv">
+    <p class="fact"><b class="num">133 ms</b>median from a waiter's order to the kitchen screen. The slowest of 10 took 234 ms.</p>
+    <p class="stage-p"><strong>In the kitchen,</strong> each order arrives as a ticket, on the POS or on any screen with a browser. Cooks move each dish from pending to ready.</p>
+    <div class="ev"><img src="showcase/windows-dark-kitchen.jpg" width="1440" height="900" alt="Kitchen tickets with their items and status" loading="lazy"></div>
+  </div>
+  <div class="grid step rv">
+    <p class="fact"><b class="num">49 ms</b>to open the dashboard on a year of orders. FloCafe's report routes take 1,315 ms.</p>
+    <p class="stage-p"><strong>At close,</strong> the day's sales, payments and best sellers are on one screen, and every row matches what FloCafe writes for the same sales.</p>
+    <div class="ev"><img src="showcase/linux-light-dashboard.jpg" width="1440" height="900" alt="The dashboard: sales by hour, payments and top products" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="status field" id="status" aria-labelledby="status-h">
+  <div class="wrap grid">
+    <div class="intro rv">
+      <h2 id="status-h">Where it stands</h2>
+      <p>An honest list for FloCafe's maintainers. The report has the detail, and an audit lists every gap.</p>
+    </div>
+    <div class="rows rv">
+      <div class="group"><h3>Works today</h3>
+        <div class="row"><span><i class="dot ok"></i>Every screen used by a quarter of installs or more</span><span>thinner in places</span></div>
+        <div class="row"><span><i class="dot ok"></i>Your flo.db, with FloCafe's own migrations</span><span class="num">v162</span></div>
+        <div class="row"><span><i class="dot ok"></i>A business day, row for row, receipt byte for byte</span><span>checked on each merge</span></div>
+        <div class="row"><span><i class="dot ok"></i>Kitchen screen and waiter app on one hub</span><span>LAN, PIN login</span></div>
+        <div class="row"><span><i class="dot ok"></i>Kitchen screen in any browser</span><span class="num">10.9 MB</span></div>
+        <div class="row"><span><i class="dot ok"></i>Every status change through a state machine</span><span>enforced by a test</span></div>
+      </div>
+      <div class="group"><h3>Not yet</h3>
+        <div class="row"><span><i class="dot"></i>Items FloCafe has that this app lacks</span><span class="num">37 listed</span></div>
+        <div class="row"><span><i class="dot"></i>Settings that save but do nothing yet</span><span class="num">4</span></div>
+        <div class="row"><span><i class="dot"></i>Waiter app on a real Android phone</span><span>builds, not run</span></div>
+      </div>
+      <div class="group"><h3>Not tested here</h3>
+        <div class="row"><span><i class="dot no"></i>Real receipt printers</span><span>the bytes are tested</span></div>
+        <div class="row"><span><i class="dot no"></i>Touch screens and screen readers</span><span>labels are tested</span></div>
+        <div class="row"><span><i class="dot no"></i>Real staff on a real shift</span><span>not yet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="its wrap" id="gallery" aria-labelledby="its-h">
+  <div class="grid">
+    <div class="intro rv">
+      <h2 id="its-h">Every push, every screen</h2>
+      <p>Each change renders all screens on real macOS, Windows and Linux machines, light and dark, and publishes them here. The last ten stay.</p>
+    </div>
+    <ul id="l" aria-live="polite"><li>Loading the latest runs…</li></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="l">Unofficial. Not made by the FloCafe team.</span>
+  <span class="c"><a href="https://github.com/carvalab/flocafe-native">GitHub</a><a href="https://github.com/carvalab/flocafe-native/blob/main/docs/REPORT.md">Report</a><a href="https://github.com/carvalab/flocafe-native/blob/main/docs/E2E-REPORT.md">Audit</a></span>
+  <span class="r">2026</span>
+</footer>
+
 <script>
-window.onerror=m=>{document.getElementById("l").textContent="Error: "+m};
-fetch("iterations.json").then(r=>r.json()).then(a=>{document.getElementById("l").innerHTML=a.map((i,k)=>
- `<li><a href="${i.id}/"><b>${i.title}</b></a>${k==0?" (latest)":""}<br><small>${i.date} · ${i.sha.slice(0,7)} · ${i.screens} screens · ${i.changed==null?"first iteration":i.changed+" changed"} · <a href="${i.id}/compare.html">next to OS apps</a> · <a href="${i.run}">CI run</a></small></li>`).join("")})
-.catch(e=>{document.getElementById("l").textContent="Could not load: "+e});
-</script></body></html>
+document.documentElement.classList.add("js");
+const $=s=>document.querySelector(s);
+window.onerror=m=>{const l=$("#l");if(l&&l.textContent.startsWith("Loading"))l.textContent="Error: "+m};
+
+// Live thing: the visitor's own system first, then any OS, look and screen.
+const names={macos:"macOS",windows:"Windows",linux:"Linux"},screens={pos:"counter",pay:"payment screen",kitchen:"kitchen",tables:"tables",dashboard:"day dashboard",orders:"orders list"};
+const ua=navigator.userAgent;
+const st={os:/Windows/.test(ua)?"windows":/Linux|X11/.test(ua)&&!/Android/.test(ua)?"linux":"macos",scheme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",name:"pos"};
+let meta={};
+function show(){
+  document.querySelectorAll(".seg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st[g.dataset.k])));
+  const img=$("#shot"),f=`${st.os}-${st.scheme}-${st.name}`,src=`showcase/${f}.jpg`,m=meta[f];
+  $("#cap").textContent=`${names[st.os]}, ${st.scheme}. Taken by CI on a real ${names[st.os]} runner`+(m?` on ${m.date}, commit ${m.sha.slice(0,7)}.`:" at every push.");
+  if(img.getAttribute("src")===src)return;
+  const next=new Image();next.onload=()=>{img.classList.add("out");setTimeout(()=>{img.src=src;img.alt=`The FloCafe native ${screens[st.name]} on ${names[st.os]}, ${st.scheme}`;img.classList.remove("out")},150)};
+  next.onerror=()=>{$("#cap").textContent=`No ${names[st.os]} ${st.scheme} picture of the ${screens[st.name]} in this build.`};
+  next.src=src;
+}
+document.querySelectorAll(".seg").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[g.dataset.k]=b.dataset.v;show()}));
+fetch("showcase/showcase.json").then(r=>r.ok?r.json():[]).then(a=>{for(const x of a)meta[`${x.os}-${x.scheme}-${x.name}`]=x;show()}).catch(()=>show());
+
+// The 30-minute soak, from bench/results/soak-*-flo-1y.csv (PSS in MB, every 3 minutes).
+const el=[450,702,756,754,842,820,845,925,999,1041,1054],na=[241,249,256,257,261,262,265,268,270,274,276],max=1100;
+$("#bars").innerHTML=el.map((e,i)=>{const n=na[i],lab=[0,5,10].includes(i);return `<div class="pair" tabindex="0" aria-label="Minute ${i*3}: Electron ${e} MB, native ${n} MB"><span class="tip num">${i*3} min · Electron ${e} · native ${n} MB</span><div class="bar" style="height:${e/max*100}%"></div><div class="bar n" style="height:${n/max*100}%"></div>${lab?`<span class="val num" style="--h:${e/max*100}%">${e}</span>`:""}</div>`}).join("");
+
+// Entrances, once per block.
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll(".rv").forEach(n=>io.observe(n));
+
+// The runs list, newest first.
+fetch("iterations.json").then(r=>r.json()).then(a=>{
+  if(a[0])$("#cmp").href=a[0].id+"/compare.html";
+  $("#l").innerHTML=a.map((i,k)=>`<li><a class="t" href="${i.id}/">${k==0?"Latest: ":""}${i.title.replace(/[<&]/g,c=>c=="<"?"&lt;":"&amp;")}</a><span class="meta num">${i.date}</span><span class="more"><span class="soft num">${i.screens} screens · ${i.changed==null?"first run":i.changed+" changed"} · ${i.sha.slice(0,7)}</span><a href="${i.id}/compare.html">Next to the OS apps</a><a href="${i.run}">CI run</a></span></li>`).join("");
+}).catch(e=>{$("#l").textContent="Could not load the runs list: "+e});
+</script>
+</body>
+</html>

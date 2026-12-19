@@ -316,6 +316,7 @@ jobs:
         run: |
           set -euo pipefail
           pip install --quiet pillow
+          python3 scripts/gallery-site.py --self-test
           git clone --quiet --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" site || mkdir -p site
           rm -rf site/.git
           python3 scripts/gallery-site.py art site "$GITHUB_RUN_ID" "$GITHUB_SHA" "$RUN_URL" "${MESSAGE%%$'\n'*}" refs

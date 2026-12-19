@@ -1,5 +1,4 @@
 import { Scroll, signal, Text, View } from "nsgo";
-import { Input } from "nsgo/base";
 import { Select } from "nsgo/ui";
 import {
   deleteSupply,
@@ -14,6 +13,11 @@ import {
 import { currentUserID } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Field } from "../ui/Field";
+import { ListRow } from "../ui/ListRow";
+import { PageHeader } from "../ui/PageHeader";
 
 const units = [
   { value: "each", label: "each" },
@@ -31,8 +35,6 @@ const moveTypes = [
 ];
 
 const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
-const field = look.input + " min-h-11 py-3";
-const row = look.row + " min-h-16 gap-1 px-4 py-3 rounded-none";
 
 function num(v: string): number {
   const n = Number(String(v).trim());
@@ -207,6 +209,7 @@ export function Inventory() {
 
   return (
     <View testID="inventory-screen" class="flex-1 gap-4">
+      <PageHeader>Inventory</PageHeader>
       <If when={error() !== ""}>
         <ErrorBanner testID="inventory-error" text={error()} />
       </If>
@@ -218,74 +221,56 @@ export function Inventory() {
 
       <If when={mode() === "list"}>
         <View class="flex-row flex-wrap items-center justify-end gap-2">
-          <View
-            role="button"
+          <Button
+            variant="secondary"
             testID="inventory-advanced"
             accessibilityLabel={advanced() ? "Hide advanced" : "Advanced"}
             onPress={() => {
               advanced.set(!advanced());
               if (!advanced() && csvOut() === "") doExport();
             }}
-            class={look.button.secondary}
           >
-            <Text class={"text-base font-medium " + look.text.primary}>{advanced() ? "Hide advanced" : "Advanced"}</Text>
-          </View>
-          <View role="button" testID="inventory-add" accessibilityLabel="Add supply" onPress={startNew} class={look.button.primary}>
-            <Text class={"text-base font-medium " + look.text.onAccent}>Add supply</Text>
-          </View>
+            {advanced() ? "Hide advanced" : "Advanced"}
+          </Button>
+          <Button variant="primary" testID="inventory-add" accessibilityLabel="Add supply" onPress={startNew}>
+            Add supply
+          </Button>
         </View>
 
         <If when={advanced()}>
           <View class={"max-w-2xl gap-3 p-4 " + look.card}>
-            <Text class={"text-base font-semibold " + look.text.primary}>Supplies CSV</Text>
-            <View role="button" testID="inventory-export" accessibilityLabel="Export supplies CSV" onPress={doExport} class={look.button.secondary}>
-              <Text class={"text-base font-medium " + look.text.primary}>Export supplies CSV</Text>
-            </View>
-            <Input
+            <Button variant="secondary" testID="inventory-export" accessibilityLabel="Export supplies CSV" onPress={doExport}>
+              Export supplies CSV
+            </Button>
+            <Field
+              label="Supplies CSV"
               multiline={true}
-              class={field + " min-h-28"}
               testID="inventory-csv-out"
               value={csvOut()}
               onChange={({ value }: any) => csvOut.set(value)}
             />
-            <Text class={"text-sm " + look.text.secondary}>
-              Import (columns: name, base_unit, opening_stock, low_stock_threshold, is_active)
-            </Text>
-            <Input
+            <Field
+              label="Import (columns: name, base_unit, opening_stock, low_stock_threshold, is_active)"
               multiline={true}
-              class={field + " min-h-28"}
               testID="inventory-csv-in"
               value={csvIn()}
               onChange={({ value }: any) => csvIn.set(value)}
             />
             <View class="flex-row flex-wrap items-center gap-2">
-              <View
-                role="button"
+              <Button
+                variant="secondary"
                 testID="inventory-template"
                 accessibilityLabel="Use template"
                 onPress={() => csvIn.set(suppliesTemplate(currentUserID()))}
-                class={look.button.secondary}
               >
-                <Text class={"text-base font-medium " + look.text.primary}>Use template</Text>
-              </View>
-              <View
-                role="button"
-                testID="inventory-import-preview"
-                accessibilityLabel="Preview import"
-                onPress={() => doImport(true)}
-                class={look.button.secondary}
-              >
-                <Text class={"text-base font-medium " + look.text.primary}>Preview import</Text>
-              </View>
-              <View
-                role="button"
-                testID="inventory-import-apply"
-                accessibilityLabel="Import"
-                onPress={() => doImport(false)}
-                class={look.button.primary}
-              >
-                <Text class={"text-base font-medium " + look.text.onAccent}>Import</Text>
-              </View>
+                Use template
+              </Button>
+              <Button variant="secondary" testID="inventory-import-preview" accessibilityLabel="Preview import" onPress={() => doImport(true)}>
+                Preview import
+              </Button>
+              <Button variant="primary" testID="inventory-import-apply" accessibilityLabel="Import" onPress={() => doImport(false)}>
+                Import
+              </Button>
             </View>
             <If when={importNote() !== ""}>
               <Text testID="inventory-import-note" class={"text-sm " + look.text.secondary}>{importNote()}</Text>
@@ -308,21 +293,17 @@ export function Inventory() {
                     <If when={i() > 0}>
                       <View class={"mx-4 " + look.separator} />
                     </If>
-                    <View
-                      role="button"
-                      testID={"supply-row-" + s().id}
-                      accessibilityLabel={"Edit " + s().name}
-                      onPress={() => startEdit(s())}
-                      class={row + " flex-row items-center justify-between gap-3"}
-                    >
-                      <View class="flex-1 gap-1">
-                        <Text class={"text-base font-medium " + look.text.primary}>{s().name}</Text>
-                        <Text class={"text-sm tabular-nums " + look.text.secondary}>{stockText(s())}</Text>
+                    <ListRow testID={"supply-row-" + s().id} accessibilityLabel={"Edit " + s().name} onPress={() => startEdit(s())}>
+                      <View class="min-h-14 flex-1 flex-row items-center justify-between gap-3">
+                        <View class="flex-1 gap-1">
+                          <Text class={"text-base font-medium " + look.text.primary}>{s().name}</Text>
+                          <Text class={"text-sm tabular-nums " + look.text.secondary}>{stockText(s())}</Text>
+                        </View>
+                        <If when={!s().active}>
+                          <Text class={pill}>Hidden</Text>
+                        </If>
                       </View>
-                      <If when={!s().active}>
-                        <Text class={pill}>Hidden</Text>
-                      </If>
-                    </View>
+                    </ListRow>
                   </View>
                 )}
               </Each>
@@ -372,56 +353,38 @@ export function Inventory() {
           </Text>
           <Scroll class="flex-1">
             <View class="gap-3 pb-3 pr-1">
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Name</Text>
-                <Input class={field} testID="inventory-name" value={sName()} onChange={({ value }: any) => sName.set(value)} />
-              </View>
+              <Field label="Name" testID="inventory-name" value={sName()} onChange={({ value }: any) => sName.set(value)} />
               <View class="gap-1">
                 <Text class={"text-sm font-medium " + look.text.secondary}>Unit</Text>
-                <Select style={{ height: 44, fontSize: 16 } as any} testID="inventory-unit" options={units} value={sUnit()} onChange={({ value }: any) => sUnit.set(value)} />
+                <Select accessibilityLabel="Unit" style={{ height: 44, fontSize: 16 } as any} testID="inventory-unit" options={units} value={sUnit()} onChange={({ value }: any) => sUnit.set(value)} />
               </View>
               <If when={sID() === ""}>
-                <View class="gap-1">
-                  <Text class={"text-sm font-medium " + look.text.secondary}>Opening stock</Text>
-                  <Input class={field} testID="inventory-opening" value={sOpening()} onChange={({ value }: any) => sOpening.set(value)} />
-                </View>
+                <Field label="Opening stock" testID="inventory-opening" value={sOpening()} onChange={({ value }: any) => sOpening.set(value)} />
               </If>
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Low stock threshold</Text>
-                <Input class={field} testID="inventory-threshold" value={sThreshold()} onChange={({ value }: any) => sThreshold.set(value)} />
-              </View>
-              <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Unit cost (per base unit)</Text>
-                <Input class={field} testID="inventory-cost" value={sCost()} onChange={({ value }: any) => sCost.set(value)} />
-              </View>
-              <View
-                role="button"
-                testID="inventory-active"
-                accessibilityLabel="Toggle supply visibility"
-                onPress={() => sActive.set(!sActive())}
-                class={(sActive() ? look.chip.on : look.chip.off) + " self-start"}
-              >
-                <Text class={"text-base font-medium " + (sActive() ? look.text.onAccent : look.text.primary)}>
+              <Field label="Low stock threshold" testID="inventory-threshold" value={sThreshold()} onChange={({ value }: any) => sThreshold.set(value)} />
+              <Field label="Unit cost (per base unit)" testID="inventory-cost" value={sCost()} onChange={({ value }: any) => sCost.set(value)} />
+              <View class="flex-row">
+                <Chip testID="inventory-active" accessibilityLabel="Toggle supply visibility" selected={sActive()} onPress={() => sActive.set(!sActive())}>
                   {sActive() ? "Active" : "Archived (hidden)"}
-                </Text>
+                </Chip>
               </View>
             </View>
           </Scroll>
           <View class="flex-row flex-wrap items-center gap-2">
             <If when={sID() !== ""}>
-              <View role="button" testID="inventory-movement" accessibilityLabel="Stock movement" onPress={startMovement} class={look.button.secondary}>
-                <Text class={"text-base font-medium " + look.text.primary}>Stock movement</Text>
-              </View>
-              <View role="button" testID="inventory-delete" accessibilityLabel="Archive" onPress={remove} class={look.button.secondary}>
-                <Text class={"text-base font-medium " + look.text.primary}>Archive</Text>
-              </View>
+              <Button variant="secondary" testID="inventory-movement" accessibilityLabel="Stock movement" onPress={startMovement}>
+                Stock movement
+              </Button>
+              <Button variant="secondary" testID="inventory-delete" accessibilityLabel="Archive" onPress={remove}>
+                Archive
+              </Button>
             </If>
-            <View role="button" testID="inventory-cancel" accessibilityLabel="Cancel" onPress={() => mode.set("list")} class={look.button.secondary}>
-              <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
-            </View>
-            <View role="button" testID="inventory-save" accessibilityLabel="Save supply" onPress={save} class={look.button.primary}>
-              <Text class={"text-base font-medium " + look.text.onAccent}>Save supply</Text>
-            </View>
+            <Button variant="secondary" testID="inventory-cancel" accessibilityLabel="Cancel" onPress={() => mode.set("list")}>
+              Cancel
+            </Button>
+            <Button variant="primary" testID="inventory-save" accessibilityLabel="Save supply" onPress={save}>
+              Save supply
+            </Button>
           </View>
         </View>
       </If>
@@ -431,29 +394,25 @@ export function Inventory() {
           <Text class={"text-xl font-semibold " + look.text.primary}>Stock movement</Text>
           <View class="gap-1">
             <Text class={"text-sm font-medium " + look.text.secondary}>Type</Text>
-            <Select style={{ height: 44, fontSize: 16 } as any} testID="inventory-move-type" options={moveTypes} value={mType()} onChange={({ value }: any) => mType.set(value)} />
+            <Select accessibilityLabel="Type" style={{ height: 44, fontSize: 16 } as any} testID="inventory-move-type" options={moveTypes} value={mType()} onChange={({ value }: any) => mType.set(value)} />
           </View>
           <View class="flex-row gap-3">
-            <View class="flex-1 gap-1">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Quantity</Text>
-              <Input class={field} testID="inventory-move-qty" value={mQty()} onChange={({ value }: any) => mQty.set(value)} />
+            <View class="flex-1">
+              <Field label="Quantity" testID="inventory-move-qty" value={mQty()} onChange={({ value }: any) => mQty.set(value)} />
             </View>
             <View class="flex-1 gap-1">
               <Text class={"text-sm font-medium " + look.text.secondary}>Unit</Text>
-              <Select style={{ height: 44, fontSize: 16 } as any} testID="inventory-move-unit" options={units} value={mUnit()} onChange={({ value }: any) => mUnit.set(value)} />
+              <Select accessibilityLabel="Unit" style={{ height: 44, fontSize: 16 } as any} testID="inventory-move-unit" options={units} value={mUnit()} onChange={({ value }: any) => mUnit.set(value)} />
             </View>
           </View>
-          <View class="gap-1">
-            <Text class={"text-sm font-medium " + look.text.secondary}>Reason (required for adjustment and waste)</Text>
-            <Input class={field} testID="inventory-move-reason" value={mReason()} onChange={({ value }: any) => mReason.set(value)} />
-          </View>
+          <Field label="Reason (required for adjustment and waste)" testID="inventory-move-reason" value={mReason()} onChange={({ value }: any) => mReason.set(value)} />
           <View class="flex-row flex-wrap items-center gap-2">
-            <View role="button" testID="inventory-move-cancel" accessibilityLabel="Cancel" onPress={() => mode.set("list")} class={look.button.secondary}>
-              <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
-            </View>
-            <View role="button" testID="inventory-move-save" accessibilityLabel="Record movement" onPress={submitMovement} class={look.button.primary}>
-              <Text class={"text-base font-medium " + look.text.onAccent}>Record movement</Text>
-            </View>
+            <Button variant="secondary" testID="inventory-move-cancel" accessibilityLabel="Cancel" onPress={() => mode.set("list")}>
+              Cancel
+            </Button>
+            <Button variant="primary" testID="inventory-move-save" accessibilityLabel="Record movement" onPress={submitMovement}>
+              Record movement
+            </Button>
           </View>
         </View>
       </If>
