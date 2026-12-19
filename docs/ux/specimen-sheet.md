@@ -124,6 +124,11 @@ draft issue.
   placeholder, so `field-empty` is an empty box. WinUI 3 Gallery is not
   installed: it is a Store MSIX and its controls cannot be put in one state on
   demand. Not run locally (no Windows).
+- Windows `row-selected`: WPF Fluent's ListBoxItem fills a selected row with the
+  accent at 40 % (light) or 60 % (dark) (`PresentationFramework.Fluent/Resources/Theme/Light.xaml`,
+  `Dark.xaml`, `ListBoxItemSelectedBackgroundThemeBrush`). Windows 11's own apps use WinUI's
+  NavigationView: a subtle fill and a 3x16 accent pill, which `NavRow` follows. A high dE on
+  that pair is expected; do not chase it.
 - Missing native pairs, listed by `specimen.html`: `sheet` on all three OSes
   (no native sample sheet); macOS and Windows `hover` (their toolkit has no
   API to set hover without a real pointer); macOS `row` (a source-list row

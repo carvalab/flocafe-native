@@ -11,8 +11,10 @@
 // https://github.com/dotnet/wpf/blob/main/src/Microsoft.DotNet.Wpf/src/Themes/PresentationFramework.Fluent/Resources/Theme/Light.xaml
 // https://github.com/dotnet/wpf/blob/main/src/Microsoft.DotNet.Wpf/src/Themes/PresentationFramework.Fluent/Styles/Button.xaml
 //
-// States: rest, focus (Keyboard.Focus in a shown window, so the real focus
-// visual shows), disabled (IsEnabled = false), selected (ToggleButton.IsChecked,
+// States: rest, focus (Keyboard.Focus in a shown window; WPF draws the focus
+// visual only after keyboard input or with the system "keyboard cues" setting
+// on, KeyboardNavigation.cs AlwaysShowFocusVisual = SystemParameters.KeyboardCues,
+// so Main turns that user setting on for this session with SPI_SETKEYBOARDCUES), disabled (IsEnabled = false), selected (ToggleButton.IsChecked,
 // ListBoxItem.IsSelected). Hover is not captured: WPF styles read IsMouseOver
 // from a real pointer, which cannot be set from code. The sheet has no native
 // sample either. specimen.html lists those as missing.
@@ -21,6 +23,7 @@
 // crop size in the centre, so no window edge is in the crop (same rule as
 // app/specimen.ts and the other OS samples).
 using System;
+using System.Runtime.InteropServices;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -54,9 +57,15 @@ static class Program
         new("numpad-key", ["rest", "focus"], 96, 80),
     ];
 
+    [DllImport("user32.dll", SetLastError = true)]
+    static extern bool SystemParametersInfo(uint action, uint param, IntPtr value, uint winIni);
+    const uint SPI_SETKEYBOARDCUES = 0x100B;
+
     [STAThread]
     static int Main(string[] args)
     {
+        // Before any WPF type reads SystemParameters.KeyboardCues (see the header).
+        SystemParametersInfo(SPI_SETKEYBOARDCUES, 0, (IntPtr)1, 0);
         string scheme = "light", outDir = "";
         for (int i = 0; i + 1 < args.Length; i++)
         {
