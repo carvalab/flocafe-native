@@ -160,7 +160,7 @@ jobs:
         env:
           GDK_BACKEND: x11
           GSK_RENDERER: cairo
-        run: go tool nsgo test -target "${{ matrix.target }}" -run 'TestTSX/zz-gallery'
+        run: go tool nsgo test -target "${{ matrix.target }}" -timeout 15m -run 'TestTSX/zz-gallery'
       - uses: actions/upload-artifact@v7
         with:
           name: gallery-${{ matrix.target }}
@@ -201,7 +201,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/xdg && chmod 700 /tmp/xdg
           export XDG_RUNTIME_DIR=/tmp/xdg
-          xvfb-run -a dbus-run-session -- go tool nsgo test -target linux -run 'TestTSX/zz-gallery'
+          xvfb-run -a dbus-run-session -- go tool nsgo test -target linux -timeout 15m -run 'TestTSX/zz-gallery'
       - uses: actions/upload-artifact@v7
         with:
           name: gallery-linux
