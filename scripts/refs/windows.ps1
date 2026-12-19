@@ -155,5 +155,11 @@ foreach ($scheme in @('light', 'dark')) {
   Place-Window $h
   Save-Window $h (Join-Path $dir 'FileExplorer.png')
   Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+
+  # Native control crops for the D5 specimen sheet (scripts/refs/win-controls.ps1):
+  # WPF's own controls in the same crop sizes as app/specimen.ts, saved as
+  # $dir/native-<part>-<state>.png. WPF needs Windows PowerShell 5.1.
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/refs/win-controls.ps1 -Scheme $scheme -Out $dir
+  if ($LASTEXITCODE -ne 0) { throw "windows.ps1: win-controls.ps1 failed for $scheme" }
 }
 Get-ChildItem -Recurse $out

@@ -4,7 +4,7 @@ Known layout failures in the gallery matrix, from `go test -run TestGalleryLayou
 The probe fails on any failure not listed here; each line is:
 screen | cell (WxH-scale-scheme-state) | rule | view | rect.
 
-Matrix cells: 266. Failures: 132.
+Matrix cells: 284. Failures: 126.
 
 - AccountSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - AccountSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
@@ -42,10 +42,10 @@ Matrix cells: 266. Failures: 132.
 - DiscountsSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - DiscountsSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - DiscountsSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
-- Inventory | 1366x768-100-dark-dense | narrow-canvas | content 623 of 1318 px (53% blank) | 24.0,24.0 1318.0x720.0
-- Inventory | 1366x768-100-dark-empty | narrow-canvas | content 623 of 1318 px (53% blank) | 24.0,24.0 1318.0x720.0
-- Inventory | 1366x768-100-light-dense | narrow-canvas | content 623 of 1318 px (53% blank) | 24.0,24.0 1318.0x720.0
-- Inventory | 1366x768-100-light-empty | narrow-canvas | content 623 of 1318 px (53% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-dark-dense | narrow-canvas | content 584 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-dark-empty | narrow-canvas | content 584 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-light-dense | narrow-canvas | content 584 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
+- Inventory | 1366x768-100-light-empty | narrow-canvas | content 584 of 1318 px (56% blank) | 24.0,24.0 1318.0x720.0
 - LoyaltySettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - LoyaltySettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - LoyaltySettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
@@ -92,20 +92,16 @@ Matrix cells: 266. Failures: 132.
 - PrivacySettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - PrivacySettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - PrivacySettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
-- Products | 1366x768-100-dark-empty | narrow-canvas | content 445 of 1318 px (66% blank) | 24.0,24.0 1318.0x720.0
-- Products | 1366x768-100-light-empty | narrow-canvas | content 445 of 1318 px (66% blank) | 24.0,24.0 1318.0x720.0
+- Products | 1366x768-100-dark-empty | narrow-canvas | content 393 of 1318 px (70% blank) | 24.0,24.0 1318.0x720.0
+- Products | 1366x768-100-light-empty | narrow-canvas | content 393 of 1318 px (70% blank) | 24.0,24.0 1318.0x720.0
 - QrMenuSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - QrMenuSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - QrMenuSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - QrMenuSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - ServerAppSettingsTab | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
-- ServerAppSettingsTab | 1366x768-100-dark-dense | pressable-outside-window | server-app-refresh | 45.0,766.0 149.5x44.0
 - ServerAppSettingsTab | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
-- ServerAppSettingsTab | 1366x768-100-dark-empty | pressable-outside-window | server-app-refresh | 45.0,766.0 149.5x44.0
 - ServerAppSettingsTab | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
-- ServerAppSettingsTab | 1366x768-100-light-dense | pressable-outside-window | server-app-refresh | 45.0,766.0 149.5x44.0
 - ServerAppSettingsTab | 1366x768-100-light-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
-- ServerAppSettingsTab | 1366x768-100-light-empty | pressable-outside-window | server-app-refresh | 45.0,766.0 149.5x44.0
 - Split | 1366x768-100-dark-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
 - Split | 1366x768-100-dark-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
 - Split | 1366x768-100-dark-error | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
@@ -122,10 +118,8 @@ Matrix cells: 266. Failures: 132.
 - Staff | 1366x768-100-dark-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
 - Staff | 1366x768-100-light-dense | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
 - Staff | 1366x768-100-light-empty | narrow-canvas | content 768 of 1318 px (42% blank) | 24.0,24.0 768.0x720.0
-- Tables | 1366x768-100-dark-empty | narrow-canvas | content 287 of 1318 px (78% blank) | 24.0,24.0 1318.0x720.0
-- Tables | 1366x768-100-light-empty | narrow-canvas | content 287 of 1318 px (78% blank) | 24.0,24.0 1318.0x720.0
-- Tables | 1920x1080-100-dark-dense | narrow-canvas | content 1023 of 1872 px (45% blank) | 24.0,24.0 1872.0x1032.0
-- Tables | 1920x1080-100-light-dense | narrow-canvas | content 1023 of 1872 px (45% blank) | 24.0,24.0 1872.0x1032.0
+- Tables | 1366x768-100-dark-empty | narrow-canvas | content 257 of 1318 px (81% blank) | 24.0,24.0 1318.0x720.0
+- Tables | 1366x768-100-light-empty | narrow-canvas | content 257 of 1318 px (81% blank) | 24.0,24.0 1318.0x720.0
 - TaxSection | 1366x768-100-dark-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - TaxSection | 1366x768-100-dark-empty | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0
 - TaxSection | 1366x768-100-light-dense | narrow-canvas | content 672 of 1318 px (49% blank) | 24.0,24.0 672.0x720.0

@@ -52,6 +52,26 @@ The audit's ~700 failures come from ~300 hand-made `<View role="button">` and ra
   no extra code.
 - Draft (not sent) to nsgo-ui upstream: TSX support for its components, in `docs/upstream/`.
 
+## Phase D: native polish per OS (owner, 2026-12-19)
+
+The owner saw the public showcase: better, not yet beautiful. Phase D makes each OS look
+like its own best apps, measured against primary sources, with no new features.
+
+| Slice | Output | Gate |
+|---|---|---|
+| D0 source values | `docs/ux/os-tokens.md`: per OS, the toolkit's own values for type ramp, control height, corner radius, padding, list row height, sidebar width and material, title bar, separator, accent, selection and focus ring. Each value cites its source line: WinUI `microsoft-ui-xaml` theme resources, libadwaita `_defaults.scss` and widget SCSS, Apple HIG and AppKit metrics. Next to it: the value measured in the CI reference shot of the OS's own app, and ours in `app/ui/look.ts`. | Every row has a source link; every gap row names the `look.ts` token to change. |
+| D1 tokens | `look.ts` moves to the D0 values, one OS per slice. | A test reads the D0 table and fails when a token is off by more than 1 px or the colour by more than 2 deltaE. |
+| D2 fill | Grids grow with the window: the kitchen board, tables floor and product grid use the width at 1366, 1440 and 1920. | The layout probe fails on an empty band wider than 15 % of the content width while items still wait below the fold. |
+| D3 text fit | Long names wrap to 2 lines, then end in an ellipsis; nothing runs past a card edge. | The probe fails on any text outside its card, at every gallery size and text scale. |
+| D4 finish | Money in tabular figures and right-aligned; at most 4 type sizes per screen; spacing on the 4 px grid; hover, pressed and selected states on every kit part; empty states with one clear next step. | A per-screen check of the rendered tree; the showcase pictures on Pages, light and dark, on all 3 OSes. |
+
+| D5 depth and material | Kit parts feel native at 2x zoom: window material (vibrancy, Mica, Adwaita) visible in captures, a key (active) window, the OS's own layering (Fluent control elevation stroke, macOS 0.5 px hairline and soft shadow, Adwaita card shadow), and every state (rest, hover, pressed, selected, focus, disabled). No layout change. | A CI specimen sheet per OS puts each kit part next to the OS's own control (WinUI Gallery, libadwaita demo, a small AppKit sample built on the runner), same size and state, at 2x crop. A per-pair distance number per state, published on Pages, that may only go down. |
+
+References: the OS's own apps (CI `refs-*`), and the FloCafe Electron app with the 1-year
+DB as the baseline to beat. https://flopos.com (the current FloCafe site) is a reference
+for the public page only; the native site shows the app our own best way. Same rules as Phase C: no change of a
+testID, visible text, tap count or money-safety step.
+
 ## Done when
 
 All A gates pass in CI, the gap list is empty or each open item says why it cannot be done

@@ -8,17 +8,23 @@ import { looks } from "./ui/look";
 
 type RGBA = { r: number; g: number; b: number; a: number };
 
+function alpha(mod: string | undefined): number {
+  if (!mod) return 1;
+  if (mod.startsWith("[")) return Number(mod.slice(1, -1));
+  return Number(mod) / 100;
+}
+
 function parseUtil(util: string): RGBA | null {
-  const named = util.match(/^(?:bg|text|border)-(white|black)(?:\/(\d+))?$/);
+  const named = util.match(/^(?:bg|text|border)-(white|black)(?:\/(\d+(?:\.\d+)?|\[[0-9.]+\]))?$/);
   if (named) {
     const v = named[1] === "white" ? 255 : 0;
-    const a = named[2] ? Number(named[2]) / 100 : 1;
+    const a = alpha(named[2]);
     return { r: v, g: v, b: v, a };
   }
-  const hex = util.match(/^(?:bg|text|border)-\[#([0-9a-fA-F]{6})\](?:\/(\d+))?$/);
+  const hex = util.match(/^(?:bg|text|border)-\[#([0-9a-fA-F]{6})\](?:\/(\d+(?:\.\d+)?|\[[0-9.]+\]))?$/);
   if (!hex) return null;
   const n = parseInt(hex[1], 16);
-  const a = hex[2] ? Number(hex[2]) / 100 : 1;
+  const a = alpha(hex[2]);
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a };
 }
 

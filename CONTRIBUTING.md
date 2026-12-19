@@ -27,6 +27,12 @@ How CI holds the rule: a guard test fails when a screen adds a hand-made control
 controls that exist today are on its known list, and that list may only get shorter.
 The plan and the gates are in `docs/spec/ux-polish.md`.
 
+## Native look
+
+Every UI change ends at the polished native result on macOS, Windows and Linux, light and
+dark, without being asked. How: `docs/ux/native-look.md`. The values and their sources:
+`docs/ux/os-tokens.md`.
+
 ## Other rules
 
 - UI is NSGo TSX; Go UI only in extreme cases. Logic is Go (pure Go, `CGO_ENABLED=0`).

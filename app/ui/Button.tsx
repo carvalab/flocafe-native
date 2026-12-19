@@ -1,5 +1,5 @@
 import { colorScheme, Text, View } from "nsgo";
-import { look } from "./look";
+import { look, lookFor } from "./look";
 
 type Variant = "primary" | "secondary" | "destructive" | "plain" | "link";
 
@@ -13,18 +13,10 @@ type Props = {
   children?: any;
 };
 
-// look.ts has no focus-ring token yet: these are the OS accent values that
-// contrast.test.tsx already checks for input focus. The lead moves them to
-// look.ts with the focus-ring work.
-const rings: Record<string, { light: string; dark: string }> = {
-  macos: { light: "#007aff", dark: "#0a84ff" },
-  windows: { light: "#005fb8", dark: "#60cdff" },
-  linux: { light: "#3584e4", dark: "#78aeed" },
-};
-
+// The focus ring token in look.ts (D0 focus ring row, contrast-gated).
 export function kitFocus(os: string, dark: boolean) {
-  const r = rings[os] || rings.linux;
-  return { outlineWidth: 2, outlineColor: dark ? r.dark : r.light, outlineOffset: 2 };
+  const r = lookFor(os).focusRing;
+  return { outlineWidth: r.width, outlineColor: dark ? r.dark : r.light, outlineOffset: r.offset };
 }
 
 const variantClasses: Record<string, string> = {
@@ -50,11 +42,11 @@ function tokenTextClasses(classes: string) {
 }
 
 function buttonTextClass(variant: string, disabled: boolean) {
-  if (disabled) return "text-base " + tokenTextClasses(look.button.disabled);
-  if (variant === "link") return "text-base underline " + look.accent.text;
-  if (variant === "primary") return "text-base font-medium " + tokenTextClasses(look.button.primary);
-  if (variant === "destructive") return "text-base font-medium " + tokenTextClasses(look.button.destructive);
-  return "text-base font-medium " + look.text.primary;
+  if (disabled) return look.type.body + " " + tokenTextClasses(look.button.disabled);
+  if (variant === "link") return look.type.body + " underline " + look.accent.text;
+  if (variant === "primary") return look.type.body + " font-medium " + tokenTextClasses(look.button.primary);
+  if (variant === "destructive") return look.type.body + " font-medium " + tokenTextClasses(look.button.destructive);
+  return look.type.body + " font-medium " + look.text.primary;
 }
 
 // The shared button: variant selects the per-OS look, the button owns the

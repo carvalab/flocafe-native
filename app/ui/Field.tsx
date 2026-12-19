@@ -25,7 +25,7 @@ const fieldPlaceholder = look.text.secondary.replace(/text-/g, "placeholder:text
 export function Field(props: Props) {
   return (
     <View class="gap-1">
-      <Text class={"text-sm font-medium " + look.text.secondary}>{props.label}</Text>
+      <Text class={look.type.body + " font-medium " + look.text.secondary}>{props.label}</Text>
       <Input
         testID={props.testID}
         accessibilityLabel={props.accessibilityLabel || props.label}

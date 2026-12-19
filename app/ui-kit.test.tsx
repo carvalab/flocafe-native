@@ -229,19 +229,13 @@ test("kit token pairs meet WCAG 2.2 AA on every OS in light and dark", async () 
   expect(failures).toEqual([]);
 });
 
-// Focus ring colours are in Button.tsx (look.ts has no focus token yet):
-// the OS accent, checked against page for 3:1 non-text contrast.
-const kitRings: Record<string, { light: string; dark: string }> = {
-  macos: { light: "#007aff", dark: "#0a84ff" },
-  windows: { light: "#005fb8", dark: "#60cdff" },
-  linux: { light: "#3584e4", dark: "#78aeed" },
-};
-
+// Focus ring colours come from look.focusRing, checked against page for 3:1
+// non-text contrast.
 test("kit focus rings clear 3:1 on page and card on every OS", async () => {
   const failures: string[] = [];
   for (const os of ["macos", "windows", "linux"] as const) {
     for (const scheme of ["light", "dark"] as const) {
-      const ring = solid(kitRings[os][scheme]);
+      const ring = solid(looks[os].focusRing[scheme]);
       const t = looks[os];
       for (const [name, classes] of [["page", t.page], ["card", t.card]] as const) {
         const bg = blend(need(classes, scheme, "bg-", name), solid(scheme === "dark" ? "#000000" : "#ffffff"));

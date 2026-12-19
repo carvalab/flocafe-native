@@ -256,7 +256,7 @@ export function Tables() {
   const renderOrder = (t: any) => (
     <If when={t.activeOrder !== null && t.activeOrder !== undefined}>
       <View class={"gap-1 p-2 " + look.card}>
-        <View class="flex-row items-center justify-between">
+        <View class="flex-row flex-wrap items-center justify-between gap-2">
           <Text class={"text-sm font-semibold " + look.text.primary}>
             #{t.activeOrder.orderNumber}
           </Text>
@@ -267,8 +267,8 @@ export function Tables() {
         <Text class={"text-xs " + look.text.secondary}>{t.activeOrder.status}</Text>
         <Each of={(t.activeOrder.items || []).slice(0, 3)} key={(it: any) => String(it.id)}>
           {(it: any) => (
-            <View class="flex-row items-center justify-between">
-              <Text class={"text-xs " + look.text.primary}>{it().productName}</Text>
+            <View class="flex-row items-center justify-between gap-2">
+              <Text class={"flex-1 line-clamp-2 text-xs " + look.text.primary}>{it().productName}</Text>
               <Text class={"text-xs " + look.text.secondary}>×{it().quantity}</Text>
             </View>
           )}
@@ -352,12 +352,12 @@ export function Tables() {
           </If>
 
           <Scroll class="flex-1">
-            <View class={view() === "floor" ? "flex-row flex-wrap gap-3 pb-6" : "gap-3 pb-6"}>
+            <View class={view() === "floor" ? "grid grid-cols-1 gap-3 pb-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" : "gap-3 pb-6"}>
               <Each of={shownTables()} key={(t: any) => t.id}>
                 {(t: any) => (
                   <View
                     testID={"table-card-" + t().id}
-                    class={view() === "floor" ? card + " w-56" : card + " max-w-3xl"}
+                    class={view() === "floor" ? card : card + " max-w-3xl"}
                   >
                     <View class="flex-row flex-wrap items-center gap-2">
                       <Text class={"text-lg font-semibold " + look.text.primary}>
@@ -365,7 +365,7 @@ export function Tables() {
                       </Text>
                       <Text class={"text-sm " + look.text.secondary}>· {t().capacity} seats</Text>
                       <If when={floorOf(t()) !== "" || String(t().section || "") !== ""}>
-                        <Text class={"text-xs " + look.text.secondary}>
+                        <Text class={"shrink line-clamp-2 text-xs " + look.text.secondary}>
                           {[floorOf(t()), String(t().section || "")].filter(Boolean).join(" · ")}
                         </Text>
                       </If>

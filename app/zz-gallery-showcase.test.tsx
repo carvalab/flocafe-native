@@ -49,6 +49,9 @@ for (const scheme of ["light", "dark"] as const) {
     await seed("dense");
     try {
       const app = await open("App.tsx", { width: 1440, height: 900, colorScheme: scheme });
+      // A keyboard step activates the app under nsgo test -activate (macOS), so the
+      // window is key like the one a user sees; escape changes nothing here.
+      await app.keyboard.press("escape");
       await signIn(app);
 
       // 1. POS: table 1, three product lines in the cart, so the cart, the
@@ -75,9 +78,9 @@ for (const scheme of ["light", "dark"] as const) {
 
       // 3. Kitchen: the board is a device screen (Kds.tsx and the Kitchen role
       // gate), not a shell route, so it opens the gallery entry with the same
-      // dense seed's real open tickets as the station's display. The right
-      // third of the board stays blank at 1440 px: the ticket cards wrap two
-      // per row (KitchenCore.tsx w-full md:w-1/2 lg:w-1/3 in a gap-4 row).
+      // dense seed's real open tickets as the station's display. The board's
+      // ticket grid gives each card 320 px or more (KitchenCore.tsx grid
+      // md/lg/xl/2xl), so the cards fill the window width.
       const kds = await open("zz-gallery.tsx", {
         width: 1440,
         height: 900,
@@ -85,6 +88,7 @@ for (const scheme of ["light", "dark"] as const) {
         host: { params: { screen: "KitchenCore", state: "dense" } },
       });
       await kds.waitFor("id:ticket-1");
+      await kds.keyboard.press("escape");
       await kds.screenshot(os + "/" + scheme + "/showcase-kitchen");
       expect(kds.shows("id:kitchen-title")).toBe(true);
       expect(kds.shows("id:kitchen-station-st-demo-kitchen")).toBe(true);
@@ -94,19 +98,21 @@ for (const scheme of ["light", "dark"] as const) {
       expect(kds.shows("id:kitchen-error")).toBe(false);
       expect(kds.shows("id:kitchen-empty")).toBe(false);
 
-      // 4. Tables: the seeded tables with their mixed statuses. The list view
-      // is the one captured: on the floor view the long seeded product names
-      // run past the right edge of the w-56 cards at 1440 px.
+      // 4. Tables: the seeded tables on the floor view, their mixed statuses
+      // and the order cards. Each card is 224 px wide, so the long seeded
+      // product names wrap to two lines and end in an ellipsis.
       await app.press("id:nav-tables");
       await app.waitFor("id:tables-screen");
+      await app.press("id:tables-view-floor");
       await app.waitFor("id:table-card-tbl-30");
       await app.screenshot(os + "/" + scheme + "/showcase-tables");
       expect(app.shows("id:tables-error")).toBe(false);
       expect(app.shows("id:tables-empty")).toBe(false);
       expect(countTexts(app, /^Table \d+$/)).toBeGreaterThanOrEqual(20);
-      const statuses = ["Available", "Occupied", "Reserved", "Cleaning"];
-      const shown = statuses.filter((s) => countTexts(app, new RegExp("^" + s + "$")) > 0);
-      expect(shown.length).toBeGreaterThanOrEqual(3);
+      // Each occupied table card shows its order number and the View order button.
+      expect(countTexts(app, /^#ORD-\d+$/)).toBeGreaterThanOrEqual(10);
+      expect(countTexts(app, /^View order$/)).toBeGreaterThanOrEqual(10);
+      expect(countTexts(app, /^Open in POS$/)).toBeGreaterThanOrEqual(1);
 
       // 5. Dashboard: today, with the sales cards and the sales-by-hour chart.
       await app.press("id:nav-dashboard");

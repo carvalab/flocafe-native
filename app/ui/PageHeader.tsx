@@ -15,7 +15,7 @@ export function PageHeader(props: Props) {
       testID={props.testID}
       accessibilityLabel={props.accessibilityLabel}
       accessibilityLevel={1}
-      class={"text-2xl font-semibold " + look.text.primary}
+      class={look.type.title + " " + look.text.primary}
     >
       {props.children}
     </Text>

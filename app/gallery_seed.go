@@ -75,7 +75,8 @@ func galleryCells() []GalleryCell {
 		topSet[s] = true
 	}
 	var cells []GalleryCell
-	combos := []size{{1366, 768, 100}, {1024, 768, 100}, {1920, 1080, 100}, {1366, 768, 125}, {1366, 768, 150}}
+	// 1440x900 is the showcase picture (zz-gallery-showcase.test.tsx).
+	combos := []size{{1366, 768, 100}, {1024, 768, 100}, {1920, 1080, 100}, {1366, 768, 125}, {1366, 768, 150}, {1440, 900, 100}}
 	for _, state := range []string{"dense", "empty", "error"} {
 		for _, c := range combos {
 			for _, screen := range allScreens {
@@ -113,6 +114,10 @@ func galleryActions(screen, state string) []string {
 		return append(products, "id:pay")
 	case "OrderDetail":
 		return []string{"id:order-latest"}
+	case "Tables":
+		// The floor view: the showcase picture, and the narrow cards where long
+		// product names overflow (D3).
+		return []string{"id:tables-view-floor"}
 	}
 	return nil
 }

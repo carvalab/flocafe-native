@@ -160,7 +160,9 @@ jobs:
         env:
           GDK_BACKEND: x11
           GSK_RENDERER: cairo
-        run: go tool nsgo test -target "${{ matrix.target }}" -timeout 15m -run 'TestTSX/zz-gallery'
+        # -activate makes the macOS test app active, so its window is key (coloured
+        # traffic lights) after the first keyboard step of a test.
+        run: go tool nsgo test -target "${{ matrix.target }}" ${{ matrix.target == 'macos' && '-activate' || '' }} -timeout 15m -run 'TestTSX/zz-gallery'
       - uses: actions/upload-artifact@v7
         with:
           name: gallery-${{ matrix.target }}
@@ -259,7 +261,7 @@ jobs:
         run: |
           set -euo pipefail
           apt-get update -qq
-          apt-get install -y -qq --no-install-recommends libadwaita-1-examples xdotool imagemagick
+          apt-get install -y -qq --no-install-recommends libadwaita-1-examples xdotool imagemagick build-essential pkg-config libgtk-4-dev libadwaita-1-dev
       - name: Capture Linux reference apps
         run: |
           set -euo pipefail

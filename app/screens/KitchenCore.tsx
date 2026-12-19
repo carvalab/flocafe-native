@@ -104,7 +104,7 @@ function Ticket(props: {
       class={"w-full gap-2 p-4 " + look.card}
     >
       <View class="flex-row items-center justify-between gap-2">
-        <Text class={"text-xl font-semibold " + look.text.primary}>
+        <Text class={"flex-1 line-clamp-2 text-xl font-semibold " + look.text.primary}>
           {(props.order.tableName || "No table") + " · " + props.order.orderNumber}
         </Text>
         <Text
@@ -123,7 +123,7 @@ function Ticket(props: {
         <View class="gap-1 pt-2">
           <View class={look.separator + " mb-1"} />
           <View class="flex-row items-center justify-between gap-2">
-            <Text class={"text-lg font-medium " + look.text.primary}>
+            <Text class={"flex-1 line-clamp-2 text-lg font-medium " + look.text.primary}>
               {it.quantity + "× " + it.productName}
             </Text>
             <View class={statusBadge[it.status] || statusBadge.served}>
@@ -306,11 +306,10 @@ export function KitchenCore(props: { hub: KitchenHub }) {
       </If>
 
       <Scroll class="flex-1">
-        <View class="flex-row flex-wrap gap-4 pb-6">
+        {/* One column per 320 px at least: 1, 2, 3, 4 at 1280, 5 at 1536. */}
+        <View class="grid grid-cols-1 gap-4 pb-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {orders().map((o) => (
-            <View class="w-full gap-4 md:w-1/2 lg:w-1/3">
-              <Ticket order={o} now={now()} busy={false} onMove={move} />
-            </View>
+            <Ticket order={o} now={now()} busy={false} onMove={move} />
           ))}
         </View>
       </Scroll>

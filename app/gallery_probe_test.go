@@ -2,9 +2,11 @@ package main
 
 // The A2 layout probe (docs/spec/ux-polish.md): walks the render tree of every
 // matrix cell from app/gallery_seed.go and fails on text clipped or truncated
-// without an ellipsis, two pressables that overlap, a pressable outside the
-// window, and a pressable smaller than 44x44. docs/ux/layout-probe.md holds
-// the known failures for the audit; a failure not listed there fails this test.
+// without an ellipsis, text past its card's edge (D3), a grid of cards that
+// leaves an empty band on the right while more wait below the fold (D2), two
+// pressables that overlap, a pressable outside the window, and a pressable
+// smaller than 44x44. docs/ux/layout-probe.md holds the known failures for the
+// audit; a failure not listed there fails this test.
 // Run with GALLERY_PROBE_UPDATE=1 to rewrite the list.
 
 import (
@@ -223,6 +225,106 @@ func probeNarrowCanvas(screen string, area uxFrame, views []uxFrame) *probeFailu
 	}
 }
 
+// probeCard returns the nearest ancestor that draws a surface around its
+// content: a background or a border, as look.card does. A text must stay
+// inside that card (D3: nothing runs past a card edge).
+func probeCard(v *nsgotest.View) *nsgotest.View {
+	for p := v.Parent; p != nil; p = p.Parent {
+		if probeSurface(p) {
+			return p
+		}
+	}
+	return nil
+}
+
+// probeSurface reports whether a view draws a card surface: a background or
+// a border, as look.card does.
+func probeSurface(v *nsgotest.View) bool {
+	return v.Style.Background != 0 || v.Style.BorderWidth > 0
+}
+
+// probeCardItem reports whether a view is a card in a grid: a surface that is
+// not a pressable control (a chip or a button) and is taller than one.
+func probeCardItem(v *nsgotest.View) bool {
+	return probeSurface(v) && uint64(v.Events)&uxPressMask == 0 && float64(v.Bounds().Size.Height) >= 64
+}
+
+// probeBlankBand fails on a grid of cards inside a scroll view whose items
+// wait below the fold and leave an empty band wider than 15% of the viewport
+// on the right (D2: grids grow with the window). A grid is two or more
+// outermost cards side by side on one row; a list of single cards is not a
+// grid and is not checked.
+func probeBlankBand(scroll *nsgotest.View, raw []*nsgotest.View) *probeFailure {
+	area := probeFrame(scroll)
+	if area.W <= 0 || float64(scroll.Content.Height) <= area.H+0.5 {
+		return nil
+	}
+	var cards []uxFrame
+	for _, v := range raw {
+		if v == scroll || !probeCardItem(v) ||
+			!probeHasAncestor(v, func(p *nsgotest.View) bool { return p == scroll }) {
+			continue
+		}
+		// Outermost surface only: a card inside a card is its content.
+		if probeHasInnerSurface(v, scroll) {
+			continue
+		}
+		if fr := probeFrame(v); fr.W > 0 && fr.H > 0 {
+			cards = append(cards, fr)
+		}
+	}
+	// Group the cards into rows by their top edge. A grid's last row may be
+	// partly filled; the full rows are the ones that must use the width.
+	const rowSlack = 8.0
+	sort.Slice(cards, func(i, j int) bool { return cards[i].Y < cards[j].Y })
+	type row struct {
+		count int
+		right float64
+	}
+	var rows []row
+	for i := 0; i < len(cards); {
+		top := cards[i].Y
+		r := row{}
+		for ; i < len(cards) && cards[i].Y <= top+rowSlack; i++ {
+			r.count++
+			r.right = max(r.right, cards[i].X+cards[i].W)
+		}
+		rows = append(rows, r)
+	}
+	most := 0
+	for _, r := range rows {
+		most = max(most, r.count)
+	}
+	band, right := 0.0, 0.0
+	for _, r := range rows {
+		if r.count < 2 || r.count < most {
+			continue
+		}
+		if g := area.X + area.W - r.right; g > band {
+			band, right = g, r.right
+		}
+	}
+	if band <= 0.15*area.W {
+		return nil
+	}
+	return &probeFailure{
+		Rule:   "blank-band",
+		Detail: fmt.Sprintf("cards end at %.0f of %.0f px (%.0f%% blank), more below the fold", right-area.X, area.W, band/area.W*100),
+		Rect:   probeRect(area.X, area.Y, area.W, area.H),
+	}
+}
+
+// probeHasInnerSurface reports whether v has an ancestor strictly below stop
+// that draws a surface.
+func probeHasInnerSurface(v, stop *nsgotest.View) bool {
+	for p := v.Parent; p != nil && p != stop; p = p.Parent {
+		if probeSurface(p) {
+			return true
+		}
+	}
+	return false
+}
+
 func probeCell(t *testing.T, a *nsgotest.App, c GalleryCell) []probeFailure {
 	t.Helper()
 	var out []probeFailure
@@ -261,6 +363,14 @@ func probeCell(t *testing.T, a *nsgotest.App, c GalleryCell) []probeFailure {
 			}
 			if clipped {
 				add("text-clipped", label, probeRect(fr.X, fr.Y, fr.W, fr.H))
+			}
+			// D3: a text must stay between its card's left and right edges. Its
+			// height may pass the card only where a scroll clips it (below the fold).
+			if card := probeCard(v); card != nil {
+				cf := probeFrame(card)
+				if fr.X < cf.X-0.5 || fr.X+fr.W > cf.X+cf.W+0.5 {
+					add("text-outside-card", label, probeRect(fr.X, fr.Y, fr.W, fr.H))
+				}
 			}
 		}
 		if uv.Pressable {
@@ -316,6 +426,16 @@ func probeCell(t *testing.T, a *nsgotest.App, c GalleryCell) []probeFailure {
 			if f := probeNarrowCanvas(c.Screen, area, frames); f != nil {
 				add(f.Rule, f.Detail, f.Rect)
 			}
+		}
+	}
+	// The blank-band rule (D2) applies to every scroll with cards below the
+	// fold: a grid of cards must use the width.
+	for _, sv := range raw {
+		if sv.Kind != nsgotest.KindScroll {
+			continue
+		}
+		if f := probeBlankBand(sv, raw); f != nil {
+			add(f.Rule, f.Detail, f.Rect)
 		}
 	}
 	return out

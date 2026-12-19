@@ -55,4 +55,11 @@ shot "System Settings" light SystemSettings
 appearance true
 shot Finder dark Finder
 shot "System Settings" dark SystemSettings
+
+# Native control crops for the D5 specimen sheet (scripts/refs/macos-controls.swift):
+# AppKit's own controls in the same states and crop sizes as app/specimen.ts,
+# saved as $out/<scheme>/native-<part>-<state>.png. Built with swiftc on the runner.
+swiftc -O scripts/refs/macos-controls.swift -o /tmp/macos-controls
+/tmp/macos-controls 0 "$out/light"
+/tmp/macos-controls 1 "$out/dark"
 ls -l "$out"/light "$out"/dark

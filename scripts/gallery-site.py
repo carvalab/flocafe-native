@@ -10,8 +10,11 @@ artifacts in the same .../<os>/<light|dark>/<App>.png layout (screenshots of
 each OS's own apps). The site keeps the newest KEEP iterations, each in
 <site>/<id>/: index.html, compare.html (our Settings, Pos and Orders next to
 the reference app in the same scheme), pair/<os>-<stem>.jpg (light and dark),
-compare/<os>-<scheme>-<Screen>.jpg (ours and reference), plus iterations.json
-and a root index.html. The showcase-<name>.png shots of the newest run go to
+compare/<os>-<scheme>-<Screen>.jpg (ours and reference), specimen.html (each
+kit part of app/ui/ next to the OS's own control, specimen-<part>-<state>.png
+against native-<part>-<state>.png, with one mean deltaE per pair),
+specimen/<os>-<scheme>-<part>-<state>.png, plus iterations.json and a root
+index.html. The showcase-<name>.png shots of the newest run go to
 <site>/showcase as JPEGs with their showcase.json list.
 """
 import datetime, json, pathlib, shutil, sys, tempfile
@@ -43,7 +46,7 @@ figcaption{font-size:13px;opacity:.8;margin-bottom:6px}
 img{width:100%;height:auto;display:block;border-radius:6px}
 .note{padding:0 12px;font-size:13px;opacity:.8}
 </style></head><body>
-<header><h1><a href="../">All iterations</a></h1> · <a href="index.html">Screens of this iteration</a></header>
+<header><h1><a href="../">All iterations</a></h1> · <a href="index.html">Screens of this iteration</a> · <a href="specimen.html">Specimen sheet vs OS controls</a></header>
 <p class="note" id="info">Loading…</p>
 <main id="g"></main>
 <script>
@@ -69,6 +72,52 @@ fetch("compare.json").then(r=>r.json()).then(c=>{
  }
  if(c.missing.length)h+=`<h3>Missing in this iteration</h3><p class="note">`+
   c.missing.map(m=>esc(m.os+" "+m.scheme+" "+m.screen+": "+m.reason)).join("<br>")+"</p>";
+ $("g").innerHTML=h;
+}).catch(e=>{$("info").textContent="Could not load: "+e});
+</script></body></html>
+"""
+
+
+SPECIMEN_HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloCafe native: specimen sheet next to each OS's own controls</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:15px -apple-system,system-ui,"Segoe UI",sans-serif;background:#f4f4f5;color:#111}
+@media(prefers-color-scheme:dark){body{background:#18181b;color:#eee}figure{background:#27272a!important}}
+header{position:sticky;top:0;background:inherit;padding:10px 12px;border-bottom:1px solid #8884;z-index:1}
+h1{font-size:16px;margin:0 8px 0 0;display:inline}
+h2{font-size:15px;margin:16px 12px 0}
+h3{font-size:13px;margin:12px 12px 0;opacity:.8}
+a{color:#0a6ad6}
+main{padding:0 12px 12px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;margin-top:8px}
+figure{margin:0;background:#fff;border-radius:10px;padding:8px}
+figcaption{font-size:13px;opacity:.8;margin-bottom:6px}
+img{width:100%;height:auto;display:block;border-radius:6px}
+.note{padding:0 12px;font-size:13px;opacity:.8}
+</style></head><body>
+<header><h1><a href="../">All iterations</a></h1> · <a href="index.html">Screens of this iteration</a> · <a href="compare.html">Next to OS apps</a></header>
+<p class="note" id="info">Loading…</p>
+<main id="g"></main>
+<script>
+const $=id=>document.getElementById(id);
+window.onerror=m=>{$("info").textContent="Error: "+m};
+fetch("specimen.json").then(r=>r.json()).then(c=>{
+ const esc=s=>String(s).replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));
+ $("info").textContent="Each pair shows our kit part on the left and the OS's own control on the right, at 2x, same state. DeltaE is the mean CIE76 distance of the two resized crops; lower is closer."+(c.total_dE!==null?" Mean over this run: "+c.total_dE+".":"");
+ let h="";
+ for(const o of c.oses){
+  h+=`<h2>${esc(o)}</h2>`;
+  for(const sc of ["light","dark"]){
+   const es=c.pairs.filter(e=>e.os===o&&e.scheme===sc);
+   if(es.length){h+=`<h3>${esc(o)} · ${esc(sc)}</h3><div class="row">`;
+    for(const e of es)h+=`<figure><figcaption>${esc(e.pair)} · deltaE ${esc(e.dE)} · ours left, native right</figcaption>`+
+      `<a href="${esc(e.ours)}"><img loading="lazy" src="${esc(e.ours)}" alt="${esc(e.pair)} on ${esc(o)}, ${esc(sc)}: ours left, OS control right"></a></figure>`;
+    h+="</div>"}
+  }
+ }
+ if(c.missing.length)h+=`<h3>Missing in this iteration</h3><p class="note">`+
+  c.missing.map(m=>esc(m.os+" "+m.scheme+" "+m.pair+": "+m.reason)).join("<br>")+"</p>";
  $("g").innerHTML=h;
 }).catch(e=>{$("info").textContent="Could not load: "+e});
 </script></body></html>
@@ -156,6 +205,85 @@ def write_compare(out, shots, names, refs_dir):
     return compare
 
 
+def _lab_cache():
+    return {}
+
+
+_LAB = _lab_cache()
+
+
+def srgb_to_lab(rgb):
+    lab = _LAB.get(rgb)
+    if lab is not None:
+        return lab
+
+    def lin(c):
+        c /= 255.0
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    r, g, b = lin(rgb[0]), lin(rgb[1]), lin(rgb[2])
+    x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
+    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
+
+    def f(t):
+        return t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+
+    fx, fy, fz = f(x), f(y), f(z)
+    lab = (116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz))
+    _LAB[rgb] = lab
+    return lab
+
+
+def mean_delta_e(a, b):
+    # Mean CIE76 deltaE (Euclidean distance in CIELAB, D65) over two same-size
+    # RGB crops. Chosen over SSIM because it is one absolute colour distance per
+    # pixel: a tint or shadow shift counts directly, with no window size to pick.
+    pa, pb = a.load(), b.load()
+    w, h = a.size
+    total = 0.0
+    for y in range(h):
+        for x in range(w):
+            p, q = srgb_to_lab(pa[x, y]), srgb_to_lab(pb[x, y])
+            total += ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2) ** 0.5
+    return total / (w * h)
+
+
+def write_specimens(out, shots, refs_dir):
+    # D5 specimen sheet: every specimen-<part>-<state>.png next to the OS's own
+    # native-<part>-<state>.png of the same name, at 2x, with one deltaE each.
+    refshots = collect(refs_dir) if refs_dir and pathlib.Path(refs_dir).exists() else {}
+    ours = {(o, c, s[len("specimen-"):]): p for (o, c, s), p in shots.items() if s.startswith("specimen-")}
+    refs = {(o, c, s[len("native-"):]): p for (o, c, s), p in refshots.items() if s.startswith("native-")}
+    data = {"oses": [], "pairs": [], "missing": [], "total_dE": None}
+    (out / "specimen").mkdir(exist_ok=True)
+    for key in sorted(ours):
+        o, c, name = key
+        if o not in data["oses"]:
+            data["oses"].append(o)
+        ref = refs.get(key)
+        if ref is None:
+            data["missing"].append({"os": o, "scheme": c, "pair": name, "reason": "no native reference"})
+            continue
+        a, b = Image.open(ours[key]).convert("RGB"), Image.open(ref).convert("RGB")
+        # 2x: the smaller crop is the 1x size, so both scale to twice it; a
+        # 2x macOS capture then needs no scaling at all against a 1x one.
+        w2, h2 = 2 * min(a.width, b.width), 2 * min(a.height, b.height)
+        aa, bb = a.resize((w2, h2), Image.LANCZOS), b.resize((w2, h2), Image.LANCZOS)
+        pair = Image.new("RGB", (w2 * 2 + 12, h2), (128, 128, 128))
+        pair.paste(aa, (0, 0))
+        pair.paste(bb, (w2 + 12, 0))
+        fname = f"{o}-{c}-{name}.png"
+        pair.save(out / "specimen" / fname)
+        data["pairs"].append({"os": o, "scheme": c, "pair": name, "ours": "specimen/" + fname,
+                              "dE": round(mean_delta_e(aa, bb), 2)})
+    if data["pairs"]:
+        data["total_dE"] = round(sum(p["dE"] for p in data["pairs"]) / len(data["pairs"]), 2)
+    (out / "specimen.json").write_text(json.dumps(data))
+    (out / "specimen.html").write_text(SPECIMEN_HTML)
+    return data
+
+
 # write_showcase saves the public showcase shots of this run: every
 # showcase-<name>.png of the gallery artifacts becomes
 # <site>/showcase/<os>-<scheme>-<name>.jpg (1600 px wide at most, quality 85)
@@ -216,6 +344,45 @@ def self_test():
         assert n == 1, n
         by = {e["scheme"]: e for e in json.loads((out / "showcase.json").read_text())}
         assert by["light"]["run"] == "https://run/2" and by["dark"]["run"] == "https://run/1", by
+
+        # D5 specimen: one kit crop against the OS's own control, same name.
+        ours = art / "gallery-linux" / "linux" / "light" / "specimen-button-primary-rest.png"
+        Image.new("RGB", (60, 30), (20, 100, 200)).save(ours)
+        refp = tmp / "refs" / "refs-linux" / "linux" / "light" / "native-button-primary-rest.png"
+        refp.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (120, 60), (20, 100, 200)).save(refp)  # 2x capture, same colour
+        # A second pair that differs, and a third the OS has no control for.
+        Image.new("RGB", (60, 30), (20, 100, 200)).save(
+            art / "gallery-linux/linux/light/specimen-chip-on-rest.png")
+        Image.new("RGB", (60, 30), (240, 240, 240)).save(
+            tmp / "refs" / "refs-linux" / "linux" / "light" / "native-chip-on-rest.png")
+        Image.new("RGB", (60, 30), (20, 100, 200)).save(
+            art / "gallery-linux/linux/light/specimen-row-rest.png")
+        sp = tmp / "specimen-out"
+        (sp / "specimen").mkdir(parents=True)
+        data = write_specimens(sp, collect(art), tmp / "refs")
+        assert data["oses"] == ["linux"], data
+        by_pair = {p["pair"]: p for p in data["pairs"]}
+        assert sorted(by_pair) == ["button-primary-rest", "chip-on-rest"], sorted(by_pair)
+        # 2x: the smaller crop is 1x (60x30), so the pair is 2 * 120 px across
+        # plus the 12 px gap, 60 px high.
+        pair = Image.open(sp / "specimen" / "linux-light-button-primary-rest.png")
+        assert pair.size == (120 * 2 + 12, 60), pair.size
+        assert by_pair["button-primary-rest"]["dE"] == 0, by_pair["button-primary-rest"]
+        assert by_pair["chip-on-rest"]["dE"] > 20, by_pair["chip-on-rest"]
+        assert data["missing"] == [{"os": "linux", "scheme": "light", "pair": "row-rest", "reason": "no native reference"}], data["missing"]
+        sd = json.loads((sp / "specimen.json").read_text())
+        assert sd["pairs"][0]["ours"] == "specimen/linux-light-button-primary-rest.png", sd
+        assert (sp / "specimen.html").read_text().count("specimen.json") == 1
+        # A dark crop of the same part is its own pair, not a second light one.
+        dark_ref = tmp / "refs" / "refs-linux" / "linux" / "dark"
+        dark_ref.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (60, 30), (20, 20, 20)).save(
+            art / "gallery-linux" / "linux" / "dark" / "specimen-button-primary-rest.png")
+        Image.new("RGB", (60, 30), (20, 20, 20)).save(dark_ref / "native-button-primary-rest.png")
+        data = write_specimens(sp, collect(art), tmp / "refs")
+        assert {p["pair"] + "/" + p["scheme"] for p in data["pairs"]} == {
+            "button-primary-rest/light", "chip-on-rest/light", "button-primary-rest/dark"}, data
     print("gallery-site: self-test ok")
 
 
@@ -262,6 +429,7 @@ def main(art, site, it, sha, run_url, title, refs_dir=None):
     (out / "meta.json").write_text(json.dumps(meta))
     shutil.copy(pathlib.Path(__file__).with_name("gallery-site.html"), out / "index.html")
     compare = write_compare(out, shots, names, refs_dir)
+    specimen = write_specimens(out, shots, refs_dir)
     write_showcase(site, shots, run_url, sha, meta["date"])
     iters.insert(0, {k: meta[k] for k in ("id", "sha", "run", "title", "date")} |
                  {"changed": len(diff) if prev else None, "screens": len(names)})
@@ -273,7 +441,8 @@ def main(art, site, it, sha, run_url, title, refs_dir=None):
     (site / ".nojekyll").write_text("")
     print(f"gallery-site: {it}: {len(names)} screens x {len(oses)} OS, "
           f"{len(diff) if prev else 'n/a'} changed since {meta['previous']}, "
-          f"compare {len(compare['entries'])} pairs, {len(compare['missing'])} missing")
+          f"compare {len(compare['entries'])} pairs, {len(compare['missing'])} missing, "
+          f"specimen {len(specimen['pairs'])} pairs, mean deltaE {specimen['total_dE']}")
 
 
 if __name__ == "__main__":
