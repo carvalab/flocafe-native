@@ -8,6 +8,7 @@ type Props = {
   testID?: string;
   accessibilityLabel?: string;
   onPress?: () => void;
+  onFocus?: () => void;
   disabled?: boolean;
   children?: any;
 };
@@ -23,6 +24,7 @@ export function Chip(props: Props) {
       accessibilityLabel={props.accessibilityLabel}
       accessibilityState={{ selected: props.selected === true, disabled: props.disabled === true }}
       onPress={props.disabled === true ? undefined : props.onPress}
+      onFocus={props.onFocus}
       class={
         (props.selected === true ? currentAccent().chipOn : look.chip.off) +
         " min-w-11" +

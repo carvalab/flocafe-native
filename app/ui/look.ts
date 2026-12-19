@@ -256,8 +256,13 @@ const win: LookTokens = {
     disabled:
       "min-h-11 items-center justify-center rounded bg-[#000000]/6 px-[11px] py-[5px] text-[#616161] dark:bg-[#ffffff]/8 dark:text-[#b0b0b0]",
   },
+  // WinUI TextBox Focused: border 1,1,1,2 (TextControlBorderThemeThicknessFocused,
+  // Common_themeresources.xaml:10) with the accent on the bottom 2 px
+  // (TextControlElevationBorderFocusedBrush, TextBox_themeresources.xaml:57,164)
+  // and the fill ControlFillColorInputActive (#FFFFFF light, #B31E1E1E dark over
+  // page #202020 -> #1f1f1f; Common_themeresources_any.xaml:231,21).
   input:
-    "rounded border border-[#858585] bg-white px-[10px] py-[5px] text-sm leading-5 text-[#1a1a1a] focus:border-[#0067c0] dark:border-[#7a7a7a] dark:bg-[#2b2b2b] dark:text-[#ffffff] dark:focus:border-[#4cc2ff]",
+    "rounded border border-[#858585] bg-white px-[10px] py-[5px] text-sm leading-5 text-[#1a1a1a] focus:border-t focus:border-r focus:border-l focus:border-b-2 focus:border-b-[#0067c0] dark:border-[#7a7a7a] dark:bg-[#2b2b2b] dark:text-[#ffffff] dark:focus:bg-[#1f1f1f] dark:focus:border-b-[#4cc2ff]",
   chip: {
     on: "min-h-11 items-center justify-center rounded border border-[#0067c0] bg-[#0067c0] px-4 py-2 text-white hover:bg-[#0067c0]/90 dark:border-[#4cc2ff] dark:bg-[#4cc2ff] dark:text-black dark:hover:bg-[#4cc2ff]/90",
     off: "min-h-11 items-center justify-center rounded border border-[#d1d1d1] bg-[#fbfbfb] px-4 py-2 text-[#1a1a1a] hover:bg-[#f9f9f9]/50 active:bg-[#f5f5f5] dark:border-[#4a4a4a] dark:bg-[#2d2d2d] dark:text-[#ffffff] dark:hover:bg-[#ffffff]/8 dark:active:bg-[#383838]",

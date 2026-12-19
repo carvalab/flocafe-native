@@ -56,7 +56,7 @@ given.
 | Prop | Type | Notes |
 |---|---|---|
 | `variant` | `"primary" \| "secondary" \| "destructive" \| "plain" \| "link"` | default `secondary` |
-| `testID`, `accessibilityLabel`, `onPress` | as screens pass today | label falls back to `children` text |
+| `testID`, `accessibilityLabel`, `onPress`, `onFocus` | as screens pass today | label falls back to `children` text; `onFocus` passes through to the view |
 | `disabled` | `boolean` | uses `look.button.disabled`; drops `onPress` and keeps its name and `accessibilityState.disabled` |
 | `expanded` | `boolean` | sets `accessibilityState.expanded` for a sheet/disclosure trigger |
 | `children` | string or node | strings are wrapped in the component's own `Text`; nodes pass through |
@@ -69,7 +69,7 @@ fill keeps its dark text.
 ### `Chip` (`app/ui/Chip.tsx`)
 
 `selected?: boolean`, `testID?`, `accessibilityLabel?`, `onPress?`,
-`disabled?`, `children?`. Uses `look.chip.on` / `off`, sets
+`onFocus?`, `disabled?`, `children?`. Uses `look.chip.on` / `off`, sets
 `accessibilityState.selected`, 44 px target, focus ring, label from text.
 `disabled` drops `onPress` and keeps its name and disabled state.
 
@@ -78,16 +78,18 @@ fill keeps its dark text.
 `label: string` (required, visible and the accessible name), `testID?`,
 `accessibilityLabel?`, `value?`, `placeholder?`,
 `onChange?: ({ value }) => void`, `keyboardType?`, `multiline?`,
-`autoFocus?`, `disabled?`. Renders the label above and the `Input` below
+`autoFocus?`, `onFocus?`, `disabled?`. Renders the label above and the `Input` below
 with its own `min-h-11` (44 px), border, placeholder colour and focus
-ring. The border is `look.input`'s token. `look.ts` has no placeholder
+ring on macOS and Linux. Windows uses the WinUI TextBox focus look: 1 px
+side borders and a 2 px accent bottom border (no ring, `look.input`).
+The border is `look.input`'s token. `look.ts` has no placeholder
 token yet, so the placeholder uses `look.text.secondary`'s colour
 (comment in the file).
 
 ### `ListRow` (`app/ui/ListRow.tsx`)
 
-`testID?`, `accessibilityLabel?`, `onPress?`, `selected?`, `disabled?`,
-`children?`. Full-width pressable row (`look.row`, `look.accent.soft`
+`testID?`, `accessibilityLabel?`, `onPress?`, `onFocus?`, `selected?`,
+`disabled?`, `children?`. Full-width pressable row (`look.row`, `look.accent.soft`
 when selected), `min-h-11` (44 px), focus ring, label from its text.
 `disabled` drops `onPress` and keeps its name and disabled state. Covers
 the 79 list-row / plain / link tags and the settings nav rows.

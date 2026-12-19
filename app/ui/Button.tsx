@@ -10,6 +10,7 @@ type Props = {
   testID?: string;
   accessibilityLabel?: string;
   onPress?: () => void;
+  onFocus?: () => void;
   disabled?: boolean;
   expanded?: boolean;
   children?: any;
@@ -95,6 +96,7 @@ export function Button(props: Props) {
           : { expanded: props.expanded === true, disabled: props.disabled === true }
       }
       onPress={props.disabled === true ? undefined : props.onPress}
+      onFocus={props.onFocus}
       class={buttonClass(variant, props.disabled === true)}
       focusStyle={kitFocus(look.os, colorScheme() === "dark")}
     >

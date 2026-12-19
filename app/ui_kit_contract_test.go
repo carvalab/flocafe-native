@@ -268,3 +268,64 @@ func TestKitFocusKeepsOSRingWithoutSystemAccent(t *testing.T) {
 		t.Fatalf("system accent #0064e1: focus outline = %#x, want #0064e1ff", got)
 	}
 }
+
+// WinUI TextBox focus is not a focus visual ring: the Focused state sets
+// TextControlBorderThemeThicknessFocused 1,1,1,2 (Common_themeresources.xaml
+// L10) and TextControlElevationBorderFocusedBrush with SystemAccentColorDark1
+// light / Light2 dark on the 2 px bottom border (TextBox_themeresources.xaml
+// L57, L164), and the fill ControlFillColorInputActive #FFFFFF light /
+// #B31E1E1E dark (Common_themeresources_any.xaml L231, L21 -> #1f1f1f over
+// page #202020). The field keeps its 44 px target.
+func TestKitWindowsFieldFocusIsAccentBottomLine(t *testing.T) {
+	a := kitSampleHost(t, core.OSWindows)
+	if h := a.Find("id:sample-name").Frame.Size.Height; h < 44-0.5 {
+		t.Fatalf("windows field height = %.0f, want at least 44", h)
+	}
+	a.Focus("id:sample-name")
+	a.Settle()
+	got := a.Animated("id:sample-name")
+	if got.Outline.Visible() {
+		t.Errorf("windows field focus outline = %+v, want none (WinUI TextBox draws no focus ring)", got.Outline)
+	}
+	if got.Borders.Bottom != 2 {
+		t.Errorf("windows field focus bottom border = %v px, want 2", got.Borders.Bottom)
+	}
+	if got.Borders.Top != 1 || got.Borders.Right != 1 || got.Borders.Left != 1 {
+		t.Errorf("windows field focus borders = %+v, want 1 px on top, right and left", got.Borders)
+	}
+	if got.BorderColors.Bottom != 0x0067c0ff {
+		t.Errorf("windows light field focus bottom colour = %#x, want #0067c0ff", got.BorderColors.Bottom)
+	}
+	if got.BorderColors.Top != 0x858585ff || got.BorderColors.Left != 0x858585ff || got.BorderColors.Right != 0x858585ff {
+		t.Errorf("windows light field focus side colours = %+v, want the rest border #858585 on top, left and right", got.BorderColors)
+	}
+	a.SetEnvironment(core.Environment{Locale: "en-US", FontScale: 1, PixelRatio: 2, OS: core.OSWindows, Idiom: core.IdiomDesktop, Dark: true})
+	a.Settle()
+	dark := a.Animated("id:sample-name")
+	if dark.BorderColors.Bottom != 0x4cc2ffff {
+		t.Errorf("windows dark field focus bottom colour = %#x, want #4cc2ffff", dark.BorderColors.Bottom)
+	}
+	if dark.BorderColors.Top != 0x7a7a7aff || dark.BorderColors.Left != 0x7a7a7aff || dark.BorderColors.Right != 0x7a7a7aff {
+		t.Errorf("windows dark field focus side colours = %+v, want the rest border #7a7a7a on top, left and right", dark.BorderColors)
+	}
+	if dark.Background != 0x1f1f1fff {
+		t.Errorf("windows dark field focus background = %#x, want #1f1f1fff (ControlFillColorInputActive over page)", dark.Background)
+	}
+}
+
+// NumPad keys are kit buttons: each one draws the kit focus ring when the
+// keyboard focuses it, like Button and Chip.
+func TestKitNumPadKeyFocusRing(t *testing.T) {
+	env := core.Environment{Locale: "en-US", FontScale: 1, PixelRatio: 2, OS: core.OSLinux, Idiom: core.IdiomDesktop}
+	a := nsgotest.Start(t, compiler.App(src, "zz-numpad-sample.tsx"), nsgotest.Size(400, 420), nsgotest.Environment(env))
+	a.WaitFor("id:numpad-7", 10*time.Second)
+	a.Settle()
+	if rest := a.Animated("id:numpad-7").Outline; rest.Visible() {
+		t.Fatalf("numpad key at rest has an outline %+v", rest)
+	}
+	a.Focus("id:numpad-7")
+	a.Settle()
+	if got := a.Animated("id:numpad-7").Outline; got.Width != 2 || got.Color != 0x3584e4ff {
+		t.Errorf("numpad key focus outline = %+v, want 2 px #3584e4ff (Linux look.focusRing)", got)
+	}
+}

@@ -88,6 +88,9 @@ The gallery screen lists have one source: `galleryScreenList` in
   In a selector, `a >> b` finds `b` strictly inside `a`, never `a` itself
   (nsgo `nsgotest/selector.go`, `within`): check a chip's state with
   `id:<group> >> state:selected`, not `id:<chip> >> state:selected`.
+  `app.type` adds to the text already in a field: call `app.clear(<selector>)`
+  first to replace it. The whole test API is in nsgo-tsx `pkg/types/test.d.ts`
+  (class `App`).
 
 ### Kit components
 

@@ -13,6 +13,7 @@ import { SPECIMEN_MARGIN, specimenParts } from "./specimen";
 // The OS and look the app itself runs as, posted by zz-specimen.tsx: the test
 // file's own platform is the headless host (ios), also under -target.
 let appLook = "";
+let appPlatform = "";
 
 async function appOS(): Promise<string> {
   if (appLook !== "") return appLook;
@@ -25,6 +26,7 @@ async function appOS(): Promise<string> {
   const post = app.host.posts().find((p: any) => p && p.name === "env");
   const data: any = post ? post.data : null;
   appLook = String((data && data.look) || "linux");
+  appPlatform = String((data && data.platform) || "");
   return appLook;
 }
 
@@ -48,7 +50,7 @@ for (const scheme of ["light", "dark"] as const) {
       width: first.width + 2 * SPECIMEN_MARGIN,
       height: first.height + 2 * SPECIMEN_MARGIN,
       colorScheme: scheme,
-      host: { params: { part: first.part, state: "rest" } },
+      host: { params: { part: first.part, state: "rest" }, handlers: { env: null, focus: null } },
     });
     let w = first.width + 2 * SPECIMEN_MARGIN;
     let h = first.height + 2 * SPECIMEN_MARGIN;
@@ -62,13 +64,31 @@ for (const scheme of ["light", "dark"] as const) {
         h = vh;
       }
       for (const state of p.states) {
+        if (state === "focus") {
+          // Drop the focus the previous specimen left on the shared window.
+          // On macOS Tab from a control that left the tree moves the focus to
+          // the surface rather than the next control, so a single Tab reached
+          // control after control had the focus; every other focus shot was
+          // captured unfocused. An empty specimen and one Tab first clear it.
+          rev++;
+          await app.host.send("spec", { part: "", state: "blank", rev });
+          await app.keyboard.press("Tab");
+        }
         rev++;
         await app.host.send("spec", { part: p.part, state, rev });
         await app.waitFor("id:specimen-root");
         expect(shown(app, p.part)).toBe(true);
         if (state === "disabled") expect(app.count("state:disabled")).toBeGreaterThan(0);
         if (state === "hover") await app.hover(target(p.part));
-        if (state === "focus") await app.keyboard.press("Tab");
+        if (state === "focus") {
+          await app.keyboard.press("Tab");
+          // A desktop target must really have the keyboard focus on the part
+          // before the shot: the headless host has no desktop focus traversal.
+          if (appPlatform === os && p.part !== "numpad-key") {
+            const got = app.host.posts().some((q: any) => q && q.name === "focus" && q.data && q.data.rev === rev && q.data.on === true);
+            expect(got).toBe(true);
+          }
+        }
         await app.screenshot(os + "/" + scheme + "/specimen-" + p.part + "-" + state);
         if (state === "hover") await app.hover("id:spec-pad");
       }

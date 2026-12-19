@@ -15,13 +15,13 @@ function alpha(mod: string | undefined): number {
 }
 
 function parseUtil(util: string): RGBA | null {
-  const named = util.match(/^(?:bg|text|border)-(white|black)(?:\/(\d+(?:\.\d+)?|\[[0-9.]+\]))?$/);
+  const named = util.match(/^(?:bg|text|border(?:-[trbl])?)-(white|black)(?:\/(\d+(?:\.\d+)?|\[[0-9.]+\]))?$/);
   if (named) {
     const v = named[1] === "white" ? 255 : 0;
     const a = alpha(named[2]);
     return { r: v, g: v, b: v, a };
   }
-  const hex = util.match(/^(?:bg|text|border)-\[#([0-9a-fA-F]{6})\](?:\/(\d+(?:\.\d+)?|\[[0-9.]+\]))?$/);
+  const hex = util.match(/^(?:bg|text|border(?:-[trbl])?)-\[#([0-9a-fA-F]{6})\](?:\/(\d+(?:\.\d+)?|\[[0-9.]+\]))?$/);
   if (!hex) return null;
   const n = parseInt(hex[1], 16);
   const a = alpha(hex[2]);

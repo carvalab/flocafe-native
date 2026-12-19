@@ -1,5 +1,6 @@
-import { Text, View } from "nsgo";
+import { colorScheme, Text, View } from "nsgo";
 import { look } from "./look";
+import { kitFocus } from "./Button";
 
 type Quick = { label: string; value: string; caption?: string };
 const val = (q: any): Quick => (typeof q === "function" ? q() : q);
@@ -12,6 +13,7 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
       testID={"numpad-" + id}
       accessibilityLabel={label}
       onPress={() => props.onKey(id)}
+      focusStyle={kitFocus(look.os, colorScheme() === "dark")}
       class={"min-h-16 flex-1 px-1 " + look.button.secondary}
     >
       <Text class={"text-center text-xl font-medium " + look.text.primary}>{label}</Text>
@@ -23,6 +25,7 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
       testID={"numpad-" + id}
       accessibilityLabel={label}
       onPress={() => props.onKey(id)}
+      focusStyle={kitFocus(look.os, colorScheme() === "dark")}
       class={
         tall
           ? "min-h-16 flex-1 gap-1 px-1 " + look.button.secondary
@@ -45,6 +48,7 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
               testID={"tender-quick-" + val(q).label}
               accessibilityLabel={val(q).label}
               onPress={() => props.onKey("set:" + val(q).value)}
+              focusStyle={kitFocus(look.os, colorScheme() === "dark")}
               class={look.chip.off + " min-h-12 flex-auto px-2 py-1"}
             >
               <Text class={"text-center text-base " + look.text.primary}>{val(q).label}</Text>

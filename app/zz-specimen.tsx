@@ -34,45 +34,49 @@ host.on("spec", (data: any) => {
 
 const noop = () => {};
 
+// Reports that the specimen control took the keyboard focus, so the
+// specimen test can prove its focus shot is really focused before it saves it.
+const reportFocus = () => host.post("focus", { rev: rev(), part: part(), on: true });
+
 function Specimen(props: { name: string; state: string }) {
   const n = props.name;
   const s = props.state;
   return (
     <View testID="specimen-root" class={"relative flex-1 items-center justify-center " + look.page} style={{ padding: SPECIMEN_MARGIN }}>
       <If when={n === "button-primary"}>
-        <Button variant="primary" testID="spec-control" accessibilityLabel="Specimen" disabled={s === "disabled"} onPress={noop}>
+        <Button variant="primary" testID="spec-control" accessibilityLabel="Specimen" disabled={s === "disabled"} onPress={noop} onFocus={reportFocus}>
           Save
         </Button>
       </If>
       <If when={n === "button-secondary"}>
-        <Button variant="secondary" testID="spec-control" accessibilityLabel="Specimen" disabled={s === "disabled"} onPress={noop}>
+        <Button variant="secondary" testID="spec-control" accessibilityLabel="Specimen" disabled={s === "disabled"} onPress={noop} onFocus={reportFocus}>
           Cancel
         </Button>
       </If>
       <If when={n === "button-plain"}>
-        <Button variant="plain" testID="spec-control" accessibilityLabel="Specimen" disabled={s === "disabled"} onPress={noop}>
+        <Button variant="plain" testID="spec-control" accessibilityLabel="Specimen" disabled={s === "disabled"} onPress={noop} onFocus={reportFocus}>
           More
         </Button>
       </If>
       <If when={n === "chip-on"}>
-        <Chip testID="spec-control" accessibilityLabel="Specimen" selected={true} disabled={s === "disabled"} onPress={noop}>
+        <Chip testID="spec-control" accessibilityLabel="Specimen" selected={true} disabled={s === "disabled"} onPress={noop} onFocus={reportFocus}>
           All
         </Chip>
       </If>
       <If when={n === "chip-off"}>
-        <Chip testID="spec-control" accessibilityLabel="Specimen" selected={false} disabled={s === "disabled"} onPress={noop}>
+        <Chip testID="spec-control" accessibilityLabel="Specimen" selected={false} disabled={s === "disabled"} onPress={noop} onFocus={reportFocus}>
           All
         </Chip>
       </If>
       <If when={n === "field-empty"}>
-        <Field label="Name" testID="spec-control" placeholder="Your name" value="" onChange={noop} />
+        <Field label="Name" testID="spec-control" placeholder="Your name" value="" onChange={noop} onFocus={reportFocus} />
       </If>
       <If when={n === "field-filled"}>
-        <Field label="Name" testID="spec-control" value="Ada" disabled={s === "disabled"} onChange={noop} />
+        <Field label="Name" testID="spec-control" value="Ada" disabled={s === "disabled"} onChange={noop} onFocus={reportFocus} />
       </If>
       <If when={n === "row"}>
         <View class="w-full">
-          <ListRow testID="spec-control" accessibilityLabel="Specimen" selected={s === "selected"} disabled={s === "disabled"} onPress={noop}>
+          <ListRow testID="spec-control" accessibilityLabel="Specimen" selected={s === "selected"} disabled={s === "disabled"} onPress={noop} onFocus={reportFocus}>
             <Text class={"text-base " + look.text.primary}>Item one</Text>
           </ListRow>
         </View>

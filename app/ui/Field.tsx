@@ -10,6 +10,7 @@ type Props = {
   value?: string;
   placeholder?: string;
   onChange?: (e: { value: string }) => void;
+  onFocus?: () => void;
   keyboardType?: "default" | "number-pad" | "decimal-pad" | "numeric" | "numbers-and-punctuation" | "email-address" | "phone-pad" | "url";
   multiline?: boolean;
   autoFocus?: boolean;
@@ -36,8 +37,11 @@ export function Field(props: Props) {
         autoFocus={props.autoFocus}
         disabled={props.disabled}
         class={"min-h-11 py-3 " + look.input + " " + fieldPlaceholder}
-        focusStyle={kitFocus(look.os, colorScheme() === "dark")}
+        // WinUI TextBox focus is a 2 px accent bottom border (look.input), not
+        // the focus visual ring; the other OSes draw kitFocus.
+        focusStyle={look.os === "windows" ? undefined : kitFocus(look.os, colorScheme() === "dark")}
         onChange={props.onChange}
+        onFocus={props.onFocus}
       />
     </View>
   );

@@ -6,6 +6,7 @@ type Props = {
   testID?: string;
   accessibilityLabel?: string;
   onPress?: () => void;
+  onFocus?: () => void;
   selected?: boolean;
   disabled?: boolean;
   children?: any;
@@ -23,6 +24,7 @@ export function ListRow(props: Props) {
       accessibilityLabel={props.accessibilityLabel}
       accessibilityState={{ selected: props.selected === true, disabled: props.disabled === true }}
       onPress={props.disabled === true ? undefined : props.onPress}
+      onFocus={props.onFocus}
       class={
         "min-h-11 flex-row items-center gap-3 px-3 py-2 " +
         look.row +

@@ -367,6 +367,19 @@ updated where these change a committed token:
   `b1196857`); AppKit `NSButton` uses the system font regular; libadwaita
   `_buttons.scss:24` sets `font-weight: bold`. `look.button.label` is
   `font-normal` on macOS and Windows, `font-bold` on Linux.
+- **Windows Field focus.** WinUI 3 `TextBox` draws no focus visual ring: its
+  Focused state sets border thickness `1,1,1,2` (`TextControlBorderThemeThicknessFocused`,
+  [Common_themeresources.xaml](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources.xaml#L10))
+  and `TextControlElevationBorderFocusedBrush` with the accent on the 2 px
+  bottom border (`SystemAccentColorDark1` light / `SystemAccentColorLight2`
+  dark,
+  [TextBox_themeresources.xaml](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/TextBox_themeresources.xaml#L57),
+  [L164](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/TextBox_themeresources.xaml#L164)),
+  plus fill `ControlFillColorInputActive` (`#FFFFFF` light, `#B31E1E1E` dark
+  over page `#202020` -> `#1f1f1f`,
+  [Common_themeresources_any.xaml](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources_any.xaml#L231),
+  [L21](https://github.com/microsoft/microsoft-ui-xaml/blob/b1196857f2061d25126f65486eaa0c6bd29de32e/controls/dev/CommonStyles/Common_themeresources_any.xaml#L21)).
+  `Field` drops `kitFocus` on Windows; `look.input` carries the bottom line.
 - **Focus ring.** `kitFocus` reads `token("focus")` (nsgo
   `core/theme.go` `Palette.Focus`). The palette fades the focus colour
   (`accent.Faded(0.55)` light, `0.8` dark), and the D0 Linux note records that
