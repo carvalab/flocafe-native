@@ -50,10 +50,11 @@ in `app/App.tsx`.
 
 1. Put the tab in its own file `app/screens/<Name>SettingsTab.tsx`. Copy the
    width and card from a neighbour: root `class="max-w-2xl gap-4"` and
-   `look.card` (`app/screens/AccountSettingsTab.tsx:30`,
-   `app/screens/PrivacySettingsTab.tsx:46`).
+   `look.card`, and give the root `testID="<id>-section"`
+   (`app/screens/PrivacySettingsTab.tsx`). Inside Settings a tab has no
+   `PageHeader`: the selected section row names it.
 2. Mount it in `app/screens/Settings.tsx` with 3 edits: the import line, one
-   entry `{ id: "<id>", label: "<label>" }` in `sections` (lines 200-221), and
+   entry `{ id: "<id>", label: "<label>" }` in the `sections` array, and
    one `<If when={section() === "<id>"}><YourTab /></If>` block in the content
    column. The `sections` array is the nav order beside the 224 px list.
    Place the tab next to its related section.
@@ -64,23 +65,29 @@ in `app/App.tsx`.
 
 ### Every place the gallery and gates need a screen
 
-Add the screen name to all of these, in the same places a settings tab name
-appears:
+The gallery screen lists have one source: `galleryScreenList` in
+`app/gallery_screens.go`. The UX tests (`app/zz-gallery.test.tsx`,
+`app/a11y.test.tsx`, `app/uxtree_test.go`) and the A2 matrix
+(`app/gallery_seed.go`) read it. Name a screen there once:
 
-- `app/zz-gallery.tsx`: import it and add an `<If when={name === "<Screen>"}>`
-  branch in `Screen`. A settings tab renders as
+- Add `{Name: "<Screen>"}`. `TestGalleryScreenListMatchesBranches`
+  (`app/gallery_screens_test.go`) fails when a list name has no branch or a
+  branch has no list name; `ProbeOverflow` is the only named exception (the
+  content-past-window probe fixture, `app/content_past_window_test.go`).
+- For a full-window task screen with states and actions, set `Top: n` to its
+  rank in the A2 matrix. Use `MatrixOnly: true` only for an extra matrix state
+  of a top screen that is not a UX gate screen (for example `PosPay`).
+- Then import it and add an `<If when={name === "<Screen>"}>` branch in
+  `Screen` of `app/zz-gallery.tsx`. A settings tab renders as
   `<Settings section="<id>" />`, never alone, so the probe measures the real
   frame beside the section list (`app/screens/Settings.tsx`).
-- `app/zz-gallery.test.tsx`: the `screens` list.
-- `app/gallery_seed.go`: `galleryOtherScreens` (or `galleryTopScreens` for a
-  full-window task screen with states and actions).
-- `app/uxtree_test.go`: the `uxScreens` list, which feeds both `TestA11yGallery`
-  (`app/a11y_gate_test.go`) and `TestGalleryLayoutProbe`
-  (`app/gallery_probe_test.go`).
-- `app/a11y.test.tsx`: the `screens` list.
-- A TSX test in `app/<name>.test.tsx` with `nsgo/test` (`open`, `press`,
+- Add a TSX test in `app/<name>.test.tsx` with `nsgo/test` (`open`, `press`,
   `expect`), like `app/updates-tab.test.tsx` and
-  `app/settings-tabs.test.tsx` (`docs/intent/usage-25.md`).
+  `app/settings-tabs.test.tsx` (`docs/intent/usage-25.md`). Run one file from
+  `app/` with `go tool nsgo test -run 'TestTSX/<name>.test.tsx'`.
+  In a selector, `a >> b` finds `b` strictly inside `a`, never `a` itself
+  (nsgo `nsgotest/selector.go`, `within`): check a chip's state with
+  `id:<group> >> state:selected`, not `id:<chip> >> state:selected`.
 
 ### Kit components
 
@@ -113,7 +120,10 @@ new screen or tab pass.
 ### Full check
 
 From the repo root, with the FloCafe checkout at `$HOME/Work/FloCafe` (or set
-`FLOCAFE_DIR`; `app/scripts/copy-db.sh`), run the full check
+`FLOCAFE_DIR`; `app/scripts/copy-db.sh`) and the 1-year database at
+`bench/data/flo-1y.db` (gitignored; build it once with `seed/build.sh`, and in
+a git worktree link the main checkout's copy:
+`ln -sfn <main checkout>/bench/data bench/data`), run the full check
 (`docs/night-plan.md`, "Full check", plus the README check in
 `scripts/readme-features.py`):
 

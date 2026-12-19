@@ -4,51 +4,9 @@
 // covers what nsgo/test can query with selectors: every gallery screen
 // mounts and every interactive role carries a label or visible text.
 import { expect, open, test } from "nsgo/test";
+import { galleryScreens } from "app/gallerytest";
 
-const screens = [
-  "AccountSettingsTab",
-  "AppearanceSettingsTab",
-  "Cash",
-  "CountersSettingsTab",
-  "Customers",
-  "Dashboard",
-  "DataSettingsTab",
-  "DiscountsSettingsTab",
-  "Expenses",
-  "Inventory",
-  "KitchenCore",
-  "Kitchen",
-  "Login",
-  "LoyaltySettingsTab",
-  "MobileAccessSettingsTab",
-  "OrderFlowSettingsTab",
-  "Orders",
-  "PaymentMethodsSection",
-  "PosCartLine",
-  "PosCustomerPicker",
-  "PosDiscountFields",
-  "PosDiscountSheet",
-  "PosPaid",
-  "PosTablePicker",
-  "Pos",
-  "PosWorkflowSettingsTab",
-  "PrivacySettingsTab",
-  "ProductOptionsSheet",
-  "Products",
-  "QrMenuSettingsTab",
-  "RecipeSection",
-  "Role",
-  "ServerAppSettingsTab",
-  "Settings",
-  "Split",
-  "Staff",
-  "StationsSection",
-  "Tables",
-  "TaxSection",
-  "UpdatesSettingsTab",
-  "Waiter",
-  "WhatsAppSection",
-];
+const screens = galleryScreens();
 
 const interactive = [
   "button",

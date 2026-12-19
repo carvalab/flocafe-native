@@ -8,6 +8,17 @@ The per-platform look lives in the component, never at the place it is used. Nev
 hand-make `<View role="button">` or a raw input in a screen; add a component with its
 test instead.
 
+## Never guess (owner rule)
+
+- Before you write a control or call nsgo, find what exists, in this order:
+  the kit in `app/ui/`, then upstream nsgo and nsgo-tsx (`CONTRIBUTING.md`,
+  "Order of choice"). nsgo-tsx is a partial port of nsgo's Go API: find the
+  TSX mapping in `docs/ux/nsgo-references.md` before you call anything "Go only".
+- Every claim about nsgo cites its source file and line, or says "Not checked".
+- New screen or settings tab: follow `CONTRIBUTING.md`, "Add a screen or a
+  settings tab". The known lists only shrink: fix the screen, never add an entry.
+- A doc that made you guess is a bug: fix the doc in the same change.
+
 ## Always the polished native version (owner rule, 2026-12-19)
 
 Every task, asked or not, ends at the polished native result: the screen looks at home

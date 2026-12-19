@@ -2,53 +2,10 @@
 // screenshot("<os>/<scheme>/<screen>") (docs/spec/native-ui.md Proof).
 // Headless the screenshot call only checks its path, so the suite stays fast.
 import { expect, open, test } from "nsgo/test";
-import { cells, seed } from "app/gallerytest";
+import { cells, galleryScreens, seed } from "app/gallerytest";
 import { lookFor, looks } from "./ui/look";
 
-const screens = [
-  "AccountSettingsTab",
-  "AppearanceSettingsTab",
-  "Cash",
-  "CountersSettingsTab",
-  "Customers",
-  "Dashboard",
-  "DataSettingsTab",
-  "DiscountsSettingsTab",
-  "Expenses",
-  "Inventory",
-  "KitchenCore",
-  "Kitchen",
-  "Login",
-  "LoyaltySettingsTab",
-  "MobileAccessSettingsTab",
-  "OrderFlowSettingsTab",
-  "Orders",
-  "PaymentMethodsSection",
-  "PosCartLine",
-  "PosCustomerPicker",
-  "PosDiscountFields",
-  "PosDiscountSheet",
-  "PosPaid",
-  "PosTablePicker",
-  "Pos",
-  "PosWorkflowSettingsTab",
-  "PrivacySettingsTab",
-  "ProductOptionsSheet",
-  "Products",
-  "QrMenuSettingsTab",
-  "RecipeSection",
-  "Role",
-  "ServerAppSettingsTab",
-  "Settings",
-  "Split",
-  "Staff",
-  "StationsSection",
-  "Tables",
-  "TaxSection",
-  "UpdatesSettingsTab",
-  "Waiter",
-  "WhatsAppSection",
-];
+const screens = galleryScreens();
 
 // The OS and look the app itself runs as, posted by zz-gallery.tsx: the test
 // file's own platform is the headless host (ios), also under -target.

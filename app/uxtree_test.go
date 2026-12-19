@@ -14,51 +14,8 @@ import (
 	"github.com/nsgo-dev/nsgo/nsgotest"
 )
 
-// uxScreens is the gallery's screen list (app/zz-gallery.test.tsx).
-var uxScreens = []string{
-	"AccountSettingsTab",
-	"AppearanceSettingsTab",
-	"Cash",
-	"CountersSettingsTab",
-	"Customers",
-	"Dashboard",
-	"DataSettingsTab",
-	"DiscountsSettingsTab",
-	"Expenses",
-	"Inventory",
-	"KitchenCore",
-	"Kitchen",
-	"Login",
-	"LoyaltySettingsTab",
-	"MobileAccessSettingsTab",
-	"OrderFlowSettingsTab",
-	"Orders",
-	"PaymentMethodsSection",
-	"PosCartLine",
-	"PosCustomerPicker",
-	"PosDiscountFields",
-	"PosDiscountSheet",
-	"PosPaid",
-	"PosTablePicker",
-	"Pos",
-	"PosWorkflowSettingsTab",
-	"PrivacySettingsTab",
-	"ProductOptionsSheet",
-	"Products",
-	"QrMenuSettingsTab",
-	"RecipeSection",
-	"Role",
-	"ServerAppSettingsTab",
-	"Settings",
-	"Split",
-	"Staff",
-	"StationsSection",
-	"Tables",
-	"TaxSection",
-	"UpdatesSettingsTab",
-	"Waiter",
-	"WhatsAppSection",
-}
+// uxScreens is the gallery's screen list (app/gallery_screens.go).
+var uxScreens = galleryScreens()
 
 // uxRoleNames matches driver.RoleName in nsgo v0.7.0 (internal/driver/rolenames.go).
 var uxRoleNames = map[core.Role]string{

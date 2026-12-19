@@ -4,30 +4,35 @@ package main
 // list, as the real app does (docs/ux/cold-contributor-1.md item 1).
 
 import (
+	"os"
+	"regexp"
+	"strings"
 	"testing"
 	"time"
 )
 
 func TestGallerySettingsTabsInSettingsFrame(t *testing.T) {
 	a, h := uxGalleryHost(t)
-	tabs := []struct {
-		screen  string
-		section string
-		content string
-	}{
-		{"AccountSettingsTab", "account", "account-section"},
-		{"AppearanceSettingsTab", "appearance", "appearance-section"},
-		{"CountersSettingsTab", "counters", "counters-section"},
-		{"DataSettingsTab", "data", "data-section"},
-		{"DiscountsSettingsTab", "discounts", "discounts-section"},
-		{"LoyaltySettingsTab", "loyalty", "loyalty-section"},
-		{"MobileAccessSettingsTab", "mobile-access", "mobile-access-section"},
-		{"OrderFlowSettingsTab", "orderflow", "orderflow-section"},
-		{"PosWorkflowSettingsTab", "pos-workflow", "pos-workflow-section"},
-		{"PrivacySettingsTab", "privacy", "privacy-section"},
-		{"QrMenuSettingsTab", "qr-menu", "qr-menu-section"},
-		{"ServerAppSettingsTab", "server-app", "server-app-section"},
-		{"UpdatesSettingsTab", "updates", "updates-section"},
+	// The tabs and their sections come from the gallery itself, so a new tab
+	// needs no entry here; every *SettingsTab screen must be one of them.
+	src, err := os.ReadFile("zz-gallery.tsx")
+	if err != nil {
+		t.Fatal(err)
+	}
+	type tabCell struct{ screen, section, content string }
+	var tabs []tabCell
+	inFrame := map[string]bool{}
+	for _, m := range regexp.MustCompile(`name === "(\w+)"\}><Settings section="([\w-]+)"`).FindAllStringSubmatch(string(src), -1) {
+		tabs = append(tabs, tabCell{m[1], m[2], m[2] + "-section"})
+		inFrame[m[1]] = true
+	}
+	if len(tabs) == 0 {
+		t.Fatal("found no <Settings section=...> cells in zz-gallery.tsx")
+	}
+	for _, name := range galleryScreens() {
+		if strings.HasSuffix(name, "SettingsTab") && !inFrame[name] {
+			t.Errorf("%s: zz-gallery.tsx must render it as <Settings section=\"<id>\" />, not alone", name)
+		}
 	}
 	for _, tab := range tabs {
 		if err := h.Send("screen", tab.screen); err != nil {

@@ -24,7 +24,8 @@ func init() {
 			}
 			return galleryHooks.Seed(state)
 		},
-		"cells": galleryCells,
+		"cells":          galleryCells,
+		"galleryScreens": galleryScreens,
 		"kitchenTickets": func() ([]KitchenTicket, error) {
 			if galleryHooks.Kitchen == nil {
 				return nil, nil
@@ -51,27 +52,14 @@ type GalleryCell struct {
 	Actions []string `json:"actions"`
 }
 
-var galleryTopScreens = []string{"Pos", "PosPay", "Split", "KitchenCore", "Waiter", "Tables", "Orders", "OrderDetail", "Cash"}
-
-// galleryOtherScreens are the 42 screens in zz-gallery.tsx minus the 7 top
-// screens rendered there (Pos, Split, KitchenCore, Waiter, Tables, Orders, Cash).
-var galleryOtherScreens = []string{
-	"AccountSettingsTab", "AppearanceSettingsTab", "CountersSettingsTab", "Customers", "Dashboard",
-	"DataSettingsTab", "DiscountsSettingsTab", "Expenses", "Inventory", "Kitchen", "Login",
-	"LoyaltySettingsTab", "MobileAccessSettingsTab", "OrderFlowSettingsTab", "PaymentMethodsSection",
-	"PosCartLine", "PosCustomerPicker", "PosDiscountFields", "PosDiscountSheet", "PosPaid",
-	"PosTablePicker", "PosWorkflowSettingsTab", "PrivacySettingsTab", "ProductOptionsSheet",
-	"Products", "QrMenuSettingsTab", "RecipeSection", "Role", "ServerAppSettingsTab", "Settings",
-	"Staff", "StationsSection", "TaxSection", "UpdatesSettingsTab", "WhatsAppSection",
-}
-
 // galleryCells is the A2 matrix. It stays within 400 PNG per OS per run: 266
 // matrix cells plus 90 old stems (app/zz-gallery.test.tsx).
 func galleryCells() []GalleryCell {
 	type size struct{ w, h, scale int }
-	allScreens := append(append([]string{}, galleryTopScreens...), galleryOtherScreens...)
+	topScreens := galleryTopScreens()
+	allScreens := append(append([]string{}, topScreens...), galleryOtherScreens()...)
 	topSet := map[string]bool{}
-	for _, s := range galleryTopScreens {
+	for _, s := range topScreens {
 		topSet[s] = true
 	}
 	var cells []GalleryCell
