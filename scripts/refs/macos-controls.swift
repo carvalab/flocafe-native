@@ -252,9 +252,18 @@ func captureCrop(_ win: NSWindow, w: Int, h: Int) -> (CGImage?, String) {
     return (nil, last)
 }
 
+// A borderless window cannot become key by default (NSWindow.canBecomeKey is
+// true only with a title bar or resize bar), and only the key window draws the
+// default button in the accent and the focus ring:
+// https://developer.apple.com/documentation/appkit/nswindow/canbecomekey
+final class KeyWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+}
+
 for part in parts {
     for state in part.states {
-        let win = NSWindow(
+        let win = KeyWindow(
             contentRect: NSRect(x: 0, y: 0, width: part.w + 2 * margin, height: part.h + 2 * margin),
             styleMask: [.borderless], backing: .buffered, defer: false)
         win.isReleasedWhenClosed = false
