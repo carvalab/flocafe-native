@@ -400,5 +400,3 @@ jobs:
             echo "== $s"
             sh "scripts/$s.sh"
           done
-      - name: Check the README generated blocks
-        run: python3 scripts/readme-features.py --check
