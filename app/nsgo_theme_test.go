@@ -10,11 +10,12 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"testing/fstest"
 	"time"
 
+	"github.com/nsgo-dev/nsgo-tsx/pkg/compiler"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/nsgo/ui"
 )
 
 func lookColorToken(t *testing.T, objects map[string]map[string]any, osName, scheme, token, prefix string) lookRGBA {
@@ -70,6 +71,7 @@ func TestNsgoThemeMatchesLook(t *testing.T) {
 			check("surface", p.Surface, "card", "bg")
 			check("text", p.Text, "text.primary", "text")
 			check("textMuted", p.TextMuted, "text.muted", "text")
+			check("text-secondary", p.Colors["text-secondary"], "text.secondary", "text")
 			check("border", p.Border, "separatorBorder", "border")
 			check("accent", p.Accent, "accent.fill", "bg")
 			check("accentText", p.AccentText, "text.onAccent", "text")
@@ -170,40 +172,57 @@ func TestNsgoThemeAccentContrastAA(t *testing.T) {
 	}
 }
 
-func TestThemeRootSetsNsgoTheme(t *testing.T) {
-	th, err := nsgoThemeFor("linux")
+// ui/look.ts sets the theme when it loads, so every entry gets it: the app, a
+// TSX test and the gallery. Text with no colour class is primary text, and
+// text-text-secondary is a class name like any other.
+func TestLookSetsThemeForEveryEntry(t *testing.T) {
+	look, err := os.ReadFile("ui/look.ts")
 	if err != nil {
-		t.Fatalf("nsgoThemeFor: %v", err)
+		t.Fatalf("read ui/look.ts: %v", err)
 	}
-	var seen core.Color
-	var adapt ui.Adapt
-	root := withTheme(func(cx *core.Scope) core.Node {
-		seen = cx.Palette().Accent
-		adapt = ui.AdaptOf(cx)
-		return core.Text{Content: "x"}
-	}, th)
-	a := nsgotest.Start(t, root, nsgotest.Size(100, 100),
-		nsgotest.Environment(core.Environment{Locale: "en-US", FontScale: 1, PixelRatio: 2, OS: core.OSLinux, Idiom: core.IdiomDesktop}))
-	a.WaitFor("role:text x", 5*time.Second)
-	if seen != th.Light.Accent {
-		t.Fatalf("root palette accent = %x, want theme accent %x", uint32(seen), uint32(th.Light.Accent))
+	src := fstest.MapFS{
+		"ui/look.ts": {Data: look},
+		"entry.tsx": {Data: []byte(`import { mount, Text, View } from "nsgo";
+import "./ui/look";
+mount(() => <View>
+  <Text testID="primary">a</Text>
+  <Text testID="secondary" class="text-text-secondary">b</Text>
+  <Text testID="muted" class="text-text-muted">c</Text>
+</View>);
+`)},
 	}
-	if adapt.System != ui.SystemAuto {
-		t.Fatalf("root adapt System = %v, want ui.SystemAuto (AppKit switch on macOS)", adapt.System)
+	for _, osName := range []core.OS{core.OSMacOS, core.OSWindows, core.OSLinux} {
+		th, err := nsgoThemeFor(string(osName))
+		if err != nil {
+			t.Fatalf("nsgoThemeFor: %v", err)
+		}
+		for _, dark := range []bool{false, true} {
+			p := th.Light
+			if dark {
+				p = th.Dark
+			}
+			a := nsgotest.Start(t, compiler.App(src, "entry.tsx"), nsgotest.Size(200, 200),
+				nsgotest.Environment(core.Environment{Locale: "en-US", FontScale: 1, PixelRatio: 2, OS: osName, Idiom: core.IdiomDesktop, Dark: dark}))
+			a.WaitFor("id:primary", 5*time.Second)
+			for id, want := range map[string]core.Color{"primary": p.Text, "secondary": p.Colors["text-secondary"], "muted": p.TextMuted} {
+				if got := a.Find("id:" + id).TextStyle.Color; got != want || got == 0 {
+					t.Errorf("%s dark=%v %s = %08x, want theme %08x", osName, dark, id, uint32(got), uint32(want))
+				}
+			}
+		}
 	}
 }
 
-// Both run entry points set the per-OS theme: the desktop app (main.go) and
-// the web kitchen (kds_web.go, wasm).
-func TestEntryPointsApplyNsgoTheme(t *testing.T) {
+// Both run entry points turn on the OS's own controls: the desktop app
+// (main.go) and the web kitchen (kds_web.go, wasm).
+func TestEntryPointsUseSystemControls(t *testing.T) {
 	for _, file := range []string{"main.go", "kds_web.go"} {
 		data, err := os.ReadFile(file)
 		if err != nil {
 			t.Fatalf("read %s: %v", file, err)
 		}
-		src := string(data)
-		if !strings.Contains(src, "withTheme(") || !strings.Contains(src, "nsgoThemeForGOOS(") {
-			t.Errorf("%s: must set the per-OS theme with withTheme(root, nsgoThemeForGOOS(runtime.GOOS))", file)
+		if !strings.Contains(string(data), "nsgo.Run(withSystemControls(") {
+			t.Errorf("%s: must run its root with withSystemControls(root)", file)
 		}
 	}
 }

@@ -123,6 +123,13 @@ panel. That is the reason `nsgo-ui`'s `PatternDialog` cannot be used yet
 `look.text.primary`. Covers the 10 existing titles and gap G12 (9 screens
 have none).
 
+### `Section` (`app/ui/Section.tsx`)
+
+`title: string`, `detail?`, `status?`, `statusTestID?`, `testID?`,
+`children?`. A titled card: the block a settings tab or a form is made of.
+The title is a level 2 heading. `status` ("Saved") shows at the end of the
+title row and takes no space while it is empty.
+
 ### `Switch` (`app/ui/Switch.tsx`)
 
 `label: string` (required, visible and the accessible name fallback),

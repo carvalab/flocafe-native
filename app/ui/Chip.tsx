@@ -6,6 +6,8 @@ import { currentAccent } from "./accent";
 type Props = {
   selected?: boolean;
   testID?: string;
+  // On the chip's text, for a test that reads its state.
+  stateTestID?: string;
   accessibilityLabel?: string;
   onPress?: () => void;
   onFocus?: () => void;
@@ -33,7 +35,7 @@ export function Chip(props: Props) {
       focusStyle={kitFocus(look.os, colorScheme() === "dark")}
     >
       {typeof props.children === "string" ? (
-        <Text class={look.type.body + " " + (props.selected === true ? "font-medium " + currentAccent().on : look.text.primary)}>
+        <Text testID={props.stateTestID} class={look.type.body + " " + (props.selected === true ? "font-medium " + currentAccent().on : look.text.primary)}>
           {props.children}
         </Text>
       ) : props.children}

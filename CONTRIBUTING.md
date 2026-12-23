@@ -19,7 +19,12 @@ Order of choice (`docs/ux/kit-audit.md` section 3 and its Decision):
 5. Never import `Button` from `nsgo/ui` in a screen; use `app/ui/Button`.
 
 Every screen is built from the components in `app/ui/`: Button, Chip, Field, ListRow,
-NavRow, Sheet, PageHeader, NumPad, ErrorBanner and Switch.
+NavRow, Section, Sheet, PageHeader, NumPad, ErrorBanner and Switch.
+
+Text needs no colour class: it draws in the theme's text colour. For the other colours
+name the theme's, as any Tailwind class: `text-text-secondary`, `text-text-muted`,
+`text-danger`, `bg-surface`, `border-border`. Do not add a `look.*` read to a screen.
+`docs/ux/architecture.md` says which layer holds what.
 
 - The components are NSGo TSX (`.tsx` files). Write all UI you can in TSX. A Go (NSGo)
   UI component is only for an extreme case TSX cannot do; write the reason in the PR.
@@ -49,9 +54,9 @@ A settings tab is a section of `app/screens/Settings.tsx`, not a route
 in `app/App.tsx`.
 
 1. Put the tab in its own file `app/screens/<Name>SettingsTab.tsx`. Copy the
-   width and card from a neighbour: root `class="max-w-2xl gap-4"` and
-   `look.card`, and give the root `testID="<id>-section"`
-   (`app/screens/PrivacySettingsTab.tsx`). Inside Settings a tab has no
+   width from a neighbour: root `class="max-w-2xl gap-4"`, one `Section` per
+   card, and give the root its `testID`
+   (`app/screens/PaymentMethodsSection.tsx`). Inside Settings a tab has no
    `PageHeader`: the selected section row names it.
 2. Mount it in `app/screens/Settings.tsx` with 3 edits: the import line, one
    entry `{ id: "<id>", label: "<label>" }` in the `sections` array, and
@@ -95,8 +100,8 @@ The gallery screen lists have one source: `galleryScreenList` in
 ### Kit components
 
 Use the components in `app/ui/` (see `docs/ux/kit.md` for props and tests):
-Button, Chip, Field, ListRow, NavRow, Sheet, PageHeader, NumPad, ErrorBanner
-and Switch. `Switch` is the On/Off settings row: `label`, `detail`, `checked`,
+Button, Chip, Field, ListRow, NavRow, Section, Sheet, PageHeader, NumPad,
+ErrorBanner and Switch. `Switch` is the On/Off settings row: `label`, `detail`, `checked`,
 `onChange`, `testID`, `stateTestID`, `disabled`
 (`app/ui/Switch.tsx`, `docs/ux/kit.md`). A screen never checks the OS or sets
 the per-OS look (`CONTRIBUTING.md`, `docs/ux/raw-controls.md`).
@@ -121,7 +126,9 @@ new screen or tab pass.
   line is a real flaw to fix. A stale line now fails the probe test.
 - `docs/ux/raw-controls.md`: no env switch; edit by hand to lower a count when
   a screen drops a hand-made control (`app/raw_controls_test.go`).
-- Ceilings for all three lists are in `app/known_lists_test.go`. Lower a
+- `look.*` reads in screens: `lookReadsCeiling` in `app/known_lists_test.go`.
+  Lower it when a screen drops some.
+- Ceilings for all lists are in `app/known_lists_test.go`. Lower a
   ceiling when its list shrinks. Raising one is a review decision, made in the
   pull request.
 

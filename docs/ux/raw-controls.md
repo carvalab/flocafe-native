@@ -16,7 +16,6 @@ goes down and this list was not lowered. The list only shrinks.
 | app/screens/LoyaltySettingsTab.tsx | 2 | 1 | 0 |
 | app/screens/MobileAccessSettingsTab.tsx | 1 | 0 | 0 |
 | app/screens/OrderFlowSettingsTab.tsx | 1 | 5 | 0 |
-| app/screens/PaymentMethodsSection.tsx | 8 | 2 | 0 |
 | app/screens/PrivacySettingsTab.tsx | 1 | 0 | 0 |
 | app/screens/QrMenuSettingsTab.tsx | 4 | 0 | 0 |
 | app/screens/ServerAppSettingsTab.tsx | 2 | 0 | 0 |

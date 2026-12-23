@@ -108,12 +108,7 @@ func main() {
 	if err := updater.Configure(cfg); err != nil {
 		fmt.Fprintln(os.Stderr, "updater:", err)
 	}
-	theme, err := nsgoThemeForGOOS(runtime.GOOS)
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "theme:", err)
-		os.Exit(1)
-	}
-	nsgo.Run(withTheme(root, theme),
+	nsgo.Run(withSystemControls(root),
 		nsgo.WindowSize(1280, 800),
 		nsgo.WindowMaximized(),
 		nsgo.WindowMaterial(windowMaterial()),

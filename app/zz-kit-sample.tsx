@@ -9,6 +9,7 @@ import { Field } from "./ui/Field";
 import { ListRow } from "./ui/ListRow";
 import { Sheet } from "./ui/Sheet";
 import { PageHeader } from "./ui/PageHeader";
+import { Section } from "./ui/Section";
 import { NavRow } from "./ui/NavRow";
 import { Switch } from "./ui/Switch";
 
@@ -103,9 +104,6 @@ function Sample() {
       <Text testID="sample-blocked" class={"text-base " + look.text.secondary}>
         {"Blocked " + blocked()}
       </Text>
-      <Text testID="sample-count" class={"text-base " + look.text.secondary}>
-        {"Pressed " + count()}
-      </Text>
       <View class="flex-row items-center gap-3">
         <Button
           variant="secondary"
@@ -126,6 +124,9 @@ function Sample() {
           />
         </View>
       </View>
+      <Section testID="sample-section" title="Count" detail="Every press counts." status={count() === 0 ? "" : "Counted"} statusTestID="sample-section-status">
+        <Text testID="sample-count">{"Pressed " + count()}</Text>
+      </Section>
       <Sheet
         open={sheetOpen()}
         onClose={() => sheetOpen.set(false)}

@@ -46,6 +46,15 @@ test("Button variants press and update the screen", async () => {
   expect(app.shows("Pressed 0")).toBe(true);
 });
 
+test("Section shows its title, detail and, once there is one, its status", async () => {
+  const app = await openSample("linux");
+  expect(app.shows("id:sample-section >> role:header Count")).toBe(true);
+  expect(app.shows("id:sample-section >> text:Every press counts.")).toBe(true);
+  expect(app.shows("id:sample-section-status")).toBe(false);
+  await app.press("id:sample-row-1");
+  expect(app.value("id:sample-section-status")).toBe("Counted");
+});
+
 test("Button is reachable with Tab and activates with Return", async () => {
   const app = await openSample("macos");
   // Stops before the primary button: two chips, two nav rows, the field, two rows.

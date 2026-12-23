@@ -9,12 +9,17 @@ package main
 // There is no nsgo.Theme Run option in nsgo v0.7.0 (nsgo-src/nsgo.go: the
 // Option constructors are Appearance, Window*, Fonts, Component...). The way
 // to set an app theme is Scope.SetTheme at the root (nsgo-src/core/theme.go:498,
-// examples/orbit/main.go:69), which withTheme does in app/main.go.
+// examples/orbit/main.go:69), which applyTheme does.
+//
+// The roles are class names in TSX: bg-surface, text-danger, text-text-secondary
+// (nsgo docs/public/en/styles.md, Classes). Text with no colour class is Text.
 
 import (
 	"fmt"
 	"math"
 	"strings"
+
+	"app/internal/fn"
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/ui"
@@ -22,6 +27,7 @@ import (
 
 type nsgoPaletteSpec struct {
 	Background, Surface, Text, TextMuted, Border string
+	Secondary                                    string
 	Accent, AccentText, Danger, Focus, Selection string
 	Field, FieldBorder                           string
 }
@@ -38,14 +44,14 @@ var nsgoThemeSpecs = map[string]nsgoThemeSpec{
 		Radius: 8,
 		Light: nsgoPaletteSpec{
 			Background: "#f7f7f7", Surface: "#f7f7f7",
-			Text: "#1d1d1f", TextMuted: "#636366", Border: "#0000000f",
+			Text: "#1d1d1f", TextMuted: "#636366", Secondary: "#636366", Border: "#0000000f",
 			Accent: "#0064e1", AccentText: "#ffffff", Danger: "#c4160d",
 			Focus: "#007aff", Selection: "#007aff1f",
 			Field: "#ffffff", FieldBorder: "#86868b",
 		},
 		Dark: nsgoPaletteSpec{
 			Background: "#252525", Surface: "#252525",
-			Text: "#f5f5f7", TextMuted: "#a8a8ad", Border: "#ffffff0d",
+			Text: "#f5f5f7", TextMuted: "#a8a8ad", Secondary: "#aeaeb2", Border: "#ffffff0d",
 			Accent: "#0059d1", AccentText: "#ffffff", Danger: "#ff857a",
 			Focus: "#0a84ff", Selection: "#0a84ff33",
 			Field: "#1c1c1e", FieldBorder: "#85858b",
@@ -55,14 +61,14 @@ var nsgoThemeSpecs = map[string]nsgoThemeSpec{
 		Radius: 4,
 		Light: nsgoPaletteSpec{
 			Background: "#f3f3f3", Surface: "#fbfbfb",
-			Text: "#1a1a1a", TextMuted: "#616161", Border: "#0000000f",
+			Text: "#1a1a1a", TextMuted: "#616161", Secondary: "#5d5d5d", Border: "#0000000f",
 			Accent: "#0067c0", AccentText: "#ffffff", Danger: "#b3261a",
 			Focus: "#000000", Selection: "#005fb81a",
 			Field: "#ffffff", FieldBorder: "#858585",
 		},
 		Dark: nsgoPaletteSpec{
 			Background: "#202020", Surface: "#2b2b2b",
-			Text: "#ffffff", TextMuted: "#a0a0a0", Border: "#ffffff14",
+			Text: "#ffffff", TextMuted: "#a0a0a0", Secondary: "#c9c9c9", Border: "#ffffff14",
 			Accent: "#4cc2ff", AccentText: "#000000", Danger: "#ff99a4",
 			Focus: "#ffffff", Selection: "#60cdff29",
 			Field: "#2b2b2b", FieldBorder: "#7a7a7a",
@@ -75,14 +81,14 @@ var nsgoThemeSpecs = map[string]nsgoThemeSpec{
 		Radius: 9,
 		Light: nsgoPaletteSpec{
 			Background: "#ebebeb", Surface: "#ffffff",
-			Text: "#1d1d1d", TextMuted: "#5e5c64", Border: "#00000026",
+			Text: "#1d1d1d", TextMuted: "#5e5c64", Secondary: "#5e5c64", Border: "#00000026",
 			Accent: "#1c71d8", AccentText: "#ffffff", Danger: "#b3171f",
 			Focus: "#3584e4", Selection: "#3584e41f",
 			Field: "#ffffff", FieldBorder: "#888888",
 		},
 		Dark: nsgoPaletteSpec{
 			Background: "#272727", Surface: "#303030",
-			Text: "#ffffff", TextMuted: "#b0afac", Border: "#ffffff26",
+			Text: "#ffffff", TextMuted: "#b0afac", Secondary: "#c0bfbc", Border: "#ffffff26",
 			Accent: "#1c71d8", AccentText: "#ffffff", Danger: "#ff9580",
 			Focus: "#78aeed", Selection: "#78aeed33",
 			Field: "#1e1e1e", FieldBorder: "#7e7e7e",
@@ -95,7 +101,7 @@ func nsgoThemeYAML(s nsgoThemeSpec) string {
 		var b strings.Builder
 		for _, kv := range [][2]string{
 			{"background", p.Background}, {"surface", p.Surface},
-			{"text", p.Text}, {"textMuted", p.TextMuted}, {"border", p.Border},
+			{"text", p.Text}, {"textMuted", p.TextMuted}, {"text-secondary", p.Secondary}, {"border", p.Border},
 			{"accent", p.Accent}, {"accentText", p.AccentText}, {"accentFill", p.Accent},
 			{"danger", p.Danger}, {"focus", p.Focus}, {"selection", p.Selection},
 			{"field", p.Field}, {"fieldBorder", p.FieldBorder},
@@ -107,8 +113,7 @@ func nsgoThemeYAML(s nsgoThemeSpec) string {
 	return fmt.Sprintf("radius: %g\nlight:\n%s\ndark:\n%s", s.Radius, roles(s.Light), roles(s.Dark))
 }
 
-// nsgoThemeFor builds the theme for an OS name (macos, windows, linux; a
-// Go runtime GOOS name is mapped by nsgoThemeForGOOS).
+// nsgoThemeFor builds the theme for a look.ts OS name (macos, windows, linux).
 func nsgoThemeFor(osName string) (*core.Theme, error) {
 	s, ok := nsgoThemeSpecs[osName]
 	if !ok {
@@ -133,18 +138,6 @@ func nsgoThemeFor(osName string) (*core.Theme, error) {
 	th.Dark.AccentHover = core.RGB(0xffffff).Faded(0.12).Over(th.Dark.Accent)
 	th.Dark.AccentPressed = core.RGB(0x000000).Faded(0.12).Over(th.Dark.Accent)
 	return th, nil
-}
-
-// nsgoThemeForGOOS maps runtime.GOOS to a look.ts OS name.
-func nsgoThemeForGOOS(goos string) (*core.Theme, error) {
-	switch goos {
-	case "darwin":
-		return nsgoThemeFor("macos")
-	case "windows":
-		return nsgoThemeFor("windows")
-	default:
-		return nsgoThemeFor("linux")
-	}
 }
 
 // withSystemAccent keeps the behaviour systemDefaultTheme has (nsgo-src/
@@ -207,22 +200,35 @@ func colorLuminance(c core.Color) float64 {
 	return 0.2126*lin(r) + 0.7152*lin(g) + 0.0722*lin(b)
 }
 
-// withTheme gives cx the app theme (with a reported OS accent) before the
-// app's root builds, as Scope.SetTheme docs say (nsgo-src/core/theme.go:498).
-func withTheme(root func(cx *core.Scope) core.Node, th *core.Theme) func(cx *core.Scope) core.Node {
+// ui/look.ts calls applyTheme(look.os) when it loads, so the app, the TSX tests
+// and the gallery all draw with the same theme.
+func init() {
+	fn.RegisterLocal("app/theme", map[string]any{"applyTheme": applyTheme})
+}
+
+// applyTheme sets the look.ts theme of osName and follows the OS accent.
+func applyTheme(cx *core.Scope, osName string) error {
+	th, err := nsgoThemeFor(osName)
+	if err != nil {
+		return err
+	}
+	accent := cx.Env().AccentColor()
+	cx.SetTheme(withSystemAccent(th, accent))
+	// A set theme bypasses nsgo's live system accent, so follow it here.
+	cx.Effect(func() {
+		if a := cx.Env().AccentColor(); a != accent {
+			accent = a
+			cx.SetTheme(withSystemAccent(th, a))
+		}
+	})
+	return nil
+}
+
+// withSystemControls uses the OS's own controls where it has them: a Switch is
+// AppKit's on macOS (nsgo ui/adapt.go SystemAuto, ui/switch.go).
+func withSystemControls(root func(cx *core.Scope) core.Node) func(cx *core.Scope) core.Node {
 	return func(cx *core.Scope) core.Node {
-		// Platform controls where the OS has them: a Switch is AppKit's on macOS
-		// (nsgo ui/adapt.go SystemAuto, ui/switch.go).
 		ui.SetAdapt(cx, ui.Adapt{System: ui.SystemAuto})
-		accent := cx.Env().AccentColor()
-		cx.SetTheme(withSystemAccent(th, accent))
-		// A set theme bypasses nsgo's live system accent, so follow it here.
-		cx.Effect(func() {
-			if a := cx.Env().AccentColor(); a != accent {
-				accent = a
-				cx.SetTheme(withSystemAccent(th, a))
-			}
-		})
 		return root(cx)
 	}
 }

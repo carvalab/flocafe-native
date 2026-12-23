@@ -33,7 +33,6 @@ const known: Record<string, number> = {
   "DiscountsSettingsTab": 1,
   "LoyaltySettingsTab": 1,
   "OrderFlowSettingsTab": 1,
-  "PaymentMethodsSection": 1,
   "PosCustomerPicker": 1,
   "PosDiscountFields": 1,
   "PosDiscountSheet": 2,

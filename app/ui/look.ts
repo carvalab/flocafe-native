@@ -1,4 +1,5 @@
 import { platform } from "nsgo";
+import { applyTheme } from "app/theme";
 
 // Native look per desktop OS: macOS follows Apple's own apps (vibrancy,
 // system blue), Windows 11 follows Fluent and Mica, Linux follows Adwaita.
@@ -445,6 +446,10 @@ export const look: LookTokens = platform.select({
   linux,
   default: linux,
 }) ?? linux;
+
+// The nsgo theme with the same values (app/nsgo_theme.go). It makes them class
+// names: text with no colour is primary, then text-text-secondary, bg-surface.
+applyTheme(look.os);
 
 // Motion durations in milliseconds; reduce motion turns motions into 0 ms
 // (core.Motion.Play lands a motion at once when ReduceMotion is set).
