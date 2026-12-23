@@ -132,8 +132,7 @@ From the repo root, with the FloCafe checkout at `$HOME/Work/FloCafe` (or set
 `bench/data/flo-1y.db` (gitignored; build it once with `seed/build.sh`, and in
 a git worktree link the main checkout's copy:
 `ln -sfn <main checkout>/bench/data bench/data`), run the full check
-(`docs/night-plan.md`, "Full check", plus the README check in
-`scripts/readme-features.py`):
+(`docs/night-plan.md`, "Full check"):
 
 ```sh
 set -o pipefail; export GOFLAGS=-p=4 FLOCAFE_DIR=${FLOCAFE_DIR:-$HOME/Work/FloCafe}
@@ -145,12 +144,14 @@ sh app/scripts/copy-db.sh >/dev/null && cd app && CGO_ENABLED=0 go vet ./... \
     $H sh scripts/$s.sh >"/tmp/$$-$s.log" 2>&1 || { echo "$s FAIL"; tail -20 "/tmp/$$-$s.log"; exit 1; }
   done \
   && cd .. && test -z "$(~/.pi/agent/check-file-cap.sh 8a2f9dd)" \
-  && python3 scripts/readme-features.py --check \
   && test -z "$(gofmt -l app | rg -v '\.nsgo')" \
   && test -z "$(git status --short)" && echo CHECK_OK
 ```
 
 The check must print `CHECK_OK`.
+
+When a change adds or closes a gap with FloCafe, update its row in the README
+"Features" table in the same pull request.
 
 ## Native look
 

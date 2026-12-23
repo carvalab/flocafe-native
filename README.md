@@ -69,7 +69,7 @@ The 30-minute run stopped at about 1 GB. On my machine, a longer FloCafe session
 
 Money is checked against FloCafe's own code. Totals, tax, split checks, voids and discounts match FloCafe's TypeScript to the cent in golden tests, kitchen tickets and receipts match byte for byte, and a whole business day matches row for row (`app/scripts/day-diff.sh`). The six most used flows take the same or fewer taps than FloCafe (`docs/flow-compare.md`), and steps that protect money stay.
 
-`docs/E2E-REPORT.md` lists 74 items that work, 36 wrong, 37 missing and 14 polish, and the table under "Features" shows the state of each area.
+The app is not ready to replace FloCafe in a store. The table under [Features](#features) says what works and what is missing in each area.
 
 ## See the screens
 
@@ -98,7 +98,7 @@ Every push renders all screens on macOS, Windows and Linux, in light and dark, a
 - Go 1.27.5, the version in `app/go.mod`.
 - Node.js 22 or later and npm, for FloCafe and its oracle scripts.
 - `sqlite3` on the PATH, for `app/scripts/copy-db.sh`.
-- A FloCafe checkout at commit `d38df0e8`, the last one on schema v162 that this repo was checked against. Point `FLOCAFE_DIR` at it. The scripts default to `../FloCafe` next to this repository. FloCafe's `main` is now at schema v166, which this app refuses to open.
+- A FloCafe checkout at commit `d38df0e8`, the last one on schema v162 that this repo was checked against. Point `FLOCAFE_DIR` at it. The scripts default to `../FloCafe` next to this repository. FloCafe's `main` is now at schema v167, which this app refuses to open; the update is in progress.
 
 ### Database
 
@@ -152,48 +152,46 @@ sh app/scripts/access-roundtrip.sh
 
 ## Features
 
-<!-- features:start -->
-Status comes from the audit verdicts in docs/e2e/*.md (2026-12-18). docs/E2E-REPORT.md records the fixes that landed after that audit.
+Checked against the code on 2026-12-23. **Works** means the area can do its job today, and its rules are tested against FloCafe's own code; small gaps are listed. **Partial** means you can use it, but parts that FloCafe has are missing. **Not built** means there is no screen for it.
 
-| Feature | Status | Audit evidence | Tests |
+| Area | State | What works | What is missing |
 |---|---|---|---|
-| Schema and v162 database | partial | [day-diff.md](docs/e2e/day-diff.md): wrong 2 | [app/store/db_gate_test.go](app/store/db_gate_test.go) (+3) |
-| Money, tax and charges | partial | [day-diff.md](docs/e2e/day-diff.md): works 1, wrong 1 | [app/money/golden_test.go](app/money/golden_test.go) (+3) |
-| Catalog and products | partial | [backoffice.md](docs/e2e/backoffice.md): works 2, missing 2 | [app/catalog/addons_test.go](app/catalog/addons_test.go) (+2) |
-| POS checkout, discounts and holds | partial | [daily.md](docs/e2e/daily.md), [backoffice.md](docs/e2e/backoffice.md), [day-diff.md](docs/e2e/day-diff.md): works 14, wrong 7, missing 7, polish 1 | [app/pos/actions_golden_test.go](app/pos/actions_golden_test.go) (+26) |
-| Orders and bills | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): works 3, wrong 5, missing 2, polish 2 | [app/orders/bench_test.go](app/orders/bench_test.go) (+3) |
-| Split checks | partial | [day-diff.md](docs/e2e/day-diff.md): wrong 2 | [app/split/golden_test.go](app/split/golden_test.go) (+5) |
-| Cash sessions and shift close | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): works 3, wrong 2, missing 3 | [app/cashsessions/cashsessions_test.go](app/cashsessions/cashsessions_test.go) (+4) |
-| Refunds | complete | [day-diff.md](docs/e2e/day-diff.md): works 1 | [app/refunds/reconcile_test.go](app/refunds/reconcile_test.go) (+2) |
-| Expenses | complete | [backoffice.md](docs/e2e/backoffice.md), [day-diff.md](docs/e2e/day-diff.md): works 2, polish 1 | [app/expenses/bench_test.go](app/expenses/bench_test.go) (+2) |
-| Receipts, kitchen tickets and printer | partial | [day-diff.md](docs/e2e/day-diff.md), [backoffice.md](docs/e2e/backoffice.md): works 2, wrong 6, missing 2 | [app/receipt/addons_golden_test.go](app/receipt/addons_golden_test.go) (+8) |
-| Kitchen display and stations | partial | [backoffice.md](docs/e2e/backoffice.md): works 2, missing 3 | [app/kitchen/completion_internal_test.go](app/kitchen/completion_internal_test.go) (+5) |
-| Tables | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): works 3, missing 3 | [app/tables/tables_test.go](app/tables/tables_test.go) |
-| Customers and loyalty | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md), [backoffice.md](docs/e2e/backoffice.md): works 3, missing 1, polish 3 | [app/customers/bench_test.go](app/customers/bench_test.go) (+4) |
-| Inventory and recipes | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/inventory/bench_test.go](app/inventory/bench_test.go) (+3) |
-| Payment methods | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/payments/payments_test.go](app/payments/payments_test.go) |
-| Settings and appearance | partial | [backoffice.md](docs/e2e/backoffice.md): works 11, wrong 2, missing 5, polish 4 | [app/settings/kot_language_options_test.go](app/settings/kot_language_options_test.go) (+6) |
-| Staff, access and roles | partial | [backoffice.md](docs/e2e/backoffice.md), [lan-robust.md](docs/e2e/lan-robust.md): works 5, wrong 2, missing 3 | [app/staff/staff_test.go](app/staff/staff_test.go) (+4) |
-| LAN hub, waiter and kitchen devices | partial | [lan-robust.md](docs/e2e/lan-robust.md): works 14, wrong 6, polish 3 | [app/hub/access_test.go](app/hub/access_test.go) (+6) |
-| WhatsApp and cloud | complete | [backoffice.md](docs/e2e/backoffice.md): works 1 | [app/whatsapp/whatsapp_test.go](app/whatsapp/whatsapp_test.go) |
-| Backup and data | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/data/cloud_test.go](app/data/cloud_test.go) (+2) |
-| Auto-update | partial | [backoffice.md](docs/e2e/backoffice.md): works 1, missing 1 | [app/updates/updates_test.go](app/updates/updates_test.go) (+1) |
-| Dashboard and reports | partial | [daily.md](docs/e2e/daily.md), [day-diff.md](docs/e2e/day-diff.md): wrong 1, missing 2 | [app/dashboard/bench_test.go](app/dashboard/bench_test.go) (+1) |
-<!-- features:end -->
+| Money and tax | Works | Totals, tax groups, tax-inclusive prices, charges, rounding | Downloading official tax packs |
+| Refunds | Works | Cash or card, reason, manager approval, stock given back | A button to refund to the loyalty wallet (the Go side supports it) |
+| Split checks | Works | Split in equal parts, by item or by amount, pay each part, split again | Loyalty wallet on a split part |
+| Expenses | Works | Categories, expenses, partial payments, cash from the drawer | |
+| Backup and data | Works | Backup, restore, export, health check, Master PIN, start over with an empty database | A dialog to choose the backup folder, Drive and Dropbox backup |
+| POS and checkout | Partial | Sizes, add-ons, discounts with limit, reason and manager PIN, hold, takeaway, cash, card, wallet | Order notes, item notes (the waiter app has them), creating a customer from the POS, card terminal number, WhatsApp share and print button on the paid screen |
+| Orders | Partial | Search, filters by date, status and table, void, cancel with reason, discount, pay, refund, reprint | Adding items or changing the customer from this screen, correcting the payment method, print history, confirm step before removing an unsent item |
+| Cash and shifts | Partial | Open and close a shift, pay-in, pay-out, safe drop, void a movement, automatic close of old shifts | X and Z reports, close of day, past shifts |
+| Dashboard | Partial | Sales, orders, average ticket, sales by hour, top products, payments; today, 7 or 30 days | Custom dates, margins, table and kitchen times, exports to CSV, Excel and PDF, staff reports |
+| Products | Partial | Categories, sizes, SKU, tax, recipes, visibility | Photos, barcode, cost price, tags, search, CSV import, managing add-on groups (the POS does sell them) |
+| Inventory | Partial | Supplies, movements, low-stock level, CSV import and export, stock used by each sale | Search, a low-stock filter, a page with all recipes |
+| Customers and loyalty | Partial | Search, details, order and points history, earn and redeem points | Birthday, nickname, diet and consent fields, CSV import, sorting, deleting or anonymizing |
+| Tables | Partial | List and floor view, move, archive, status, held orders | Drag-and-drop floor plan, reservations with a customer, managing floors, bulk create |
+| Kitchen | Partial | Tickets by station, live updates, preparing, ready and served, several screens at once, runs in a browser | Kanban view, pairing by QR, customer display, sounds |
+| Waiter app | Partial | Tables, menu, sizes, add-ons, notes, send to kitchen, live "ready" | Taking payment, working offline. The Android APK builds but was never run on a phone |
+| Printing | Partial | Receipts and kitchen tickets identical to FloCafe's byte for byte, network printers and the system's print queues, one printer per station, 80 and 58 mm | Opening the cash drawer, finding printers on the network, store logo, choosing what the receipt shows. Never tested on a real printer |
+| Staff and access | Partial | PIN login and lockout, roles, permission editor, history, reset PIN and password, deactivate | Audit log page, password recovery, menu limits per person |
+| Settings | Partial | All 20 sections that 25% or more of stores open | Country, time zone, logo, accent color, offline mode. Four switches save but do nothing yet: scheduled orders, orders layout, counters, usage sharing |
+| WhatsApp | Partial | Link by QR, automatic message when a bill is paid, send limits | Editing the messages, campaigns, sharing receipts and reports. Never linked to a real account |
+| Updates | Partial | Check, download and install, proven on Linux with a test key | A real signing key and a first signed release |
+| FloCafe cloud | Not built | The buttons are there, behind a fake service | Registration, cloud sync, hosted QR menu |
+| Languages | Not built | English only; kitchen tickets print in other languages | FloCafe's other 31 interface languages |
+| Delivery channels | Not built | | Channel orders, which 23% of stores open |
+| Other FloCafe areas | Not built | | First-run setup, drive-through, online payments, AI, integrations, support tickets |
 
-Auto-update is partial: it is wired and proven on Linux with a test key (`docs/intent/updates.md`). There is no release key and no release workflow yet; the first real release needs `nsgo keygen` and a signed release on `carvalab/flocafe-native`.
+The percentages come from `docs/usage.md`. The original audit, item by item, is in `docs/E2E-REPORT.md`; it dates from 2026-12-18 and several of its items are fixed since.
 
 ## Not tested
 
-This list comes from the audit. Since then, CI runs the tests on Windows and macOS and renders every screen in light and dark; real hardware is still untested.
+CI runs the tests on Windows, macOS and Linux and renders every screen in light and dark. Nobody has checked these yet:
 
-<!-- not-tested:start -->
-- Windows, macOS, real printers, touch screens, two real devices, a real store DB, a real WhatsApp link, any cloud call.
-- Tablet (820x1180) and phone (390x844) layouts, dark mode screenshots.
-- Screen timings on the 1-year DB; bad inputs on FloCafe forms.
-- The PC rebooted at about 09:53 (memory): part of W2 and W4 evidence was lost; W2 checked postpaid, split and card completion from the source and the TSX tests only.
-- APK on a phone (the APK was built, not installed on a device).
-<!-- not-tested:end -->
+- A real receipt printer, a touch screen, or a screen reader.
+- Two real devices on one network, and the Android APK on a phone.
+- The live database of a real store.
+- A real WhatsApp account, or any call to FloCafe's cloud.
+- Installing and running it on a physical Windows PC or Mac.
 
 ## Contributing
 

@@ -43,9 +43,9 @@ To follow one feature end to end, read the **Send to kitchen** button in `app/sc
 
 ## 4. Known limits
 
-- **FloCafe has moved on.** This app opens databases at schema v162 (FloCafe `d38df0e8`, 2026-12-18). FloCafe's `main` is at v166, with cash variance flags, kitchen station routing, table shapes and menu access limits. The app refuses a v166 database, and those four features are not here.
+- **FloCafe has moved on.** This app opens databases at schema v162 (FloCafe `d38df0e8`, 2026-12-18). FloCafe's `main` is at v167, with cash variance flags, new kitchen station routing, table shapes, menu access limits and a list of kitchen tickets that failed to print. The app refuses a v167 database, and those features are not here yet; the update is in progress.
 - **No real hardware yet.** Receipt printers, touch screens and two devices on a real network are untested. CI does run the tests on macOS and Windows. [`hardware-check.md`](hardware-check.md) has five short checks; the most useful one is a USB receipt printer on Windows.
-- **Features are missing or thinner than in FloCafe.** The audit of 2026-12-18 found 74 items that work, 36 wrong, 37 missing and 14 polish. [`E2E-REPORT.md`](E2E-REPORT.md) lists them and which were fixed since.
+- **Features are missing or thinner than in FloCafe.** The [feature table](../README.md#features) says what works and what is missing in each area.
 - **The speed and memory numbers come from Linux**, and the bench ran when this app had one flow. [`REPORT.md`](REPORT.md) says what that means.
 - **NSGo and NSGo TSX are young.** We pin commits from their `main` branches, newer than their last releases.
 - **There are no signed builds or installers to hand out.** Run it from source.
