@@ -96,29 +96,43 @@ func TestSaveStationValidation(t *testing.T) {
 	}
 }
 
-func TestCreateReassignsCategoriesFromOtherStations(t *testing.T) {
-	openTestDB(t)
-	a, err := Save(StationInput{Name: "A", CategoryIDs: []string{"cat-food", "cat-bev"}, PrinterID: "pr-kitchen"})
-	if err != nil {
+// FloCafe v164: a category or a menu item can print at several stations, and
+// only one active station takes everything else (main/routes/kitchen-stations.ts).
+func TestSaveStationRouting(t *testing.T) {
+	db := openTestDB(t)
+	now := store.NowDB()
+	if _, err := db.Exec(`INSERT INTO products (id, category_id, name, price, is_active, created_at, updated_at)
+		VALUES ('prod-cola', 'cat-bev', 'Cola', 40, 1, ?, ?)`, now, now); err != nil {
 		t.Fatal(err)
 	}
-	b, err := Save(StationInput{Name: "B", CategoryIDs: []string{"cat-bev"}, PrinterID: "pr-bar"})
-	if err != nil {
-		t.Fatal(err)
+	save := func(in StationInput) Station {
+		t.Helper()
+		s, err := Save(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return s
 	}
-	reloaded, err := Get(b.ID)
-	if err != nil {
-		t.Fatal(err)
+	refused := func(in StationInput, want string) {
+		t.Helper()
+		if _, err := Save(in); err == nil || err.Error() != want {
+			t.Fatalf("Save error = %v, want %q", err, want)
+		}
 	}
-	if len(reloaded.CategoryIDs) != 1 || reloaded.CategoryIDs[0] != "cat-bev" {
-		t.Fatalf("B categories = %v", reloaded.CategoryIDs)
+	a := save(StationInput{Name: "A", CategoryIDs: []string{"cat-food", "cat-bev"}})
+	b := save(StationInput{Name: "B", RoutingMode: ModeSelected, CategoryIDs: []string{"cat-bev"}, ProductIDs: []string{"prod-cola"}})
+	if a, _ = Get(a.ID); len(a.CategoryIDs) != 2 || a.RoutingMode != ModeSelected || b.ProductIDs[0] != "prod-cola" {
+		t.Fatalf("a = %+v, b = %+v: both keep Beverages", a, b)
 	}
-	reloadedA, err := Get(a.ID)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(reloadedA.CategoryIDs) != 1 || reloadedA.CategoryIDs[0] != "cat-food" {
-		t.Fatalf("A categories = %v, want cat-food only", reloadedA.CategoryIDs)
+	refused(StationInput{Name: "C", RoutingMode: ModeSelected}, "Choose at least one category or menu item for this station.")
+	refused(StationInput{Name: "C", RoutingMode: "some"}, "routing_mode must be one of all, selected or rest")
+	refused(StationInput{Name: "C", ProductIDs: []string{"prod-none"}}, "One or more product_ids do not match an existing menu item")
+	expo := save(StationInput{Name: "Expo"})
+	save(StationInput{ID: expo.ID, Name: "Expo 2"})
+	refused(StationInput{Name: "C"}, `Only one active station can print everything else, and "Expo 2" already does.`)
+	refused(StationInput{ID: b.ID, Name: "B", RoutingMode: ModeRest}, `Only one active station can print everything else, and "Expo 2" already does.`)
+	if b = save(StationInput{ID: b.ID, Name: "B", RoutingMode: ModeAll, CategoryIDs: []string{"cat-bev"}}); len(b.CategoryIDs)+len(b.ProductIDs) != 0 {
+		t.Fatalf("an every item station keeps no picks: %+v", b)
 	}
 }
 

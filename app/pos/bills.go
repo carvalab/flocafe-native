@@ -42,6 +42,7 @@ type generateBillOrder struct {
 	discountType     string
 	discountValue    float64
 	discountReason   string
+	couponCode       string
 	deliveryCharge   float64
 	packagingCharge  float64
 	serviceCharge    float64
@@ -152,6 +153,7 @@ func GenerateBill(actorID string, orderID int64) (GeneratedBill, error) {
 	add("discount_type", nullableString(order.discountType))
 	add("discount_value", nullableNumber(order.discountValue))
 	add("discount_reason", nullableString(order.discountReason))
+	add("coupon_code", nullableString(order.couponCode))
 	add("delivery_charge", order.deliveryCharge)
 	add("packaging_charge", order.packagingCharge)
 	add("service_charge", order.serviceCharge)
@@ -194,11 +196,11 @@ func loadOrderForBill(db *sql.DB, orderID int64) (generateBillOrder, error) {
 	err := db.QueryRow(`SELECT id, COALESCE(status,''), COALESCE(customer_id,''), COALESCE(subtotal,0),
 		COALESCE(tax_amount,0), COALESCE(tax_breakdown,'[]'), COALESCE(tax_snapshot,'null'),
 		COALESCE(discount_amount,0), COALESCE(discount_type,''), COALESCE(discount_value,0),
-		COALESCE(discount_reason,''), COALESCE(delivery_charge,0), COALESCE(packaging_charge,0),
+		COALESCE(discount_reason,''), COALESCE(coupon_code,''), COALESCE(delivery_charge,0), COALESCE(packaging_charge,0),
 		COALESCE(service_charge,0), `+chargesExpr+`, COALESCE(round_off,0), COALESCE(total,0)
 		FROM orders WHERE id = ?`, orderID).Scan(&o.id, &o.status, &o.customerID, &o.subtotal,
 		&o.taxAmount, &o.taxBreakdown, &o.taxSnapshot, &o.discountAmount, &o.discountType,
-		&o.discountValue, &o.discountReason, &o.deliveryCharge, &o.packagingCharge,
+		&o.discountValue, &o.discountReason, &o.couponCode, &o.deliveryCharge, &o.packagingCharge,
 		&o.serviceCharge, &o.chargesBreakdown, &o.roundOff, &o.total)
 	if err == sql.ErrNoRows {
 		return o, errors.New("Order not found")

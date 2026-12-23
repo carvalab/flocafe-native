@@ -2,6 +2,7 @@ package pos
 
 import (
 	"database/sql"
+	"slices"
 	"sort"
 	"unicode"
 
@@ -130,10 +131,17 @@ func ListPosCategories(actorID string) ([]store.Category, error) {
 		return nil, err
 	}
 	mode, _ := posSortSettings(db)
+	allowed, err := allowedMenuCategories(db, actorID)
 	db.Close()
+	if err != nil {
+		return nil, err
+	}
 	list, err := store.ListCategories()
 	if err != nil {
 		return nil, err
+	}
+	if allowed != nil {
+		list = slices.DeleteFunc(list, func(c store.Category) bool { return !allowed[c.ID] })
 	}
 	return SortPosCategories(list, mode), nil
 }
@@ -149,10 +157,17 @@ func ListPosProducts(actorID string) ([]store.Product, error) {
 		return nil, err
 	}
 	_, mode := posSortSettings(db)
+	allowed, err := allowedMenuCategories(db, actorID)
 	db.Close()
+	if err != nil {
+		return nil, err
+	}
 	list, err := store.ListProducts()
 	if err != nil {
 		return nil, err
+	}
+	if allowed != nil {
+		list = slices.DeleteFunc(list, func(p store.Product) bool { return !allowed[p.CategoryID] })
 	}
 	return SortPosProducts(list, mode), nil
 }

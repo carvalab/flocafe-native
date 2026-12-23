@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"app/money"
+	"app/payments"
 )
 
 type SourceItem struct {
@@ -101,6 +102,7 @@ type PaymentRecord struct {
 	TenderedAmount  float64 `json:"tendered_amount"`
 	ChangeAmount    float64 `json:"change_amount"`
 	Timestamp       string  `json:"timestamp"`
+	CollectedBy     string  `json:"collected_by,omitempty"`
 }
 
 // MarshalJSON keeps cash tender fields on cash rows only, like FloCafe's payment rows.
@@ -109,6 +111,7 @@ func (r PaymentRecord) MarshalJSON() ([]byte, error) {
 		"method": r.Method, "cash_session_id": r.CashSessionID, "amount": r.Amount,
 		"requested_amount": r.RequestedAmount, "amount_omitted": r.AmountOmitted, "timestamp": r.Timestamp,
 	}
+	payments.StampCollector(row, r.CollectedBy)
 	if r.PaymentMethodID != 0 {
 		row["payment_method_id"] = r.PaymentMethodID
 	}
@@ -132,6 +135,7 @@ type PaymentState struct {
 	// CashSessionID is the open shift stamped on each new payment line
 	// (FloCafe main/routes/bills.ts:3530).
 	CashSessionID int64
+	CollectedBy   string
 }
 
 // EqualShareAmounts divides a balance into count equal cash parts in minor units.
@@ -186,6 +190,7 @@ func ApplyMethodPayment(state PaymentState, method string, paymentMethodID int64
 		RequestedAmount: float64(requestedMinor) / float64(factor), AmountOmitted: false,
 		TenderedAmount: float64(requestedMinor) / float64(factor),
 		ChangeAmount:   float64(changeMinor) / float64(factor), Timestamp: now,
+		CollectedBy: state.CollectedBy,
 	}
 	paidMinor := int64(math.Round(state.PaidAmount*float64(factor))) + appliedMinor
 	totalMinor := int64(math.Round(state.Total * float64(factor)))
@@ -203,8 +208,11 @@ func ApplyMethodPayment(state PaymentState, method string, paymentMethodID int64
 	next.PaymentStatus = status
 	next.Payments = append(append([]PaymentRecord(nil), state.Payments...), rec)
 	next.PaymentCount = len(next.Payments)
-	b, _ := json.Marshal(next.Payments)
-	next.PaymentDetails = string(b)
+	details, err := payments.AppendLine(state.PaymentDetails, rec)
+	if err != nil {
+		return state, PaymentRecord{}, err
+	}
+	next.PaymentDetails = details
 	return next, rec, nil
 }
 

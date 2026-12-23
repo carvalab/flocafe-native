@@ -95,6 +95,7 @@ type OrderDetail struct {
 	Refunds            []Refund `json:"refunds"`
 	CancellationReason string   `json:"cancellationReason"`
 	CancelledAt        string   `json:"cancelledAt"`
+	CouponCode         string   `json:"couponCode"`
 }
 
 func pageLimit(n int) int {
@@ -236,8 +237,8 @@ func Detail(id int64) (OrderDetail, error) {
 		return OrderDetail{}, err
 	}
 	d := OrderDetail{Row: r, Items: []Item{}, Refunds: []Refund{}}
-	_ = db.QueryRow(`SELECT COALESCE(cancellation_reason,''), COALESCE(cancelled_at,'') FROM orders WHERE id = ?`, id).
-		Scan(&d.CancellationReason, &d.CancelledAt)
+	_ = db.QueryRow(`SELECT COALESCE(cancellation_reason,''), COALESCE(cancelled_at,''), COALESCE(coupon_code,'') FROM orders WHERE id = ?`, id).
+		Scan(&d.CancellationReason, &d.CancelledAt, &d.CouponCode)
 	rows, err := db.Query(detailItemsSQL, id)
 	if err != nil {
 		return OrderDetail{}, err

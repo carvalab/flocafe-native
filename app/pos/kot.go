@@ -63,11 +63,11 @@ func printKOTDB(db *sql.DB, orderID int64, itemIDs []int64) (KOTResult, error) {
 		}
 	}
 	order := receipt.KotOrder{ShowLargeOrderNumber: boolPtr(settingsMap["bill_show_large_order_number"] != "false")}
-	var orderNumber, createdAt, orderType, tableNumber, notes string
-	err = db.QueryRow(`SELECT COALESCE(o.order_number, ''), COALESCE(o.created_at, ''), COALESCE(o.type, 'dine_in'),
-		COALESCE(t.number, ''), COALESCE(o.special_instructions, '')
+	var orderNumber, createdAt, releasedAt, orderType, tableNumber, notes string
+	err = db.QueryRow(`SELECT COALESCE(o.order_number, ''), COALESCE(o.created_at, ''), COALESCE(o.released_at, ''), COALESCE(o.type, 'dine_in'),
+		COALESCE(t.number, o.table_name, ''), COALESCE(o.special_instructions, '')
 		FROM orders o LEFT JOIN tables t ON t.id = o.table_id WHERE o.id = ?`, orderID).
-		Scan(&orderNumber, &createdAt, &orderType, &tableNumber, &notes)
+		Scan(&orderNumber, &createdAt, &releasedAt, &orderType, &tableNumber, &notes)
 	if err == sql.ErrNoRows {
 		return KOTResult{}, fmt.Errorf("order not found")
 	}
@@ -76,6 +76,7 @@ func printKOTDB(db *sql.DB, orderID int64, itemIDs []int64) (KOTResult, error) {
 	}
 	order.OrderNumber = orderNumber
 	order.CreatedAt = createdAt
+	order.ReleasedAt = releasedAt
 	order.Type = orderType
 	order.Table.Name = tableNumber
 	order.OrderNotes = notes
@@ -93,8 +94,8 @@ func printKOTDB(db *sql.DB, orderID int64, itemIDs []int64) (KOTResult, error) {
 		selExpr = "COALESCE(variant_selection, '')"
 	}
 	rows, err := db.Query(`SELECT id, COALESCE(product_id, ''), COALESCE(product_name, ''), COALESCE(quantity, 0),
-		COALESCE(status, 'pending'), COALESCE(special_instructions, ''), `+selExpr+`
-		FROM order_items WHERE order_id = ? ORDER BY id`, orderID)
+		COALESCE(status, 'pending'), COALESCE(special_instructions, ''), COALESCE(created_at, ''), `+selExpr+`
+		FROM order_items WHERE order_id = ? AND requires_kitchen != 0 ORDER BY id`, orderID)
 	if err != nil {
 		return KOTResult{}, err
 	}
@@ -107,7 +108,7 @@ func printKOTDB(db *sql.DB, orderID int64, itemIDs []int64) (KOTResult, error) {
 	var kotRows []kotRow
 	for rows.Next() {
 		var r kotRow
-		if err := rows.Scan(&r.id, &r.pid, &r.it.ProductName, &r.it.Quantity, &r.it.Status, &r.it.SpecialInstructions, &r.sel); err != nil {
+		if err := rows.Scan(&r.id, &r.pid, &r.it.ProductName, &r.it.Quantity, &r.it.Status, &r.it.SpecialInstructions, &r.it.CreatedAt, &r.sel); err != nil {
 			rows.Close()
 			return KOTResult{}, err
 		}
@@ -176,6 +177,8 @@ func printKOTDB(db *sql.DB, orderID int64, itemIDs []int64) (KOTResult, error) {
 		return KOTResult{}, err
 	}
 	timezone := store.FirstNonEmpty(settingsMap["timezone"], "UTC")
+	// One dead printer does not stop the other stations; the first error is returned.
+	var failed error
 	for gi, group := range groups {
 		if len(group.Indexes) == 0 {
 			continue
@@ -211,10 +214,16 @@ func printKOTDB(db *sql.DB, orderID int64, itemIDs []int64) (KOTResult, error) {
 			err = PrintTicket(path, ints)
 		}
 		if err != nil {
-			return KOTResult{}, err
+			if failed == nil {
+				failed = err
+			}
+			continue
 		}
 		res.Bytes += len(data)
 		res.Path = path
+	}
+	if failed != nil {
+		return KOTResult{}, failed
 	}
 	return res, nil
 }
@@ -263,7 +272,7 @@ func sendToKitchenActor(actorID string, input QuoteInput, tableID string, tableN
 		res.OrderNumber = created.OrderNumber
 		return res, nil
 	}
-	if err := appendOrderItems(qc, openOrderID, input, orderType); err != nil {
+	if err := appendOrderItems(actorID, qc, openOrderID, input, orderType); err != nil {
 		return KOTResult{}, err
 	}
 	newIDs, err := newestItemIDs(openOrderID, len(input.Items))
@@ -285,7 +294,7 @@ func sendToKitchenActor(actorID string, input QuoteInput, tableID string, tableN
 
 // appendOrderItems adds the new input lines to an open order, recomputes the
 // order and unpaid bill totals, and keeps earlier item rows untouched.
-func appendOrderItems(qc quoteContext, orderID int64, input QuoteInput, orderType string) error {
+func appendOrderItems(actorID string, qc quoteContext, orderID int64, input QuoteInput, orderType string) error {
 	db, err := store.Open()
 	if err != nil {
 		return err
@@ -316,57 +325,14 @@ func appendOrderItems(qc quoteContext, orderID int64, input QuoteInput, orderTyp
 		}
 		return fmt.Errorf("Cannot add items to a refunded order")
 	}
+	productIDs := make([]string, len(input.Items))
+	for i, it := range input.Items {
+		productIDs[i] = it.ProductID
+	}
+	if err := checkMenuAccess(db, actorID, productIDs); err != nil {
+		return err
+	}
 	itemCols, err := store.ColumnSet(db, "order_items")
-	if err != nil {
-		return err
-	}
-	variantExpr := "''"
-	if itemCols["variant_id"] {
-		variantExpr = "COALESCE(variant_id, '')"
-	}
-	rows, err := db.Query(`SELECT id, COALESCE(product_id, ''), COALESCE(quantity, 0), COALESCE(discount_amount, 0),
-		`+variantExpr+`, COALESCE(variant_selection, '')
-		FROM order_items WHERE order_id = ? AND COALESCE(status, 'pending') NOT IN ('cancelled','voided','void_adjustment','refunded')
-		ORDER BY id`, orderID)
-	if err != nil {
-		return err
-	}
-	type existingItem struct {
-		id        int64
-		pid       string
-		qty       int
-		disc      float64
-		variantID string
-	}
-	var existing []existingItem
-	for rows.Next() {
-		var e existingItem
-		var variantSel string
-		if err := rows.Scan(&e.id, &e.pid, &e.qty, &e.disc, &e.variantID, &variantSel); err != nil {
-			rows.Close()
-			return err
-		}
-		if e.variantID == "" {
-			e.variantID = variantIDFromSelection(variantSel)
-		}
-		existing = append(existing, e)
-	}
-	if err := rows.Err(); err != nil {
-		rows.Close()
-		return err
-	}
-	rows.Close()
-	full := QuoteInput{OrderType: orderType}
-	for _, e := range existing {
-		full.Items = append(full.Items, QuoteItem{
-			ProductID: e.pid, Quantity: e.qty, ItemDiscount: e.disc,
-			VariantID: e.variantID, Addons: loadOrderItemAddonSelections(db, e.id),
-		})
-	}
-	for _, it := range input.Items {
-		full.Items = append(full.Items, it)
-	}
-	fullResult, err := computeQuote(qc, full)
 	if err != nil {
 		return err
 	}
@@ -379,12 +345,7 @@ func appendOrderItems(qc quoteContext, orderID int64, input QuoteInput, orderTyp
 		return err
 	}
 	now := store.NowDB()
-	orderCols, err := store.ColumnSet(db, "orders")
-	if err != nil {
-		return err
-	}
-	billCols, err := store.ColumnSet(db, "bills")
-	if err != nil {
+	if err := ensureAuditTable(db); err != nil {
 		return err
 	}
 	tx, err := db.Begin()
@@ -392,6 +353,7 @@ func appendOrderItems(qc quoteContext, orderID int64, input QuoteInput, orderTyp
 		return err
 	}
 	defer flows.Rollback(tx)
+	var itemIDs []int64
 	for _, it := range created.Items {
 		sale, err := inventory.ResolveSaleForItem(tx, it.ProductID, it.VariantID, float64(it.Quantity))
 		if err != nil {
@@ -404,43 +366,21 @@ func appendOrderItems(qc quoteContext, orderID int64, input QuoteInput, orderTyp
 		if err := applyItemStockDeductions(tx, it, itemID, now); err != nil {
 			return err
 		}
+		itemIDs = append(itemIDs, itemID)
 	}
-	update := func(table string, cols map[string]bool, where string, whereArg any) error {
-		sets := []string{}
-		args := []any{}
-		add := func(name string, value any) {
-			if !cols[name] {
-				return
-			}
-			sets = append(sets, name+" = ?")
-			args = append(args, value)
-		}
-		add("subtotal", fullResult.Subtotal)
-		add("tax_amount", fullResult.TaxAmount)
-		add("tax_breakdown", mustJSON(fullResult.TaxBreakdowns))
-		add("tax_snapshot", fullResult.TaxSnapshot)
-		add("discount_amount", fullResult.OrderDiscount)
-		add("service_charge", fullResult.ServiceCharge)
-		add("packaging_charge", fullResult.PackagingCharge)
-		add("round_off", fullResult.RoundOff)
-		add("total", fullResult.PayableTotal)
-		if table == "bills" {
-			add("balance", fullResult.PayableTotal)
-		}
-		add("updated_at", now)
-		if len(sets) == 0 {
-			return nil
-		}
-		args = append(args, whereArg)
-		_, err := tx.Exec("UPDATE "+table+" SET "+strings.Join(sets, ", ")+" WHERE "+where, args...)
+	// Retotal from the saved lines, so the order keeps its discount or coupon and
+	// each line its saved price (main/routes/orders.ts:3310-3420).
+	order, err := loadOrderForAction(tx, orderID)
+	if err != nil {
 		return err
 	}
-	if err := update("orders", orderCols, "id = ?", orderID); err != nil {
+	if _, err := recomputeOrder(tx, qc, orderID, fmt.Sprint(order["type"]), fmt.Sprint(order["discount_type"]),
+		toFloat(order["discount_value"]), fmt.Sprint(order["discount_reason"]), false, false, actorID); err != nil {
 		return err
 	}
-	var billID int64
-	if err := tx.QueryRow("SELECT id FROM bills WHERE order_id = ? ORDER BY id LIMIT 1", orderID).Scan(&billID); err == nil {
-		if err := update("bills", billCols, "id = ?", billID); err != nil {
+	// An audit row names a user; the app always sends one (SendToKitchenAs).
+	if actorID != "" {
+		if err := writeOrderAudit(tx, orderID, nil, actorID, "items_added", map[string]any{"item_ids": itemIDs}); err != nil {
 			return err
 		}
 	}

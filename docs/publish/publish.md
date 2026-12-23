@@ -46,13 +46,13 @@ or from the GitHub release archive.
 - `gitleaks` job: checks out with `fetch-depth: 0`, downloads the pinned
   gitleaks v8.30.1 release binary, checks its SHA-256, and runs
   `gitleaks git --config .gitleaks.toml --log-opts="--all"`.
-- `testdb` job on ubuntu: clones `FreeOpenSourcePOS/FloCafe` at `d38df0e8`
-  into `FLOCAFE_DIR`, runs `npm ci`, builds the v162 test DB with FloCafe's own
+- `testdb` job on ubuntu: clones `FreeOpenSourcePOS/FloCafe` at `6e71bbc3`
+  into `FLOCAFE_DIR`, runs `npm ci`, builds the v169 test DB with FloCafe's own
   `initDatabase` and demo seed, runs `app/scripts/copy-db.sh`, and uploads
   `app/testdata/flo.db` as the `flo-db` artifact.
 - `build` job on ubuntu, windows and macos: downloads `flo-db` (the Go tests
   read it), then sets up Go from `app/go.mod`, and runs `CGO_ENABLED=0 go vet`,
   `CGO_ENABLED=0 go test`, `go tool nsgo check` and `go tool nsgo test`.
-- `oracle` job on ubuntu: downloads `flo-db`, clones FloCafe at `d38df0e8`
+- `oracle` job on ubuntu: downloads `flo-db`, clones FloCafe at `6e71bbc3`
   and runs `npm ci`, then runs the oracle scripts and `day-diff.sh`, and checks
   the README generated blocks.

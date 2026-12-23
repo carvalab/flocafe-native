@@ -38,7 +38,7 @@ jobs:
           python3 scripts/klm.py --check
           python3 -m unittest scripts/klm_test.py
 
-  # The Go tests read app/testdata/flo.db, a FloCafe schema v162 copy. Build it
+  # The Go tests read app/testdata/flo.db, a FloCafe schema v169 copy. Build it
   # once on ubuntu with FloCafe's own initDatabase and demo seed, then share
   # the file with every build job. FloCafe is cloned only on ubuntu.
   testdb:
@@ -64,13 +64,13 @@ jobs:
         run: |
           set -euo pipefail
           command -v sqlite3 >/dev/null || (sudo apt-get update && sudo apt-get install -y sqlite3)
-      - name: Clone FloCafe at d38df0e8 and install its dependencies
+      - name: Clone FloCafe at 6e71bbc3 and install its dependencies
         run: |
           set -euo pipefail
           git clone https://github.com/FreeOpenSourcePOS/FloCafe "$FLOCAFE_DIR"
-          git -C "$FLOCAFE_DIR" checkout d38df0e8
+          git -C "$FLOCAFE_DIR" checkout 6e71bbc3
           (cd "$FLOCAFE_DIR" && npm ci --no-audit --no-fund)
-      - name: Make the v162 test database with FloCafe's initDatabase and demo seed
+      - name: Make the v169 test database with FloCafe's initDatabase and demo seed
         run: |
           set -euo pipefail
           (cd "$FLOCAFE_DIR" && FLOCAFE_DIR="$FLOCAFE_DIR" FLO_E2E_DB_PATH="$FLOCAFE_DIR/flo.db" \
@@ -383,11 +383,11 @@ jobs:
         with:
           name: flo-db
           path: app/testdata
-      - name: Clone FloCafe at d38df0e8 and install its dependencies
+      - name: Clone FloCafe at 6e71bbc3 and install its dependencies
         run: |
           set -euo pipefail
           git clone https://github.com/FreeOpenSourcePOS/FloCafe "$FLOCAFE_DIR"
-          git -C "$FLOCAFE_DIR" checkout d38df0e8
+          git -C "$FLOCAFE_DIR" checkout 6e71bbc3
           (cd "$FLOCAFE_DIR" && npm ci --no-audit --no-fund)
       - name: Run the oracle scripts and day-diff
         working-directory: app

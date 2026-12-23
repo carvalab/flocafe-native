@@ -1,4 +1,4 @@
-// Makes a fresh FloCafe v162 test DB for a clean FloCafe clone, using
+// Makes a fresh FloCafe test DB at the newest schema for a clean FloCafe clone, using
 // FloCafe's own initDatabase and demo seed. Writes to FLO_E2E_DB_PATH.
 // Usage (from the FloCafe checkout):
 //   FLOCAFE_DIR=<flocafe> FLO_E2E_DB_PATH=<flocafe>/flo.db npx tsx <repo>/app/scripts/flocafe-make-db.ts

@@ -140,7 +140,7 @@ func ApplyItemDiscount(actorID string, orderID, itemID int64, discountType strin
 		return orderActionResult{}, err
 	}
 	res, err := recomputeOrder(tx, qc, orderID, fmt.Sprint(order["type"]),
-		fmt.Sprint(order["discount_type"]), toFloat(order["discount_value"]), fmt.Sprint(order["discount_reason"]), false, false)
+		fmt.Sprint(order["discount_type"]), toFloat(order["discount_value"]), fmt.Sprint(order["discount_reason"]), false, false, actorID)
 	if err != nil {
 		return orderActionResult{}, err
 	}
@@ -208,7 +208,7 @@ func RemoveOrderItem(actorID string, orderID, itemID int64, reason, approverID, 
 		}
 		res, err := recomputeOrder(tx, qc, orderID, fmt.Sprint(order["type"]),
 			fmt.Sprint(order["discount_type"]), toFloat(order["discount_value"]), fmt.Sprint(order["discount_reason"]),
-			perm.Allowed(actorID, "orders.item.cancel"), false)
+			perm.Allowed(actorID, "orders.item.cancel"), false, actorID)
 		if err != nil {
 			return orderActionResult{}, err
 		}
@@ -270,8 +270,8 @@ func RemoveOrderItem(actorID string, orderID, itemID int64, reason, approverID, 
 		ares, err := tx.Exec(`INSERT INTO order_items (
 			order_id, product_id, product_name, product_sku, unit_price, quantity,
 			subtotal, tax_amount, tax_breakdown, tax_snapshot, tax_type, discount_amount, total,
-			variant_selection, modifier_selection, created_at, updated_at
-		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			variant_selection, modifier_selection, requires_kitchen, created_at, updated_at
+		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`,
 			orderID, item.ProductID, "Void: "+item.ProductName, item.ProductSKU,
 			neg(item.UnitPrice), item.Quantity, neg(item.Subtotal), neg(item.TaxAmount),
 			invertTaxBreakdown(item.TaxBreakdown), invertTaxSnapshot(item.TaxSnapshot), item.TaxType,
@@ -322,7 +322,7 @@ func RemoveOrderItem(actorID string, orderID, itemID int64, reason, approverID, 
 	}
 	res, err := recomputeOrder(tx, qc, orderID, fmt.Sprint(order["type"]),
 		fmt.Sprint(order["discount_type"]), toFloat(order["discount_value"]), fmt.Sprint(order["discount_reason"]),
-		true, approvedBy != "")
+		true, approvedBy != "", actorID)
 	if err != nil {
 		return orderActionResult{}, err
 	}

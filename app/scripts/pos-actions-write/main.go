@@ -65,7 +65,7 @@ func main() {
 	must(err)
 	bill1, err := pos.GenerateBill(ownerID, o1.OrderID)
 	must(err)
-	_, err = pos.ApplyOrderDiscount(ownerID, o1.OrderID, "percentage", 10, "roundtrip", "", "")
+	_, err = pos.ApplyOrderDiscount(ownerID, o1.OrderID, "percentage", 10, "roundtrip", "", "", false)
 	must(err)
 	var item1 int64
 	must(db.QueryRow(`SELECT id FROM order_items WHERE order_id = ? ORDER BY id LIMIT 1`, o1.OrderID).Scan(&item1))

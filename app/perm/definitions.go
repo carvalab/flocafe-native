@@ -18,7 +18,7 @@ var Definitions = []Definition{
 	{ID: "orders.item.cancel", Area: "orders", DefaultRoles: []string{"owner", "manager"}, Configurable: true},
 	{ID: "orders.item.void", Area: "orders", DefaultRoles: []string{"owner", "manager", "cashier", "server"}, Configurable: true},
 	{ID: "orders.item.edit", Area: "orders", DefaultRoles: []string{"owner"}, Configurable: true},
-	{ID: "orders.item.price_override", Area: "orders", DefaultRoles: []string{"owner"}, Configurable: false},
+	{ID: "orders.item.price_override", Area: "orders", DefaultRoles: []string{"owner"}, Configurable: true},
 	{ID: "orders.item.restore", Area: "orders", DefaultRoles: []string{"owner", "manager"}, Configurable: true},
 	{ID: "held-orders.manage", Area: "orders", DefaultRoles: []string{"owner", "manager", "cashier", "server"}, Configurable: true},
 	{ID: "tables.view", Area: "tables", DefaultRoles: []string{"owner", "manager", "cashier", "server", "chef"}, Configurable: true},

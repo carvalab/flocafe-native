@@ -76,7 +76,7 @@ func checkoutWithMethodActor(actorID string, input QuoteInput, tableID string, t
 	if s := store.SettingsFromMap(qc.settings); s.KOTPrinting && s.AutoPrintKOT {
 		_, _ = PrintKOT(created.OrderID, nil)
 	}
-	paid, err := PayBillWithCustomer(created.BillID, method, paymentMethodID, tendered, input.CustomerID)
+	paid, err := payBillActor(actorID, created.BillID, method, paymentMethodID, tendered, input.CustomerID)
 	if err != nil {
 		return CheckoutResult{}, err
 	}

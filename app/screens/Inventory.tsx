@@ -29,6 +29,7 @@ const units = [
 
 const moveTypes = [
   { value: "receive", label: "Receive" },
+  { value: "consumption", label: "Daily use" },
   { value: "count", label: "Count (set stock)" },
   { value: "adjustment", label: "Adjustment (+/-)" },
   { value: "waste", label: "Waste" },

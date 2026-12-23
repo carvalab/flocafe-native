@@ -1,5 +1,5 @@
 {
-  "source": "FloCafe 78635ea7 renderKotViaDocument via app/scripts/golden-kot-from-flocafe.ts",
+  "source": "FloCafe 6e71bbc3 renderKotViaDocument via app/scripts/golden-kot-from-flocafe.ts",
   "cases": {
     "new-order": {
       "lines": [
@@ -155,6 +155,51 @@
         "{CUT}"
       ],
       "bytesBase64": "G0AbRQAbIQAbYQAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQAbIQAbRQAKG2EAGyEAU3RhdGlvbjogS2l0Y2hlbgobYQAbIQBPcmRlciAjT1JELTIwMjYxMjE2LTAwMTQKG2EAGyEAVGFibGU6IDUKG2EAGyEAVHlwZTogRGluZSBpbgobYQAbIQBUaW1lOiA2OjA0OjA1IFBNChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChthABshAAobYQAbIRgbRQExeCAgU2xvdyBSb2FzdGVkIExhbWIgU2hvdWxkZXIKG2EAGyEYG0UBICAgIFdpdGggTWludAobYQAbIRgbRQEyeCAgR3JlZW4gU2FsYWQKG2EAGyEAG0UAChthABshAD09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChtkBR1WAA=="
+    },
+    "added-later-time": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0007{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+        "",
+        "Station: Kitchen",
+        "Order #ORD-20261216-0007",
+        "Table: 5",
+        "Type: Dine in",
+        "Time: 4:30:10 PM",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}!! Note: Lane 2{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}   Blue car, plate AB 123{/BOLD}{/DOUBLE_HEIGHT}",
+        "================================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Flan{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}2x  Tea{/BOLD}{/DOUBLE_HEIGHT}",
+        "",
+        "================================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMDcKG2EAGyEAG0UAChthABshAFN0YXRpb246IEtpdGNoZW4KG2EAGyEAT3JkZXIgI09SRC0yMDI2MTIxNi0wMDA3ChthABshAFRhYmxlOiA1ChthABshAFR5cGU6IERpbmUgaW4KG2EAGyEAVGltZTogNDozMDoxMCBQTQobYQAbIQAKG2EAGyEYG0UBISEgTm90ZTogTGFuZSAyChthABshGBtFASAgIEJsdWUgY2FyLCBwbGF0ZSBBQiAxMjMKG2EAGyEAG0UAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChthABshAAobYQAbIRgbRQExeCAgRmxhbgobYQAbIRgbRQEyeCAgVGVhChthABshABtFAAobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2QFHVZCAA=="
+    },
+    "scheduled-release-time": {
+      "lines": [
+        "{INIT}",
+        "{CENTER}{BOLD}KITCHEN ORDER TICKET{/BOLD}{/CENTER}",
+        "{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}#ORD-20261216-0007{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}",
+        "",
+        "Station: Kitchen",
+        "Order #ORD-20261216-0007",
+        "Table: 5",
+        "Type: Dine in",
+        "Time: 6:15:00 PM",
+        "================================================",
+        "",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Soup{/BOLD}{/DOUBLE_HEIGHT}",
+        "{DOUBLE_HEIGHT}{BOLD}1x  Bread{/BOLD}{/DOUBLE_HEIGHT}",
+        "",
+        "================================================",
+        "{CUT}"
+      ],
+      "bytesBase64": "G0AbRQAbIQAbYQAbdAAbYQEbIQgbRQFLSVRDSEVOIE9SREVSIFRJQ0tFVAobYQEbITgbRQEjT1JELTIwMjYxMjE2LTAwMDcKG2EAGyEAG0UAChthABshAFN0YXRpb246IEtpdGNoZW4KG2EAGyEAT3JkZXIgI09SRC0yMDI2MTIxNi0wMDA3ChthABshAFRhYmxlOiA1ChthABshAFR5cGU6IERpbmUgaW4KG2EAGyEAVGltZTogNjoxNTowMCBQTQobYQAbIQA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KG2EAGyEAChthABshGBtFATF4ICBTb3VwChthABshGBtFATF4ICBCcmVhZAobYQAbIQAbRQAKG2EAGyEAPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ChtkBR1WQgA="
     }
   },
   "routing": {

@@ -56,7 +56,7 @@ func ListOpenOrders(actorID string, tableID string) ([]OpenOrder, error) {
 		args = append(args, tableID)
 	}
 	rows, err := db.Query(`SELECT o.id, COALESCE(o.order_number, ''), COALESCE(o.type, ''),
-		COALESCE(o.status, ''), COALESCE(o.table_id, ''), COALESCE(t.number, ''),
+		COALESCE(o.status, ''), COALESCE(o.table_id, ''), COALESCE(t.number, o.table_name, ''),
 		COALESCE(o.created_at, ''), COALESCE(o.total, 0)
 		FROM orders o LEFT JOIN tables t ON t.id = o.table_id
 		WHERE `+strings.Join(wheres, " AND ")+`

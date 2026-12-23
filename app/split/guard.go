@@ -34,7 +34,7 @@ func PayPartAs(actorID string, billID int64, tendered float64) (PayResult, error
 	if _, err := perm.Require(actorID, "pos.use"); err != nil {
 		return PayResult{}, err
 	}
-	return PayPart(billID, tendered)
+	return payPartWithMethodActor(billID, "cash", 0, tendered, actorID)
 }
 
 func PayPartWithMethodAs(actorID string, billID int64, method string, paymentMethodID int64, amount float64) (PayResult, error) {

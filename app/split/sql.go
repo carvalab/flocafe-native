@@ -17,6 +17,7 @@ import (
 type billRow struct {
 	bill       SourceBill
 	customerID string
+	couponCode string
 	balance    float64
 	paidAmount float64
 	createdAt  string
@@ -39,7 +40,7 @@ func billSelect(cols map[string]bool) string {
 	return `SELECT id, COALESCE(bill_number,''), COALESCE(order_id,0), COALESCE(customer_id,''),
 		COALESCE(subtotal,0), COALESCE(tax_amount,0), COALESCE(tax_breakdown,''), COALESCE(tax_snapshot,''),
 		COALESCE(discount_amount,0), COALESCE(discount_type,''), COALESCE(discount_value,0), COALESCE(discount_reason,''),
-		COALESCE(delivery_charge,0), COALESCE(packaging_charge,0), COALESCE(service_charge,0), ` + chargesExpr(cols) + `,
+		COALESCE(coupon_code,''), COALESCE(delivery_charge,0), COALESCE(packaging_charge,0), COALESCE(service_charge,0), ` + chargesExpr(cols) + `,
 		COALESCE(round_off,0), COALESCE(total,0), COALESCE(paid_amount,0), COALESCE(balance,0),
 		COALESCE(payment_status,'unpaid'), COALESCE(payment_details,''), COALESCE(split_group_id,''),
 		COALESCE(split_label,''), COALESCE(created_at,''), COALESCE(updated_at,'') FROM bills`
@@ -54,6 +55,7 @@ func scanBill(sc rowScanner) (billRow, error) {
 	err := sc.Scan(&b.bill.ID, &b.bill.BillNumber, &b.bill.OrderID, &b.customerID,
 		&b.bill.Subtotal, &b.bill.TaxAmount, &b.bill.TaxBreakdown, &b.bill.TaxSnapshot,
 		&b.bill.DiscountAmount, &b.bill.DiscountType, &b.bill.DiscountValue, &b.bill.DiscountReason,
+		&b.couponCode,
 		&b.bill.DeliveryCharge, &b.bill.PackagingCharge, &b.bill.ServiceCharge, &b.bill.ChargesBreakdown,
 		&b.bill.RoundOff, &b.bill.Total, &b.paidAmount, &b.balance,
 		&b.bill.PaymentStatus, &b.bill.PaymentDetails, &b.bill.SplitGroupID, &b.bill.SplitLabel,
@@ -134,7 +136,7 @@ func loadSourceItems(db *sql.DB, orderID int64) ([]SourceItem, error) {
 }
 
 func orderInfo(db *sql.DB, orderID int64) (orderType, status, tableNumber string, err error) {
-	err = db.QueryRow(`SELECT COALESCE(o.type,''), COALESCE(o.status,'pending'), COALESCE(t.number,'')
+	err = db.QueryRow(`SELECT COALESCE(o.type,''), COALESCE(o.status,'pending'), COALESCE(t.number, o.table_name, '')
 		FROM orders o LEFT JOIN tables t ON t.id = o.table_id WHERE o.id = ?`, orderID).
 		Scan(&orderType, &status, &tableNumber)
 	if err == sql.ErrNoRows {
@@ -197,6 +199,14 @@ func updateSplitSource(tx *sql.Tx, cols map[string]bool, billID int64, groupID, 
 	args = append(args, billID)
 	_, err := tx.Exec(q, args...)
 	return err
+}
+
+// nullableText keeps an absent code NULL, as FloCafe writes it.
+func nullableText(s string) any {
+	if s == "" {
+		return nil
+	}
+	return s
 }
 
 func insertBillRow(tx *sql.Tx, includeCharges bool, values []colVal) (int64, error) {
@@ -330,7 +340,7 @@ func kitchenDelivered(tx *sql.Tx, orderID, billID int64) bool {
 
 func ticketMeta(db *sql.DB, orderID int64) (orderNumber, createdAt, orderType, tableNumber string, err error) {
 	err = db.QueryRow(`SELECT COALESCE(o.order_number,''), COALESCE(o.created_at,''), COALESCE(o.type,'dine_in'),
-		COALESCE(t.number,'') FROM orders o LEFT JOIN tables t ON t.id = o.table_id WHERE o.id = ?`, orderID).
+		COALESCE(t.number, o.table_name, '') FROM orders o LEFT JOIN tables t ON t.id = o.table_id WHERE o.id = ?`, orderID).
 		Scan(&orderNumber, &createdAt, &orderType, &tableNumber)
 	return
 }

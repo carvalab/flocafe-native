@@ -18,7 +18,7 @@ var supplySchema = []string{
 	`CREATE INDEX IF NOT EXISTS idx_supplies_deleted ON supplies(deleted_at)`,
 	`CREATE TABLE IF NOT EXISTS supply_movements (id INTEGER PRIMARY KEY AUTOINCREMENT,
 		supply_id TEXT NOT NULL REFERENCES supplies(id), quantity_delta REAL NOT NULL,
-		movement_type TEXT NOT NULL CHECK (movement_type IN ('receive', 'count', 'adjustment', 'waste', 'recipe_depletion', 'recipe_restore')),
+		movement_type TEXT NOT NULL CHECK (movement_type IN ('receive', 'count', 'adjustment', 'waste', 'recipe_depletion', 'recipe_restore', 'consumption')),
 		unit TEXT NOT NULL CHECK (unit IN ('each', 'g', 'kg', 'ml', 'l')), stock_after REAL NOT NULL,
 		reason TEXT, actor_user_id TEXT NOT NULL REFERENCES users(id), reference_type TEXT, reference_id TEXT,
 		created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, unit_cost REAL DEFAULT NULL,

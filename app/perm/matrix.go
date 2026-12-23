@@ -185,12 +185,13 @@ func writeOverrides(db *sql.DB, actorID, targetType, targetID, table, keyColumn 
 		return err
 	}
 	defer func() { _ = tx.Rollback() }()
-	if _, err := tx.Exec(fmt.Sprintf(`DELETE FROM %s WHERE %s = ?`, table, keyColumn), targetID); err != nil {
-		return err
-	}
 	now := store.NowDB()
 	batch := newBatchID()
 	for _, d := range Definitions {
+		// Delete only what this app knows: a FloCafe row such as coupons.redeem stays.
+		if _, err := tx.Exec(fmt.Sprintf(`DELETE FROM %s WHERE %s = ? AND permission_id = ?`, table, keyColumn), targetID, d.ID); err != nil {
+			return err
+		}
 		effect, ok := next[d.ID]
 		if !ok {
 			continue

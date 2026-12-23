@@ -9,11 +9,11 @@ document, ESC/POS bytes, PIN check) is in Go packages under `app/`. TSX (`App.ts
 ## Setup
 
 To only run the app, follow "Try it" in the root `README.md`; it needs Go and a ready-made
-database. The steps below make that database from a FloCafe checkout at `d38df0e8`. Run them
+database. The steps below make that database from a FloCafe checkout at `6e71bbc3`. Run them
 from the repository root. The root `README.md` lists the requirements.
 
 ```sh
-# Copy FloCafe's DB to app/testdata/flo.db and upgrade it to v162 with
+# Copy FloCafe's DB to app/testdata/flo.db and upgrade it to v169 with
 # FloCafe's own migrations. The copy gives Demo Owner PIN 1234; the hash
 # comes from FloCafe's bcryptjs.
 sh app/scripts/copy-db.sh
@@ -121,8 +121,8 @@ cd app && CGO_ENABLED=0 go test ./orders ./dashboard -run '^$' -bench . -benchti
 ## Database schema note
 
 FloCafe's dev `flo.db` reports `PRAGMA user_version = 80`. `app/scripts/copy-db.sh`
-copies it and upgrades the copy with FloCafe's own migrations to v162. The app reads
-and writes only schema v162 (`app/store/db.go`) and refuses any other version at start.
+copies it and upgrades the copy with FloCafe's own migrations to v169. The app reads
+and writes only schema v169 (`app/store/db.go`) and refuses any other version at start.
 
 ## Settings screen and round-trip check
 

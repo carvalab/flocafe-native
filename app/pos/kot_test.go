@@ -162,3 +162,34 @@ func TestKOTDisabledDoesNotPrint(t *testing.T) {
 		t.Fatalf("SendToKitchen error = %v, want disabled", err)
 	}
 }
+
+// FloCafe main/routes/orders.ts:1288 and main/printers/kot-source-items.ts: a
+// ready-made product is served at once and never prints for the kitchen.
+func TestReadyMadeItemSkipsTheKitchen(t *testing.T) {
+	copyDB(t)
+	addr, _ := fakePrinter(t, 1)
+	saveKOTSettings(t, addr, true, false)
+	db, err := store.Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := db.Exec(`UPDATE products SET requires_kitchen = 0 WHERE id = 'prod-demo-cola'`); err != nil {
+		t.Fatal(err)
+	}
+	res, err := SendToKitchen(QuoteInput{OrderType: "dine_in", Items: []QuoteItem{
+		{ProductID: "prod-demo-butter-chicken", Quantity: 1}, {ProductID: "prod-demo-cola", Quantity: 1},
+	}}, "tbl-1c27b5d3", "1", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.ItemCount != 1 {
+		t.Fatalf("ticket items = %d, want only the cooked one", res.ItemCount)
+	}
+	var status string
+	var kitchen int
+	if err := db.QueryRow(`SELECT status, requires_kitchen FROM order_items WHERE order_id = ? AND product_id = 'prod-demo-cola'`, res.OrderID).
+		Scan(&status, &kitchen); err != nil || status != "served" || kitchen != 0 {
+		t.Fatalf("cola = %q, %d, %v; want served, 0", status, kitchen, err)
+	}
+}

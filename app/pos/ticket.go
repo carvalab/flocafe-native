@@ -69,7 +69,7 @@ func TicketBytes(billID int64) (string, []byte, error) {
 	}
 	order := receipt.Order{Type: "dine_in"}
 	err = db.QueryRow(`SELECT COALESCE(o.order_number, ''), COALESCE(o.created_at, ''), COALESCE(o.type, 'dine_in'),
-		COALESCE(t.number, '') FROM orders o LEFT JOIN tables t ON t.id = o.table_id WHERE o.id = ?`,
+		COALESCE(t.number, o.table_name, '') FROM orders o LEFT JOIN tables t ON t.id = o.table_id WHERE o.id = ?`,
 		paid.OrderID).Scan(&order.OrderNumber, &order.CreatedAt, &order.Type, &order.Table.Name)
 	if err != nil {
 		return "", nil, fmt.Errorf("load order: %w", err)
@@ -79,9 +79,9 @@ func TicketBytes(billID int64) (string, []byte, error) {
 		return "", nil, err
 	}
 	ptsEarned, ptsRedeemed, ptsBalance, _ := loyalty.BillPoints(db, billID)
-	var taxBreakdown, taxSnapshot string
-	_ = db.QueryRow(`SELECT COALESCE(tax_breakdown, ''), COALESCE(tax_snapshot, '') FROM bills WHERE id = ?`, billID).
-		Scan(&taxBreakdown, &taxSnapshot)
+	var taxBreakdown, taxSnapshot, couponCode string
+	_ = db.QueryRow(`SELECT COALESCE(tax_breakdown, ''), COALESCE(tax_snapshot, ''), COALESCE(coupon_code, '') FROM bills WHERE id = ?`, billID).
+		Scan(&taxBreakdown, &taxSnapshot, &couponCode)
 
 	business, err := ReceiptBusiness(db, settings, settingsMap, paid.OrderID, order.Type)
 	if err != nil {
@@ -93,8 +93,8 @@ func TicketBytes(billID int64) (string, []byte, error) {
 		Total: paid.Total, ServiceCharge: paid.ServiceCharge,
 		PackagingCharge: paid.PackagingCharge, DeliveryCharge: paid.DeliveryCharge,
 		TaxBreakdown: taxBreakdown, TaxSnapshot: taxSnapshot,
-		PaymentDetails: paid.PaymentDetails,
-		PointsEarned:   ptsEarned, PointsRedeemed: ptsRedeemed, PointsBalance: ptsBalance,
+		CouponCode: couponCode, PaymentDetails: paid.PaymentDetails,
+		PointsEarned: ptsEarned, PointsRedeemed: ptsRedeemed, PointsBalance: ptsBalance,
 	}
 	cfg, err := appsettings.ReadPrinter()
 	if err != nil {

@@ -2,7 +2,7 @@
 
 Date: 2026-12-18. Inputs: FloCafe `c71c7e10` (upstream main on 2026-12-16), nsgo `v0.7.0`, nsgo-tsx `6898e31` (release 0.2.0, upstream main on 2026-12-18). Intent and constraints: `intent/migration.md`, `intent/usage-25.md`.
 
-Update, 2026-12-23: the code now runs on nsgo `5e498d2` and nsgo-tsx `4b5c3ad`, both from `main`. CI runs the tests and renders every screen on macOS, Windows and Linux. FloCafe's `main` moved from schema v162 to v166 (migrations 163 to 166); this app still needs v162. The measurements and the estimate below are from 2026-12-18 and were not repeated.
+Update, 2026-12-23: the code now runs on nsgo `5e498d2` and nsgo-tsx `4b5c3ad`, both from `main`. CI runs the tests and renders every screen on macOS, Windows and Linux. The app now opens FloCafe's newest schema, v169 (`6e71bbc3`), and follows its new rules for kitchen stations, ticket time, cash differences, menu limits per person and deleted tables. What it does not have from v163 to v169 is in the README feature table. The measurements and the estimate below are from 2026-12-18 and were not repeated.
 
 ## Answer first
 
@@ -179,7 +179,7 @@ This is the slow class of the estimate: settings UI, integrations (WhatsApp, clo
 ## 7. Blockers and risks, in order
 
 1. **Windows USB printing** through winspool: compiles, never ran. It needs one run on a Windows PC with a USB receipt printer. USB through the OS queue is where most print failures happen today.
-2. **Data on switch day:** the MVP reads and writes FloCafe's v162 schema only. A store on an older FloCafe has to upgrade its DB with a FloCafe at v162. FloCafe `main` is at v166 since 2026-12-23, and this app refuses that version until migrations 163 to 166 are supported. Porting FloCafe's migrations to Go would be about 13,600 lines. Not tested: a real store DB.
+2. **Data on switch day:** the MVP reads and writes FloCafe's v169 schema only (v162 until 2026-12-23). A store on an older FloCafe has to upgrade its DB with a FloCafe at v169. Each new FloCafe schema needs a check here before this app opens it. Porting FloCafe's migrations to Go would be about 13,600 lines. Not tested: a real store DB.
 3. **macOS** builds need a Mac. Code signing on Windows and macOS is not tested.
 4. **Version skew, closed on 2026-12-18:** on 2026-12-16, nsgo main did not build with nsgo-tsx main (`updater.State.Available`). On 2026-12-18 nsgo `v0.7.0` and nsgo-tsx `6898e31` (0.2.0) build together. The MVP moved to both (`9c98c4b`), with no local `replace` left for NSGo, and the full check passed. nsgo-tsx 0.2.0 has no git tag yet, so the MVP pins its commit.
 5. **PDF** (reports, invoices) has no NSGo path yet: a Go PDF library or a cut.

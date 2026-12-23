@@ -3,6 +3,8 @@ package stations
 import (
 	"database/sql"
 	"encoding/json"
+	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -12,6 +14,204 @@ import (
 // Printer is the station's printer as the KOT split needs it.
 type Printer = settings.Printer
 
+// What a station takes (FloCafe main/services/station-routing-mode.ts).
+const (
+	ModeAll      = "all"      // every item
+	ModeSelected = "selected" // its picked categories and menu items
+	ModeRest     = "rest"     // what no other station picked
+)
+
+const defaultStation = "Kitchen"
+
+type station struct {
+	id, name    string
+	savedMode   string // "" on a station saved before FloCafe v164
+	mode        string
+	categoryIDs []string
+	productIDs  []string
+	malformed   bool // FloCafe keeps a station with an unreadable category list out of routing
+	printer     *Printer
+}
+
+type category struct {
+	parent  string
+	deleted bool
+}
+
+// router answers where a menu item goes: which printers, and which kitchen
+// boards. It ports main/services/station-routing.ts and kds-station-scope.ts.
+type router struct {
+	stations   []*station
+	categories map[string]category
+}
+
+// parseIDs reads a stored JSON id list; ok is false when it is malformed.
+func parseIDs(raw sql.NullString) (ids []string, ok bool) {
+	ids = []string{}
+	if strings.TrimSpace(raw.String) == "" {
+		return ids, true
+	}
+	var stored []any
+	if err := json.Unmarshal([]byte(raw.String), &stored); err != nil || stored == nil {
+		return ids, false
+	}
+	for _, v := range stored {
+		if v == nil {
+			continue
+		}
+		if id := toText(v); strings.TrimSpace(id) != "" && !slices.Contains(ids, id) {
+			ids = append(ids, id)
+		}
+	}
+	return ids, true
+}
+
+func toText(v any) string {
+	if f, ok := v.(float64); ok {
+		return strconv.FormatFloat(f, 'f', -1, 64)
+	}
+	return fmt.Sprint(v)
+}
+
+// effectiveMode is the saved mode, or the one an older station's categories imply.
+func effectiveMode(saved string, categoryIDs []string, malformed bool) string {
+	switch {
+	case saved == ModeAll || saved == ModeSelected || saved == ModeRest:
+		return saved
+	case malformed || len(categoryIDs) > 0:
+		return ModeSelected
+	}
+	return ModeRest
+}
+
+func loadRouter(db *sql.DB) (*router, error) {
+	r := &router{categories: map[string]category{}}
+	rows, err := db.Query(`SELECT id, COALESCE(parent_id, ''), deleted_at IS NOT NULL FROM categories`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id string
+		var c category
+		if err := rows.Scan(&id, &c.parent, &c.deleted); err != nil {
+			return nil, err
+		}
+		r.categories[id] = c
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rows, err = db.Query(`SELECT id, name, COALESCE(routing_mode, ''), category_ids, product_ids, COALESCE(printer_id, '')
+		FROM kitchen_stations WHERE is_active = 1`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	printerIDs := []string{}
+	for rows.Next() {
+		s := &station{}
+		var categories, products sql.NullString
+		var printerID string
+		if err := rows.Scan(&s.id, &s.name, &s.savedMode, &categories, &products, &printerID); err != nil {
+			return nil, err
+		}
+		var ok bool
+		s.categoryIDs, ok = parseIDs(categories)
+		s.malformed = !ok
+		s.productIDs, _ = parseIDs(products)
+		s.mode = effectiveMode(s.savedMode, s.categoryIDs, s.malformed)
+		r.stations = append(r.stations, s)
+		printerIDs = append(printerIDs, printerID)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rows.Close()
+	for i, s := range r.stations {
+		if printerIDs[i] == "" {
+			continue
+		}
+		if s.printer, err = settings.ReadPrinterByID(db, printerIDs[i]); err != nil {
+			return nil, err
+		}
+	}
+	return r, nil
+}
+
+// selecting lists the stations that route by their picks.
+func (r *router) selecting() []*station {
+	out := []*station{}
+	for _, s := range r.stations {
+		if s.mode == ModeSelected && !s.malformed {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+// matching lists the stations that picked the item. A menu item pick adds to a
+// category pick; an exact category beats its parent.
+func (r *router) matching(from []*station, productID, categoryID string) []*station {
+	pickedCategory := func(id string) bool {
+		return id != "" && slices.ContainsFunc(from, func(s *station) bool { return slices.Contains(s.categoryIDs, id) })
+	}
+	if !pickedCategory(categoryID) {
+		categoryID = r.categories[categoryID].parent
+	}
+	out := []*station{}
+	for _, s := range from {
+		if productID != "" && slices.Contains(s.productIDs, productID) {
+			out = append(out, s)
+		}
+	}
+	for _, s := range from {
+		if categoryID != "" && slices.Contains(s.categoryIDs, categoryID) && !slices.Contains(out, s) {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+// route lists the stations that print one item. A nil entry is the default
+// ticket; a station without a printer is there only when it takes every item.
+func (r *router) route(productID, categoryID string) []*station {
+	out := []*station{}
+	add := func(s *station) {
+		if !slices.Contains(out, s) {
+			out = append(out, s)
+		}
+	}
+	var rest *station
+	for _, s := range r.stations {
+		if s.mode == ModeRest && s.printer != nil && rest == nil {
+			rest = s
+		}
+	}
+	for _, printing := range []bool{true, false} {
+		for _, s := range r.stations {
+			if s.mode == ModeAll && (s.printer != nil) == printing {
+				add(s)
+			}
+		}
+	}
+	canPrint := func(s *station) bool { return s.printer != nil }
+	selecting := r.selecting()
+	matched := r.matching(selecting, productID, categoryID)
+	printing := r.matching(slices.DeleteFunc(slices.Clone(selecting), func(s *station) bool { return !canPrint(s) }), productID, categoryID)
+	for _, s := range printing {
+		add(s)
+	}
+	// A station that cannot print hands its copy on, unless a printing station
+	// already took the item through its parent category.
+	lost := slices.ContainsFunc(matched, func(s *station) bool { return !canPrint(s) })
+	handOn := lost && (len(printing) == 0 || slices.ContainsFunc(matched, canPrint))
+	if handOn || (len(printing) == 0 && rest != nil) || len(out) == 0 {
+		add(rest)
+	}
+	return out
+}
+
 // Group is one ticket of the station split. Indexes point at the input items.
 type Group struct {
 	StationName string
@@ -19,183 +219,52 @@ type Group struct {
 	Indexes     []int
 }
 
-type routableStation struct {
-	id          string
-	name        string
-	categoryIDs []string
-	printer     *Printer
-}
-
-// parseStationCategories returns nil when the stored value is malformed;
-// FloCafe drops such stations from routing (printers.ts:1422).
-func parseStationCategories(raw sql.NullString) ([]string, bool) {
-	if !raw.Valid || strings.TrimSpace(raw.String) == "" {
-		return []string{}, true
-	}
-	var parsed any
-	if err := json.Unmarshal([]byte(raw.String), &parsed); err != nil {
-		return nil, false
-	}
-	arr, ok := parsed.([]any)
-	if !ok {
-		return nil, false
-	}
-	out := []string{}
-	for _, v := range arr {
-		if v == nil {
-			continue
-		}
-		s := strings.TrimSpace(toText(v))
-		if s != "" {
-			out = append(out, s)
-		}
-	}
-	return out, true
-}
-
-func toText(v any) string {
-	switch t := v.(type) {
-	case string:
-		return t
-	case float64:
-		return strconv.FormatFloat(t, 'f', -1, 64)
-	default:
-		b, _ := json.Marshal(v)
-		return string(b)
-	}
-}
-
-// RouteItems mirrors FloCafe's routeItemsToStations (main/routes/printers.ts:1407):
-// items go to the active station that owns their category, then their parent
-// category, then the first station with no categories. Unmatched items land on
-// a fallback "Kitchen" ticket with no printer.
+// RouteItems splits order items into one ticket per station (routeItemsToStations,
+// main/services/station-routing.ts:91). An item can be on several tickets.
 func RouteItems(db *sql.DB, productIDs []string) ([]Group, error) {
-	type rawStation struct {
-		id, name, printerID string
-		categoryIDs         sql.NullString
-	}
-	rows, err := db.Query(`SELECT id, name, category_ids, printer_id FROM kitchen_stations
-		WHERE is_active = 1 AND printer_id IS NOT NULL`)
+	r, err := loadRouter(db)
 	if err != nil {
 		return nil, err
 	}
-	var raw []rawStation
-	for rows.Next() {
-		var r rawStation
-		if err := rows.Scan(&r.id, &r.name, &r.categoryIDs, &r.printerID); err != nil {
-			rows.Close()
-			return nil, err
-		}
-		raw = append(raw, r)
-	}
-	if err := rows.Err(); err != nil {
-		rows.Close()
-		return nil, err
-	}
-	rows.Close()
-	var candidates []routableStation
-	for _, r := range raw {
-		ids, ok := parseStationCategories(r.categoryIDs)
-		if !ok {
-			continue
-		}
-		printer, err := settings.ReadPrinterByID(db, r.printerID)
-		if err != nil {
-			return nil, err
-		}
-		if printer == nil {
-			continue
-		}
-		candidates = append(candidates, routableStation{id: r.id, name: r.name, categoryIDs: ids, printer: printer})
-	}
-
-	if len(candidates) == 0 {
-		return []Group{{StationName: "Kitchen", Printer: nil, Indexes: allIndexes(len(productIDs))}}, nil
-	}
-	var restricted []routableStation
-	var unrestricted *routableStation
-	for i := range candidates {
-		if len(candidates[i].categoryIDs) > 0 {
-			restricted = append(restricted, candidates[i])
-		} else if unrestricted == nil {
-			unrestricted = &candidates[i]
-		}
-	}
-	findByCategory := func(categoryID string) *routableStation {
-		if categoryID == "" {
-			return nil
-		}
-		for i := range restricted {
-			for _, id := range restricted[i].categoryIDs {
-				if id == categoryID {
-					return &restricted[i]
-				}
+	categoryOf := map[string]string{}
+	order := []*station{}
+	groups := map[*station]*Group{}
+	for i, id := range productIDs {
+		if _, ok := categoryOf[id]; !ok {
+			var categoryID sql.NullString
+			if err := db.QueryRow(`SELECT category_id FROM products WHERE id = ?`, id).Scan(&categoryID); err != nil && err != sql.ErrNoRows {
+				return nil, err
 			}
+			categoryOf[id] = categoryID.String
 		}
-		return nil
+		for _, s := range r.route(id, categoryOf[id]) {
+			g := groups[s]
+			if g == nil {
+				g = &Group{StationName: defaultStation}
+				if s != nil {
+					g.StationName, g.Printer = s.name, s.printer
+				}
+				groups[s] = g
+				order = append(order, s)
+			}
+			g.Indexes = append(g.Indexes, i)
+		}
 	}
-
-	type productCategory struct{ categoryID, parentID string }
-	cache := map[string]productCategory{}
-	lookup := func(productID string) (productCategory, error) {
-		if pc, ok := cache[productID]; ok {
-			return pc, nil
+	// Station printers first, then "every item" stations that print on the
+	// default printer, then the default ticket.
+	rank := func(s *station) int {
+		switch {
+		case s == nil:
+			return 2
+		case s.printer == nil:
+			return 1
 		}
-		var pc productCategory
-		var categoryID, parentID sql.NullString
-		err := db.QueryRow(`SELECT p.category_id, c.parent_id FROM products p
-			LEFT JOIN categories c ON c.id = p.category_id WHERE p.id = ?`, productID).
-			Scan(&categoryID, &parentID)
-		if err != nil && err != sql.ErrNoRows {
-			return pc, err
-		}
-		pc.categoryID = categoryID.String
-		pc.parentID = parentID.String
-		cache[productID] = pc
-		return pc, nil
+		return 0
 	}
-
-	order := []string{}
-	groups := map[string]*Group{}
-	var unrouted []int
-	for index, productID := range productIDs {
-		pc, err := lookup(productID)
-		if err != nil {
-			return nil, err
-		}
-		matched := findByCategory(pc.categoryID)
-		if matched == nil {
-			matched = findByCategory(pc.parentID)
-		}
-		if matched == nil {
-			matched = unrestricted
-		}
-		if matched == nil {
-			unrouted = append(unrouted, index)
-			continue
-		}
-		g, ok := groups[matched.id]
-		if !ok {
-			g = &Group{StationName: matched.name, Printer: matched.printer}
-			groups[matched.id] = g
-			order = append(order, matched.id)
-		}
-		g.Indexes = append(g.Indexes, index)
+	slices.SortStableFunc(order, func(a, b *station) int { return rank(a) - rank(b) })
+	out := []Group{}
+	for _, s := range order {
+		out = append(out, *groups[s])
 	}
-	result := []Group{}
-	for _, id := range order {
-		result = append(result, *groups[id])
-	}
-	if len(unrouted) > 0 {
-		result = append(result, Group{StationName: "Kitchen", Printer: nil, Indexes: unrouted})
-	}
-	return result, nil
-}
-
-func allIndexes(n int) []int {
-	out := make([]int, n)
-	for i := range out {
-		out[i] = i
-	}
-	return out
+	return out, nil
 }

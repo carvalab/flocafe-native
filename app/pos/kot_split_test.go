@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"app/settings"
 	"app/store"
@@ -103,5 +104,28 @@ func TestPrintKOTSplitsPerStationPrinterAndLanguage(t *testing.T) {
 	}
 	if !strings.Contains(res.Path, "-1.bin") && !strings.Contains(res.Path, "-2.bin") {
 		t.Fatalf("multi-station path = %s", res.Path)
+	}
+
+	// The grill printer is gone now: the bar still prints, and the error shows.
+	barAgain, barGot := fakePrinter(t, 1)
+	_, port := splitHostPort(t, barAgain)
+	if db, err = store.Open(); err != nil {
+		t.Fatal(err)
+	}
+	_, err = db.Exec(`UPDATE printers SET port = CASE id WHEN 'pr-bar' THEN ? ELSE 1 END`, port)
+	db.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := PrintKOT(created.OrderID, nil); err == nil {
+		t.Fatal("a dead station printer must be reported")
+	}
+	select {
+	case bar := <-barGot:
+		if !bytes.Contains(bar, []byte("Cola")) {
+			t.Fatalf("bar ticket = %s", bar)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("the bar ticket was not printed after the grill printer failed")
 	}
 }

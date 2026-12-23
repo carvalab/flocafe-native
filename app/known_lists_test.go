@@ -11,9 +11,9 @@ import (
 // Raising a ceiling is a review decision, made by changing the constant in
 // the pull request.
 const (
-	a11yKnownCeiling     = 44  // docs/ux/a11y.md: len(a11yKnown)
+	a11yKnownCeiling     = 43  // docs/ux/a11y.md: len(a11yKnown)
 	probeFailuresCeiling = 74  // docs/ux/layout-probe.md: failure lines
-	rawControlsCeiling   = 115 // docs/ux/raw-controls.md: total of all files
+	rawControlsCeiling   = 106 // docs/ux/raw-controls.md: total of all files
 )
 
 func TestKnownListsNeverGrow(t *testing.T) {

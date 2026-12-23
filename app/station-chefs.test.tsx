@@ -31,6 +31,7 @@ test("a chef assigned to a station shows on the station and can be removed", asy
   await app.press("id:settings-nav-stations");
   await app.press("id:station-add");
   await app.type("id:station-name", "Grill");
+  await app.press("id:station-mode-rest");
   await app.press("text:" + chef);
   await app.press("id:station-save");
   expect(app.value("id:stations-status")).toBe("Saved");

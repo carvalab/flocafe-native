@@ -47,21 +47,21 @@ func PayBillAs(actorID string, billID int64, tendered float64) (PaidBill, error)
 	if _, err := perm.Require(actorID, "pos.use"); err != nil {
 		return PaidBill{}, err
 	}
-	return PayBill(billID, tendered)
+	return payBillActor(actorID, billID, "cash", 0, tendered, "")
 }
 
 func PayBillWithMethodAs(actorID string, billID int64, method string, paymentMethodID int64, tendered float64) (PaidBill, error) {
 	if _, err := perm.Require(actorID, "pos.use"); err != nil {
 		return PaidBill{}, err
 	}
-	return PayBillWithMethod(billID, method, paymentMethodID, tendered)
+	return payBillActor(actorID, billID, method, paymentMethodID, tendered, "")
 }
 
 func PayBillWithCustomerAs(actorID string, billID int64, method string, paymentMethodID int64, tendered float64, customerID string) (PaidBill, error) {
 	if _, err := perm.Require(actorID, "pos.use"); err != nil {
 		return PaidBill{}, err
 	}
-	return PayBillWithCustomer(billID, method, paymentMethodID, tendered, customerID)
+	return payBillActor(actorID, billID, method, paymentMethodID, tendered, customerID)
 }
 
 func GetBillAs(actorID string, billID int64) (PaidBill, error) {

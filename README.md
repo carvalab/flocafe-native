@@ -2,7 +2,7 @@
 
 [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) rebuilt in Go and [NSGo TSX](https://github.com/nsgo-dev/nsgo-tsx), as an MVP for the FloCafe team. I'm one of the FloCafe maintainers. I built this so the team can judge the stack on our own app and our own data, not on a demo. It is an experiment, not a FloCafe release.
 
-The UI is TSX, every rule and every write is Go, and the result is one native binary per OS. It reads and writes FloCafe's SQLite schema v162, so the same `flo.db` opens in both apps. One binary is the POS, the kitchen display, the waiter app and the LAN hub; the kitchen display also runs in a browser.
+The UI is TSX, every rule and every write is Go, and the result is one native binary per OS. It reads and writes FloCafe's SQLite schema v169, so the same `flo.db` opens in both apps. One binary is the POS, the kitchen display, the waiter app and the LAN hub; the kitchen display also runs in a browser.
 
 ## Try it
 
@@ -98,21 +98,21 @@ Every push renders all screens on macOS, Windows and Linux, in light and dark, a
 - Go 1.27.5, the version in `app/go.mod`.
 - Node.js 22 or later and npm, for FloCafe and its oracle scripts.
 - `sqlite3` on the PATH, for `app/scripts/copy-db.sh`.
-- A FloCafe checkout at commit `d38df0e8`, the last one on schema v162 that this repo was checked against. Point `FLOCAFE_DIR` at it. The scripts default to `../FloCafe` next to this repository. FloCafe's `main` is now at schema v167, which this app refuses to open; the update is in progress.
+- A FloCafe checkout at commit `6e71bbc3`, the last one on schema v169 that this repo was checked against. Point `FLOCAFE_DIR` at it. The scripts default to `../FloCafe` next to this repository.
 
 ### Database
 
-The app needs a FloCafe database at schema **v162**. It refuses any other schema version at start. It never migrates a database; FloCafe does.
+The app needs a FloCafe database at schema **v169**. It refuses any other schema version at start. It never migrates a database; FloCafe does.
 
 The test database is FloCafe's demo database, upgraded with FloCafe's own migration code:
 
 ```sh
 # 1. Get FloCafe and its dependencies into FLOCAFE_DIR.
 git clone https://github.com/FreeOpenSourcePOS/FloCafe "$FLOCAFE_DIR"
-git -C "$FLOCAFE_DIR" checkout d38df0e8
+git -C "$FLOCAFE_DIR" checkout 6e71bbc3
 (cd "$FLOCAFE_DIR" && npm ci)
 
-# 2. Make a v162 test database if the checkout has no flo.db yet.
+# 2. Make a v169 test database if the checkout has no flo.db yet.
 #    This uses FloCafe's initDatabase and its demo seed.
 (cd "$FLOCAFE_DIR" && FLOCAFE_DIR="$FLOCAFE_DIR" FLO_E2E_DB_PATH="$FLOCAFE_DIR/flo.db" \
   npx tsx "$(git rev-parse --show-toplevel)/app/scripts/flocafe-make-db.ts")
@@ -121,7 +121,7 @@ git -C "$FLOCAFE_DIR" checkout d38df0e8
 sh app/scripts/copy-db.sh
 ```
 
-To use a real store database, set `FLO_DB` to its path. It must be at v162.
+To use a real store database, set `FLO_DB` to its path. It must be at v169.
 
 ### Build and test
 
@@ -161,18 +161,18 @@ Checked against the code on 2026-12-23. **Works** means the area can do its job 
 | Split checks | Works | Split in equal parts, by item or by amount, pay each part, split again | Loyalty wallet on a split part |
 | Expenses | Works | Categories, expenses, partial payments, cash from the drawer | |
 | Backup and data | Works | Backup, restore, export, health check, Master PIN, start over with an empty database | A dialog to choose the backup folder, Drive and Dropbox backup |
-| POS and checkout | Partial | Sizes, add-ons, discounts with limit, reason and manager PIN, hold, takeaway, cash, card, wallet | Order notes, item notes (the waiter app has them), creating a customer from the POS, card terminal number, WhatsApp share and print button on the paid screen |
+| POS and checkout | Partial | Sizes, add-ons, discounts with limit, reason and manager PIN, hold, takeaway, cash, card, wallet | Order notes, item notes (the waiter app has them), creating a customer from the POS, card terminal number, WhatsApp share and print button on the paid screen, creating, applying or redeeming coupons (a coupon set in FloCafe stays on the order), changing the price of one item |
 | Orders | Partial | Search, filters by date, status and table, void, cancel with reason, discount, pay, refund, reprint | Adding items or changing the customer from this screen, correcting the payment method, print history, confirm step before removing an unsent item |
-| Cash and shifts | Partial | Open and close a shift, pay-in, pay-out, safe drop, void a movement, automatic close of old shifts | X and Z reports, close of day, past shifts |
+| Cash and shifts | Partial | Open and close a shift, pay-in, pay-out, safe drop, void a movement, automatic close of old shifts | X and Z reports, close of day, past shifts, setting the allowed cash difference (a value set in FloCafe is used) |
 | Dashboard | Partial | Sales, orders, average ticket, sales by hour, top products, payments; today, 7 or 30 days | Custom dates, margins, table and kitchen times, exports to CSV, Excel and PDF, staff reports |
 | Products | Partial | Categories, sizes, SKU, tax, recipes, visibility | Photos, barcode, cost price, tags, search, CSV import, managing add-on groups (the POS does sell them) |
 | Inventory | Partial | Supplies, movements, low-stock level, CSV import and export, stock used by each sale | Search, a low-stock filter, a page with all recipes |
 | Customers and loyalty | Partial | Search, details, order and points history, earn and redeem points | Birthday, nickname, diet and consent fields, CSV import, sorting, deleting or anonymizing |
-| Tables | Partial | List and floor view, move, archive, status, held orders | Drag-and-drop floor plan, reservations with a customer, managing floors, bulk create |
-| Kitchen | Partial | Tickets by station, live updates, preparing, ready and served, several screens at once, runs in a browser | Kanban view, pairing by QR, customer display, sounds |
+| Tables | Partial | List and floor view, move, archive, status, held orders | Drag-and-drop floor plan, table shapes, reservations with a customer, managing floors, bulk create |
+| Kitchen | Partial | Tickets by station, each station taking picked items, every item or everything else, live updates, preparing, ready and served, several screens at once, runs in a browser | Kanban view, pairing by QR, customer display, sounds |
 | Waiter app | Partial | Tables, menu, sizes, add-ons, notes, send to kitchen, live "ready" | Taking payment, working offline. The Android APK builds but was never run on a phone |
-| Printing | Partial | Receipts and kitchen tickets identical to FloCafe's byte for byte, network printers and the system's print queues, one printer per station, 80 and 58 mm | Opening the cash drawer, finding printers on the network, store logo, choosing what the receipt shows. Never tested on a real printer |
-| Staff and access | Partial | PIN login and lockout, roles, permission editor, history, reset PIN and password, deactivate | Audit log page, password recovery, menu limits per person |
+| Printing | Partial | Receipts and kitchen tickets identical to FloCafe's byte for byte, network printers and the system's print queues, one printer per station, 80 and 58 mm | A list of kitchen tickets that failed, with reprint, opening the cash drawer, finding printers on the network, store logo, choosing what the receipt shows, merging identical lines on the receipt (FloCafe does this by default). Never tested on a real printer |
+| Staff and access | Partial | PIN login and lockout, roles, permission editor, history, reset PIN and password, deactivate | Audit log page, password recovery, a screen for menu limits per person (limits set in FloCafe are applied) |
 | Settings | Partial | All 20 sections that 25% or more of stores open | Country, time zone, logo, accent color, offline mode. Four switches save but do nothing yet: scheduled orders, orders layout, counters, usage sharing |
 | WhatsApp | Partial | Link by QR, automatic message when a bill is paid, send limits | Editing the messages, campaigns, sharing receipts and reports. Never linked to a real account |
 | Updates | Partial | Check, download and install, proven on Linux with a test key | A real signing key and a first signed release |

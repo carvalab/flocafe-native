@@ -3,7 +3,6 @@ package pos
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -54,6 +53,10 @@ func PayBillWithMethod(billID int64, method string, paymentMethodID int64, tende
 // PayBillWithCustomer also accepts wallet payment and associates customerID
 // with the bill, like POST /api/bills/:id/payment (main/routes/bills.ts:2760-2805).
 func PayBillWithCustomer(billID int64, method string, paymentMethodID int64, tendered float64, customerID string) (PaidBill, error) {
+	return payBillActor("", billID, method, paymentMethodID, tendered, customerID)
+}
+
+func payBillActor(actorID string, billID int64, method string, paymentMethodID int64, tendered float64, customerID string) (PaidBill, error) {
 	db, err := store.Open()
 	if err != nil {
 		return PaidBill{}, err
@@ -86,16 +89,13 @@ func PayBillWithCustomer(billID int64, method string, paymentMethodID int64, ten
 	if strings.TrimSpace(method) == "wallet" && associated == "" {
 		return PaidBill{}, fmt.Errorf("Wallet payment requires a customer associated with the bill")
 	}
-	if requested == "" {
-		return PayBillWithCustomerResolved(db, bill, paidBefore, method, paymentMethodID, tendered, associated)
-	}
 	if associated == "" {
 		associated = requested
 	}
-	return PayBillWithCustomerResolved(db, bill, paidBefore, method, paymentMethodID, tendered, associated)
+	return payBillResolved(actorID, db, bill, paidBefore, method, paymentMethodID, tendered, associated)
 }
 
-func PayBillWithCustomerResolved(db *sql.DB, bill PaidBill, paidBefore float64, method string, paymentMethodID int64, tendered float64, effectiveCustomer string) (PaidBill, error) {
+func payBillResolved(actorID string, db *sql.DB, bill PaidBill, paidBefore float64, method string, paymentMethodID int64, tendered float64, effectiveCustomer string) (PaidBill, error) {
 	settings, err := store.ReadSettings(db)
 	if err != nil {
 		return PaidBill{}, err
@@ -116,12 +116,9 @@ func PayBillWithCustomerResolved(db *sql.DB, bill PaidBill, paidBefore float64, 
 		return PaidBill{}, fmt.Errorf("Wallet payment requires a customer associated with the bill")
 	}
 	_ = cashsessions.EnsureSchemaFull(db)
-	sessionID := cashsessions.OpenSessionID(db, "")
+	sessionID := cashsessions.OpenSessionID(db, actorID)
 	now := store.NowDB()
-	rows := []map[string]any{}
-	if strings.TrimSpace(bill.PaymentDetails) != "" {
-		_ = json.Unmarshal([]byte(bill.PaymentDetails), &rows)
-	}
+	var line map[string]any
 	switch method {
 	case "cash":
 		totalCents := math.Round(bill.Total * factor)
@@ -131,16 +128,17 @@ func PayBillWithCustomerResolved(db *sql.DB, bill PaidBill, paidBefore float64, 
 		}
 		change := (tenderedCents - totalCents) / factor
 		bill.Change = change
-		rows = append(rows, map[string]any{
+		line = map[string]any{
 			"method": "cash", "cash_session_id": sessionID, "amount": bill.Total,
 			"requested_amount": tendered, "amount_omitted": false,
 			"tendered_amount": tendered, "change_amount": change, "timestamp": now,
-		})
+		}
+		payments.StampCollector(line, actorID)
 	case "card", "custom", "wallet":
 		if bill.PaymentStatus == "paid" {
 			return PaidBill{}, fmt.Errorf("bill is already paid")
 		}
-		line := map[string]any{
+		line = map[string]any{
 			"method": method, "cash_session_id": sessionID, "amount": bill.Total,
 			"requested_amount": bill.Total, "amount_omitted": false, "timestamp": now,
 		}
@@ -152,11 +150,14 @@ func PayBillWithCustomerResolved(db *sql.DB, bill PaidBill, paidBefore float64, 
 			line["method"] = configured.Name
 			line["payment_method_id"] = configured.ID
 		}
-		rows = append(rows, line)
+		payments.StampCollector(line, actorID)
 	default:
 		return PaidBill{}, fmt.Errorf("Unsupported payment method")
 	}
-	details, _ := json.Marshal(rows)
+	details, err := payments.AppendLine(bill.PaymentDetails, line)
+	if err != nil {
+		return PaidBill{}, err
+	}
 	tx, err := db.Begin()
 	if err != nil {
 		return PaidBill{}, err
@@ -195,7 +196,7 @@ func PayBillWithCustomerResolved(db *sql.DB, bill PaidBill, paidBefore float64, 
 	}
 	_, err = tx.Exec(`UPDATE bills SET paid_amount = ?, balance = 0,
 		payment_details = ?, paid_at = ?, updated_at = ? WHERE id = ?`,
-		bill.Total, string(details), now, now, billID)
+		bill.Total, details, now, now, billID)
 	if err != nil {
 		return PaidBill{}, err
 	}
@@ -225,7 +226,7 @@ func PayBillWithCustomerResolved(db *sql.DB, bill PaidBill, paidBefore float64, 
 	bill.PaidAmount = bill.Total
 	bill.Balance = 0
 	bill.PaymentStatus = "paid"
-	bill.PaymentDetails = string(details)
+	bill.PaymentDetails = details
 	bill.PaidAt = now
 	bill.LoyaltyPointsEarned = pointsEarned
 	// FloCafe sends the bill rules after payment (main/routes/bills.ts:3069,3884,4150).

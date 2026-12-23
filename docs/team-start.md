@@ -43,7 +43,7 @@ To follow one feature end to end, read the **Send to kitchen** button in `app/sc
 
 ## 4. Known limits
 
-- **FloCafe has moved on.** This app opens databases at schema v162 (FloCafe `d38df0e8`, 2026-12-18). FloCafe's `main` is at v167, with cash variance flags, new kitchen station routing, table shapes, menu access limits and a list of kitchen tickets that failed to print. The app refuses a v167 database, and those features are not here yet; the update is in progress.
+- **It follows one FloCafe version.** This app opens databases at schema v169 (FloCafe `6e71bbc3`, 2026-12-23) and refuses any other. When FloCafe adds a migration, this app needs an update first.
 - **No real hardware yet.** Receipt printers, touch screens and two devices on a real network are untested. CI does run the tests on macOS and Windows. [`hardware-check.md`](hardware-check.md) has five short checks; the most useful one is a USB receipt printer on Windows.
 - **Features are missing or thinner than in FloCafe.** The [feature table](../README.md#features) says what works and what is missing in each area.
 - **The speed and memory numbers come from Linux**, and the bench ran when this app had one flow. [`REPORT.md`](REPORT.md) says what that means.

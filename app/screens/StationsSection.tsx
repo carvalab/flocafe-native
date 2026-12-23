@@ -12,21 +12,28 @@ import { listStaff } from "app/staff";
 import { getKOTLanguage, saveKOTLanguage, listKOTLanguages } from "app/settings";
 import { listCatalog } from "app/catalog";
 import { currentUserID } from "../ui/session";
+import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
+import { Field } from "../ui/Field";
 import { look } from "../ui/look";
 
 const field = look.input + " min-h-11 py-3";
-const action = look.row + " min-h-11 justify-center self-start px-3";
 
-function parseCategories(raw: any): string[] {
-  if (Array.isArray(raw)) return raw.map(String);
-  return [];
-}
+// The three choices and their words are FloCafe's (RoutingModeCards.tsx).
+const modes = [
+  { id: "selected", title: "Only what I pick", hint: "Choose categories or single items. The same one can be picked at several stations." },
+  { id: "all", title: "Every item", hint: "Prints the full order here, even if another station prints it too." },
+  { id: "rest", title: "Everything else", hint: "Prints anything that no other station picked." },
+];
+
+const toggled = (ids: string[], id: string) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
 
 export function StationsSection() {
   const stations = signal<any[]>([]);
   const printers = signal<any[]>([]);
   const categories = signal<any[]>([]);
+  const products = signal<any[]>([]);
   const staff = signal<any[]>([]);
   const kotLanguage = signal("inherit");
   const languages = signal<any[]>([]);
@@ -35,7 +42,10 @@ export function StationsSection() {
   const editingSort = signal(0);
   const name = signal("");
   const printerID = signal("");
+  const mode = signal("selected");
   const categoryIDs = signal<string[]>([]);
+  const productIDs = signal<string[]>([]);
+  const itemSearch = signal("");
   const chefIDs = signal<string[]>([]);
   const deleteID = signal("");
   const error = signal("");
@@ -46,6 +56,7 @@ export function StationsSection() {
     printers.set(listStationPrinters(currentUserID()));
     const catalog = listCatalog(currentUserID());
     categories.set(catalog.categories || []);
+    products.set(catalog.products || []);
     staff.set(listStaff(currentUserID()));
     kotLanguage.set(getKOTLanguage(currentUserID()));
     languages.set(listKOTLanguages(currentUserID()));
@@ -62,24 +73,31 @@ export function StationsSection() {
   const assignedChefNames = (s: any) =>
     (s.users || []).filter((u: any) => u.role === "chef").map((u: any) => u.name);
 
-  const categoryName = (id: string) => {
-    const found = categories().find((c: any) => c.id === id);
+  const nameIn = (list: any[], id: string) => {
+    const found = list.find((x: any) => x.id === id);
     return found ? found.name : id;
   };
 
-  const claimedBy = (categoryIDValue: string, stationID: string) => {
-    const owner = stations().find(
-      (s: any) => s.id !== stationID && parseCategories(s.categoryIDs).includes(categoryIDValue),
-    );
-    return owner ? owner.name : "";
+  const alsoAt = (list: "categoryIDs" | "productIDs", id: string) => {
+    const others = stations().filter((s: any) => s.id !== editingID() && (s[list] || []).includes(id));
+    return others.length === 0 ? "" : " · also at " + others.map((s: any) => s.name).join(", ");
+  };
+
+  // Picked items stay in view; the search adds the first matches.
+  const itemChoices = () => {
+    const q = itemSearch().trim().toLowerCase();
+    const found = q === "" ? [] : products().filter((p: any) => p.active && !productIDs().includes(p.id) && p.name.toLowerCase().includes(q));
+    return [...productIDs(), ...found.slice(0, 12).map((p: any) => p.id)];
   };
 
   const stationSubtitle = (s: any) => {
-    const ids = parseCategories(s.categoryIDs);
-    const cats =
-      ids.length === 0 ? "All categories" : ids.map(categoryName).join(", ");
+    const picks = [
+      ...(s.categoryIDs || []).map((id: string) => nameIn(categories(), id)),
+      ...(s.productIDs || []).map((id: string) => nameIn(products(), id)),
+    ];
+    const what = s.routingMode === "selected" ? picks.join(", ") : modes.find((m) => m.id === s.routingMode)?.title;
     const printer = printers().find((p: any) => p.id === s.printerID);
-    return cats + " · " + (printer ? printer.name : "Default printer");
+    return what + " · " + (printer ? printer.name : "Default printer");
   };
 
   const openAdd = () => {
@@ -89,7 +107,10 @@ export function StationsSection() {
     editingSort.set(0);
     name.set("");
     printerID.set("");
+    mode.set("selected");
     categoryIDs.set([]);
+    productIDs.set([]);
+    itemSearch.set("");
     chefIDs.set([]);
     formOpen.set(true);
   };
@@ -101,26 +122,15 @@ export function StationsSection() {
     editingSort.set(Number(s.sortOrder) || 0);
     name.set(s.name);
     printerID.set(s.printerID || "");
-    categoryIDs.set(parseCategories(s.categoryIDs));
+    mode.set(s.routingMode);
+    categoryIDs.set(s.categoryIDs || []);
+    productIDs.set(s.productIDs || []);
+    itemSearch.set("");
     chefIDs.set(
       (s.users || []).filter((u: any) => u.role === "chef").map((u: any) => u.id),
     );
     deleteID.set("");
     formOpen.set(true);
-  };
-
-  const toggleCategory = (id: string) => {
-    const set = new Set(categoryIDs());
-    if (set.has(id)) set.delete(id);
-    else set.add(id);
-    categoryIDs.set(Array.from(set));
-  };
-
-  const toggleChef = (id: string) => {
-    const set = new Set(chefIDs());
-    if (set.has(id)) set.delete(id);
-    else set.add(id);
-    chefIDs.set(Array.from(set));
   };
 
   const saveForm = () => {
@@ -131,7 +141,9 @@ export function StationsSection() {
         id: editingID(),
         name: name(),
         description: "",
+        routingMode: mode(),
         categoryIDs: categoryIDs(),
+        productIDs: productIDs(),
         printerID: printerID(),
         sortOrder: editingSort(),
         isActive: true,
@@ -209,9 +221,9 @@ export function StationsSection() {
         <View class={look.separator} />
         <View class="flex-row items-center justify-between gap-3">
           <Text class={"text-sm font-medium " + look.text.secondary}>Stations</Text>
-          <View role="button" testID="station-add" accessibilityLabel="Add station" onPress={openAdd} class={look.button.secondary}>
-            <Text class={"text-base font-medium " + look.text.primary}>Add station</Text>
-          </View>
+          <Button variant="secondary" testID="station-add" accessibilityLabel="Add station" onPress={openAdd}>
+            Add station
+          </Button>
         </View>
       </View>
 
@@ -236,17 +248,16 @@ export function StationsSection() {
                   </If>
                 </View>
                 <View class="flex-row items-center gap-2">
-                  <View
-                    role="button"
+                  <Button
+                    variant="link"
                     testID={"station-edit-" + s().id}
                     accessibilityLabel={"Edit " + s().name}
                     onPress={() => openEdit(s())}
-                    class={action}
                   >
-                    <Text class={"text-base font-medium " + look.accent.text}>Edit</Text>
-                  </View>
-                  <View
-                    role="button"
+                    Edit
+                  </Button>
+                  <Button
+                    variant="destructive"
                     testID={"station-delete-" + s().id}
                     accessibilityLabel="Delete"
                     onPress={() => {
@@ -255,22 +266,21 @@ export function StationsSection() {
                       deleteID.set(s().id);
                       formOpen.set(false);
                     }}
-                    class={look.button.destructive}
                   >
-                    <Text class={"text-base font-medium " + look.text.onAccent}>Delete</Text>
-                  </View>
+                    Delete
+                  </Button>
                 </View>
               </View>
               <If when={deleteID() === s().id}>
                 <View class={"flex-row items-center justify-between gap-3 rounded-lg border p-3 " + look.danger.soft + " " + look.danger.border}>
                   <Text class={"text-base " + look.text.primary}>Delete {s().name}?</Text>
                   <View class="flex-row gap-2">
-                    <View role="button" testID="station-delete-cancel" accessibilityLabel="Cancel" onPress={() => deleteID.set("")} class={look.button.secondary}>
-                      <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
-                    </View>
-                    <View role="button" testID="station-delete-confirm" accessibilityLabel="Delete" onPress={() => remove(s().id)} class={look.button.destructive}>
-                      <Text class={"text-base font-medium " + look.text.onAccent}>Delete</Text>
-                    </View>
+                    <Button variant="secondary" testID="station-delete-cancel" accessibilityLabel="Cancel" onPress={() => deleteID.set("")}>
+                      Cancel
+                    </Button>
+                    <Button variant="destructive" testID="station-delete-confirm" accessibilityLabel="Delete" onPress={() => remove(s().id)}>
+                      Delete
+                    </Button>
                   </View>
                 </View>
               </If>
@@ -311,31 +321,60 @@ export function StationsSection() {
             />
           </View>
           <View class="gap-2">
-            <Text class={"text-sm font-medium " + look.text.secondary}>Categories</Text>
-            <Text class={"text-sm " + look.text.muted}>
-              Leave all off to catch every item not sent to another station.
-            </Text>
+            <Text class={"text-sm font-medium " + look.text.secondary}>What prints here?</Text>
             <View class="flex-row flex-wrap gap-2">
-              <Each of={categories()} key={(c: any) => String(c.id)}>
-                {(c: any) => (
-                  <View
-                    role="button"
-                    testID={"station-category-" + c().id}
-                    accessibilityLabel={"Route " + c().name}
-                    onPress={() => toggleCategory(c().id)}
-                    class={categoryIDs().includes(c().id) ? look.chip.on : look.chip.off}
-                  >
-                    <Text class={"text-base font-medium " + (categoryIDs().includes(c().id) ? look.text.onAccent : look.text.primary)}>
-                      {c().name}
-                      {claimedBy(c().id, editingID()) !== ""
-                        ? " · " + claimedBy(c().id, editingID())
-                        : ""}
-                    </Text>
-                  </View>
+              <Each of={modes} key={(m: any) => m.id}>
+                {(m: any) => (
+                  <Chip testID={"station-mode-" + m().id} selected={mode() === m().id} onPress={() => mode.set(m().id)}>
+                    {m().title}
+                  </Chip>
                 )}
               </Each>
             </View>
+            <Text class={"text-sm " + look.text.muted}>{modes.find((m) => m.id === mode())?.hint}</Text>
           </View>
+          <If when={mode() === "selected"}>
+            <View class="gap-2">
+              <Text class={"text-sm font-medium " + look.text.secondary}>Categories</Text>
+              <View class="flex-row flex-wrap gap-2">
+                <Each of={categories()} key={(c: any) => String(c.id)}>
+                  {(c: any) => (
+                    <Chip
+                      testID={"station-category-" + c().id}
+                      accessibilityLabel={"Route " + c().name}
+                      selected={categoryIDs().includes(c().id)}
+                      onPress={() => categoryIDs.set(toggled(categoryIDs(), c().id))}
+                    >
+                      {c().name + alsoAt("categoryIDs", c().id)}
+                    </Chip>
+                  )}
+                </Each>
+              </View>
+            </View>
+            <View class="gap-2">
+              <Field
+                label="Single items"
+                testID="station-item-search"
+                placeholder="Search the menu"
+                value={itemSearch()}
+                onChange={({ value }) => itemSearch.set(value)}
+              />
+              <View class="flex-row flex-wrap gap-2">
+                <Each of={itemChoices()} key={(id: any) => String(id)}>
+                  {(id: any) => (
+                    <Chip
+                      testID={"station-item-" + id()}
+                      accessibilityLabel={"Route " + nameIn(products(), id())}
+                      selected={productIDs().includes(id())}
+                      onPress={() => productIDs.set(toggled(productIDs(), id()))}
+                    >
+                      {nameIn(products(), id()) + alsoAt("productIDs", id())}
+                    </Chip>
+                  )}
+                </Each>
+              </View>
+            </View>
+          </If>
           <View class="gap-2">
             <Text class={"text-sm font-medium " + look.text.secondary}>Chefs</Text>
             <Text class={"text-sm " + look.text.muted}>
@@ -349,28 +388,25 @@ export function StationsSection() {
             <View class="flex-row flex-wrap gap-2">
               <Each of={chefs()} key={(m: any) => String(m.id)}>
                 {(m: any) => (
-                  <View
-                    role="button"
+                  <Chip
                     testID={"station-chef-" + m().id}
                     accessibilityLabel={"Assign " + m().name}
-                    onPress={() => toggleChef(m().id)}
-                    class={chefIDs().includes(m().id) ? look.chip.on : look.chip.off}
+                    selected={chefIDs().includes(m().id)}
+                    onPress={() => chefIDs.set(toggled(chefIDs(), m().id))}
                   >
-                    <Text class={"text-base font-medium " + (chefIDs().includes(m().id) ? look.text.onAccent : look.text.primary)}>
-                      {m().name}
-                    </Text>
-                  </View>
+                    {m().name}
+                  </Chip>
                 )}
               </Each>
             </View>
           </View>
           <View class="flex-row justify-end gap-2">
-            <View role="button" testID="station-cancel" accessibilityLabel="Cancel" onPress={() => formOpen.set(false)} class={look.button.secondary}>
-              <Text class={"text-base font-medium " + look.text.primary}>Cancel</Text>
-            </View>
-            <View role="button" testID="station-save" accessibilityLabel="Save station" onPress={saveForm} class={look.button.primary}>
-              <Text class={"text-base font-medium " + look.text.onAccent}>Save station</Text>
-            </View>
+            <Button variant="secondary" testID="station-cancel" accessibilityLabel="Cancel" onPress={() => formOpen.set(false)}>
+              Cancel
+            </Button>
+            <Button variant="primary" testID="station-save" accessibilityLabel="Save station" onPress={saveForm}>
+              Save station
+            </Button>
           </View>
         </View>
       </If>

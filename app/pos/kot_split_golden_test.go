@@ -49,7 +49,6 @@ type splitScenario struct {
 		ProductName         string             `json:"product_name"`
 		Quantity            float64            `json:"quantity"`
 		Status              string             `json:"status"`
-		RequiresKitchen     *int               `json:"requires_kitchen"`
 		SpecialInstructions string             `json:"special_instructions"`
 		VariantSelection    json.RawMessage    `json:"variant_selection"`
 		Addons              []receipt.KotAddon `json:"addons"`
@@ -192,8 +191,8 @@ func TestKOTStationSplitGoldensMatchFloCafe(t *testing.T) {
 					it := sc.Items[idx]
 					items = append(items, receipt.KotItem{
 						ProductName: it.ProductName, Quantity: it.Quantity, Status: it.Status,
-						RequiresKitchen: it.RequiresKitchen, SpecialInstructions: it.SpecialInstructions,
-						VariantSelection: it.VariantSelection, Addons: it.Addons,
+						SpecialInstructions: it.SpecialInstructions,
+						VariantSelection:    it.VariantSelection, Addons: it.Addons,
 					})
 				}
 				lines, data := receipt.BuildKOT(sc.Order, items, group.StationName, sc.Options)

@@ -27,12 +27,13 @@ type Session struct {
 }
 
 type CloseResult struct {
-	SessionID         int64 `json:"sessionId"`
-	ClosureID         int64 `json:"closureId"`
-	ExpectedCashCents int64 `json:"expectedCashCents"`
-	CountedCashCents  int64 `json:"countedCashCents"`
-	VarianceCents     int64 `json:"varianceCents"`
-	ZNumber           int64 `json:"zNumber"`
+	SessionID         int64  `json:"sessionId"`
+	ClosureID         int64  `json:"closureId"`
+	ExpectedCashCents int64  `json:"expectedCashCents"`
+	CountedCashCents  int64  `json:"countedCashCents"`
+	VarianceCents     int64  `json:"varianceCents"`
+	VarianceFlag      string `json:"varianceFlag"` // over, short or ""
+	ZNumber           int64  `json:"zNumber"`
 }
 
 // queryRower fits both *sql.DB and *sql.Tx.
@@ -380,6 +381,15 @@ func closeSessionTx(tx *sql.Tx, m map[string]string, session Session, countedCas
 	if err != nil {
 		return CloseResult{}, err
 	}
+	systemClosed := event == "auto_close"
+	flag := varianceFlag(m, variance, systemClosed)
+	var flagVal, toleranceVal any
+	if flag != "" {
+		flagVal = flag
+	}
+	if tolerance, ok := varianceTolerance(m); ok {
+		toleranceVal = tolerance
+	}
 	var notesVal any
 	if strings.TrimSpace(notes) != "" {
 		notesVal = notes
@@ -391,12 +401,14 @@ func closeSessionTx(tx *sql.Tx, m map[string]string, session Session, countedCas
 		bill_count, refund_count,
 		payment_methods_json, staff_sales_json, tax_components_json,
 		pay_in_cents, pay_out_cents, safe_drop_cents, cash_movements_json,
-		z_number, closed_by, notes, created_at, extras_json
-	) VALUES ('session', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		z_number, closed_by, notes, created_at, extras_json,
+		variance_flag, variance_tolerance_cents, system_closed
+	) VALUES ('session', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		businessDate, session.OpenedAt, closedAt, session.OpeningFloatCents, expected, countedCashCents, variance,
 		agg.gross, agg.refunded, agg.gross-agg.refunded, agg.billCount, agg.refundCount, agg.methodsJSON,
 		staffSalesJSON, taxComponentsJSON, payIn, payOut, safeDrop, cashMovementsJSON,
-		zNumber, closerID, notesVal, closedAt, extrasJSON)
+		zNumber, closerID, notesVal, closedAt, extrasJSON,
+		flagVal, toleranceVal, systemClosed)
 	if err != nil {
 		return CloseResult{}, err
 	}
@@ -410,5 +422,5 @@ func closeSessionTx(tx *sql.Tx, m map[string]string, session Session, countedCas
 		return CloseResult{}, err
 	}
 	return CloseResult{SessionID: session.ID, ClosureID: closureID, ExpectedCashCents: expected,
-		CountedCashCents: countedCashCents, VarianceCents: variance, ZNumber: zNumber}, nil
+		CountedCashCents: countedCashCents, VarianceCents: variance, VarianceFlag: flag, ZNumber: zNumber}, nil
 }

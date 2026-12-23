@@ -1,7 +1,7 @@
 // Run from the FloCafe checkout (FLOCAFE_DIR):
 //   APP_DIR=<repo>/app npx tsx <repo>/app/scripts/golden-kot-from-flocafe.ts
 // Renders KOT fixtures with FloCafe's own renderer (main/printers/document-kot.ts
-// at 78635ea7) and writes testdata/kot-fixture.json and testdata/golden-kot.json.
+// at 6e71bbc3) and writes testdata/kot-fixture.json and testdata/golden-kot.json.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -136,6 +136,28 @@ const CASES = [
     ],
     stationName: 'Kitchen',
     options: { columns: 32, codePage: 'ascii', cutMode: 'full', language: 'en', locale: 'en-US', timezone: 'UTC' },
+  },
+  // The ticket time: the first item added now, not the order's opening (kot-time.ts).
+  {
+    id: 'added-later-time',
+    order: { ...ORDER_BASE, special_instructions: 'Lane 2\nBlue car, plate AB 123' },
+    items: [
+      { id: 1, product_name: 'Soup', quantity: 1, status: 'served', requires_kitchen: 1, created_at: '2026-12-16 18:04:05' },
+      { id: 2, product_name: 'Flan', quantity: 1, status: 'pending', requires_kitchen: 1, created_at: '2026-12-16T19:31:00Z' },
+      { id: 3, product_name: 'Tea', quantity: 2, status: 'pending', requires_kitchen: 1, created_at: '2026-12-16 19:30:10' },
+    ],
+    stationName: 'Kitchen',
+    options: { columns: 48, codePage: 'cp437', cutMode: 'partial', language: 'en', locale: 'en-US', timezone: 'America/Argentina/Buenos_Aires' },
+  },
+  {
+    id: 'scheduled-release-time',
+    order: { ...ORDER_BASE, released_at: '2026-12-16 21:15:00' },
+    items: [
+      { id: 1, product_name: 'Soup', quantity: 1, status: 'pending', requires_kitchen: 1, created_at: '2026-12-16 18:04:05' },
+      { id: 2, product_name: 'Bread', quantity: 1, status: 'pending', requires_kitchen: 1, created_at: 'not a date' },
+    ],
+    stationName: 'Kitchen',
+    options: { columns: 48, codePage: 'cp437', cutMode: 'partial', language: 'en', locale: 'en-US', timezone: 'America/Argentina/Buenos_Aires' },
   },
 ];
 
@@ -303,7 +325,7 @@ async function main() {
   const caps = await import(`${FLO}/shared/print/thermal-capabilities.ts`);
 
   const fixture = {
-    source: 'FloCafe 78635ea7 kot fixture via app/scripts/golden-kot-from-flocafe.ts',
+    source: 'FloCafe 6e71bbc3 kot fixture via app/scripts/golden-kot-from-flocafe.ts',
     cases: CASES,
     routing: ROUTING,
   };
@@ -391,7 +413,7 @@ async function main() {
     path.join(APP, 'testdata/golden-kot.json'),
     JSON.stringify(
       {
-        source: 'FloCafe 78635ea7 renderKotViaDocument via app/scripts/golden-kot-from-flocafe.ts',
+        source: 'FloCafe 6e71bbc3 renderKotViaDocument via app/scripts/golden-kot-from-flocafe.ts',
         cases: out,
         routing: routingOut,
       },

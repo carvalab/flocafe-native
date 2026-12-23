@@ -144,7 +144,7 @@ func runMVP(outPath, today string) {
 	ids2a := itemIDs(db, started2a.OrderID)
 	_, err = pos.ApplyItemDiscount(ownerID, started2a.OrderID, ids2a[0], "amount", 50, "", "")
 	check(err, "step2a item discount")
-	_, err = pos.ApplyOrderDiscount(ownerID, started2a.OrderID, "percentage", 10, "day diff", "", "")
+	_, err = pos.ApplyOrderDiscount(ownerID, started2a.OrderID, "percentage", 10, "day diff", "", "", false)
 	check(err, "step2a order discount")
 	bill2a, err := pos.GenerateBill(ownerID, started2a.OrderID)
 	check(err, "step2a generate bill")

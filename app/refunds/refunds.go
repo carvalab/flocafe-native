@@ -209,9 +209,9 @@ func Create(actorID string, in Input) (Result, error) {
 	if itemIDInt > 0 {
 		res, err := tx.Exec(`INSERT INTO order_items (
 			order_id, product_id, product_name, product_sku, unit_price, quantity, subtotal,
-			tax_amount, tax_breakdown, tax_snapshot, tax_type, discount_amount, total, created_at, updated_at
+			tax_amount, tax_breakdown, tax_snapshot, tax_type, discount_amount, total, requires_kitchen, created_at, updated_at
 		) SELECT order_id, product_id, 'Refund: ' || product_name, product_sku, -unit_price, quantity, -subtotal,
-			-tax_amount, tax_breakdown, tax_snapshot, tax_type, -discount_amount, -total, ?, ?
+			-tax_amount, tax_breakdown, tax_snapshot, tax_type, -discount_amount, -total, 0, ?, ?
 			FROM order_items WHERE id = ?`, now, now, itemIDInt)
 		if err != nil {
 			return Result{}, err

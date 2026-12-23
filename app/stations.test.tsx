@@ -28,3 +28,33 @@ test("settings stations section adds, edits and deletes a station", async () => 
   expect(app.shows("id:stations-empty")).toBe(true);
   await app.press("id:sign-out");
 });
+
+// FloCafe v164: a station prints its picks, every item, or everything else.
+test("a station can take single items, every item or everything else", async () => {
+  const app = await open("App.tsx", { width: 1366, height: 900 });
+  await signIn(app);
+  await app.press("id:nav-settings");
+  await app.press("id:settings-nav-stations");
+  await app.press("id:station-add");
+  await app.type("id:station-name", "Bar");
+  await app.press("id:station-save");
+  expect(app.shows("Choose at least one category or menu item for this station.")).toBe(true);
+  await app.type("id:station-item-search", "cola");
+  await app.press("id:station-item-prod-demo-cola");
+  await app.press("id:station-save");
+  expect(app.shows("Cola · Default printer")).toBe(true);
+
+  await app.press("text:Edit >> nth=0");
+  await app.press("id:station-mode-all");
+  expect(app.shows("id:station-item-search")).toBe(false);
+  await app.press("id:station-save");
+  expect(app.shows("Every item · Default printer")).toBe(true);
+
+  await app.press("text:Edit >> nth=0");
+  await app.press("id:station-mode-rest");
+  await app.press("id:station-save");
+  expect(app.shows("Everything else · Default printer")).toBe(true);
+  await app.press("text:Delete >> nth=0");
+  await app.press("id:station-delete-confirm");
+  await app.press("id:sign-out");
+});

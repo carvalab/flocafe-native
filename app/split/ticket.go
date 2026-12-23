@@ -72,6 +72,7 @@ func printPartTicket(db *sql.DB, billID int64, bill SourceBill, paymentCount int
 		TaxBreakdown: bill.TaxBreakdown, TaxSnapshot: bill.TaxSnapshot,
 		PaymentDetails: paymentJSON,
 	}
+	_ = db.QueryRow(`SELECT COALESCE(coupon_code,'') FROM bills WHERE id = ?`, billID).Scan(&receiptBill.CouponCode)
 	settingsMap, err := store.ReadSettings(db)
 	if err != nil {
 		return "", 0, err

@@ -40,7 +40,7 @@ func payPartWithMethodActor(billID int64, method string, paymentMethodID int64, 
 		BillID: row.bill.ID, BillNumber: row.bill.BillNumber, Total: row.bill.Total,
 		PaidAmount: row.paidAmount, Balance: row.balance, PaymentStatus: row.bill.PaymentStatus,
 		PaymentDetails: row.bill.PaymentDetails, Payments: parsePaymentRecords(row.bill.PaymentDetails),
-		CashSessionID: cashsessions.OpenSessionID(db, actorID),
+		CashSessionID: cashsessions.OpenSessionID(db, actorID), CollectedBy: actorID,
 	}
 	now := store.NowDB()
 	next, rec, err := ApplyMethodPayment(state, resolved, resolvedID, amount, factor, now)

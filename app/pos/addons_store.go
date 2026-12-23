@@ -10,6 +10,7 @@ import (
 	"app/catalog"
 	"app/flows"
 	"app/inventory"
+	"app/machine"
 	"app/money"
 	"app/receipt"
 	"app/store"
@@ -113,8 +114,13 @@ func insertOrderItemRow(tx *sql.Tx, itemCols map[string]bool, orderID int64, it 
 		cols = append(cols, "special_instructions")
 		vals = append(vals, special)
 	}
-	cols = append(cols, "created_at", "updated_at")
-	vals = append(vals, now, now)
+	// A ready-made product skips the kitchen (main/routes/orders.ts:1288-1291).
+	var kitchen int
+	if err := tx.QueryRow(`SELECT COALESCE((SELECT requires_kitchen FROM products WHERE id = ?), 1)`, it.ProductID).Scan(&kitchen); err != nil {
+		return 0, fmt.Errorf("read product: %w", err)
+	}
+	cols = append(cols, "requires_kitchen", "created_at", "updated_at")
+	vals = append(vals, kitchen, now, now)
 	marks := strings.TrimSuffix(strings.Repeat("?, ", len(cols)), ", ")
 	res, err := tx.Exec("INSERT INTO order_items ("+strings.Join(cols, ", ")+") VALUES ("+marks+")", vals...)
 	if err != nil {
@@ -123,6 +129,11 @@ func insertOrderItemRow(tx *sql.Tx, itemCols map[string]bool, orderID int64, it 
 	itemID, _ := res.LastInsertId()
 	if err := flows.Init(context.Background(), tx, flows.ItemFlow, itemID); err != nil {
 		return 0, fmt.Errorf("init order item: %w", err)
+	}
+	if kitchen == 0 {
+		if _, _, err := flows.Move(context.Background(), tx, flows.ItemFlow, itemID, flows.ItemCtx{}, machine.Event{Name: "serve_all"}); err != nil {
+			return 0, fmt.Errorf("serve ready-made item: %w", err)
+		}
 	}
 	if err := insertOrderItemAddons(tx, itemID, it.Addons, now); err != nil {
 		return 0, err
@@ -155,42 +166,6 @@ func loadMoneyAddons(tx *sql.Tx, itemID int64) []money.ItemAddon {
 		}
 	}
 	return out
-}
-
-func loadOrderItemAddonSelections(db *sql.DB, itemID int64) []catalog.AddonSelection {
-	cols, err := store.ColumnSet(db, "order_item_addons")
-	if err != nil || len(cols) == 0 {
-		return nil
-	}
-	rows, err := db.Query(`SELECT COALESCE(addon_id, ''), COALESCE(quantity, 1) FROM order_item_addons
-		WHERE order_item_id = ? ORDER BY id`, itemID)
-	if err != nil {
-		return nil
-	}
-	defer rows.Close()
-	var out []catalog.AddonSelection
-	for rows.Next() {
-		var id string
-		var qty int
-		if rows.Scan(&id, &qty) == nil && id != "" {
-			q := qty
-			out = append(out, catalog.AddonSelection{ID: id, Quantity: &q})
-		}
-	}
-	return out
-}
-
-func variantIDFromSelection(raw string) string {
-	if raw == "" {
-		return ""
-	}
-	var v struct {
-		ID string `json:"id"`
-	}
-	if json.Unmarshal([]byte(raw), &v) != nil {
-		return ""
-	}
-	return v.ID
 }
 
 // loadReceiptItems reads the FloCafe order_items rows with their variant

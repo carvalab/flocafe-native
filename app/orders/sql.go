@@ -2,11 +2,11 @@ package orders
 
 import "strings"
 
-// All SQL for the orders domain is in this file. Queries use only columns
-// present in both FloCafe schema v80 and v161.
+// All SQL for the orders domain is in this file. orders.table_name is the name a
+// deleted table left on its orders (FloCafe main/services/order-table-name.ts).
 
 const listSelect = `SELECT o.id, COALESCE(o.order_number, ''), COALESCE(o.type, ''), COALESCE(o.status, ''),
-	COALESCE(o.table_id, ''), COALESCE(t.number, ''), COALESCE(o.created_at, ''),
+	COALESCE(o.table_id, ''), COALESCE(t.number, o.table_name, ''), COALESCE(o.created_at, ''),
 	COALESCE(o.total, 0), COALESCE(o.subtotal, 0), COALESCE(o.tax_amount, 0), COALESCE(o.discount_amount, 0),
 	COALESCE(b.id, 0), COALESCE(b.bill_number, ''), COALESCE(b.payment_status, ''), COALESCE(b.paid_amount, 0)
 	FROM orders o
@@ -48,7 +48,7 @@ func listQuery(f Filter, startUTC, endUTC string, cursorAt string, cursorID int6
 }
 
 const detailOrderSQL = `SELECT o.id, COALESCE(o.order_number, ''), COALESCE(o.type, ''), COALESCE(o.status, ''),
-	COALESCE(o.table_id, ''), COALESCE(t.number, ''), COALESCE(o.created_at, ''),
+	COALESCE(o.table_id, ''), COALESCE(t.number, o.table_name, ''), COALESCE(o.created_at, ''),
 	COALESCE(o.total, 0), COALESCE(o.subtotal, 0), COALESCE(o.tax_amount, 0), COALESCE(o.discount_amount, 0),
 	COALESCE(b.id, 0), COALESCE(b.bill_number, ''), COALESCE(b.payment_status, ''), COALESCE(b.paid_amount, 0)
 	FROM orders o

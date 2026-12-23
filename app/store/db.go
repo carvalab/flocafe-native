@@ -14,13 +14,13 @@ import (
 	"github.com/ncruces/go-sqlite3/ext/fts5"
 )
 
-// FloCafe schema v162 has FTS5 triggers on orders, customers and audit_log; without
+// FloCafe schema v169 has FTS5 triggers on orders, customers and audit_log; without
 // the module every insert there fails with "no such module: fts5".
 func init() { sqlite3.AutoExtension(fts5.Register) }
 
 // SupportedSchemaVersion is the FloCafe schema this app reads and writes:
-// main/db-extra-migrations.ts:628 (migration150To162) is the newest migration.
-const SupportedSchemaVersion = 162
+// main/db-extra-migrations.ts (migrations 168 and 169) holds the newest ones.
+const SupportedSchemaVersion = 169
 
 func DBPath() string {
 	if p := os.Getenv("FLO_DB"); p != "" {

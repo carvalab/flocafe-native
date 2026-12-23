@@ -170,7 +170,8 @@ func applyStockChange(q queryer, c stockChange) (int64, error) {
 	}, c.Now)
 }
 
-// RecordMovement records a manual receive, count, adjustment or waste movement.
+// RecordMovement records a manual receive, count, adjustment, waste or daily use
+// (consumption) movement.
 func RecordMovement(in MovementInput) (Movement, error) {
 	db, err := store.Open()
 	if err != nil {
@@ -217,9 +218,9 @@ func RecordMovement(in MovementInput) (Movement, error) {
 			return Movement{}, fmt.Errorf("receive quantity must be positive")
 		}
 		delta, err = convertQty(in.Quantity, unit, supply.BaseUnit)
-	case "waste":
+	case "waste", "consumption":
 		if in.Quantity <= 0 {
-			return Movement{}, fmt.Errorf("waste quantity must be positive")
+			return Movement{}, fmt.Errorf("%s quantity must be positive", in.Type)
 		}
 		delta, err = convertQty(-in.Quantity, unit, supply.BaseUnit)
 	case "adjustment":
@@ -235,7 +236,7 @@ func RecordMovement(in MovementInput) (Movement, error) {
 		target, err = convertQty(in.Quantity, unit, supply.BaseUnit)
 		delta = roundQty(target - supply.StockQuantity)
 	default:
-		return Movement{}, fmt.Errorf("movement_type must be one of: receive, count, adjustment, waste")
+		return Movement{}, fmt.Errorf("movement_type must be one of: receive, count, adjustment, waste, consumption")
 	}
 	if err != nil {
 		return Movement{}, err
@@ -243,6 +244,11 @@ func RecordMovement(in MovementInput) (Movement, error) {
 	oldCost := supply.UnitCost
 	nextCost := oldCost
 	var batchUnitCost, batchTotal *float64
+	// Daily use is valued at the current average cost and never changes it.
+	if in.Type == "consumption" && oldCost != nil {
+		total := roundMoney(math.Abs(delta)*(*oldCost), currencyDecimals(db))
+		batchUnitCost, batchTotal = oldCost, &total
+	}
 	if in.Type == "receive" && (hasUnitCost || hasTotalCost) {
 		factor := unitToBase[unit] / unitToBase[supply.BaseUnit]
 		if hasUnitCost {

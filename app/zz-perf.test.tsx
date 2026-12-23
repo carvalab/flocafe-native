@@ -41,7 +41,7 @@ const has1y = products0.length >= 100;
 const skipName =
   "perf interactions skipped: 1-year DB not present (app/testdata/flo.db has " +
   products0.length +
-  " products, need the 1-year seed: copy bench/data/flo-1y.db, migrate it to v162 and put it at app/testdata/flo.db)";
+  " products, need the 1-year seed: copy bench/data/flo-1y.db, migrate it to v169 and put it at app/testdata/flo.db)";
 
 if (!has1y) {
   test.skip(skipName, () => {});

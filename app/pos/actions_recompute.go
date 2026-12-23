@@ -17,7 +17,7 @@ import (
 	"app/tax"
 )
 
-func recomputeOrder(tx *sql.Tx, qc quoteContext, orderID int64, orderType string, discountType string, discountValue float64, discountReason string, canCancelItem, managerPIN bool) (orderActionResult, error) {
+func recomputeOrder(tx *sql.Tx, qc quoteContext, orderID int64, orderType string, discountType string, discountValue float64, discountReason string, canCancelItem, managerPIN bool, actorID string) (orderActionResult, error) {
 	items, err := loadOrderActionItems(tx, orderID)
 	if err != nil {
 		return orderActionResult{}, err
@@ -41,6 +41,22 @@ func recomputeOrder(tx *sql.Tx, qc quoteContext, orderID int64, orderType string
 	var disc *money.DiscountInput
 	if discountType != "" && discountValue > 0 {
 		disc = &money.DiscountInput{Type: discountType, Value: discountValue}
+	}
+	// A coupon follows its own terms, not the stored type and value
+	// (main/services/order-discount.ts resolveOrderLevelDiscountAmount).
+	code, err := orderCouponCode(tx, orderID)
+	if err != nil {
+		return orderActionResult{}, err
+	}
+	if code != "" {
+		amount, kept, err := keepOrderCoupon(tx, orderID, active, tax.CurrencyDecimals(qc.tenant.Currency), actorID, store.NowDB())
+		if err != nil {
+			return orderActionResult{}, err
+		}
+		disc = &money.DiscountInput{Type: "amount", Value: amount}
+		if !kept {
+			disc, discountType, discountValue, discountReason = nil, "", 0, ""
+		}
 	}
 	result, err := money.ComputeOrder(money.Input{
 		Tenant: qc.tenant, Pack: qc.pack, Items: inputs, OrderType: orderType, OrderDiscount: disc,
@@ -185,7 +201,7 @@ func discountErrors(m map[string]string, discountType string, value float64, dec
 
 // ApplyOrderDiscount sets an order-level percentage or flat discount, like
 // PATCH /api/orders/:id/discount in FloCafe.
-func ApplyOrderDiscount(actorID string, orderID int64, discountType string, discountValue float64, reason, approverID, pin string) (orderActionResult, error) {
+func ApplyOrderDiscount(actorID string, orderID int64, discountType string, discountValue float64, reason, approverID, pin string, replaceCoupon bool) (orderActionResult, error) {
 	if _, err := perm.Require(actorID, "orders.discount.apply"); err != nil {
 		return orderActionResult{}, err
 	}
@@ -242,15 +258,35 @@ func ApplyOrderDiscount(actorID string, orderID int64, discountType string, disc
 		}
 		return orderActionResult{}, errors.New("Cannot apply discount to a refunded bill")
 	}
+	// The audit row keeps the type the cashier chose, also when the value is zero.
+	requestedType := discountType
 	if discountValue <= 0 {
 		discountType = ""
 		reason = ""
 	}
-	res, err := recomputeOrder(tx, qc, orderID, fmt.Sprint(order["type"]), discountType, discountValue, reason, false, false)
+	// Never both (clearCouponForManualDiscount): a manual discount replaces a coupon
+	// only after the cashier confirms it; zero takes it off.
+	code, err := orderCouponCode(tx, orderID)
 	if err != nil {
 		return orderActionResult{}, err
 	}
-	details := map[string]any{"discount_type": discountType, "discount_value": discountValue}
+	if code != "" {
+		released := "removed"
+		if discountValue > 0 {
+			if !replaceCoupon {
+				return orderActionResult{}, errCouponOnOrder
+			}
+			released = "replaced"
+		}
+		if err := releaseCoupon(tx, orderID, released, actorID, store.NowDB()); err != nil {
+			return orderActionResult{}, err
+		}
+	}
+	res, err := recomputeOrder(tx, qc, orderID, fmt.Sprint(order["type"]), discountType, discountValue, reason, false, false, actorID)
+	if err != nil {
+		return orderActionResult{}, err
+	}
+	details := map[string]any{"discount_type": requestedType, "discount_value": discountValue}
 	if approvedBy != "" {
 		details["approved_by"] = approvedBy
 	}

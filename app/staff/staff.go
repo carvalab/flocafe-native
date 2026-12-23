@@ -316,23 +316,23 @@ func RemoveMember(id string) (bool, error) {
 		return false, errors.New("This staff member has an open cash shift")
 	}
 	activity := 0
-	for _, q := range []struct{ table, query string }{
-		{"orders", `SELECT COUNT(*) FROM orders WHERE user_id = ?`},
-		{"order_items", `SELECT COUNT(*) FROM order_items WHERE price_overridden_by = ?`},
-		{"print_logs", `SELECT COUNT(*) FROM print_logs WHERE user_id = ?`},
-		{"refunds", `SELECT COUNT(*) FROM refunds WHERE created_by = ? OR approved_by = ?`},
-		{"cash_sessions", `SELECT COUNT(*) FROM cash_sessions WHERE opened_by = ? OR closed_by = ?`},
-		{"expenses", `SELECT COUNT(*) FROM expenses WHERE created_by = ? OR voided_by = ?`},
-		{"auth_audit_log", `SELECT COUNT(*) FROM auth_audit_log WHERE user_id = ?`},
-	} {
-		if !tableExists(db, q.table) {
+	for _, c := range activityColumns {
+		// An older store can lack a table or a column.
+		var has int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM pragma_table_info(?) WHERE name = ?`, c[0], c[1]).Scan(&has); err != nil {
+			return false, err
+		}
+		if has == 0 {
 			continue
 		}
+		q := fmt.Sprintf(`SELECT COUNT(*) FROM %s WHERE %s = ?`, c[0], c[1])
+		if c[0] == "user_permission_overrides" {
+			// Overrides about this account that they saved themselves go with it.
+			q += ` AND user_id != updated_by`
+		}
 		var n int
-		if strings.Contains(q.query, "OR") {
-			_ = db.QueryRow(q.query, id, id).Scan(&n)
-		} else {
-			_ = db.QueryRow(q.query, id).Scan(&n)
+		if err := db.QueryRow(q, id).Scan(&n); err != nil {
+			return false, err
 		}
 		activity += n
 	}

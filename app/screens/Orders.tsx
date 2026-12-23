@@ -150,7 +150,7 @@ export function Orders() {
     try {
       error.set("");
       const d = detail();
-      const res: any = applyOrderDiscount(currentUserID(), d.id, discountType(), Number(discountValue() || "0"), discountReason(), "", actionPin());
+      const res: any = applyOrderDiscount(currentUserID(), d.id, discountType(), Number(discountValue() || "0"), discountReason(), "", actionPin(), !!d.couponCode);
       actionPin.set("");
       reloadDetail();
       actionStatus.set("Discount " + money(Number(res.discountAmount || 0), dec));
@@ -601,6 +601,13 @@ export function Orders() {
               }>
                 <View class={"gap-3 p-4 " + look.card}>
                   <Text class={"text-base font-semibold " + look.text.primary}>Order discount</Text>
+                  <If when={!!detail()?.couponCode}>
+                    <View class={"rounded-lg p-3 " + look.warning.box}>
+                      <Text testID="order-discount-coupon" class={"text-sm " + look.warning.text}>
+                        {"This order has coupon " + (detail()?.couponCode ?? "") + ". A manual discount replaces it."}
+                      </Text>
+                    </View>
+                  </If>
                   <View class="flex-row items-end gap-2">
                     <Chip
                       testID="order-discount-pct"

@@ -47,6 +47,7 @@ type Bill struct {
 	BillNumber      string   `json:"bill_number"`
 	Subtotal        float64  `json:"subtotal"`
 	DiscountAmount  float64  `json:"discount_amount"`
+	CouponCode      string   `json:"coupon_code"`
 	TaxAmount       float64  `json:"tax_amount"`
 	Total           float64  `json:"total"`
 	ServiceCharge   float64  `json:"service_charge"`
@@ -655,7 +656,11 @@ func BuildLines(order Order, bill Bill, business Business, opts Options) []strin
 	}
 	lines = append(lines, financialRow("Subtotal", formatAmountWithPrefix(bill.Subtotal, prefix, business), cols))
 	if bill.DiscountAmount != 0 {
-		lines = append(lines, financialRow("Discount", "-"+formatAmountWithPrefix(bill.DiscountAmount, prefix, business), cols))
+		label := "Discount"
+		if bill.CouponCode != "" {
+			label += " (" + bill.CouponCode + ")" // shared/print/coupon-label.ts
+		}
+		lines = append(lines, financialRow(label, "-"+formatAmountWithPrefix(bill.DiscountAmount, prefix, business), cols))
 	}
 	var taxLines []TaxComponent
 	for _, comp := range taxComponents(bill) {

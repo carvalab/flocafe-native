@@ -42,7 +42,7 @@ func TestOpenRefusesOlderSchemaAndWritesNothing(t *testing.T) {
 		db.Close()
 		t.Fatal("Open accepted a v80 database")
 	}
-	want := "This database uses an older FloCafe schema (v80; this app needs v162). Open it once in the latest FloCafe to upgrade it, then try again."
+	want := "This database uses an older FloCafe schema (v80; this app needs v169). Open it once in the latest FloCafe to upgrade it, then try again."
 	if err.Error() != want {
 		t.Fatalf("Open error = %q, want %q", err, want)
 	}
@@ -64,22 +64,22 @@ func TestOpenRefusesOlderSchemaAndWritesNothing(t *testing.T) {
 
 func TestOpenRefusesNewerSchema(t *testing.T) {
 	p := testdb.Copy(t)
-	setUserVersion(t, p, 163)
+	setUserVersion(t, p, 170)
 	before := fileHash(t, p)
 
 	db, err := Open()
 	if err == nil {
 		db.Close()
-		t.Fatal("Open accepted a v163 database")
+		t.Fatal("Open accepted a v170 database")
 	}
-	want := "This database uses a newer FloCafe schema (v163; this app supports v162). Update the app to open it."
+	want := "This database uses a newer FloCafe schema (v170; this app supports v169). Update the app to open it."
 	if err.Error() != want {
 		t.Fatalf("Open error = %q, want %q", err, want)
 	}
 	if after := fileHash(t, p); after != before {
 		t.Fatal("Open changed the newer database file")
 	}
-	if _, err := OpenRead(); err == nil || !strings.Contains(err.Error(), "(v163;") {
+	if _, err := OpenRead(); err == nil || !strings.Contains(err.Error(), "(v170;") {
 		t.Fatalf("OpenRead error = %v, want newer-schema refusal", err)
 	}
 }

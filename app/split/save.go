@@ -124,6 +124,11 @@ func SplitCheck(billID int64, checks []CheckInput) (CheckView, error) {
 	if groupID == "" {
 		groupID = newUUID()
 	}
+	// A check with no discount keeps the column NULL, as the source bill does.
+	var discountValue any
+	if source.DiscountType != "" {
+		discountValue = source.DiscountValue
+	}
 	now := store.NowDB()
 	tx, err := db.Begin()
 	if err != nil {
@@ -140,8 +145,9 @@ func SplitCheck(billID int64, checks []CheckInput) (CheckView, error) {
 			{"bill_number", billNumbers[i]}, {"order_id", row.bill.OrderID}, {"customer_id", row.customerID},
 			{"subtotal", p.Subtotal}, {"tax_amount", p.TaxAmount}, {"tax_breakdown", p.TaxBreakdownJSON},
 			{"tax_snapshot", p.TaxSnapshot}, {"discount_amount", p.DiscountAmount},
-			{"discount_type", source.DiscountType}, {"discount_value", source.DiscountValue},
-			{"discount_reason", source.DiscountReason}, {"delivery_charge", p.DeliveryCharge},
+			{"discount_type", nullableText(source.DiscountType)}, {"discount_value", discountValue},
+			{"discount_reason", nullableText(source.DiscountReason)}, {"delivery_charge", p.DeliveryCharge},
+			{"coupon_code", nullableText(row.couponCode)},
 			{"packaging_charge", p.PackagingCharge}, {"service_charge", p.ServiceCharge},
 			{"charges_breakdown", p.ChargesBreakdown}, {"round_off", p.RoundOff}, {"total", p.Total},
 			{"paid_amount", 0}, {"balance", p.Total},

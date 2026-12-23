@@ -63,6 +63,9 @@ func TestSplitPaymentCarriesOpenCashSession(t *testing.T) {
 		if !strings.Contains(details, want) {
 			t.Fatalf("part %d payment_details = %s, want %s", i, details, want)
 		}
+		if !strings.Contains(details, `"collected_by":"`+testOwnerID+`"`) {
+			t.Fatalf("part %d does not say who took the payment: %s", i, details)
+		}
 	}
 	closed, err := cashsessions.Close(testOwnerID, sess.ID, 150000, "")
 	if err != nil {

@@ -1,5 +1,5 @@
 // Kitchen order ticket (KOT) renderer, ported from FloCafe's
-// main/printers/document-kot.ts and shared/print/document.ts (78635ea7).
+// main/printers/document-kot.ts, shared/print/document.ts and kot-time.ts (6e71bbc3).
 package receipt
 
 import (
@@ -17,6 +17,7 @@ type KotCustomer struct {
 type KotOrder struct {
 	OrderNumber          string      `json:"order_number"`
 	CreatedAt            string      `json:"created_at"`
+	ReleasedAt           string      `json:"released_at"`
 	Type                 string      `json:"type"`
 	Table                TableRef    `json:"table"`
 	Customer             KotCustomer `json:"customer"`
@@ -34,7 +35,7 @@ type KotItem struct {
 	ProductName         string          `json:"product_name"`
 	Quantity            float64         `json:"quantity"`
 	Status              string          `json:"status"`
-	RequiresKitchen     *int            `json:"requires_kitchen"`
+	CreatedAt           string          `json:"created_at"`
 	SpecialInstructions string          `json:"special_instructions"`
 	VariantSelection    json.RawMessage `json:"variant_selection"`
 	Addons              []KotAddon      `json:"addons"`
@@ -179,14 +180,36 @@ func kotTruncate(text string, length int, pages []codePage) string {
 	return cut(normalized, length-2) + ".."
 }
 
-func kotTime(ts, timezone string) string {
-	var parsed time.Time
-	var err error
-	if len(ts) >= 19 && ts[4] == '-' && ts[7] == '-' && ts[10] == ' ' {
-		parsed, err = time.Parse("2006-01-02 15:04:05", ts)
-	} else {
-		parsed, err = time.Parse(time.RFC3339, ts)
+// kotInstant reads a stored timestamp; the form with a space is UTC.
+func kotInstant(ts string) (time.Time, error) {
+	if len(ts) >= 19 && ts[10] == ' ' {
+		return time.Parse("2006-01-02 15:04:05", ts)
 	}
+	return time.Parse(time.RFC3339, ts)
+}
+
+// kotTicketTime is when the items on this ticket were added, never before the
+// order's release (resolveKotTicketTime, shared/print/kot-time.ts).
+func kotTicketTime(order KotOrder, items []KotItem) string {
+	raw := order.CreatedAt
+	base, baseErr := kotInstant(raw)
+	found := false
+	for _, it := range items {
+		if !kotItemPending(it) {
+			continue
+		}
+		if at, err := kotInstant(it.CreatedAt); err == nil && (!found || at.Before(base)) {
+			raw, base, baseErr, found = it.CreatedAt, at, nil, true
+		}
+	}
+	if released, err := kotInstant(order.ReleasedAt); err == nil && (baseErr != nil || released.After(base)) {
+		return order.ReleasedAt
+	}
+	return raw
+}
+
+func kotTime(ts, timezone string) string {
+	parsed, err := kotInstant(ts)
 	if err != nil {
 		return "Invalid Date"
 	}
@@ -289,14 +312,17 @@ func BuildKOT(order KotOrder, items []KotItem, stationName string, opts KotOptio
 			"Customer: "+thermalSafeMetadata(customerName, caps), caps)
 		lines = append(lines, kotNorm(customerLine, pages))
 	}
-	clock := kotTime(order.CreatedAt, opts.Timezone)
+	clock := kotTime(kotTicketTime(order, items), opts.Timezone)
 	timeLine := thermalSafeText(PrintLabel(lang, "print.time")+": "+clock, "Time: "+clock, caps)
 	lines = append(lines, kotNorm(timeLine, pages))
 	if orderNotes != "" {
 		lines = append(lines, "")
 		noteLabel := thermalSafeText(PrintLabel(lang, "print.note"), "Note", caps)
-		noteText := kotNorm(noteLabel+": "+orderNotes, pages)
-		for i, seg := range kotWrap(noteText, cols-6) {
+		var wrapped []string
+		for _, line := range strings.Split(noteLabel+": "+orderNotes, "\n") {
+			wrapped = append(wrapped, kotWrap(kotNorm(line, pages), cols-6)...)
+		}
+		for i, seg := range wrapped {
 			prefix := "   "
 			if i == 0 {
 				prefix = "!! "

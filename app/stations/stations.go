@@ -1,6 +1,6 @@
 // Package stations manages FloCafe's kitchen stations: staff-facing CRUD with
-// the same validation as main/routes/kitchen-stations.ts, and the category
-// routing rule of routeItemsToStations in main/routes/printers.ts (78635ea7).
+// the same validation as main/routes/kitchen-stations.ts, and where each menu
+// item prints and shows (main/services/station-routing.ts, kds-station-scope.ts).
 package stations
 
 import (
@@ -8,7 +8,9 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"app/store"
@@ -18,7 +20,9 @@ type Station struct {
 	ID          string        `json:"id"`
 	Name        string        `json:"name"`
 	Description string        `json:"description"`
+	RoutingMode string        `json:"routingMode"` // all, selected or rest
 	CategoryIDs []string      `json:"categoryIDs"`
+	ProductIDs  []string      `json:"productIDs"`
 	PrinterID   string        `json:"printerID"`
 	PrinterPort int           `json:"printerPort"`
 	IsActive    bool          `json:"isActive"`
@@ -31,7 +35,9 @@ type StationInput struct {
 	ID          string   `json:"id"`
 	Name        string   `json:"name"`
 	Description string   `json:"description"`
+	RoutingMode string   `json:"routingMode"` // "" follows the picks
 	CategoryIDs []string `json:"categoryIDs"`
+	ProductIDs  []string `json:"productIDs"`
 	PrinterID   string   `json:"printerID"`
 	SortOrder   int      `json:"sortOrder"`
 	IsActive    *bool    `json:"isActive"`
@@ -52,18 +58,16 @@ func newID() string {
 	return h[0:8] + "-" + h[8:12] + "-" + h[12:16] + "-" + h[16:20] + "-" + h[20:32]
 }
 
-// normalizeCategoryIDs trims, drops duplicates and rejects blank entries
-// (normalizeCategoryIds, kitchen-stations.ts:13).
-func normalizeCategoryIDs(in []string) ([]string, error) {
-	seen := map[string]bool{}
+// normalizeIDs trims, drops duplicates and rejects blank entries
+// (normalizeIdList, main/services/station-routing-input.ts:19).
+func normalizeIDs(in []string, column, kind string) ([]string, error) {
 	out := []string{}
 	for _, raw := range in {
 		id := strings.TrimSpace(raw)
 		if id == "" {
-			return nil, fmt.Errorf("category_ids must be an array of valid category IDs")
+			return nil, fmt.Errorf("%s must be an array of valid %s IDs", column, kind)
 		}
-		if !seen[id] {
-			seen[id] = true
+		if !slices.Contains(out, id) {
 			out = append(out, id)
 		}
 	}
@@ -78,42 +82,21 @@ func normalizeName(raw string) (string, bool) {
 	return trimmed, true
 }
 
-func parseStoredCategoryIDs(raw sql.NullString) []string {
-	if !raw.Valid {
-		return []string{}
-	}
-	var parsed []any
-	if err := json.Unmarshal([]byte(raw.String), &parsed); err != nil {
-		return []string{}
-	}
-	out := []string{}
-	for _, v := range parsed {
-		if s, ok := v.(string); ok && strings.TrimSpace(s) != "" {
-			out = append(out, strings.TrimSpace(s))
+// checkNewIDs refuses an id that was not on the station before and that query does
+// not find. A pick archived later stays, so the station keeps working.
+func checkNewIDs(db *sql.DB, query string, ids, stored []string, refusal string) error {
+	for _, id := range ids {
+		if slices.Contains(stored, id) {
+			continue
+		}
+		var found string
+		if err := db.QueryRow(query, id).Scan(&found); err == sql.ErrNoRows {
+			return errors.New(refusal)
+		} else if err != nil {
+			return err
 		}
 	}
-	return out
-}
-
-func categoryIDsExist(db *sql.DB, ids []string) (bool, error) {
-	if len(ids) == 0 {
-		return true, nil
-	}
-	placeholders := strings.TrimSuffix(strings.Repeat("?,", len(ids)), ",")
-	args := make([]any, len(ids))
-	for i, id := range ids {
-		args[i] = id
-	}
-	rows, err := db.Query(`SELECT id FROM categories WHERE deleted_at IS NULL AND is_active = 1 AND id IN (`+placeholders+`)`, args...)
-	if err != nil {
-		return false, err
-	}
-	defer rows.Close()
-	count := 0
-	for rows.Next() {
-		count++
-	}
-	return count == len(ids), rows.Err()
+	return nil
 }
 
 func printerExists(db *sql.DB, id string) (bool, error) {
@@ -125,80 +108,28 @@ func printerExists(db *sql.DB, id string) (bool, error) {
 	return err == nil, err
 }
 
-// removeCategoriesFromOtherStations clears claimed categories from every other
-// active station (removeCategoriesFromOtherStations, kitchen-stations.ts:52).
-func removeCategoriesFromOtherStations(tx *sql.Tx, claimed []string, excludedID, now string) error {
-	if len(claimed) == 0 {
-		return nil
-	}
-	rows, err := tx.Query(`SELECT id, category_ids FROM kitchen_stations WHERE is_active = 1 AND id != ?`, excludedID)
-	if err != nil {
-		return err
-	}
-	type row struct {
-		id       string
-		category sql.NullString
-	}
-	var others []row
-	for rows.Next() {
-		var r row
-		if err := rows.Scan(&r.id, &r.category); err != nil {
-			rows.Close()
-			return err
-		}
-		others = append(others, r)
-	}
-	if err := rows.Err(); err != nil {
-		rows.Close()
-		return err
-	}
-	rows.Close()
-	claimedSet := map[string]bool{}
-	for _, id := range claimed {
-		claimedSet[id] = true
-	}
-	for _, other := range others {
-		assigned := parseStoredCategoryIDs(other.category)
-		remaining := []string{}
-		moved := false
-		for _, id := range assigned {
-			if claimedSet[id] {
-				moved = true
-				continue
-			}
-			remaining = append(remaining, id)
-		}
-		if !moved {
-			continue
-		}
-		encoded, _ := json.Marshal(remaining)
-		if _, err := tx.Exec(`UPDATE kitchen_stations SET category_ids = ?, updated_at = ? WHERE id = ?`,
-			string(encoded), now, other.id); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
 func scanStation(sc interface{ Scan(...any) error }) (Station, error) {
 	var s Station
-	var description, categoryIDs sql.NullString
+	var description, savedMode, categoryIDs, productIDs sql.NullString
 	var printerID sql.NullString
 	var port sql.NullInt64
 	var active int
-	err := sc.Scan(&s.ID, &s.Name, &description, &categoryIDs, &printerID, &port, &active, &s.SortOrder)
+	err := sc.Scan(&s.ID, &s.Name, &description, &savedMode, &categoryIDs, &productIDs, &printerID, &port, &active, &s.SortOrder)
 	if err != nil {
 		return Station{}, err
 	}
 	s.Description = description.String
-	s.CategoryIDs = parseStoredCategoryIDs(categoryIDs)
+	var ok bool
+	s.CategoryIDs, ok = parseIDs(categoryIDs)
+	s.ProductIDs, _ = parseIDs(productIDs)
+	s.RoutingMode = effectiveMode(savedMode.String, s.CategoryIDs, !ok)
 	s.PrinterID = printerID.String
 	s.PrinterPort = int(port.Int64)
 	s.IsActive = active == 1
 	return s, nil
 }
 
-const stationColumns = `id, name, description, category_ids, printer_id, printer_port, is_active, sort_order`
+const stationColumns = `id, name, description, routing_mode, category_ids, product_ids, printer_id, printer_port, is_active, sort_order`
 
 func listStations(db *sql.DB, where string) ([]Station, error) {
 	rows, err := db.Query(`SELECT ` + stationColumns + ` FROM kitchen_stations ` + where + ` ORDER BY sort_order, name`)
@@ -274,9 +205,28 @@ var ErrNotFound = fmt.Errorf("Kitchen station not found")
 
 // Save creates a station when in.ID is empty, otherwise updates it.
 func Save(in StationInput) (Station, error) {
-	ids, err := normalizeCategoryIDs(in.CategoryIDs)
+	categoryIDs, err := normalizeIDs(in.CategoryIDs, "category_ids", "category")
 	if err != nil {
 		return Station{}, err
+	}
+	productIDs, err := normalizeIDs(in.ProductIDs, "product_ids", "product")
+	if err != nil {
+		return Station{}, err
+	}
+	mode := in.RoutingMode
+	switch mode {
+	case ModeAll, ModeRest:
+		categoryIDs, productIDs = nil, nil
+	case ModeSelected, "":
+		if len(categoryIDs)+len(productIDs) > 0 {
+			mode = ModeSelected
+		} else if mode == "" {
+			mode = ModeRest
+		} else {
+			return Station{}, errors.New("Choose at least one category or menu item for this station.")
+		}
+	default:
+		return Station{}, errors.New("routing_mode must be one of all, selected or rest")
 	}
 	creating := strings.TrimSpace(in.ID) == ""
 	name, ok := normalizeName(in.Name)
@@ -294,42 +244,38 @@ func Save(in StationInput) (Station, error) {
 	}
 	defer db.Close()
 
-	var existingCategory sql.NullString
+	stored := Station{}
 	if !creating {
-		var found string
-		err := db.QueryRow(`SELECT category_ids FROM kitchen_stations WHERE id = ?`, in.ID).Scan(&existingCategory)
-		if err == sql.ErrNoRows {
+		if stored, err = scanStation(db.QueryRow(`SELECT `+stationColumns+` FROM kitchen_stations WHERE id = ?`, in.ID)); err == sql.ErrNoRows {
 			return Station{}, ErrNotFound
+		} else if err != nil {
+			return Station{}, err
 		}
+	}
+	if err := checkNewIDs(db, `SELECT id FROM categories WHERE deleted_at IS NULL AND is_active = 1 AND id = ?`,
+		categoryIDs, stored.CategoryIDs, "One or more category_ids do not match an existing category"); err != nil {
+		return Station{}, err
+	}
+	if err := checkNewIDs(db, `SELECT id FROM products WHERE deleted_at IS NULL AND id = ?`,
+		productIDs, stored.ProductIDs, "One or more product_ids do not match an existing menu item"); err != nil {
+		return Station{}, err
+	}
+	active := creating || stored.IsActive
+	if in.IsActive != nil && !creating {
+		active = *in.IsActive
+	}
+	// A store that already has two keeps working; only a change into a second one
+	// is refused (main/routes/kitchen-stations.ts:324-333).
+	if active && mode == ModeRest && !(stored.IsActive && stored.RoutingMode == ModeRest) {
+		others, err := listStations(db, "WHERE is_active = 1")
 		if err != nil {
 			return Station{}, err
 		}
-		if err := db.QueryRow(`SELECT id FROM kitchen_stations WHERE id = ?`, in.ID).Scan(&found); err != nil {
-			return Station{}, err
-		}
-	}
-
-	// Update keeps historical category links and only requires newly routed
-	// categories to be active (kitchen-stations.ts:288).
-	checkIDs := ids
-	if !creating {
-		previous := map[string]bool{}
-		for _, id := range parseStoredCategoryIDs(existingCategory) {
-			previous[id] = true
-		}
-		checkIDs = []string{}
-		for _, id := range ids {
-			if !previous[id] {
-				checkIDs = append(checkIDs, id)
+		for _, o := range others {
+			if o.ID != stored.ID && o.RoutingMode == ModeRest {
+				return Station{}, fmt.Errorf("Only one active station can print everything else, and %q already does.", o.Name)
 			}
 		}
-	}
-	okCategories, err := categoryIDsExist(db, checkIDs)
-	if err != nil {
-		return Station{}, err
-	}
-	if !okCategories {
-		return Station{}, fmt.Errorf("One or more category_ids do not match an existing category")
 	}
 	if printerID != "" {
 		okPrinter, err := printerExists(db, printerID)
@@ -342,59 +288,33 @@ func Save(in StationInput) (Station, error) {
 	}
 
 	now := store.NowDB()
-	tx, err := db.Begin()
-	if err != nil {
-		return Station{}, err
-	}
-	defer tx.Rollback()
-	encodedCategories, _ := json.Marshal(ids)
-	categoryValue := string(encodedCategories)
-	if creating && len(ids) == 0 {
-		categoryValue = ""
-	}
 	nullable := func(v string) any {
 		if v == "" {
 			return nil
 		}
 		return v
 	}
-	var stationID string
+	idList := func(ids []string) any {
+		if len(ids) == 0 {
+			return nil
+		}
+		encoded, _ := json.Marshal(ids)
+		return string(encoded)
+	}
+	description := nullable(strings.TrimSpace(in.Description))
+	stationID := in.ID
 	if creating {
 		stationID = newID()
-		if err := removeCategoriesFromOtherStations(tx, ids, stationID, now); err != nil {
-			return Station{}, err
-		}
-		var catArg any = categoryValue
-		if len(ids) == 0 {
-			catArg = nil
-		}
-		if _, err := tx.Exec(`INSERT INTO kitchen_stations
-			(id, name, description, category_ids, printer_id, printer_ip, printer_port, printer_name, is_active, sort_order, created_at, updated_at)
-			VALUES (?, ?, ?, ?, ?, NULL, 9100, NULL, 1, ?, ?, ?)`,
-			stationID, name, nullable(strings.TrimSpace(in.Description)), catArg, nullable(printerID), in.SortOrder, now, now); err != nil {
-			return Station{}, err
-		}
+		_, err = db.Exec(`INSERT INTO kitchen_stations
+			(id, name, description, routing_mode, category_ids, product_ids, printer_id, printer_ip, printer_port, printer_name, is_active, sort_order, created_at, updated_at)
+			VALUES (?, ?, ?, ?, ?, ?, ?, NULL, 9100, NULL, 1, ?, ?, ?)`,
+			stationID, name, description, mode, idList(categoryIDs), idList(productIDs), nullable(printerID), in.SortOrder, now, now)
 	} else {
-		stationID = in.ID
-		if err := removeCategoriesFromOtherStations(tx, ids, stationID, now); err != nil {
-			return Station{}, err
-		}
-		active := 1
-		if in.IsActive != nil && !*in.IsActive {
-			active = 0
-		} else if in.IsActive == nil {
-			if err := tx.QueryRow(`SELECT is_active FROM kitchen_stations WHERE id = ?`, stationID).Scan(&active); err != nil {
-				return Station{}, err
-			}
-		}
-		if _, err := tx.Exec(`UPDATE kitchen_stations SET name = ?, description = ?, category_ids = ?,
-			printer_id = ?, is_active = ?, sort_order = ?, updated_at = ? WHERE id = ?`,
-			name, nullable(strings.TrimSpace(in.Description)), categoryValue, nullable(printerID),
-			active, in.SortOrder, now, stationID); err != nil {
-			return Station{}, err
-		}
+		_, err = db.Exec(`UPDATE kitchen_stations SET name = ?, description = ?, routing_mode = ?, category_ids = ?,
+			product_ids = ?, printer_id = ?, is_active = ?, sort_order = ?, updated_at = ? WHERE id = ?`,
+			name, description, mode, idList(categoryIDs), idList(productIDs), nullable(printerID), active, in.SortOrder, now, stationID)
 	}
-	if err := tx.Commit(); err != nil {
+	if err != nil {
 		return Station{}, err
 	}
 	return Get(stationID)

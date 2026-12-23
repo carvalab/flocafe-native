@@ -16,6 +16,7 @@ import (
 	"app/flows"
 	"app/machine"
 	"app/perm"
+	"app/stations"
 	"app/store"
 )
 
@@ -114,18 +115,10 @@ func (s schema) stationExpr() string {
 	return "t.kitchen_station_id"
 }
 
-// routingScope mirrors FloCafe's KdsStationRoutingScope (main/db.ts:6195).
-type routingScope struct {
-	tablelessCategoryIDs   []string
-	categoryIDsByStation   map[string][]string
-	unrestrictedByStation  map[string]bool
-	hasUnrestrictedStation bool
-}
-
 type scope struct {
 	userCategoryIDs []string
 	stationIDs      []string
-	routing         routingScope
+	board           stations.Board
 	schema          schema
 }
 
@@ -187,163 +180,6 @@ func expandCategoryIDs(db *sql.DB, ids []string) []string {
 	return out
 }
 
-// otherStationCategories is the set of categories another active station
-// claims (getOtherActiveStationExplicitCategories, main/db.ts:6120).
-func otherStationCategories(db *sql.DB, stationID string) map[string]bool {
-	out := map[string]bool{}
-	rows, err := db.Query(`SELECT category_ids FROM kitchen_stations WHERE is_active = 1 AND id != ?`, stationID)
-	if err != nil {
-		return out
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var raw sql.NullString
-		if rows.Scan(&raw) != nil || !raw.Valid {
-			continue
-		}
-		for _, id := range parseCategoryIDs(raw) {
-			out[id] = true
-		}
-	}
-	return out
-}
-
-// stationCategoryIDs mirrors getKdsStationCategoryIds (main/db.ts:6150).
-func stationCategoryIDs(db *sql.DB, stationIDs []string) []string {
-	if len(stationIDs) == 0 {
-		return []string{}
-	}
-	placeholders := strings.TrimSuffix(strings.Repeat("?,", len(stationIDs)), ",")
-	args := []any{}
-	for _, id := range stationIDs {
-		args = append(args, id)
-	}
-	rows, err := db.Query(`SELECT id, category_ids FROM kitchen_stations WHERE is_active = 1 AND id IN (`+placeholders+`)`, args...)
-	if err != nil {
-		return []string{}
-	}
-	type row struct {
-		id  string
-		raw sql.NullString
-	}
-	list := []row{}
-	for rows.Next() {
-		var r row
-		if rows.Scan(&r.id, &r.raw) == nil {
-			list = append(list, r)
-		}
-	}
-	rows.Close()
-	seen := map[string]bool{}
-	out := []string{}
-	for _, r := range list {
-		raw := parseCategoryIDs(r.raw)
-		if len(raw) == 0 {
-			continue
-		}
-		excluded := otherStationCategories(db, r.id)
-		kept := []string{}
-		for _, id := range raw {
-			if !excluded[id] {
-				kept = append(kept, id)
-			}
-		}
-		for _, id := range expandCategoryIDs(db, kept) {
-			if !seen[id] {
-				seen[id] = true
-				out = append(out, id)
-			}
-		}
-	}
-	return out
-}
-
-// routingScopeFor mirrors getKdsStationRoutingScope (main/db.ts:6195).
-func routingScopeFor(db *sql.DB, stationIDs, userCategoryIDs []string) (routingScope, error) {
-	out := routingScope{categoryIDsByStation: map[string][]string{}, unrestrictedByStation: map[string]bool{}}
-	if len(stationIDs) == 0 {
-		return out, nil
-	}
-	expandedUser := expandCategoryIDs(db, userCategoryIDs)
-	placeholders := strings.TrimSuffix(strings.Repeat("?,", len(stationIDs)), ",")
-	args := []any{}
-	for _, id := range stationIDs {
-		args = append(args, id)
-	}
-	rows, err := db.Query(`SELECT id, category_ids FROM kitchen_stations WHERE is_active = 1 AND id IN (`+placeholders+`)`, args...)
-	if err != nil {
-		return out, err
-	}
-	stored := map[string]sql.NullString{}
-	for rows.Next() {
-		var id string
-		var raw sql.NullString
-		if err := rows.Scan(&id, &raw); err != nil {
-			rows.Close()
-			return out, err
-		}
-		stored[id] = raw
-	}
-	if err := rows.Err(); err != nil {
-		rows.Close()
-		return out, err
-	}
-	rows.Close()
-	tableless := map[string]bool{}
-	for _, stationID := range stationIDs {
-		raw, ok := stored[stationID]
-		if !ok {
-			// An inactive or unknown station allows nothing.
-			out.categoryIDsByStation[stationID] = nil
-			continue
-		}
-		var parsed []any
-		if raw.Valid && strings.TrimSpace(raw.String) != "" {
-			if json.Unmarshal([]byte(raw.String), &parsed) != nil {
-				return routingScope{}, errors.New("Could not load station permissions")
-			}
-		}
-		rawIDs := []string{}
-		for _, v := range parsed {
-			if v != nil {
-				rawIDs = append(rawIDs, fmt.Sprint(v))
-			}
-		}
-		excluded := otherStationCategories(db, stationID)
-		kept := []string{}
-		for _, id := range rawIDs {
-			if !excluded[id] {
-				kept = append(kept, id)
-			}
-		}
-		stationCats := expandCategoryIDs(db, kept)
-		allowed := []string{}
-		switch {
-		case len(stationCats) > 0:
-			for _, id := range stationCats {
-				if len(expandedUser) == 0 || contains(expandedUser, id) {
-					allowed = append(allowed, id)
-				}
-			}
-		case len(expandedUser) > 0:
-			allowed = append(allowed, expandedUser...)
-		default:
-			out.unrestrictedByStation[stationID] = true
-			out.hasUnrestrictedStation = true
-			out.categoryIDsByStation[stationID] = nil
-			continue
-		}
-		out.categoryIDsByStation[stationID] = allowed
-		for _, id := range allowed {
-			tableless[id] = true
-		}
-	}
-	for id := range tableless {
-		out.tablelessCategoryIDs = append(out.tablelessCategoryIDs, id)
-	}
-	return out, nil
-}
-
 func contains(list []string, v string) bool {
 	for _, x := range list {
 		if x == v {
@@ -351,24 +187,6 @@ func contains(list []string, v string) bool {
 		}
 	}
 	return false
-}
-
-// stationItemAllowed mirrors isKdsStationItemAllowed (main/db.ts:6262).
-func stationItemAllowed(stationIDs, stationCategories []string, orderStation string,
-	itemCategory string, orderStationAllowed []string, orderStationKnown, hasUnrestricted bool) bool {
-	if len(stationIDs) == 0 {
-		return true
-	}
-	if orderStation != "" {
-		if !contains(stationIDs, orderStation) {
-			return false
-		}
-		if !orderStationKnown || orderStationAllowed == nil {
-			return true
-		}
-		return itemCategory != "" && contains(orderStationAllowed, itemCategory)
-	}
-	return hasUnrestricted || (itemCategory != "" && contains(stationCategories, itemCategory))
 }
 
 func userStationIDs(db *sql.DB, userID string) ([]string, error) {
@@ -420,7 +238,7 @@ func loadScope(db *sql.DB, a perm.Actor) (scope, error) {
 	if !isOwnerManager(a.Role) {
 		s.userCategoryIDs = expandCategoryIDs(db, parseCategoryIDs(categoryIDs))
 	}
-	stations, err := userStationIDs(db, a.ID)
+	assignedIDs, err := userStationIDs(db, a.ID)
 	if err != nil {
 		return scope{}, err
 	}
@@ -428,11 +246,11 @@ func loadScope(db *sql.DB, a perm.Actor) (scope, error) {
 	if err != nil {
 		return scope{}, err
 	}
-	if assigned && len(stations) == 0 {
+	if assigned && len(assignedIDs) == 0 {
 		return scope{}, errors.New("No active kitchen station is assigned to this user")
 	}
-	s.stationIDs = stations
-	if s.routing, err = routingScopeFor(db, stations, s.userCategoryIDs); err != nil {
+	s.stationIDs = assignedIDs
+	if s.board, err = stations.LoadBoard(db, assignedIDs, s.userCategoryIDs); err != nil {
 		return scope{}, err
 	}
 	return s, nil
@@ -557,59 +375,18 @@ func (s scope) itemVisible(it itemRow, orderStation string, now time.Time) bool 
 	if it.Status == "voided" && !voidedVisible(it.voided, now) {
 		return false
 	}
-	if len(s.userCategoryIDs) > 0 && !contains(s.userCategoryIDs, it.CategoryID) {
-		return false
-	}
-	var stationAllowed []string
-	known := false
-	if orderStation != "" {
-		if list, ok := s.routing.categoryIDsByStation[orderStation]; ok {
-			stationAllowed = list
-			known = true
-		}
-	}
-	return stationItemAllowed(s.stationIDs, s.routing.tablelessCategoryIDs, orderStation, it.CategoryID,
-		stationAllowed, known, s.routing.hasUnrestrictedStation)
-}
-
-// stationFilter builds the station clause of the KDS orders query
-// (main/routes/kds.ts:177-190).
-func (s scope) stationFilter(alias string) (string, []any) {
-	if len(s.stationIDs) == 0 {
-		return "", nil
-	}
-	args := []any{}
-	in := strings.TrimSuffix(strings.Repeat("?,", len(s.stationIDs)), ",")
-	for _, id := range s.stationIDs {
-		args = append(args, id)
-	}
-	clause := " AND (" + alias + " IN (" + in + ")"
-	if len(s.routing.tablelessCategoryIDs) > 0 {
-		catIn := strings.TrimSuffix(strings.Repeat("?,", len(s.routing.tablelessCategoryIDs)), ",")
-		clause += ` OR EXISTS (SELECT 1 FROM order_items routed_oi JOIN products routed_p ON routed_p.id = routed_oi.product_id
-			WHERE routed_oi.order_id = o.id AND ` + s.schema.reqKitchen("routed_oi.requires_kitchen") + ` AND ` + s.schema.stationExpr() + ` IS NULL
-			AND routed_p.category_id IN (` + catIn + `))`
-		for _, id := range s.routing.tablelessCategoryIDs {
-			args = append(args, id)
-		}
-	}
-	if s.routing.hasUnrestrictedStation {
-		clause += " OR " + s.schema.stationExpr() + " IS NULL"
-	}
-	return clause + ")", args
+	return s.board.Shows(orderStation, it.ProductID, it.CategoryID)
 }
 
 func loadActiveOrders(db *sql.DB, s scope) ([]Order, error) {
 	station := s.schema.stationExpr()
 	q := `WITH active_ids AS (` + activeOrdersSQL(s.schema) + `)
 		SELECT o.id, COALESCE(o.order_number,''), COALESCE(o.type,''), COALESCE(o.status,''),
-		COALESCE(o.table_id,''), COALESCE(t.number,''), COALESCE(` + station + `,''),
+		COALESCE(o.table_id,''), COALESCE(t.number, o.table_name, ''), COALESCE(` + station + `,''),
 		COALESCE(o.special_instructions,''), COALESCE(o.created_at,'')
 		FROM orders o LEFT JOIN tables t ON o.table_id = t.id
-		WHERE o.id IN active_ids`
-	clause, args := s.stationFilter(station)
-	q += clause + " ORDER BY o.created_at ASC"
-	rows, err := db.Query(q, args...)
+		WHERE o.id IN active_ids ORDER BY o.created_at ASC`
+	rows, err := db.Query(q)
 	if err != nil {
 		return nil, err
 	}
@@ -726,31 +503,12 @@ func GetDisplay(db *sql.DB, a perm.Actor, stationID string) (DisplayView, error)
 	if len(s.stationIDs) > 0 && !contains(s.stationIDs, stationID) {
 		return DisplayView{}, errors.New("You are not assigned to this kitchen station")
 	}
-	stationCats := stationCategoryIDs(db, []string{stationID})
-	if len(s.userCategoryIDs) > 0 && len(stationCats) > 0 {
-		ok := false
-		for _, id := range stationCats {
-			if contains(s.userCategoryIDs, id) {
-				ok = true
-				break
-			}
-		}
-		if !ok {
-			return DisplayView{}, errors.New("You are not assigned to this kitchen station")
-		}
+	if !s.board.SharesCategory(stationID) {
+		return DisplayView{}, errors.New("You are not assigned to this kitchen station")
 	}
-	itemCats := stationCats
-	switch {
-	case len(stationCats) == 0 && len(s.userCategoryIDs) > 0:
-		itemCats = s.userCategoryIDs
-	case len(s.userCategoryIDs) > 0:
-		filtered := []string{}
-		for _, id := range stationCats {
-			if contains(s.userCategoryIDs, id) {
-				filtered = append(filtered, id)
-			}
-		}
-		itemCats = filtered
+	board, err := s.board.For(stationID)
+	if err != nil {
+		return DisplayView{}, err
 	}
 	if len(s.userCategoryIDs) > 0 {
 		// projectKdsStation narrows the station's categories to the chef's own.
@@ -763,12 +521,11 @@ func GetDisplay(db *sql.DB, a perm.Actor, stationID string) (DisplayView, error)
 		st.CategoryIDs = kept
 	}
 
-	args := []any{}
 	q := `SELECT oi.id, oi.order_id, COALESCE(oi.product_id,''), COALESCE(oi.product_name,''),
 		COALESCE(oi.quantity,1), COALESCE(oi.status,'pending'), COALESCE(oi.special_instructions,''),
 		oi.voided_at, COALESCE(p.category_id,''), COALESCE(o.order_number,''), COALESCE(o.type,''),
-		COALESCE(o.status,''), COALESCE(o.table_id,''), COALESCE(t.number,''),
-		COALESCE(o.special_instructions,''), COALESCE(o.created_at,'')
+		COALESCE(o.status,''), COALESCE(o.table_id,''), COALESCE(t.number, o.table_name, ''),
+		COALESCE(` + s.schema.stationExpr() + `,''), COALESCE(o.special_instructions,''), COALESCE(o.created_at,'')
 		FROM order_items oi JOIN orders o ON oi.order_id = o.id
 		LEFT JOIN tables t ON o.table_id = t.id
 		LEFT JOIN products p ON p.id = oi.product_id
@@ -780,30 +537,9 @@ func GetDisplay(db *sql.DB, a perm.Actor, stationID string) (DisplayView, error)
 	if s.schema.releaseStatus {
 		q += ` AND COALESCE(o.release_status,'released') = 'released'`
 	}
-	station := s.schema.stationExpr()
-	clause := " AND (" + station + " = ?"
-	args = append(args, stationID)
-	if len(itemCats) > 0 {
-		catIn := strings.TrimSuffix(strings.Repeat("?,", len(itemCats)), ",")
-		clause += ` OR EXISTS (SELECT 1 FROM products routed_p WHERE ` + station + ` IS NULL
-			AND routed_p.id = oi.product_id AND routed_p.category_id IN (` + catIn + `))`
-		for _, id := range itemCats {
-			args = append(args, id)
-		}
-	} else if len(itemCats) == 0 && len(s.userCategoryIDs) > 0 && len(stationCats) == 0 {
-		clause += ` OR ` + station + ` IS NULL`
-	}
-	q += clause + ")"
-	if len(itemCats) > 0 {
-		catIn := strings.TrimSuffix(strings.Repeat("?,", len(itemCats)), ",")
-		q += ` AND EXISTS (SELECT 1 FROM products p2 WHERE p2.id = oi.product_id AND p2.category_id IN (` + catIn + `))`
-		for _, id := range itemCats {
-			args = append(args, id)
-		}
-	}
 	q += ` ORDER BY oi.created_at ASC`
 
-	rows, err := db.Query(q, args...)
+	rows, err := db.Query(q)
 	if err != nil {
 		return DisplayView{}, err
 	}
@@ -818,14 +554,14 @@ func GetDisplay(db *sql.DB, a perm.Actor, stationID string) (DisplayView, error)
 		var voided sql.NullString
 		if err := rows.Scan(&it.ID, &oid, &it.ProductID, &it.ProductName, &it.Quantity, &it.Status,
 			&it.SpecialInstructions, &voided, &it.CategoryID, &o.OrderNumber, &o.Type, &o.Status,
-			&o.TableID, &o.TableName, &o.OrderNotes, &o.CreatedAt); err != nil {
+			&o.TableID, &o.TableName, &o.KitchenStationID, &o.OrderNotes, &o.CreatedAt); err != nil {
 			return DisplayView{}, err
 		}
 		it.VoidedAt = voided.String
 		if it.Status == "voided" && !voidedVisible(voided, now) {
 			continue
 		}
-		if len(s.userCategoryIDs) > 0 && !contains(s.userCategoryIDs, it.CategoryID) {
+		if !board.Shows(o.KitchenStationID, it.ProductID, it.CategoryID) {
 			continue
 		}
 		it.OrderID = oid
@@ -909,10 +645,6 @@ func UpdateItemStatus(db *sql.DB, a perm.Actor, itemID int64, status, expectedSt
 		return Item{}, err
 	}
 	it.CategoryID = productCategory.String
-	// main/routes/kds.ts:606-614
-	if len(s.userCategoryIDs) > 0 && !contains(s.userCategoryIDs, it.CategoryID) {
-		return Item{}, errors.New("Not authorized to update this item")
-	}
 	// main/routes/kds.ts:615-628, db.ts:12539
 	var release sql.NullString
 	if s.schema.releaseStatus {
@@ -944,18 +676,8 @@ func UpdateItemStatus(db *sql.DB, a perm.Actor, itemID int64, status, expectedSt
 		}
 		orderStation = st
 	}
-	if len(s.stationIDs) > 0 {
-		var allowed []string
-		known := false
-		if orderStation.String != "" {
-			if list, ok := s.routing.categoryIDsByStation[orderStation.String]; ok {
-				allowed, known = list, true
-			}
-		}
-		if !stationItemAllowed(s.stationIDs, s.routing.tablelessCategoryIDs, orderStation.String, it.CategoryID,
-			allowed, known, s.routing.hasUnrestrictedStation) {
-			return Item{}, errors.New("Not authorized to update this item")
-		}
+	if !s.board.Shows(orderStation.String, it.ProductID, it.CategoryID) {
+		return Item{}, errors.New("Not authorized to update this item")
 	}
 	// main/routes/kds.ts:635-637
 	if !it.RequiresKitchen {

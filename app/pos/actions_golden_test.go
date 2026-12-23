@@ -198,7 +198,7 @@ func TestGoldenOrderActionsMatchFloCafe(t *testing.T) {
 			for _, op := range c.Ops {
 				switch op.Kind {
 				case "orderDiscount":
-					if _, err := ApplyOrderDiscount("golden-owner", created.OrderID, op.Type, op.Value, op.Reason, "", ""); err != nil {
+					if _, err := ApplyOrderDiscount("golden-owner", created.OrderID, op.Type, op.Value, op.Reason, "", "", false); err != nil {
 						t.Fatalf("order discount: %v", err)
 					}
 				case "itemDiscount":

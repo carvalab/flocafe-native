@@ -74,6 +74,13 @@ func createOrder(input CreateOrderInput, withBill bool) (OrderCreated, error) {
 		return OrderCreated{}, err
 	}
 	defer db.Close()
+	productIDs := make([]string, len(input.Items))
+	for i, it := range input.Items {
+		productIDs[i] = it.ProductID
+	}
+	if err := checkMenuAccess(db, input.UserID, productIDs); err != nil {
+		return OrderCreated{}, err
+	}
 	orderCols, err := store.ColumnSet(db, "orders")
 	if err != nil {
 		return OrderCreated{}, err
@@ -226,6 +233,8 @@ func createOrder(input CreateOrderInput, withBill bool) (OrderCreated, error) {
 	add("discount_type", input.DiscountType)
 	add("discount_value", input.DiscountValue)
 	add("discount_reason", nullableString(input.DiscountReason))
+	// FloCafe createOrSyncBillForOrder copies orders.coupon_code (bills.ts:1050); CreateOrder sets none.
+	add("coupon_code", nil)
 	add("delivery_charge", input.DeliveryCharge)
 	add("packaging_charge", input.PackagingCharge)
 	add("service_charge", input.ServiceCharge)
