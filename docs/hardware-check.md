@@ -3,6 +3,9 @@
 Five checks need real hardware. Each one below says what to install, what
 to click, what a pass looks like, and what to send back.
 
+If you have Go installed, you can run the app from source instead of a binary:
+see "Try it" in the root `README.md`.
+
 ## Binaries
 
 From the repo root:
@@ -22,7 +25,8 @@ This writes four unsigned binaries to `dist/` (about 42 s):
 
 They are cross-built from Linux with plain `CGO_ENABLED=0 go build -trimpath
 -ldflags='-s -w'`. Only the Linux binary has run here (under Xvfb, not on a
-screen). The Windows and macOS binaries have never run, and none is signed.
+screen). CI runs the test suite on Windows and macOS, but these binaries have never
+run there, and none is signed.
 
 ## Run with a COPY of the database
 

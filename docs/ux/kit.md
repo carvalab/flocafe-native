@@ -182,10 +182,10 @@ and the test returned to green when the fixture was removed.
 
 ## nsgo-ui contract
 
-Dependency: `github.com/nsgo-dev/nsgo-ui` pinned at commit `a496b4a`
+Dependency: `github.com/nsgo-dev/nsgo-ui` first pinned at commit `a496b4a`
 (`v0.0.0-20261218115141-a496b4aba5b4`), Go-only and pure Go
 (`CGO_ENABLED=0`), imported only from `app/ui_kit_contract_test.go`;
-`nsgo` stays at `v0.7.0`. `go get` and the build worked.
+`app/go.mod` has the current versions of all three NSGo modules.
 
 What worked on a TSX app mounted with `nsgotest`:
 `contract.CheckFocus` and `contract.CheckPattern(contract.PatternDisclosure, ...)`

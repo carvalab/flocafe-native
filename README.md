@@ -4,6 +4,45 @@
 
 The UI is TSX, every rule and every write is Go, and the result is one native binary per OS. It reads and writes FloCafe's SQLite schema v162, so the same `flo.db` opens in both apps. One binary is the POS, the kitchen display, the waiter app and the LAN hub; the kitchen display also runs in a browser.
 
+## Try it
+
+You need Git and Go 1.27.5 or later. An older Go (1.21+) from go.dev downloads the right version by itself; Fedora's package does not.
+
+| OS | Install first |
+|---|---|
+| Windows 10 or 11 | [Go](https://go.dev/dl/), [Git](https://git-scm.com/downloads) |
+| macOS | `brew install go git` |
+| Ubuntu 24.04+ or Debian 13+ | Go from [go.dev/dl](https://go.dev/dl/), then `sudo apt install git libgtk-4-1` |
+| Fedora | `sudo dnf install golang git gtk4` |
+| Arch | `sudo pacman -S go git gtk4` |
+
+Node.js, a C compiler and a FloCafe checkout are not needed to run the app.
+
+macOS and Linux:
+
+```sh
+git clone https://github.com/carvalab/flocafe-native
+cd flocafe-native/app
+curl -fL -o testdata/flo.db https://carvalab.github.io/flocafe-native/flo.db
+FLO_ROLE=pos go tool nsgo dev
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/carvalab/flocafe-native
+cd flocafe-native\app
+curl.exe -fL -o testdata\flo.db https://carvalab.github.io/flocafe-native/flo.db
+$env:FLO_ROLE = "pos"
+go tool nsgo dev
+```
+
+The first start downloads the Go modules and builds the app; allow a few minutes. Later starts take seconds. Choose **Demo Owner** and type PIN **1234**.
+
+`flo.db` is FloCafe's own demo database (8 products, 1 table), made in CI with FloCafe's code. To start again from zero, download it again. Do not point the app at the live database of a store: it writes to the file it opens.
+
+Next: [`docs/team-start.md`](docs/team-start.md) has a 10-minute tour, the known limits and the questions I'd like the team to answer.
+
 ## What it shows
 
 Measured on the same Linux machine against FloCafe's Electron build (`docs/bench.md`, 7 runs, medians):
@@ -30,7 +69,7 @@ The 30-minute run stopped at about 1 GB. On my machine, a longer FloCafe session
 
 Money is checked against FloCafe's own code. Totals, tax, split checks, voids and discounts match FloCafe's TypeScript to the cent in golden tests, kitchen tickets and receipts match byte for byte, and a whole business day matches row for row (`app/scripts/day-diff.sh`). The six most used flows take the same or fewer taps than FloCafe (`docs/flow-compare.md`), and steps that protect money stay.
 
-The audit is honest about what is missing: `docs/E2E-REPORT.md` lists 74 items that work, 36 wrong, 37 missing and 14 polish, and the table under "Features" shows the state of each area.
+`docs/E2E-REPORT.md` lists 74 items that work, 36 wrong, 37 missing and 14 polish, and the table under "Features" shows the state of each area.
 
 ## See the screens
 
@@ -38,6 +77,7 @@ Every push renders all screens on macOS, Windows and Linux, in light and dark, a
 
 ## Read next
 
+- `docs/team-start.md`: start here if you are on the FloCafe team.
 - `docs/REPORT.md`: cost and value of a full rewrite, with the estimate and its weak points.
 - `docs/E2E-REPORT.md` and `docs/e2e/`: the end-to-end audit against FloCafe.
 - `docs/bench.md` and `docs/soak.md`: how the numbers above were measured.
@@ -49,14 +89,18 @@ Every push renders all screens on macOS, Windows and Linux, in light and dark, a
 - `docs/spec/ux-polish.md`: the UI work in progress, judged by measurable gates.
 - NSGo: <https://github.com/nsgo-dev/nsgo> (docs in `docs/public/en/`). NSGo TSX: <https://github.com/nsgo-dev/nsgo-tsx>.
 
-## Requirements
+## Set up for development
+
+"Try it" above is enough to run the app and change a screen. The full check and the oracle scripts compare against FloCafe's own code, so they need more.
+
+### Requirements
 
 - Go 1.27.5, the version in `app/go.mod`.
 - Node.js 22 or later and npm, for FloCafe and its oracle scripts.
 - `sqlite3` on the PATH, for `app/scripts/copy-db.sh`.
-- A FloCafe checkout at commit `d38df0e8`. Point `FLOCAFE_DIR` at it. The scripts default to `../FloCafe` next to this repository.
+- A FloCafe checkout at commit `d38df0e8`, the last one on schema v162 that this repo was checked against. Point `FLOCAFE_DIR` at it. The scripts default to `../FloCafe` next to this repository. FloCafe's `main` is now at schema v166, which this app refuses to open.
 
-## Database
+### Database
 
 The app needs a FloCafe database at schema **v162**. It refuses any other schema version at start. It never migrates a database; FloCafe does.
 
@@ -79,7 +123,7 @@ sh app/scripts/copy-db.sh
 
 To use a real store database, set `FLO_DB` to its path. It must be at v162.
 
-## Build and run
+### Build and test
 
 ```sh
 cd app
@@ -90,11 +134,11 @@ go tool nsgo check
 go tool nsgo test
 ```
 
-Build a binary with `cd app && go tool nsgo build -target linux_x64` (or another target from `app/nsgo.yaml`). Run it from `app/` so it finds `testdata/flo.db`, or set `FLO_DB`. The app opens on the PIN screen. The test database gives Demo Owner PIN 1234.
+Build a binary with `cd app && go tool nsgo build -target linux_x64` (or another target from `app/nsgo.yaml`). Run it from `app/` so it finds `testdata/flo.db`, or set `FLO_DB`. The test database gives Demo Owner PIN 1234. The first time a device starts without `FLO_ROLE`, the app asks for its role (POS hub, Waiter or Kitchen); after "POS hub" it asks for one restart.
 
 For a hidden development run with automation: `cd app && xvfb-run -a go tool nsgo mcp`.
 
-## Oracle checks
+### Oracle checks
 
 The oracle scripts run the Go packages and FloCafe's own routes on the same database copy and compare the results. They need `FLOCAFE_DIR`:
 

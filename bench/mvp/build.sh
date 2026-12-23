@@ -26,7 +26,7 @@ EOF
 
 cd "$BUILD_DIR/app"
 go tool nsgo build -target linux_x64 -installers=false 2>&1 | tee "$BUILD_DIR/build.log"
-BIN="$(find "$BUILD_DIR/app/dist" -maxdepth 2 -type f -name app | head -1)"
+BIN="$(find "$BUILD_DIR/app/dist" -maxdepth 2 -type f -name FloCafe | head -1)"
 if [ -z "$BIN" ]; then
   echo "build produced no binary under $BUILD_DIR/app/dist" >&2
   exit 1

@@ -1,8 +1,9 @@
-// Waiter app with a test hub: send an order with an add-on, see a ready item
+// Waiter and Kitchen devices with a test hub: send an order with an add-on, see a ready item
 // through the hub's SSE stream, and mark it served.
 import { afterEach, expect, open, test } from "nsgo/test";
 import { selectRole, signOut } from "app/role";
 import { listOpenOrders, setItemStatus } from "app/orders";
+import { listStations } from "app/stations";
 
 const ownerID = "f6b9ae83-0e5e-49aa-acf9-d867be72185f";
 
@@ -99,4 +100,30 @@ test("waiter with a server role sees the Ready badge with no Served button", asy
   await app.waitFor("id:waiter-order");
   await app.waitUntil(() => app.value("id:waiter-item-status-" + item.id) === "Ready", { timeout: 5000 });
   expect(app.shows("id:waiter-served-" + item.id)).toBe(false);
+});
+
+// FloCafe's demo database has no kitchen stations. The kitchen stays up and shows
+// every ticket, as FloCafe does with no station_id (main/routes/kds.ts:133,195).
+test("a kitchen with no stations shows a new ticket and moves it", async () => {
+  expect((listStations(ownerID) as any[]).length).toBe(0);
+  const pos = await open("App.tsx", { width: 1280, height: 800 });
+  await pos.press("id:pin-user-" + ownerID);
+  for (const d of "1234") await pos.press("id:pin-digit-" + d);
+  await pos.press("id:sign-in");
+  await pos.press("id:table-1");
+  await pos.press("id:product-prod-demo-butter-chicken");
+  await pos.press("id:send-kitchen");
+  await pos.press("id:sign-out");
+
+  selectRole("kitchen");
+  const app = await open("Device.tsx", { width: 1280, height: 800 });
+  await app.type("id:role-user", ownerID);
+  await app.type("id:role-pin", "1234");
+  await app.press("id:role-sign-in");
+  await app.waitFor("text:1× Butter Chicken");
+  expect(app.shows("id:kitchen-error")).toBe(false);
+  // The board is the whole window: no sign-in title or card around it.
+  expect(app.shows("id:role-label")).toBe(false);
+  await app.press("text:Ready >> nth=0");
+  await app.waitFor("text:Served");
 });

@@ -1,7 +1,7 @@
 // The kitchen board: tickets by station for the chef's stations, the elapsed
 // time of each ticket that ticks, and the preparing/ready buttons. It takes a
 // hub object so the native device and the web page share it.
-import { effect, Scroll, signal, Text, View } from "nsgo";
+import { effect, Scroll, signal, Text, untracked, View } from "nsgo";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
 import { Button } from "../ui/Button";
@@ -31,6 +31,7 @@ export type KitchenStation = { id: string; name: string; isActive?: boolean };
 export type KitchenHub = {
   userName: () => string;
   listStations: () => Promise<KitchenStation[]> | KitchenStation[];
+  // An empty stationID asks for every ticket the person may see.
   display: (stationID: string) => Promise<{ station: any; orders: KitchenOrder[] }> | { station: any; orders: KitchenOrder[] };
   updateItem: (itemID: number, status: string, expected: string) => Promise<any> | any;
   events: (afterSeq: number) => Promise<{ seq: number; reconnected: boolean }>;
@@ -198,13 +199,7 @@ export function KitchenCore(props: { hub: KitchenHub }) {
         stations.set(list);
         if (list.length > 0 && stationID() === "") stationID.set(list[0].id);
       }
-      const id = stationID();
-      if (id === "") {
-        orders.set([]);
-        loaded.set(true);
-        return;
-      }
-      const view: any = await props.hub.display(id);
+      const view: any = await props.hub.display(stationID());
       orders.set((view && view.orders) || []);
       loaded.set(true);
     } catch (e: any) {
@@ -263,7 +258,8 @@ export function KitchenCore(props: { hub: KitchenHub }) {
         }
       }
     };
-    loop();
+    // load reads and sets the same signals: tracked, it would run this effect again.
+    untracked(loop);
     return () => {
       alive = false;
       (globalThis as any).clearInterval(timer);

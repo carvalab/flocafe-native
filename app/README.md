@@ -8,7 +8,9 @@ document, ESC/POS bytes, PIN check) is in Go packages under `app/`. TSX (`App.ts
 
 ## Setup
 
-Run from the repository root. The root `README.md` lists the requirements.
+To only run the app, follow "Try it" in the root `README.md`; it needs Go and a ready-made
+database. The steps below make that database from a FloCafe checkout at `d38df0e8`. Run them
+from the repository root. The root `README.md` lists the requirements.
 
 ```sh
 # Copy FloCafe's DB to app/testdata/flo.db and upgrade it to v162 with
@@ -111,8 +113,8 @@ cd app && CGO_ENABLED=0 go test ./orders ./dashboard -run '^$' -bench . -benchti
 | `golang.org/x/crypto` | v0.62.0 | 2026-12-09 | `bcrypt` PIN check against FloCafe `users.pin_hash` |
 | `github.com/adcondev/poster` | v1.8.1-0.20261018211152-5719181bd5c0 | 2026-10-18 | Ticket preview PNG (`pkg/emulator.RenderBytesToPNG`). The v4 tags have a module path mismatch with their major version, so go.mod uses the master commit that has `pkg/emulator`. |
 | `flocafe-nsgo/printer` | local `../printer` | 2026-12-16 | Raw ESC/POS transport (`printer.Send`) |
-| `github.com/nsgo-dev/nsgo` | v0.7.0 | 2026-12-16 | App framework, pure Go |
-| `github.com/nsgo-dev/nsgo-tsx` | v0.2.0 | 2026-12-16 | TSX UI runtime. Its `pkg/ui` (sidebar shell) pulls `chroma/v2` and `regexp2/v2` as indirect dependencies |
+| `github.com/nsgo-dev/nsgo` | `5e498d2` (main, after v0.7.0) | 2026-12-23 | App framework, pure Go |
+| `github.com/nsgo-dev/nsgo-tsx` | `4b5c3ad` (main, after v0.2.0) | 2026-12-22 | TSX UI runtime. Its `pkg/ui` (sidebar shell) pulls `chroma/v2` and `regexp2/v2` as indirect dependencies |
 
 `github.com/ebitengine/purego` is not needed: no Go function calls an OS library directly.
 

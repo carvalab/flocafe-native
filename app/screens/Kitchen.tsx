@@ -1,6 +1,6 @@
 // Native kitchen screen (Waiter/Kitchen device): the Go function calls go to
 // the POS hub through the role transport.
-import { getDisplay, updateItemStatus } from "app/kitchen";
+import { getDisplay, listOrders, updateItemStatus } from "app/kitchen";
 import { nextEvent, signOut, status } from "app/role";
 import { listStations } from "app/stations";
 import { KitchenCore } from "./KitchenCore";
@@ -9,7 +9,7 @@ export function Kitchen(props: { onSignOut?: () => void }) {
   const hub: any = {
     userName: () => status().userName || "Kitchen",
     listStations: () => listStations(""),
-    display: (stationID: string) => getDisplay("", stationID),
+    display: (stationID: string) => (stationID === "" ? listOrders("") : getDisplay("", stationID)),
     updateItem: (itemID: number, status: string, expected: string) =>
       updateItemStatus("", itemID, status, expected),
     // nextEvent keeps one hub watch. A broken stream asks for the full list

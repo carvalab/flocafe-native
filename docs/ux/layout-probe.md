@@ -46,8 +46,8 @@ Matrix cells: 284. Failures: 74.
 - PosPaid | 1366x768-100-light-empty | narrow-canvas | content 576 of 1318 px (56% blank) | 24.0,24.0 576.0x720.0
 - PosPay | 1366x768-100-dark-empty | narrow-canvas | content 356 of 1318 px (73% blank) | 24.0,24.0 356.4x720.0
 - PosPay | 1366x768-100-light-empty | narrow-canvas | content 356 of 1318 px (73% blank) | 24.0,24.0 356.4x720.0
-- PosPay | 1920x1080-100-dark-dense | narrow-canvas | content 830 of 1872 px (56% blank) | 24.0,24.0 856.0x1032.0
-- PosPay | 1920x1080-100-light-dense | narrow-canvas | content 830 of 1872 px (56% blank) | 24.0,24.0 856.0x1032.0
+- PosPay | 1920x1080-100-dark-dense | narrow-canvas | content 832 of 1872 px (56% blank) | 24.0,24.0 856.0x1032.0
+- PosPay | 1920x1080-100-light-dense | narrow-canvas | content 832 of 1872 px (56% blank) | 24.0,24.0 856.0x1032.0
 - PosTablePicker | 1366x768-100-dark-dense | narrow-canvas | content 651 of 1318 px (51% blank) | 24.0,24.0 651.0x720.0
 - PosTablePicker | 1366x768-100-dark-empty | narrow-canvas | content 651 of 1318 px (51% blank) | 24.0,24.0 651.0x720.0
 - PosTablePicker | 1366x768-100-light-dense | narrow-canvas | content 651 of 1318 px (51% blank) | 24.0,24.0 651.0x720.0

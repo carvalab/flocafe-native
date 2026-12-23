@@ -1,4 +1,4 @@
-import { signal, Text, View } from "nsgo";
+import { keymap, signal, Text, View } from "nsgo";
 import { listPinUsers, signIn } from "app/auth";
 import { setSessionUser } from "../ui/session";
 import { ErrorBanner, errorText } from "../ui/ErrorBanner";
@@ -65,6 +65,10 @@ export function Login(props: { onSignIn: (user: any) => void }) {
       pin.set("");
     }
   };
+
+  // The bindings live with this screen, so they end at sign-in.
+  for (const d of ["0", ...digits]) keymap.bind(d, () => selected() !== null && press(d));
+  keymap.bind({ backspace, enter: submit });
 
   return (
     <View class="flex-1 items-center justify-center">

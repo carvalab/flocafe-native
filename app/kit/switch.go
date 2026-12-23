@@ -41,7 +41,7 @@ func (s Switch) Render(cx *core.Scope) core.Node {
 	drawn.Style.AlignItems = core.AlignCenter
 	drawn.Style.JustifyContent = core.JustifyCenter
 	drawn.StyleFunc = func() core.Style {
-		ring := ui.FocusRing(cx, 2)
+		ring := ui.FocusRing(2)
 		return core.Style{Focus: ring, FocusVisible: ring}
 	}
 	return drawn

@@ -75,7 +75,10 @@ export function webHub(token: string, name: string): KitchenHub {
   return {
     userName: () => name || "Kitchen",
     listStations: () => call(token, "app/stations", "listStations", [""]),
-    display: (stationID: string) => call(token, "app/kitchen", "getDisplay", ["", stationID]),
+    display: (stationID: string) =>
+      stationID === ""
+        ? call(token, "app/kitchen", "listOrders", [""])
+        : call(token, "app/kitchen", "getDisplay", ["", stationID]),
     updateItem: (itemID: number, status: string, expected: string) =>
       call(token, "app/kitchen", "updateItemStatus", ["", itemID, status, expected]),
     events: (afterSeq: number) => waitEvent(token, afterSeq),

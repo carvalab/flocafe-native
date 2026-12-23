@@ -29,7 +29,7 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
       class={
         tall
           ? "min-h-16 flex-1 gap-1 px-1 " + look.button.secondary
-          : "min-h-16 w-16 px-1 " + look.button.secondary
+          : "min-h-16 px-1 " + look.button.secondary
       }
     >
       <Text class={"text-center text-base font-medium " + look.text.primary}>{label}</Text>
@@ -82,7 +82,7 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
             {props.allowDecimal === false ? <View class="flex-1" /> : digit(".", ".")}
           </View>
         </View>
-        <View class="w-16 gap-2">
+        <View class="min-w-16 gap-2">
           {utility("back", "⌫")}
           {utility("clear", "Clear")}
           {utility("exact", props.exactLabel, true)}

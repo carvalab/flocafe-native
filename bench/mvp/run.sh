@@ -34,7 +34,7 @@ mkdir -p "$DATA_DIR" "$ROOT/bench/results"
 # Release binary, built outside the repo (app/ and printer/ are copied, then
 # nsgo build runs with the local printer module's missing license allowed).
 BENCH_MVP_BUILD_DIR="$BUILD_DIR" bash "$HERE/build.sh"
-APP_BIN="$(find "$BUILD_DIR/app/dist" -maxdepth 2 -type f -name app | head -1)"
+APP_BIN="$(find "$BUILD_DIR/app/dist" -maxdepth 2 -type f -name FloCafe | head -1)"
 if [ -z "$APP_BIN" ]; then
   echo "release binary not found under $BUILD_DIR/app/dist" >&2
   exit 1

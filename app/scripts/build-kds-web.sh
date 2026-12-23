@@ -12,7 +12,7 @@ if command -v systemd-run >/dev/null 2>&1; then
 fi
 cd "$APP"
 $HEAVY go tool nsgo build -target web >&2
-SRC=$(ls -dt "$APP"/dist/app-*-web 2>/dev/null | head -1)
+SRC=$(ls -dt "$APP"/dist/FloCafe-*-web 2>/dev/null | head -1)
 if [ -z "$SRC" ] || [ ! -f "$SRC/index.html" ]; then
   echo "no web build in $APP/dist" >&2
   exit 1

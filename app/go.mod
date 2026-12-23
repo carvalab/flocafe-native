@@ -7,9 +7,9 @@ require (
 	github.com/adcondev/poster v1.8.1-0.20261018211152-5719181bd5c0
 	github.com/looplab/fsm v1.0.4
 	github.com/ncruces/go-sqlite3 v0.39.0
-	github.com/nsgo-dev/nsgo v0.7.0
-	github.com/nsgo-dev/nsgo-tsx v0.2.0
-	github.com/nsgo-dev/nsgo-ui v0.0.0-20261218115141-a496b4aba5b4
+	github.com/nsgo-dev/nsgo v0.7.1-nightly.20261223.0.20261223171744-5e498d22018e
+	github.com/nsgo-dev/nsgo-tsx v0.2.1-0.20261222113359-4b5c3ada26f3
+	github.com/nsgo-dev/nsgo-ui v0.0.0-20261223165436-e08b16d46ec0
 	github.com/nyaruka/phonenumbers/v2 v2.1.1
 	github.com/pion/logging v0.2.4
 	github.com/pion/mdns/v2 v2.2.2

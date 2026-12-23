@@ -87,12 +87,12 @@ github.com/ncruces/go-sqlite3-wasm/v6 v6.8.35500 h1:3OpU6umShLMvdcUlk5sCNDgr/Lb0
 github.com/ncruces/go-sqlite3-wasm/v6 v6.8.35500/go.mod h1:ySwmykj2X2GTpBQBV7pBassZ3XnwOX/Jqi8xSvGgVWQ=
 github.com/ncruces/julianday v1.0.0 h1:fH0OKwa7NWvniGQtxdJRxAgkBMolni2BjDHaWTxqt7M=
 github.com/ncruces/julianday v1.0.0/go.mod h1:Dusn2KvZrrovOMJuOt0TNXL6tB7U2E8kvza5fFc9G7g=
-github.com/nsgo-dev/nsgo v0.7.0 h1:FgBxBdPpr+Z5nFxN3E5vl4V5QCkBqwCcBAXb/o/Orb8=
-github.com/nsgo-dev/nsgo v0.7.0/go.mod h1:GQeiXjTPsaFQgaF7vIx87dJ0ZiMo9BqyQzcTAcYko0A=
-github.com/nsgo-dev/nsgo-tsx v0.2.0 h1:T68vbZkOVBH1DkYzX8kn5fopxVj0J0TFbLfULXPbKgk=
-github.com/nsgo-dev/nsgo-tsx v0.2.0/go.mod h1:TqW0WA3vxj8rLShBBATa6Rb3+zLerty6z0POvVyw+u4=
-github.com/nsgo-dev/nsgo-ui v0.0.0-20261218115141-a496b4aba5b4 h1:Aek1BQBrI8fhsDV4VDLPOMzfkTlgfepdgfMoadFNVYs=
-github.com/nsgo-dev/nsgo-ui v0.0.0-20261218115141-a496b4aba5b4/go.mod h1:rLiXz/v5GXMvZj7xcU+JQFFXNHfPMMYFz73M8jqHnCE=
+github.com/nsgo-dev/nsgo v0.7.1-nightly.20261223.0.20261223171744-5e498d22018e h1:6uC1oS77qYqKFG3q1uT3f9C3nSvkwucDkMT/th1iRr8=
+github.com/nsgo-dev/nsgo v0.7.1-nightly.20261223.0.20261223171744-5e498d22018e/go.mod h1:1GRfBz0tEweLxrjlgxDdLXTULEql9TQWnRDr7R0HbXY=
+github.com/nsgo-dev/nsgo-tsx v0.2.1-0.20261222113359-4b5c3ada26f3 h1:/U/wm9UtfFn2EnL8VhwJFGqOSYn/yP9UGiedvrPCi/I=
+github.com/nsgo-dev/nsgo-tsx v0.2.1-0.20261222113359-4b5c3ada26f3/go.mod h1:WCUjzYnfaLIPJdyV6yps88o9WXIJzZaQvfaj8xQHrVk=
+github.com/nsgo-dev/nsgo-ui v0.0.0-20261223165436-e08b16d46ec0 h1:su0BX98Lw1lge3th5HtI72XE/zWM+epY0YRbNLGtaYI=
+github.com/nsgo-dev/nsgo-ui v0.0.0-20261223165436-e08b16d46ec0/go.mod h1:Sf5SJRpTHMA6XNvDyyL32Ez1U3kGWEfJjbBX4Nu3hg8=
 github.com/nyaruka/phonenumbers/v2 v2.1.1 h1:QnTB9wILzSmlpXYfE3G7/vEOGnYhFl9/2D1gj7afzzM=
 github.com/nyaruka/phonenumbers/v2 v2.1.1/go.mod h1:ch3CB5vKpdcQXyRLWm+ELlEdiUwagKR6pYvXgVXRiN0=
 github.com/petermattis/goid v0.0.0-20261216001037-62aa10022a66 h1:PMqLVhK/BLnA7N5AJX+d1IiCR5p5wCScSQALYKBIfUs=
@@ -129,8 +129,6 @@ github.com/yeqown/go-qrcode/v2 v2.2.5 h1:HCOe2bSjkhZyYoyyNaXNzh4DJZll6inVJQQw+82
 github.com/yeqown/go-qrcode/v2 v2.2.5/go.mod h1:uHpt9CM0V1HeXLz+Wg5MN50/sI/fQhfkZlOM+cOTHxw=
 github.com/yeqown/go-qrcode/writer/standard v1.3.0 h1:chdyhEfRtUPgQtuPeaWVGQ/TQx4rE1PqeoW3U+53t34=
 github.com/yeqown/go-qrcode/writer/standard v1.3.0/go.mod h1:O4MbzsotGCvy8upYPCR91j81dr5XLT7heuljcNXW+oQ=
-github.com/yeqown/reedsolomon v1.0.0 h1:x1h/Ej/uJnNu8jaX7GLHBWmZKCAWjEJTetkqaabr4B0=
-github.com/yeqown/reedsolomon v1.0.0/go.mod h1:P76zpcn2TCuL0ul1Fso373qHRc69LKwAw/Iy6g1WiiM=
 github.com/yeqown/reedsolomon v1.0.1-0.20260308105121-c5f4bc9af094 h1:TSpzd6NyjoQrKdtxE9xFby1wD/NU4WSKD6lxxnOS7Yo=
 github.com/yeqown/reedsolomon v1.0.1-0.20260308105121-c5f4bc9af094/go.mod h1:P76zpcn2TCuL0ul1Fso373qHRc69LKwAw/Iy6g1WiiM=
 github.com/yosida95/uritemplate/v3 v3.0.2 h1:Ed3Oyj9yrmi9087+NczuL5BwkIc4wvTb5zIM+UJPGz4=

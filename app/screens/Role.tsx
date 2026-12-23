@@ -89,11 +89,13 @@ export function RoleGate(props: { initial: string }) {
     hub.set(null);
   };
 
+  // A signed-in Waiter or Kitchen fills the window and brings its own header.
+  const signedIn = () => user() !== null;
   const loginMode = () => role() !== "" && user() === null;
   return (
     <View
       class={
-        role() === "waiter" && user() !== null
+        signedIn()
           ? "flex-1 " + look.page
           : loginMode()
             ? "flex-1 items-center p-6 " + look.page
@@ -102,16 +104,14 @@ export function RoleGate(props: { initial: string }) {
     >
       <View
         class={
-          role() === "waiter" && user() !== null
+          signedIn()
             ? "w-full flex-1"
-            : role() === "kitchen" && user() !== null
-              ? "w-full max-w-5xl gap-5"
-              : loginMode()
-                ? "w-full max-w-md flex-1 gap-5"
-                : "w-full max-w-md gap-5"
+            : loginMode()
+              ? "w-full max-w-md flex-1 gap-5"
+              : "w-full max-w-md gap-5"
         }
       >
-        <If when={!(role() === "waiter" && user() !== null)}>
+        <If when={!signedIn()}>
           <PageHeader>FloCafe</PageHeader>
         </If>
         <If when={error() !== ""}>
@@ -138,15 +138,9 @@ export function RoleGate(props: { initial: string }) {
         <If when={role() !== ""}>
           <View
             testID="role-device"
-            class={
-              role() === "waiter" && user() !== null
-                ? "w-full flex-1"
-                : user() === null
-                  ? "w-full flex-1 gap-4 p-5 " + look.card
-                  : "gap-4 p-5 " + look.card
-            }
+            class={signedIn() ? "w-full flex-1" : "w-full flex-1 gap-4 p-5 " + look.card}
           >
-            <If when={!(role() === "waiter" && user() !== null)}>
+            <If when={!signedIn()}>
               <Text testID="role-label" class={"text-xl font-semibold " + look.text.primary}>
                 {role() === "waiter" ? "Waiter" : "Kitchen"}
               </Text>

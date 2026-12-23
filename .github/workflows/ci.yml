@@ -321,6 +321,10 @@ jobs:
         with:
           pattern: refs-*
           path: refs
+      - uses: actions/download-artifact@v8
+        with:
+          name: flo-db
+          path: db
       - name: Add this iteration to the site
         env:
           GH_TOKEN: ${{ github.token }}
@@ -333,6 +337,17 @@ jobs:
           git clone --quiet --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" site || mkdir -p site
           rm -rf site/.git
           python3 scripts/gallery-site.py art site "$GITHUB_RUN_ID" "$GITHUB_SHA" "$RUN_URL" "${MESSAGE%%$'\n'*}" refs
+          # The demo database for the README's "Try it", without the random device
+          # identity that FloCafe makes for every new database.
+          python3 - <<'PY'
+          import shutil, sqlite3
+          db = sqlite3.connect("db/flo.db")
+          db.execute("DELETE FROM settings WHERE key IN ('cloud_device_secret', 'cloud_pos_hash')")
+          db.commit()
+          db.execute("VACUUM")
+          db.close()
+          shutil.copy("db/flo.db", "site/flo.db")
+          PY
           cd site
           git init --quiet -b gh-pages
           git add -A

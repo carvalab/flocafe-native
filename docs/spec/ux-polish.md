@@ -8,7 +8,7 @@ Owner decisions (2026-12-18):
 - Scope: fix every gap the audit finds, in thin slices, most-used tasks first.
 - Reference screenshots of each OS's own apps are public on the Pages site.
 
-Constraints (unchanged): NSGo TSX for UI, Go for logic, nsgo v0.7.0 and nsgo-tsx v0.2.0,
+Constraints (unchanged): NSGo TSX for UI, Go for logic, nsgo and nsgo-tsx as pinned in `app/go.mod`,
 pure Go (`CGO_ENABLED=0`), Mac-like and simple, rare options under "Advanced", no more taps
 than FloCafe, every money-safety step kept, FloCafe-compatible DB, files under 1000 lines.
 
