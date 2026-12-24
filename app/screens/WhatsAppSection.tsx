@@ -158,9 +158,9 @@ export function WhatsAppSection() {
   return (
     <View testID="whatsapp-section" class={"max-w-2xl gap-4 p-5 " + look.card}>
       <View class="flex-row items-center justify-between">
-        <Text class={"text-xl font-semibold " + look.text.primary}>WhatsApp</Text>
+        <Text class="text-xl font-semibold">WhatsApp</Text>
         <If when={note() !== ""}>
-          <Text testID="whatsapp-note" class={"text-base " + look.text.secondary}>
+          <Text testID="whatsapp-note" class="text-base text-text-secondary">
             {note()}
           </Text>
         </If>
@@ -175,11 +175,11 @@ export function WhatsAppSection() {
           <View class="gap-3">
             <View class="flex-row items-center justify-between gap-3">
               <View class="flex-1 gap-1">
-                <Text testID="whatsapp-state" class={"text-base " + look.text.primary}>
+                <Text testID="whatsapp-state" class="text-base">
                   {stateLabel()}
                 </Text>
                 <If when={status().lastError}>
-                  <Text testID="whatsapp-last-error" class={"text-sm " + look.text.secondary}>
+                  <Text testID="whatsapp-last-error" class="text-sm text-text-secondary">
                     {status().lastError}
                   </Text>
                 </If>
@@ -195,7 +195,7 @@ export function WhatsAppSection() {
                       onPress={doDisconnect}
                       class={"min-h-12 px-4 " + look.button.secondary}
                     >
-                      <Text class={"text-base " + look.text.primary}>Disconnect</Text>
+                      <Text class="text-base">Disconnect</Text>
                     </View>
                   }
                 >
@@ -220,7 +220,7 @@ export function WhatsAppSection() {
                       onPress={doCancel}
                       class={"min-h-12 px-4 " + look.button.secondary}
                     >
-                      <Text class={"text-base " + look.text.primary}>Cancel</Text>
+                      <Text class="text-base">Cancel</Text>
                     </View>
                   </If>
                 </If>
@@ -235,7 +235,7 @@ export function WhatsAppSection() {
                 <If when={busy()}>
                   <View class="flex-row items-center gap-2">
                     <Spinner size={16} accessibilityLabel="Generating QR" testID="whatsapp-qr-spinner" />
-                    <Text testID="whatsapp-qr-busy" class={"text-sm " + look.text.secondary}>
+                    <Text testID="whatsapp-qr-busy" class="text-sm text-text-secondary">
                       Generating QR…
                     </Text>
                   </View>
@@ -250,10 +250,10 @@ export function WhatsAppSection() {
                   style={{ width: 240, height: 240 }}
                   accessibilityLabel="WhatsApp QR code"
                 />
-                <Text class={"text-sm " + look.text.secondary}>Scan in WhatsApp · Linked devices · Link a device</Text>
+                <Text class="text-sm text-text-secondary">Scan in WhatsApp · Linked devices · Link a device</Text>
               </View>
             </If>
-            <Text class={"text-sm " + look.text.secondary}>
+            <Text class="text-sm text-text-secondary">
               Sends receipts and messages from the linked phone. The session is kept in this computer's data folder.
             </Text>
             <KitButton
@@ -292,10 +292,10 @@ export function WhatsAppSection() {
       >
         <View class="gap-3">
           <View class={"gap-1 border p-3 " + look.separatorBorder + " " + look.well}>
-            <Text class={"text-sm " + look.text.primary}>
+            <Text class="text-sm">
               Flo links this computer as a WhatsApp Web device. Messages go out from the store's own phone number.
             </Text>
-            <Text class={"text-sm " + look.text.secondary}>
+            <Text class="text-sm text-text-secondary">
               Automated sending has the same account-ban risk as any unofficial WhatsApp link. Only message customers who expect it.
             </Text>
           </View>
@@ -306,10 +306,10 @@ export function WhatsAppSection() {
             onPress={() => ack.set(!ack())}
             class={switchRow}
           >
-            <Text testID="whatsapp-ack-state" class={"text-base font-medium " + (ack() ? look.accent.text : look.text.muted)}>
+            <Text testID="whatsapp-ack-state" class={"text-base font-medium " + (ack() ? look.accent.text : "text-text-muted")}>
               {ack() ? "[x]" : "[ ]"}
             </Text>
-            <Text class={"flex-1 text-base " + look.text.primary}>
+            <Text class="flex-1 text-base">
               I understand the risk and I will only message customers who expect it.
             </Text>
           </View>

@@ -32,7 +32,7 @@ export function Sheet(props: Props) {
             style={{ maxWidth: 640, alignSelf: "center" }}
           >
             <View class="flex-row items-center justify-between gap-3">
-              <Text class={"text-2xl font-semibold " + look.text.primary}>{props.title}</Text>
+              <Text class="text-2xl font-semibold">{props.title}</Text>
               <Button
                 variant="plain"
                 testID={props.closeTestID || (props.testID ? props.testID + "-close" : undefined)}

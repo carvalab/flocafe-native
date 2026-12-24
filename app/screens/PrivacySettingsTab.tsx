@@ -50,9 +50,9 @@ export function PrivacySettingsTab() {
       </If>
       <View class={card}>
         <View class="flex-row items-center justify-between">
-          <Text class={"text-xl font-semibold " + look.text.primary}>Usage sharing</Text>
+          <Text class="text-xl font-semibold">Usage sharing</Text>
           <If when={status() !== ""}>
-            <Text testID="privacy-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+            <Text testID="privacy-status" class="text-base text-text-secondary">{status()}</Text>
           </If>
         </View>
         <View class="gap-2">
@@ -65,8 +65,8 @@ export function PrivacySettingsTab() {
                 onPress={() => save({ analyticsLevel: l().value, diagnosticsConsent: diagnostics() })}
                 class={level() === l().value ? optOn : optOff}
               >
-                <Text class={"text-base font-medium " + look.text.primary}>{l().label}</Text>
-                <Text class={"text-sm " + look.text.secondary}>{l().hint}</Text>
+                <Text class="text-base font-medium">{l().label}</Text>
+                <Text class="text-sm text-text-secondary">{l().hint}</Text>
               </View>
             )}
           </Each>

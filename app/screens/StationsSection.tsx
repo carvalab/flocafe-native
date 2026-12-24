@@ -191,14 +191,14 @@ export function StationsSection() {
   return (
     <View testID="stations-section" class={"gap-4 p-5 " + look.card}>
       <View class="flex-row items-center justify-between gap-3">
-        <Text class={"text-xl font-semibold " + look.text.primary}>Kitchen stations</Text>
+        <Text class="text-xl font-semibold">Kitchen stations</Text>
         <If when={status() !== ""}>
-          <Text testID="stations-status" class={"text-sm " + look.text.secondary}>
+          <Text testID="stations-status" class="text-sm text-text-secondary">
             {status()}
           </Text>
         </If>
       </View>
-      <Text class={"text-sm " + look.text.secondary}>
+      <Text class="text-sm text-text-secondary">
         Kitchen tickets split by station. Each station prints on its own printer.
       </Text>
 
@@ -207,7 +207,7 @@ export function StationsSection() {
       </If>
 
       <View class="gap-1">
-        <Text class={"text-sm font-medium " + look.text.secondary}>Kitchen ticket language</Text>
+        <Text class="text-sm font-medium text-text-secondary">Kitchen ticket language</Text>
         <Select
           style={{ height: 44, fontSize: 16 } as any}
           testID="kot-language"
@@ -220,7 +220,7 @@ export function StationsSection() {
       <View class="gap-3">
         <View class={look.separator} />
         <View class="flex-row items-center justify-between gap-3">
-          <Text class={"text-sm font-medium " + look.text.secondary}>Stations</Text>
+          <Text class="text-sm font-medium text-text-secondary">Stations</Text>
           <Button variant="secondary" testID="station-add" accessibilityLabel="Add station" onPress={openAdd}>
             Add station
           </Button>
@@ -228,7 +228,7 @@ export function StationsSection() {
       </View>
 
       <If when={stations().length === 0}>
-        <Text testID="stations-empty" class={"text-base " + look.text.secondary}>
+        <Text testID="stations-empty" class="text-base text-text-secondary">
           No stations yet. All kitchen tickets print on the default printer.
         </Text>
       </If>
@@ -239,10 +239,10 @@ export function StationsSection() {
             <View class={"gap-3 p-4 " + look.card}>
               <View class="flex-row items-center justify-between gap-3">
                 <View class="flex-1 gap-1">
-                  <Text class={"text-base font-medium " + look.text.primary}>{s().name}</Text>
-                  <Text class={"text-sm " + look.text.secondary}>{stationSubtitle(s())}</Text>
+                  <Text class="text-base font-medium">{s().name}</Text>
+                  <Text class="text-sm text-text-secondary">{stationSubtitle(s())}</Text>
                   <If when={assignedChefNames(s()).length > 0}>
-                    <Text testID={"station-chefs-" + s().id} class={"text-sm " + look.text.secondary}>
+                    <Text testID={"station-chefs-" + s().id} class="text-sm text-text-secondary">
                       {"Chefs: " + assignedChefNames(s()).join(", ")}
                     </Text>
                   </If>
@@ -273,7 +273,7 @@ export function StationsSection() {
               </View>
               <If when={deleteID() === s().id}>
                 <View class={"flex-row items-center justify-between gap-3 rounded-lg border p-3 " + look.danger.soft + " " + look.danger.border}>
-                  <Text class={"text-base " + look.text.primary}>Delete {s().name}?</Text>
+                  <Text class="text-base">Delete {s().name}?</Text>
                   <View class="flex-row gap-2">
                     <Button variant="secondary" testID="station-delete-cancel" accessibilityLabel="Cancel" onPress={() => deleteID.set("")}>
                       Cancel
@@ -291,11 +291,11 @@ export function StationsSection() {
 
       <If when={formOpen()}>
         <View class={"gap-3 p-4 " + look.card}>
-          <Text class={"text-base font-semibold " + look.text.primary}>
+          <Text class="text-base font-semibold">
             {editingID() === "" ? "New station" : "Edit station"}
           </Text>
           <View class="gap-1">
-            <Text class={"text-sm font-medium " + look.text.secondary}>Station name</Text>
+            <Text class="text-sm font-medium text-text-secondary">Station name</Text>
             <Input
               class={field}
               testID="station-name"
@@ -305,7 +305,7 @@ export function StationsSection() {
             />
           </View>
           <View class="gap-1">
-            <Text class={"text-sm font-medium " + look.text.secondary}>Station printer</Text>
+            <Text class="text-sm font-medium text-text-secondary">Station printer</Text>
             <Select
               style={{ height: 44, fontSize: 16 } as any}
               testID="station-printer"
@@ -321,7 +321,7 @@ export function StationsSection() {
             />
           </View>
           <View class="gap-2">
-            <Text class={"text-sm font-medium " + look.text.secondary}>What prints here?</Text>
+            <Text class="text-sm font-medium text-text-secondary">What prints here?</Text>
             <View class="flex-row flex-wrap gap-2">
               <Each of={modes} key={(m: any) => m.id}>
                 {(m: any) => (
@@ -331,11 +331,11 @@ export function StationsSection() {
                 )}
               </Each>
             </View>
-            <Text class={"text-sm " + look.text.muted}>{modes.find((m) => m.id === mode())?.hint}</Text>
+            <Text class="text-sm text-text-muted">{modes.find((m) => m.id === mode())?.hint}</Text>
           </View>
           <If when={mode() === "selected"}>
             <View class="gap-2">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Categories</Text>
+              <Text class="text-sm font-medium text-text-secondary">Categories</Text>
               <View class="flex-row flex-wrap gap-2">
                 <Each of={categories()} key={(c: any) => String(c.id)}>
                   {(c: any) => (
@@ -376,12 +376,12 @@ export function StationsSection() {
             </View>
           </If>
           <View class="gap-2">
-            <Text class={"text-sm font-medium " + look.text.secondary}>Chefs</Text>
-            <Text class={"text-sm " + look.text.muted}>
+            <Text class="text-sm font-medium text-text-secondary">Chefs</Text>
+            <Text class="text-sm text-text-muted">
               Chefs see this station's items on the kitchen display.
             </Text>
             <If when={chefs().length === 0}>
-              <Text testID="station-no-chefs" class={"text-base " + look.text.secondary}>
+              <Text testID="station-no-chefs" class="text-base text-text-secondary">
                 No active chef accounts yet. Add a chef under Staff first.
               </Text>
             </If>

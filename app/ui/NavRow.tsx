@@ -42,7 +42,7 @@ export function NavRow(props: Props) {
       {/* The label stays in the normal text colour, selected or not
           (nsgo ui/sidebar.go:313-323). */}
       <If when={!compact()}>
-        <Text class={"text-base " + look.text.primary}>{props.label}</Text>
+        <Text class="text-base">{props.label}</Text>
       </If>
     </View>
   );

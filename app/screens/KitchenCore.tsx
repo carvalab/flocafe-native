@@ -104,26 +104,26 @@ function Ticket(props: {
       class={"w-full gap-2 p-4 " + look.card}
     >
       <View class="flex-row items-center justify-between gap-2">
-        <Text class={"flex-1 line-clamp-2 text-xl font-semibold " + look.text.primary}>
+        <Text class="flex-1 line-clamp-2 text-xl font-semibold">
           {(props.order.tableName || "No table") + " · " + props.order.orderNumber}
         </Text>
         <Text
           testID={"ticket-time-" + props.order.id}
           class={
-            "text-lg font-semibold " + (late() ? look.text.danger : look.text.secondary)
+            "text-lg font-semibold " + (late() ? look.text.danger : "text-text-secondary")
           }
         >
           {elapsedText(props.order.createdAt, props.now)}
         </Text>
       </View>
       <If when={!!props.order.orderNotes}>
-        <Text class={"text-base " + look.text.secondary}>{"Note: " + props.order.orderNotes}</Text>
+        <Text class="text-base text-text-secondary">{"Note: " + props.order.orderNotes}</Text>
       </If>
       {props.order.items.map((it) => (
         <View class="gap-1 pt-2">
           <View class={look.separator + " mb-1"} />
           <View class="flex-row items-center justify-between gap-2">
-            <Text class={"flex-1 line-clamp-2 text-lg font-medium " + look.text.primary}>
+            <Text class="flex-1 line-clamp-2 text-lg font-medium">
               {it.quantity + "× " + it.productName}
             </Text>
             <View class={statusBadge[it.status] || statusBadge.served}>
@@ -133,12 +133,12 @@ function Ticket(props: {
             </View>
           </View>
           {(it.addons || []).map((a) => (
-            <Text class={"text-base " + look.text.secondary}>
+            <Text class="text-base text-text-secondary">
               {"+ " + (a.quantity > 1 ? a.quantity + "× " : "") + a.name}
             </Text>
           ))}
           <If when={!!it.specialInstructions}>
-            <Text class={"text-base " + look.text.secondary}>{"Note: " + it.specialInstructions}</Text>
+            <Text class="text-base text-text-secondary">{"Note: " + it.specialInstructions}</Text>
           </If>
           <View class="flex-row gap-2 pt-1">
             <If when={it.status === "pending"}>
@@ -271,7 +271,7 @@ export function KitchenCore(props: { hub: KitchenHub }) {
       <View class="flex-row items-center justify-between gap-3">
         <PageHeader testID="kitchen-title">Kitchen</PageHeader>
         <View class="flex-row items-center gap-3">
-          <Text testID="kitchen-user" class={"text-base " + look.text.secondary}>
+          <Text testID="kitchen-user" class="text-base text-text-secondary">
             {props.hub.userName()}
           </Text>
           <Button variant="secondary" testID="kitchen-sign-out" onPress={signOut}>Sign out</Button>
@@ -295,7 +295,7 @@ export function KitchenCore(props: { hub: KitchenHub }) {
       </View>
 
       <If when={loaded() && orders().length === 0}>
-        <Text testID="kitchen-empty" class={"py-10 text-center text-lg " + look.text.secondary}>
+        <Text testID="kitchen-empty" class="py-10 text-center text-lg text-text-secondary">
           No tickets for this station.
         </Text>
       </If>

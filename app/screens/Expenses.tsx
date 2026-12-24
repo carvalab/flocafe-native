@@ -34,7 +34,7 @@ const paymentMethods = [
   { value: "other", label: "Other" },
 ];
 
-const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
+const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs text-text-secondary dark:text-text-secondary";
 
 function majorInput(minor: number, decimals: number): string {
   return (Number(minor || 0) / Math.pow(10, decimals)).toFixed(decimals);
@@ -270,7 +270,7 @@ export function Expenses() {
         <ErrorBanner testID="expenses-error" text={error()} />
       </If>
       <If when={status() !== ""}>
-        <Text testID="expenses-status" class={"text-sm " + look.text.secondary}>
+        <Text testID="expenses-status" class="text-sm text-text-secondary">
           {status()}
         </Text>
       </If>
@@ -307,11 +307,11 @@ export function Expenses() {
             <Field label="To" testID="expenses-to" value={to()} onChange={({ value }: any) => to.set(value)} />
           </View>
           <View class="w-48 gap-1">
-            <Text class={"text-sm font-medium " + look.text.secondary}>Category</Text>
+            <Text class="text-sm font-medium text-text-secondary">Category</Text>
             <Select accessibilityLabel="Category" style={{ height: 44, fontSize: 16, width: 192 } as any} testID="expenses-category-filter" options={catOptions()} value={filterCat()} onChange={({ value }: any) => { filterCat.set(value); reload(); }} />
           </View>
           <View class="w-44 gap-1">
-            <Text class={"text-sm font-medium " + look.text.secondary}>Status</Text>
+            <Text class="text-sm font-medium text-text-secondary">Status</Text>
             <Select accessibilityLabel="Status" style={{ height: 44, fontSize: 16, width: 176 } as any} testID="expenses-status-filter" options={statuses} value={filterStatus()} onChange={({ value }: any) => { filterStatus.set(value); reload(); }} />
           </View>
           <Button variant="secondary" testID="expenses-apply" accessibilityLabel="Apply dates" onPress={reload}>
@@ -321,22 +321,22 @@ export function Expenses() {
 
         <View class={"flex-row overflow-hidden " + look.card}>
           <View class="flex-1 gap-1 p-5">
-            <Text class={"text-sm " + look.text.secondary}>Total incurred</Text>
-            <Text testID="expenses-total" class={"text-2xl font-semibold tabular-nums " + look.text.primary}>
+            <Text class="text-sm text-text-secondary">Total incurred</Text>
+            <Text testID="expenses-total" class="text-2xl font-semibold tabular-nums">
               {money(major(total()?.incurred ?? 0), dec())}
             </Text>
           </View>
           <View class={look.separator + " w-px h-auto self-stretch"} />
           <View class="flex-1 gap-1 p-5">
-            <Text class={"text-sm " + look.text.secondary}>Expenses</Text>
-            <Text testID="expenses-count" class={"text-2xl font-semibold tabular-nums " + look.text.primary}>
+            <Text class="text-sm text-text-secondary">Expenses</Text>
+            <Text testID="expenses-count" class="text-2xl font-semibold tabular-nums">
               {String(total()?.count ?? 0)}
             </Text>
           </View>
           <View class={look.separator + " w-px h-auto self-stretch"} />
           <View class="flex-1 gap-1 p-5">
-            <Text class={"text-sm " + look.text.secondary}>Due</Text>
-            <Text testID="expenses-due" class={"text-2xl font-semibold tabular-nums " + look.text.primary}>
+            <Text class="text-sm text-text-secondary">Due</Text>
+            <Text testID="expenses-due" class="text-2xl font-semibold tabular-nums">
               {money(major(total()?.due ?? 0), dec())}
             </Text>
           </View>
@@ -345,7 +345,7 @@ export function Expenses() {
         <Scroll class="flex-1">
           <View class="max-w-4xl gap-3 pb-6">
             <If when={expenses().length === 0}>
-              <Text testID="expenses-empty" class={"text-base " + look.text.secondary}>
+              <Text testID="expenses-empty" class="text-base text-text-secondary">
                 No expenses in this range.
               </Text>
             </If>
@@ -364,16 +364,16 @@ export function Expenses() {
                     >
                       <View class="min-h-14 flex-1 flex-row items-center justify-between gap-3">
                         <View class="flex-1 gap-1">
-                          <Text class={"text-base font-medium " + look.text.primary}>{e().description}</Text>
-                          <Text class={"text-sm " + look.text.secondary}>
+                          <Text class="text-base font-medium">{e().description}</Text>
+                          <Text class="text-sm text-text-secondary">
                             {e().categoryName} · {e().incurredOn}
                           </Text>
                         </View>
                         <View class="items-end gap-1">
-                          <Text class={"text-base font-medium tabular-nums " + look.text.primary}>
+                          <Text class="text-base font-medium tabular-nums">
                             {money(major(e().amountMinor), dec())}
                           </Text>
-                          <Text testID={"expense-paid-" + e().id} class={"text-sm tabular-nums " + look.text.secondary}>
+                          <Text testID={"expense-paid-" + e().id} class="text-sm tabular-nums text-text-secondary">
                             Paid {money(major(e().paidMinor), dec())} · Balance {money(major(e().dueMinor ?? 0), dec())}
                           </Text>
                           <Text testID={"expense-status-" + e().id} class={pill}>{expenseStatusLabel(e())}</Text>
@@ -391,18 +391,18 @@ export function Expenses() {
 
       <If when={mode() === "expense"}>
         <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {eID() === "" ? "New expense" : "Edit expense"}
           </Text>
           <Scroll class="flex-1">
             <View class="gap-3 pb-3 pr-1">
               <If when={expenseCatOptions().length === 0}>
-                <Text testID="expense-no-categories" class={"text-base " + look.text.secondary}>
+                <Text testID="expense-no-categories" class="text-base text-text-secondary">
                   Add an expense category first.
                 </Text>
               </If>
               <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Category</Text>
+                <Text class="text-sm font-medium text-text-secondary">Category</Text>
                 <Select accessibilityLabel="Category" style={{ height: 44, fontSize: 16 } as any} testID="expense-category" options={expenseCatOptions()} value={eCat()} onChange={({ value }: any) => eCat.set(value)} />
               </View>
               <Field label="Description" testID="expense-description" value={eDesc()} onChange={({ value }: any) => eDesc.set(value)} />
@@ -418,11 +418,11 @@ export function Expenses() {
               <Field label="Notes" testID="expense-notes" value={eNotes()} onChange={({ value }: any) => eNotes.set(value)} />
               <If when={eID() !== ""}>
                 <View class={"gap-2 p-4 " + look.card}>
-                  <Text testID="expense-balance-note" class={"text-sm " + look.text.secondary}>
+                  <Text testID="expense-balance-note" class="text-sm text-text-secondary">
                     Paid {money(major(editExpense()?.paidMinor ?? 0), dec())} · Balance {money(major(editExpense()?.dueMinor ?? 0), dec())} · {expenseStatusLabel(editExpense() || {})}
                   </Text>
                   <If when={(editExpense()?.paidMinor ?? 0) > 0}>
-                    <Text class={"text-sm " + look.text.muted}>Reverse payments before voiding or replacing.</Text>
+                    <Text class="text-sm text-text-muted">Reverse payments before voiding or replacing.</Text>
                   </If>
                   <If when={editExpense()?.status === "active" && (editExpense()?.dueMinor ?? 0) > 0}>
                     <Button variant="primary" testID="expense-record-payment" accessibilityLabel="Record payment" onPress={() => startPayment(editExpense())}>
@@ -457,14 +457,14 @@ export function Expenses() {
 
       <If when={mode() === "payment"}>
         <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>Record payment</Text>
-          <Text class={"text-sm " + look.text.secondary}>
+          <Text class="text-xl font-semibold">Record payment</Text>
+          <Text class="text-sm text-text-secondary">
             {editExpense()?.description} · Balance {money(major(editExpense()?.dueMinor ?? 0), dec())}
           </Text>
           <View class="gap-3">
             <Field label={"Amount (" + sym() + ")"} testID="expense-payment-amount" value={pAmount()} onChange={({ value }: any) => pAmount.set(value)} />
             <View class="gap-1">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Method</Text>
+              <Text class="text-sm font-medium text-text-secondary">Method</Text>
               <Select accessibilityLabel="Method" style={{ height: 44, fontSize: 16 } as any} testID="expense-payment-method" options={paymentMethods} value={pMethod()} onChange={({ value }: any) => pMethod.set(value)} />
             </View>
             <Field label="Reference (optional)" testID="expense-payment-reference" value={pReference()} onChange={({ value }: any) => pReference.set(value)} />
@@ -482,7 +482,7 @@ export function Expenses() {
 
       <If when={mode() === "category"}>
         <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {cID() === "" ? "New expense category" : "Edit expense category"}
           </Text>
           <Scroll class="flex-1">
@@ -493,7 +493,7 @@ export function Expenses() {
                   {cActive() ? "Active" : "Inactive"}
                 </Chip>
               </View>
-              <Text class={"text-sm font-medium " + look.text.secondary}>Categories</Text>
+              <Text class="text-sm font-medium text-text-secondary">Categories</Text>
               <If when={categories().length > 0}>
               <View class={"overflow-hidden " + look.card}>
                 <Each of={categories()} key={(c: any) => c.id}>
@@ -504,7 +504,7 @@ export function Expenses() {
                       </If>
                       <ListRow testID={"expense-cat-row-" + c().id} accessibilityLabel={"Edit category " + c().name} onPress={() => startCategory(c())}>
                         <View class="min-h-12 flex-1 flex-row items-center justify-between gap-2">
-                          <Text class={"text-base " + look.text.primary}>{c().name}</Text>
+                          <Text class="text-base">{c().name}</Text>
                           <If when={!c().active}>
                             <Text class={pill}>Inactive</Text>
                           </If>

@@ -23,8 +23,8 @@ export function Switch(props: Props) {
   return (
     <View testID={props.stateTestID} class={"min-h-11 flex-row items-center justify-between gap-3 px-3 py-2 " + look.row}>
       <View labelFor={control()} class="min-h-11 flex-1 justify-center gap-1">
-        <Text class={"text-base " + (off() ? look.text.muted : look.text.primary)}>{props.label}</Text>
-        {props.detail ? <Text class={"text-sm " + look.text.secondary}>{props.detail}</Text> : null}
+        <Text class={"text-base " + (off() ? "text-text-muted" : "")}>{props.label}</Text>
+        {props.detail ? <Text class="text-sm text-text-secondary">{props.detail}</Text> : null}
       </View>
       <KitSwitch
         ref={(n: any) => control.set(n)}

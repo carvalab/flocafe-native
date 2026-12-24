@@ -82,9 +82,8 @@ fill keeps its dark text.
 with its own `min-h-11` (44 px), border, placeholder colour and focus
 ring on macOS and Linux. Windows uses the WinUI TextBox focus look: 1 px
 side borders and a 2 px accent bottom border (no ring, `look.input`).
-The border is `look.input`'s token. `look.ts` has no placeholder
-token yet, so the placeholder uses `look.text.secondary`'s colour
-(comment in the file).
+The border is `look.input`'s token. The placeholder is the theme's
+secondary text colour (`placeholder:text-text-secondary`).
 
 ### `ListRow` (`app/ui/ListRow.tsx`)
 
@@ -119,8 +118,8 @@ panel. That is the reason `nsgo-ui`'s `PatternDialog` cannot be used yet
 ### `PageHeader` (`app/ui/PageHeader.tsx`)
 
 `testID?`, `accessibilityLabel?`, `children?`. One `Text` with
-`role="header"`, `accessibilityLevel={1}`, `text-2xl font-semibold` and
-`look.text.primary`. Covers the 10 existing titles and gap G12 (9 screens
+`role="header"`, `accessibilityLevel={1}` and `text-2xl font-semibold`, in
+the theme's text colour. Covers the 10 existing titles and gap G12 (9 screens
 have none).
 
 ### `Section` (`app/ui/Section.tsx`)

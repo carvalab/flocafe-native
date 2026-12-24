@@ -77,7 +77,7 @@ function Specimen(props: { name: string; state: string }) {
       <If when={n === "row"}>
         <View class="w-full">
           <ListRow testID="spec-control" accessibilityLabel="Specimen" selected={s === "selected"} disabled={s === "disabled"} onPress={noop} onFocus={reportFocus}>
-            <Text class={"text-base " + look.text.primary}>Item one</Text>
+            <Text class="text-base">Item one</Text>
           </ListRow>
         </View>
       </If>

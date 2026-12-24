@@ -68,17 +68,17 @@ export function MobileAccessSettingsTab() {
       </If>
       <If when={!canManage()}>
         <View testID="mobile-no-access" class={card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>Mobile access</Text>
-          <Text class={"text-sm " + look.text.secondary}>You do not have access to mobile access settings.</Text>
+          <Text class="text-xl font-semibold">Mobile access</Text>
+          <Text class="text-sm text-text-secondary">You do not have access to mobile access settings.</Text>
         </View>
       </If>
       <If when={canManage()}>
         <View class={card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>FloAdmin — Cloud services</Text>
-          <Text class={"text-sm " + look.text.secondary}>Sales reporting and bill sync to the FloCafe cloud.</Text>
+          <Text class="text-xl font-semibold">FloAdmin — Cloud services</Text>
+          <Text class="text-sm text-text-secondary">Sales reporting and bill sync to the FloCafe cloud.</Text>
           <If when={cloud().registrationStatus === "unregistered"}>
-            <Text testID="mobile-cloud-state" class={"text-base font-medium " + look.text.primary}>Not registered</Text>
-            <Text class={"text-sm " + look.text.secondary}>Initialize cloud services to register this store.</Text>
+            <Text testID="mobile-cloud-state" class="text-base font-medium">Not registered</Text>
+            <Text class="text-sm text-text-secondary">Initialize cloud services to register this store.</Text>
             <View
               role="button"
               testID="mobile-cloud-register"
@@ -90,7 +90,7 @@ export function MobileAccessSettingsTab() {
             </View>
           </If>
           <If when={cloud().registrationStatus !== "unregistered"}>
-            <Text testID="mobile-cloud-state" class={"text-base font-medium " + look.text.primary}>
+            <Text testID="mobile-cloud-state" class="text-base font-medium">
               {cloud().connected ? "Connected to FloAdmin" : "Registered, reconnecting"}
             </Text>
             <Switch
@@ -104,13 +104,13 @@ export function MobileAccessSettingsTab() {
             />
           </If>
           <If when={status() !== ""}>
-            <Text testID="mobile-access-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
+            <Text testID="mobile-access-status" class="text-sm text-text-secondary">{status()}</Text>
           </If>
         </View>
 
         <View class={card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>Phones on your network</Text>
-          <Text class={"text-sm " + look.text.secondary}>
+          <Text class="text-xl font-semibold">Phones on your network</Text>
+          <Text class="text-sm text-text-secondary">
             Waiter and Kitchen devices join this hub with a staff PIN. Open this address on the device.
           </Text>
           <If when={qr() !== ""}>
@@ -124,7 +124,7 @@ export function MobileAccessSettingsTab() {
               />
             </View>
           </If>
-          <Text testID="mobile-hub-url" class={"text-base font-mono text-wrap " + look.text.secondary}>
+          <Text testID="mobile-hub-url" class="text-base font-mono text-wrap text-text-secondary">
             {hubURL()}
           </Text>
         </View>

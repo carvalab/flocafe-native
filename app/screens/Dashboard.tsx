@@ -65,38 +65,38 @@ export function Dashboard() {
       </If>
 
       <If when={stats() === null && error() === ""}>
-        <Text class={"text-base " + look.text.secondary}>Loading sales...</Text>
+        <Text class="text-base text-text-secondary">Loading sales...</Text>
       </If>
 
       <If when={stats() !== null}>
         <View class="flex-1 gap-4">
           <View class={"flex-row overflow-hidden " + look.card}>
             <View class="flex-1 gap-1 p-5">
-              <Text class={"text-sm " + look.text.secondary}>Sales</Text>
-              <Text testID="dash-sales" class={"text-3xl font-semibold tabular-nums " + look.text.primary}>
+              <Text class="text-sm text-text-secondary">Sales</Text>
+              <Text testID="dash-sales" class="text-3xl font-semibold tabular-nums">
                 {money(stats()?.net ?? 0)}
               </Text>
-              <Text class={"text-sm tabular-nums " + look.text.muted}>
+              <Text class="text-sm tabular-nums text-text-muted">
                 Gross {money(stats()?.gross ?? 0)} · Refunds {money(stats()?.refunded ?? 0)}
               </Text>
             </View>
             <View class={look.separator + " w-px h-auto self-stretch"} />
             <View class="flex-1 gap-1 p-5">
-              <Text class={"text-sm " + look.text.secondary}>Orders</Text>
-              <Text testID="dash-orders" class={"text-3xl font-semibold tabular-nums " + look.text.primary}>
+              <Text class="text-sm text-text-secondary">Orders</Text>
+              <Text testID="dash-orders" class="text-3xl font-semibold tabular-nums">
                 {String(stats()?.ordersCount ?? 0)}
               </Text>
-              <Text class={"text-sm tabular-nums " + look.text.muted}>
+              <Text class="text-sm tabular-nums text-text-muted">
                 {String(stats()?.paidOrders ?? 0)} paid · Tax {money(stats()?.tax ?? 0)}
               </Text>
             </View>
             <View class={look.separator + " w-px h-auto self-stretch"} />
             <View class="flex-1 gap-1 p-5">
-              <Text class={"text-sm " + look.text.secondary}>Average ticket</Text>
-              <Text testID="dash-average" class={"text-3xl font-semibold tabular-nums " + look.text.primary}>
+              <Text class="text-sm text-text-secondary">Average ticket</Text>
+              <Text testID="dash-average" class="text-3xl font-semibold tabular-nums">
                 {money(stats()?.averageTicket ?? 0)}
               </Text>
-              <Text class={"text-sm tabular-nums " + look.text.muted}>
+              <Text class="text-sm tabular-nums text-text-muted">
                 {String(stats()?.billCount ?? 0)} bills · Disc {money(stats()?.discounts ?? 0)}
               </Text>
             </View>
@@ -105,13 +105,13 @@ export function Dashboard() {
           <Scroll class="flex-1">
             <View class="gap-4 pb-4">
               <View class={"gap-3 p-5 " + look.card}>
-                <Text class={"text-base font-semibold " + look.text.primary}>Sales by hour</Text>
+                <Text class="text-base font-semibold">Sales by hour</Text>
                 <View class="flex-row items-end gap-2">
                   <View class="h-24 justify-between items-end">
-                    <Text testID="dash-hour-max" class={"text-xs tabular-nums " + look.text.secondary}>
+                    <Text testID="dash-hour-max" class="text-xs tabular-nums text-text-secondary">
                       {money(maxHour())}
                     </Text>
-                    <Text testID="dash-hour-zero" class={"text-xs tabular-nums " + look.text.secondary}>
+                    <Text testID="dash-hour-zero" class="text-xs tabular-nums text-text-secondary">
                       {money(0)}
                     </Text>
                   </View>
@@ -135,30 +135,30 @@ export function Dashboard() {
                 <View class="gap-2">
                   <View class={look.separator} />
                   <View class="flex-row justify-between">
-                    <Text class={"text-xs tabular-nums " + look.text.muted}>0h</Text>
-                    <Text class={"text-xs tabular-nums " + look.text.muted}>6h</Text>
-                    <Text class={"text-xs tabular-nums " + look.text.muted}>12h</Text>
-                    <Text class={"text-xs tabular-nums " + look.text.muted}>18h</Text>
-                    <Text class={"text-xs tabular-nums " + look.text.muted}>23h</Text>
+                    <Text class="text-xs tabular-nums text-text-muted">0h</Text>
+                    <Text class="text-xs tabular-nums text-text-muted">6h</Text>
+                    <Text class="text-xs tabular-nums text-text-muted">12h</Text>
+                    <Text class="text-xs tabular-nums text-text-muted">18h</Text>
+                    <Text class="text-xs tabular-nums text-text-muted">23h</Text>
                   </View>
                 </View>
               </View>
 
               <View class="flex-row gap-4">
                 <View testID="dash-payments-card" class={"flex-1 gap-1 p-5 " + look.card}>
-                  <Text class={"text-base font-semibold " + look.text.primary}>Payments</Text>
+                  <Text class="text-base font-semibold">Payments</Text>
                   <If when={(stats()?.payments || []).length === 0}>
-                    <Text testID="dash-no-payments" class={"text-base " + look.text.secondary}>
+                    <Text testID="dash-no-payments" class="text-base text-text-secondary">
                       No payments in this range.
                     </Text>
                   </If>
                   <Each of={stats()?.payments || []} key={(p: any) => p.method}>
                     {(p: any) => (
                       <View class="flex-row justify-between gap-3 py-1" testID={"dash-payment-" + p().method}>
-                        <Text class={"text-base " + look.text.secondary}>
+                        <Text class="text-base text-text-secondary">
                           {p().method} · {String(p().count)}
                         </Text>
-                        <Text class={"text-base font-medium tabular-nums " + look.text.primary}>
+                        <Text class="text-base font-medium tabular-nums">
                           {money(p().total)}
                         </Text>
                       </View>
@@ -166,19 +166,19 @@ export function Dashboard() {
                   </Each>
                 </View>
                 <View testID="dash-top-card" class={"flex-1 gap-1 p-5 " + look.card}>
-                  <Text class={"text-base font-semibold " + look.text.primary}>Top products</Text>
+                  <Text class="text-base font-semibold">Top products</Text>
                   <If when={(stats()?.topProducts || []).length === 0}>
-                    <Text testID="dash-no-products" class={"text-base " + look.text.secondary}>
+                    <Text testID="dash-no-products" class="text-base text-text-secondary">
                       No products sold in this range.
                     </Text>
                   </If>
                   <Each of={stats()?.topProducts || []} key={(p: any) => p.productID}>
                     {(p: any) => (
                       <View class="flex-row justify-between gap-3 py-1" testID={"dash-top-" + p().productID}>
-                        <Text class={"flex-1 text-base " + look.text.secondary}>
+                        <Text class="flex-1 text-base text-text-secondary">
                           {p().productName} · {String(p().quantity)}
                         </Text>
-                        <Text class={"text-base font-medium tabular-nums " + look.text.primary}>
+                        <Text class="text-base font-medium tabular-nums">
                           {money(p().revenue)}
                         </Text>
                       </View>

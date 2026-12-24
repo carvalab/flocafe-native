@@ -149,7 +149,7 @@ function Kds() {
       >
         <View class="flex-1 items-center justify-center p-6">
           <View class={"w-full max-w-md gap-4 p-6 " + look.card}>
-            <Text role="header" class={"text-3xl font-semibold " + look.text.primary}>
+            <Text role="header" class="text-3xl font-semibold">
               FloCafe Kitchen
             </Text>
             <If when={error() !== ""}>
@@ -157,7 +157,7 @@ function Kds() {
             </If>
             <If when={users().length > 0}>
               <View class="gap-2">
-                <Text class={"text-base " + look.text.secondary}>Who are you?</Text>
+                <Text class="text-base text-text-secondary">Who are you?</Text>
                 {users().map((u) => (
                   <View
                     role="button"
@@ -170,7 +170,7 @@ function Kds() {
                   >
                     <Text
                       class={
-                        "text-lg font-medium " + (userID() === u.id ? look.text.onAccent : look.text.primary)
+                        "text-lg font-medium " + (userID() === u.id ? look.text.onAccent : "")
                       }
                     >
                       {u.name}
@@ -180,7 +180,7 @@ function Kds() {
               </View>
             </If>
             <View class="gap-1">
-              <Text class={"text-base " + look.text.secondary}>Staff ID</Text>
+              <Text class="text-base text-text-secondary">Staff ID</Text>
               <Input
                 class={field}
                 testID="kds-user"
@@ -190,7 +190,7 @@ function Kds() {
               />
             </View>
             <View class="gap-1">
-              <Text class={"text-base " + look.text.secondary}>PIN</Text>
+              <Text class="text-base text-text-secondary">PIN</Text>
               <Input
                 class={field}
                 testID="kds-pin"

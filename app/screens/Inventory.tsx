@@ -35,7 +35,7 @@ const moveTypes = [
   { value: "waste", label: "Waste" },
 ];
 
-const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
+const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs text-text-secondary dark:text-text-secondary";
 
 function num(v: string): number {
   const n = Number(String(v).trim());
@@ -215,7 +215,7 @@ export function Inventory() {
         <ErrorBanner testID="inventory-error" text={error()} />
       </If>
       <If when={status() !== ""}>
-        <Text testID="inventory-status" class={"text-sm " + look.text.secondary}>
+        <Text testID="inventory-status" class="text-sm text-text-secondary">
           {status()}
         </Text>
       </If>
@@ -274,7 +274,7 @@ export function Inventory() {
               </Button>
             </View>
             <If when={importNote() !== ""}>
-              <Text testID="inventory-import-note" class={"text-sm " + look.text.secondary}>{importNote()}</Text>
+              <Text testID="inventory-import-note" class="text-sm text-text-secondary">{importNote()}</Text>
             </If>
           </View>
         </If>
@@ -282,7 +282,7 @@ export function Inventory() {
         <Scroll class="flex-1">
           <View class="max-w-4xl gap-4 pb-6">
             <If when={supplies().length === 0}>
-              <Text testID="inventory-empty" class={"text-base " + look.text.secondary}>
+              <Text testID="inventory-empty" class="text-base text-text-secondary">
                 No supplies yet. Add one to track stock.
               </Text>
             </If>
@@ -297,8 +297,8 @@ export function Inventory() {
                     <ListRow testID={"supply-row-" + s().id} accessibilityLabel={"Edit " + s().name} onPress={() => startEdit(s())}>
                       <View class="min-h-14 flex-1 flex-row items-center justify-between gap-3">
                         <View class="flex-1 gap-1">
-                          <Text class={"text-base font-medium " + look.text.primary}>{s().name}</Text>
-                          <Text class={"text-sm tabular-nums " + look.text.secondary}>{stockText(s())}</Text>
+                          <Text class="text-base font-medium">{s().name}</Text>
+                          <Text class="text-sm tabular-nums text-text-secondary">{stockText(s())}</Text>
                         </View>
                         <If when={!s().active}>
                           <Text class={pill}>Hidden</Text>
@@ -310,9 +310,9 @@ export function Inventory() {
               </Each>
             </View>
             </If>
-            <Text class={"text-base font-semibold " + look.text.primary}>Recent movements</Text>
+            <Text class="text-base font-semibold">Recent movements</Text>
             <If when={movements().length === 0}>
-              <Text testID="inventory-no-movements" class={"text-base " + look.text.secondary}>
+              <Text testID="inventory-no-movements" class="text-base text-text-secondary">
                 No stock movements yet.
               </Text>
             </If>
@@ -326,15 +326,15 @@ export function Inventory() {
                     </If>
                     <View testID={"movement-row-" + String(m().id)} class="flex-row items-center justify-between gap-3 px-4 py-3">
                       <View class="flex-1 gap-1">
-                        <Text class={"text-base " + look.text.primary}>
+                        <Text class="text-base">
                           {m().supplyName} · {m().movementType}
                         </Text>
-                        <Text class={"text-sm " + look.text.secondary}>
+                        <Text class="text-sm text-text-secondary">
                           {m().reason ? m().reason + " · " : ""}
                           {String(m().createdAt).slice(0, 16)}
                         </Text>
                       </View>
-                      <Text class={"text-sm tabular-nums " + look.text.secondary}>
+                      <Text class="text-sm tabular-nums text-text-secondary">
                         {String(m().quantityDelta)} → {String(m().stockAfter)} {m().unit}
                       </Text>
                     </View>
@@ -349,14 +349,14 @@ export function Inventory() {
 
       <If when={mode() === "supply"}>
         <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {sID() === "" ? "New supply" : "Edit supply"}
           </Text>
           <Scroll class="flex-1">
             <View class="gap-3 pb-3 pr-1">
               <Field label="Name" testID="inventory-name" value={sName()} onChange={({ value }: any) => sName.set(value)} />
               <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Unit</Text>
+                <Text class="text-sm font-medium text-text-secondary">Unit</Text>
                 <Select accessibilityLabel="Unit" style={{ height: 44, fontSize: 16 } as any} testID="inventory-unit" options={units} value={sUnit()} onChange={({ value }: any) => sUnit.set(value)} />
               </View>
               <If when={sID() === ""}>
@@ -392,9 +392,9 @@ export function Inventory() {
 
       <If when={mode() === "movement"}>
         <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>Stock movement</Text>
+          <Text class="text-xl font-semibold">Stock movement</Text>
           <View class="gap-1">
-            <Text class={"text-sm font-medium " + look.text.secondary}>Type</Text>
+            <Text class="text-sm font-medium text-text-secondary">Type</Text>
             <Select accessibilityLabel="Type" style={{ height: 44, fontSize: 16 } as any} testID="inventory-move-type" options={moveTypes} value={mType()} onChange={({ value }: any) => mType.set(value)} />
           </View>
           <View class="flex-row gap-3">
@@ -402,7 +402,7 @@ export function Inventory() {
               <Field label="Quantity" testID="inventory-move-qty" value={mQty()} onChange={({ value }: any) => mQty.set(value)} />
             </View>
             <View class="flex-1 gap-1">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Unit</Text>
+              <Text class="text-sm font-medium text-text-secondary">Unit</Text>
               <Select accessibilityLabel="Unit" style={{ height: 44, fontSize: 16 } as any} testID="inventory-move-unit" options={units} value={mUnit()} onChange={({ value }: any) => mUnit.set(value)} />
             </View>
           </View>

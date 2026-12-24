@@ -77,7 +77,7 @@ export function Login(props: { onSignIn: (user: any) => void }) {
 
         <If when={selected() === null}>
           <View class={"gap-2 p-5 " + look.card}>
-            <Text class={"text-lg " + look.text.secondary}>Choose a staff member.</Text>
+            <Text class="text-lg text-text-secondary">Choose a staff member.</Text>
             <Each of={users()} key={(u: any) => u.id}>
               {(u: any) => (
                 <ListRow
@@ -86,14 +86,14 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                   onPress={() => pick(u())}
                 >
                   <View class="flex-1 flex-row items-center justify-between">
-                    <Text class={"text-lg font-medium " + look.text.primary}>{u().name}</Text>
-                    <Text class={"text-base " + look.text.secondary}>{u().role}</Text>
+                    <Text class="text-lg font-medium">{u().name}</Text>
+                    <Text class="text-base text-text-secondary">{u().role}</Text>
                   </View>
                 </ListRow>
               )}
             </Each>
             <If when={users().length === 0}>
-              <Text class={"text-base " + look.text.secondary}>No staff member has a PIN.</Text>
+              <Text class="text-base text-text-secondary">No staff member has a PIN.</Text>
             </If>
           </View>
         </If>
@@ -102,8 +102,8 @@ export function Login(props: { onSignIn: (user: any) => void }) {
           <View testID="pin-panel" class={"gap-4 p-5 " + look.card}>
             <View class="flex-row items-center justify-between">
               <View>
-                <Text class={"text-xl font-semibold " + look.text.primary}>{selected()?.name}</Text>
-                <Text class={"text-base " + look.text.secondary}>{selected()?.role}</Text>
+                <Text class="text-xl font-semibold">{selected()?.name}</Text>
+                <Text class="text-base text-text-secondary">{selected()?.role}</Text>
               </View>
               <Button
                 variant="plain"
@@ -111,11 +111,11 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                 accessibilityLabel="Choose another user"
                 onPress={cancel}
               >
-                <Text class={"text-base " + look.text.secondary}>Back</Text>
+                <Text class="text-base text-text-secondary">Back</Text>
               </Button>
             </View>
 
-            <Text testID="pin-display" class={"text-center text-3xl tracking-widest " + look.text.primary}>
+            <Text testID="pin-display" class="text-center text-3xl tracking-widest">
               {pin() === "" ? "Enter PIN" : "•".repeat(pin().length)}
             </Text>
 
@@ -132,7 +132,7 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                             accessibilityLabel={"Digit " + d()}
                             onPress={() => press(d())}
                           >
-                            <Text class={"text-2xl font-medium " + look.text.primary}>{d()}</Text>
+                            <Text class="text-2xl font-medium">{d()}</Text>
                           </Button>
                         </View>
                       )}
@@ -148,7 +148,7 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                     accessibilityLabel="Clear PIN"
                     onPress={clear}
                   >
-                    <Text class={"text-base " + look.text.secondary}>Clear</Text>
+                    <Text class="text-base text-text-secondary">Clear</Text>
                   </Button>
                 </View>
                 <View class="h-14 flex-1">
@@ -158,7 +158,7 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                     accessibilityLabel="Digit 0"
                     onPress={() => press("0")}
                   >
-                    <Text class={"text-2xl font-medium " + look.text.primary}>0</Text>
+                    <Text class="text-2xl font-medium">0</Text>
                   </Button>
                 </View>
                 <View class="h-14 flex-1">
@@ -168,7 +168,7 @@ export function Login(props: { onSignIn: (user: any) => void }) {
                     accessibilityLabel="Delete last digit"
                     onPress={backspace}
                   >
-                    <Text class={"text-base " + look.text.secondary}>Del</Text>
+                    <Text class="text-base text-text-secondary">Del</Text>
                   </Button>
                 </View>
               </View>

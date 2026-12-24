@@ -30,7 +30,7 @@ import { look } from "../ui/look";
 import { Switch } from "../ui/Switch";
 import { Button as KitButton } from "../ui/Button";
 
-const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const fieldLabel = "text-sm font-medium text-text-secondary";
 const switchRow = "min-h-11 flex-row items-center justify-between gap-3 px-3 py-2 " + look.row;
 const rule = "border-t " + look.separatorBorder;
 
@@ -236,14 +236,14 @@ export function DataSettingsTab() {
         <ErrorBanner testID="data-error" text={error()} />
       </If>
       <If when={status() !== ""}>
-        <Text testID="data-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+        <Text testID="data-status" class="text-base text-text-secondary">{status()}</Text>
       </If>
 
       <View class={card}>
         <View class="flex-row items-center justify-between gap-3">
           <View class="flex-1 gap-1">
-            <Text class={"text-xl font-semibold " + look.text.primary}>Data</Text>
-            <Text class={"text-sm " + look.text.secondary}>
+            <Text class="text-xl font-semibold">Data</Text>
+            <Text class="text-sm text-text-secondary">
               Keep backups in {local().directory || "Documents/FloCafe/Backups"} (last {local().retention} kept).
             </Text>
           </View>
@@ -256,7 +256,7 @@ export function DataSettingsTab() {
           checked={local().enabled}
           onChange={(on: boolean) => run(() => setLocalBackup(currentUserID(), on), "Saved")}
         />
-        <Text testID="data-local-last" class={"text-sm " + look.text.secondary}>
+        <Text testID="data-local-last" class="text-sm text-text-secondary">
           {local().lastBackupAt ? "Last local backup: " + local().lastBackupAt : "No local backups yet."}
         </Text>
         <View
@@ -266,12 +266,12 @@ export function DataSettingsTab() {
           onPress={() => run(() => createLocalBackup(currentUserID()), "Local backup created")}
           class={"min-h-12 self-start px-4 " + look.button.secondary}
         >
-          <Text class={"text-base " + look.text.primary}>Back up now</Text>
+          <Text class="text-base">Back up now</Text>
         </View>
       </View>
 
       <View class={card}>
-        <Text class={"text-base font-semibold " + look.text.primary}>Backup</Text>
+        <Text class="text-base font-semibold">Backup</Text>
         <View class="flex-row flex-wrap gap-2">
           <View
             role="button"
@@ -280,7 +280,7 @@ export function DataSettingsTab() {
             onPress={() => openPrompt("create", "")}
             class={"min-h-12 px-4 " + look.button.secondary}
           >
-            <Text class={"text-base " + look.text.primary}>Create backup</Text>
+            <Text class="text-base">Create backup</Text>
           </View>
           <View
             role="button"
@@ -297,15 +297,15 @@ export function DataSettingsTab() {
             }
             class={"min-h-12 px-4 " + look.button.secondary}
           >
-            <Text class={"text-base " + look.text.primary}>Export to JSON</Text>
+            <Text class="text-base">Export to JSON</Text>
           </View>
         </View>
         <If when={exportPath() !== ""}>
-          <Text testID="data-export-path" class={"text-sm " + look.text.secondary}>{exportPath()}</Text>
+          <Text testID="data-export-path" class="text-sm text-text-secondary">{exportPath()}</Text>
         </If>
         <If when={promptAction() !== ""}>
           <View class={"gap-2 p-3 " + look.well}>
-            <Text testID="data-prompt-title" class={"text-base font-medium " + look.text.primary}>
+            <Text testID="data-prompt-title" class="text-base font-medium">
               {promptAction() === "create"
                 ? "Enter Master PIN to create a backup"
                 : promptAction() === "delete"
@@ -328,7 +328,7 @@ export function DataSettingsTab() {
                 onPress={() => promptAction.set("")}
                 class={"min-h-12 px-4 " + look.button.secondary}
               >
-                <Text class={"text-base " + look.text.primary}>Cancel</Text>
+                <Text class="text-base">Cancel</Text>
               </View>
               <View
                 role="button"
@@ -343,15 +343,15 @@ export function DataSettingsTab() {
           </View>
         </If>
 
-        <Text class={"text-base font-medium " + look.text.primary}>Backup history</Text>
+        <Text class="text-base font-medium">Backup history</Text>
         <If when={backups().length === 0}>
-          <Text testID="data-backups-empty" class={"text-sm " + look.text.secondary}>No backups yet.</Text>
+          <Text testID="data-backups-empty" class="text-sm text-text-secondary">No backups yet.</Text>
         </If>
         {backups().map((b: any, i: number) => (
           <View testID={"data-backup-row-" + i} class={row}>
             <View class="flex-1 gap-1">
-              <Text class={"text-base " + look.text.primary}>{b.fileName}</Text>
-              <Text class={"text-sm " + look.text.secondary}>
+              <Text class="text-base">{b.fileName}</Text>
+              <Text class="text-sm text-text-secondary">
                 {formatSize(b.sizeBytes)}
                 {b.schemaVersion != null ? " · Schema v" + b.schemaVersion : ""}
                 {b.kind === "auto" ? " · Automatic" : ""}
@@ -380,14 +380,14 @@ export function DataSettingsTab() {
       </View>
 
       <View class={card}>
-        <Text class={"text-base font-semibold " + look.text.primary}>Cloud backup</Text>
-        <Text class={"text-sm " + look.text.secondary}>
+        <Text class="text-base font-semibold">Cloud backup</Text>
+        <Text class="text-sm text-text-secondary">
           Backups are not encrypted before upload. Safety copies stay on this computer.
         </Text>
         <View class={row}>
           <View class="flex-1 gap-1">
-            <Text class={"text-base " + look.text.primary}>Google Drive</Text>
-            <Text testID="data-cloud-drive-state" class={"text-sm " + look.text.secondary}>
+            <Text class="text-base">Google Drive</Text>
+            <Text testID="data-cloud-drive-state" class="text-sm text-text-secondary">
               {!drive().configured
                 ? "Not configured"
                 : drive().connected
@@ -420,14 +420,14 @@ export function DataSettingsTab() {
               onPress={() => cloudAction("google_drive", "disconnect", false)}
               class={link}
             >
-              <Text class={"text-base " + look.text.secondary}>Disconnect</Text>
+              <Text class="text-base text-text-secondary">Disconnect</Text>
             </View>
           </If>
         </View>
         <View class={row}>
           <View class="flex-1 gap-1">
-            <Text class={"text-base " + look.text.primary}>Dropbox</Text>
-            <Text testID="data-cloud-dropbox-state" class={"text-sm " + look.text.secondary}>
+            <Text class="text-base">Dropbox</Text>
+            <Text testID="data-cloud-dropbox-state" class="text-sm text-text-secondary">
               {!dropbox().configured
                 ? "Not configured"
                 : dropbox().connected
@@ -460,7 +460,7 @@ export function DataSettingsTab() {
               onPress={() => cloudAction("dropbox", "disconnect", dropboxAck())}
               class={link}
             >
-              <Text class={"text-base " + look.text.secondary}>Disconnect</Text>
+              <Text class="text-base text-text-secondary">Disconnect</Text>
             </View>
           </If>
         </View>
@@ -482,7 +482,7 @@ export function DataSettingsTab() {
               }}
               class={"min-h-12 self-start px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>Acknowledge and continue</Text>
+              <Text class="text-base">Acknowledge and continue</Text>
             </View>
           </View>
         </If>
@@ -521,17 +521,17 @@ export function DataSettingsTab() {
             }
             class={"min-h-12 self-start px-4 " + look.button.secondary}
           >
-            <Text class={"text-base " + look.text.primary}>Save cloud preferences</Text>
+            <Text class="text-base">Save cloud preferences</Text>
           </View>
-          <Text class={"text-base font-medium " + look.text.primary}>Recent Drive backups</Text>
+          <Text class="text-base font-medium">Recent Drive backups</Text>
           <If when={remote().length === 0}>
-            <Text testID="data-cloud-remote-empty" class={"text-sm " + look.text.secondary}>No remote backups.</Text>
+            <Text testID="data-cloud-remote-empty" class="text-sm text-text-secondary">No remote backups.</Text>
           </If>
           {remote().map((r: any, i: number) => (
             <View testID={"data-cloud-remote-" + i} class={row}>
               <View class="flex-1 gap-1">
-                <Text class={"text-base " + look.text.primary}>{r.name}</Text>
-                <Text class={"text-sm " + look.text.secondary}>{formatSize(r.bytes)}</Text>
+                <Text class="text-base">{r.name}</Text>
+                <Text class="text-sm text-text-secondary">{formatSize(r.bytes)}</Text>
               </View>
               <View
                 role="button"
@@ -545,7 +545,7 @@ export function DataSettingsTab() {
           ))}
           <If when={cloudRestoreID() !== ""}>
             <View class={"gap-2 p-3 " + look.well}>
-              <Text class={"text-sm " + look.text.secondary}>
+              <Text class="text-sm text-text-secondary">
                 Type RESTORE GOOGLE DRIVE BACKUP to restore this copy.
               </Text>
               <Input
@@ -561,7 +561,7 @@ export function DataSettingsTab() {
                 onPress={confirmCloudRestore}
                 class={"min-h-12 self-start px-4 " + look.button.secondary}
               >
-                <Text class={"text-base " + look.text.primary}>Restore cloud backup</Text>
+                <Text class="text-base">Restore cloud backup</Text>
               </View>
             </View>
           </If>
@@ -571,8 +571,8 @@ export function DataSettingsTab() {
       <View class={card}>
         <View class="flex-row items-center justify-between gap-3">
           <View class="flex-1 gap-1">
-            <Text class={"text-base font-semibold " + look.text.primary}>Master PIN</Text>
-            <Text testID="data-pin-status" class={"text-sm " + look.text.secondary}>
+            <Text class="text-base font-semibold">Master PIN</Text>
+            <Text testID="data-pin-status" class="text-sm text-text-secondary">
               {pin().isSet ? "Master PIN is set" : "Master PIN is not set"}
             </Text>
           </View>
@@ -638,7 +638,7 @@ export function DataSettingsTab() {
         </KitButton>
         <If when={advanced()}>
           <View class="gap-3">
-            <Text class={"text-base font-medium " + look.text.primary}>Restore from file</Text>
+            <Text class="text-base font-medium">Restore from file</Text>
             <Input
               class={field}
               testID="data-restore-path"
@@ -665,10 +665,10 @@ export function DataSettingsTab() {
               }
               class={"min-h-12 self-start px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>Restore from file</Text>
+              <Text class="text-base">Restore from file</Text>
             </View>
 
-            <Text class={"text-base font-medium " + look.text.primary}>Import JSON export</Text>
+            <Text class="text-base font-medium">Import JSON export</Text>
             <Input
               class={field}
               testID="data-import-path"
@@ -690,10 +690,10 @@ export function DataSettingsTab() {
               onPress={() => openPrompt(importOverwrite() ? "import-overwrite" : "import", "")}
               class={"min-h-12 self-start px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>Import</Text>
+              <Text class="text-base">Import</Text>
             </View>
 
-            <Text class={"text-base font-medium " + look.text.primary}>Database</Text>
+            <Text class="text-base font-medium">Database</Text>
             <View class="flex-row gap-2">
               <View
                 role="button"
@@ -702,7 +702,7 @@ export function DataSettingsTab() {
                 onPress={() => run(() => tables.set(listTables(currentUserID())), "")}
                 class={"min-h-12 px-4 " + look.button.secondary}
               >
-                <Text class={"text-base " + look.text.primary}>View table info</Text>
+                <Text class="text-base">View table info</Text>
               </View>
               <View
                 role="button"
@@ -711,13 +711,13 @@ export function DataSettingsTab() {
                 onPress={() => run(() => health.set(runHealthCheck(currentUserID())), "")}
                 class={"min-h-12 px-4 " + look.button.secondary}
               >
-                <Text class={"text-base " + look.text.primary}>Run health check</Text>
+                <Text class="text-base">Run health check</Text>
               </View>
             </View>
             <If when={tables() !== null}>
               <View class="gap-1">
                 {(tables() || []).slice(0, 12).map((t: any, i: number) => (
-                  <Text testID={"data-table-" + i} class={"text-sm " + look.text.secondary}>
+                  <Text testID={"data-table-" + i} class="text-sm text-text-secondary">
                     {t.name}: {t.rows} rows
                   </Text>
                 ))}
@@ -725,7 +725,7 @@ export function DataSettingsTab() {
             </If>
             <If when={health() !== null}>
               <View class="gap-1">
-                <Text testID="data-health-summary" class={"text-base " + look.text.primary}>
+                <Text testID="data-health-summary" class="text-base">
                   {(health().findings || []).length === 0
                     ? "Database schema looks healthy."
                     : (health().summary?.safeCount || 0) +
@@ -734,7 +734,7 @@ export function DataSettingsTab() {
                       " need review."}
                 </Text>
                 {(health().findings || []).map((f: any, i: number) => (
-                  <Text testID={"data-health-finding-" + i} class={"text-sm " + look.text.secondary}>
+                  <Text testID={"data-health-finding-" + i} class="text-sm text-text-secondary">
                     {f.table}
                     {f.column ? "." + f.column : ""}: {f.description}
                   </Text>
@@ -743,7 +743,7 @@ export function DataSettingsTab() {
             </If>
 
             <Text class={"text-base font-semibold " + look.text.danger}>Initialize database</Text>
-            <Text class={"text-sm " + look.text.secondary}>
+            <Text class="text-sm text-text-secondary">
               Erases all store data after saving a backup. Type INITIALIZE and enter the Master PIN.
             </Text>
             <View
@@ -753,7 +753,7 @@ export function DataSettingsTab() {
               onPress={() => initOpen.set(!initOpen())}
               class={"min-h-12 self-start px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>Initialize database</Text>
+              <Text class="text-base">Initialize database</Text>
             </View>
             <If when={initOpen()}>
               <View class="gap-2">
@@ -780,7 +780,7 @@ export function DataSettingsTab() {
                   }
                   class={"min-h-12 self-start px-4 " + look.button.secondary}
                 >
-                  <Text class={"text-base " + look.text.primary}>Continue</Text>
+                  <Text class="text-base">Continue</Text>
                 </View>
               </View>
             </If>

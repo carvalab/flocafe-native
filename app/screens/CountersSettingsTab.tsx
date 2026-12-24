@@ -9,7 +9,7 @@ import { Switch } from "../ui/Switch";
 
 const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
 
-const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const fieldLabel = "text-sm font-medium text-text-secondary";
 
 const roles = [
   { value: "ordering", label: "Ordering" },
@@ -96,11 +96,11 @@ export function CountersSettingsTab() {
       <View class={card}>
         <View class="flex-row items-center justify-between gap-3">
           <View class="flex-1 gap-1">
-            <Text class={"text-xl font-semibold " + look.text.primary}>Named counters</Text>
-            <Text class={"text-sm " + look.text.secondary}>Separate ordering and payment counters on one store.</Text>
+            <Text class="text-xl font-semibold">Named counters</Text>
+            <Text class="text-sm text-text-secondary">Separate ordering and payment counters on one store.</Text>
           </View>
           <If when={status() !== ""}>
-            <Text testID="counters-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+            <Text testID="counters-status" class="text-base text-text-secondary">{status()}</Text>
           </If>
         </View>
         <Switch
@@ -116,7 +116,7 @@ export function CountersSettingsTab() {
       <If when={enabled()}>
         <View class={card}>
           <View class="flex-row items-center justify-between">
-            <Text class={"text-base font-semibold " + look.text.primary}>Counters</Text>
+            <Text class="text-base font-semibold">Counters</Text>
             <View
               role="button"
               testID="counters-add"
@@ -124,18 +124,18 @@ export function CountersSettingsTab() {
               onPress={openAdd}
               class={"min-h-12 px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>Add counter</Text>
+              <Text class="text-base">Add counter</Text>
             </View>
           </View>
           <If when={counters().length === 0}>
-            <Text testID="counters-empty" class={"text-base " + look.text.secondary}>No counters yet.</Text>
+            <Text testID="counters-empty" class="text-base text-text-secondary">No counters yet.</Text>
           </If>
           <Each of={counters()} key={(c: any) => c.id}>
             {(c: any) => (
               <View class={switchRow}>
                 <View class="flex-1 gap-1">
-                  <Text class={"text-base " + look.text.primary}>{c().name}</Text>
-                  <Text class={"text-sm " + look.text.secondary}>
+                  <Text class="text-base">{c().name}</Text>
+                  <Text class="text-sm text-text-secondary">
                     {c().role === "combined" ? "Ordering and payment" : c().role === "payment" ? "Payment" : "Ordering"}
                     {" · "}
                     {c().isActive ? "Active" : "Inactive"}
@@ -197,7 +197,7 @@ export function CountersSettingsTab() {
                   onPress={() => formOpen.set(false)}
                   class={"min-h-12 px-4 " + look.button.secondary}
                 >
-                  <Text class={"text-base " + look.text.primary}>Cancel</Text>
+                  <Text class="text-base">Cancel</Text>
                 </View>
                 <View
                   role="button"

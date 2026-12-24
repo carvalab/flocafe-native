@@ -167,7 +167,7 @@ function App() {
                 class={"flex-1 self-stretch flex-row items-center " + chrome().titleBar}
                 style={chrome().style}
               >
-                <Text testID="screen-title" role="header" class={"text-base font-semibold " + look.text.primary}>
+                <Text testID="screen-title" role="header" class="text-base font-semibold">
                   {screenLabel()}
                 </Text>
               </TitleBar>,
@@ -193,7 +193,7 @@ function App() {
                 }
               >
                 <View testID="sidebar" class={"flex-1 gap-1 px-2 pt-2 " + chrome().sidebar}>
-                  <Text role="header" class={"px-2 py-1 text-xs font-semibold " + look.text.secondary}>
+                  <Text role="header" class="px-2 py-1 text-xs font-semibold text-text-secondary">
                     FloCafe
                   </Text>
                   {visibleRoutes().map((r) => (
@@ -219,7 +219,7 @@ function App() {
               >
                 <>
                   <View class="flex-1">
-                    <Text testID="signed-in-user" class={"text-base font-medium " + look.text.primary}>
+                    <Text testID="signed-in-user" class="text-base font-medium">
                       {user()?.name}
                     </Text>
                   </View>

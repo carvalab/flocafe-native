@@ -328,7 +328,7 @@ export function Orders() {
           />
           <View class="flex-row gap-3">
             <View class="flex-1 gap-1">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Status</Text>
+              <Text class="text-sm font-medium text-text-secondary">Status</Text>
               <Select
                 style={{ height: 44, fontSize: 16 } as any}
                 accessibilityLabel="Status"
@@ -342,7 +342,7 @@ export function Orders() {
               />
             </View>
             <View class="flex-1 gap-1">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Table</Text>
+              <Text class="text-sm font-medium text-text-secondary">Table</Text>
               <Select
                 style={{ height: 44, fontSize: 16 } as any}
                 accessibilityLabel="Table"
@@ -357,7 +357,7 @@ export function Orders() {
             </View>
           </View>
           <If when={orders().length === 0}>
-            <Text testID="orders-empty" class={"text-base " + look.text.secondary}>
+            <Text testID="orders-empty" class="text-base text-text-secondary">
               No orders match these filters.
             </Text>
           </If>
@@ -381,16 +381,16 @@ export function Orders() {
                       >
                         <View class="flex-1 gap-1">
                           <View class="flex-row items-center justify-between gap-2">
-                            <Text class={"text-base font-medium " + look.text.primary}>
+                            <Text class="text-base font-medium">
                               {o().orderNumber}
                             </Text>
-                            <Text class={"text-base font-semibold tabular-nums " + look.text.primary}>
+                            <Text class="text-base font-semibold tabular-nums">
                               {money(o().total)}
                             </Text>
                           </View>
                           <View class="flex-row items-center justify-between gap-2">
                             <View class="flex-row items-center gap-1">
-                              <Text class={"text-sm " + look.text.secondary}>
+                              <Text class="text-sm text-text-secondary">
                                 {(o().tableName ? "Table " + o().tableName + " · " : "")}
                               </Text>
                               <Text class={"rounded-full px-2 py-0.5 text-xs font-medium " + statusPill(o().status)}>
@@ -398,8 +398,8 @@ export function Orders() {
                               </Text>
                             </View>
                             <View class="flex-row items-center gap-1">
-                              <Text class={"text-sm " + look.text.secondary}>{o().createdAt.slice(0, 16)}</Text>
-                              <Text class={"text-sm " + look.text.secondary}>·</Text>
+                              <Text class="text-sm text-text-secondary">{o().createdAt.slice(0, 16)}</Text>
+                              <Text class="text-sm text-text-secondary">·</Text>
                               <Text class={"rounded-full px-2 py-0.5 text-xs font-medium " + payPill(o().paymentStatus)}>
                                 {o().paymentStatus || "unpaid"}
                               </Text>
@@ -463,20 +463,20 @@ export function Orders() {
               </Button>
             </View>
           </View>
-          <Text class={"text-sm " + look.text.secondary}>
+          <Text class="text-sm text-text-secondary">
             {(detail()?.tableName ? "Table " + detail().tableName + " · " : "") +
               detail()?.status +
               " · " +
               detail()?.createdAt.slice(0, 16)}
           </Text>
           <If when={detail()?.status === "cancelled"}>
-            <Text testID="order-cancelled-banner" class={"text-sm " + look.text.secondary}>
+            <Text testID="order-cancelled-banner" class="text-sm text-text-secondary">
               {"Cancelled " + String(detail()?.cancelledAt || "").slice(0, 16) +
                 (detail()?.cancellationReason ? " · " + detail()?.cancellationReason : "")}
             </Text>
           </If>
           <If when={note() !== ""}>
-            <Text testID="orders-reprint-note" class={"text-sm " + look.text.secondary}>
+            <Text testID="orders-reprint-note" class="text-sm text-text-secondary">
               {note()}
             </Text>
           </If>
@@ -501,11 +501,11 @@ export function Orders() {
                         <View class={"mx-4 " + look.separator} />
                       </If>
                       <View class="flex-row items-center justify-between gap-3 px-4 py-3">
-                        <Text class={"flex-1 text-base " + look.text.primary}>
+                        <Text class="flex-1 text-base">
                           {String(it().quantity)} × {it().productName}
                           {it().status && it().status !== "pending" ? " · " + it().status : ""}
                         </Text>
-                        <Text class={"text-base font-medium tabular-nums " + look.text.primary}>{money(it().total, dec)}</Text>
+                        <Text class="text-base font-medium tabular-nums">{money(it().total, dec)}</Text>
                         <If when={
                           detail()?.bill?.status !== "paid" &&
                           detail()?.bill?.status !== "partially_refunded" &&
@@ -532,26 +532,26 @@ export function Orders() {
               <View class="gap-2">
                 <View class={look.separator} />
                 <View class="flex-row justify-between gap-3">
-                  <Text class={"text-sm " + look.text.secondary}>Bill</Text>
-                  <Text testID="order-detail-bill" class={"text-sm tabular-nums " + look.text.primary}>
+                  <Text class="text-sm text-text-secondary">Bill</Text>
+                  <Text testID="order-detail-bill" class="text-sm tabular-nums">
                     {(detail()?.bill?.billNumber || "—") + " · " + (detail()?.bill?.status || "unpaid")}
                   </Text>
                 </View>
                 <View class="flex-row justify-between gap-3">
-                  <Text class={"text-sm " + look.text.secondary}>Paid</Text>
-                  <Text class={"text-sm tabular-nums " + look.text.primary}>
+                  <Text class="text-sm text-text-secondary">Paid</Text>
+                  <Text class="text-sm tabular-nums">
                     {money(detail()?.bill?.paidAmount ?? 0, dec)} / {money(detail()?.total ?? 0, dec)}
                   </Text>
                 </View>
                 <View class="flex-row justify-between gap-3">
-                  <Text class={"text-sm " + look.text.secondary}>Tax</Text>
-                  <Text class={"text-sm tabular-nums " + look.text.primary}>
+                  <Text class="text-sm text-text-secondary">Tax</Text>
+                  <Text class="text-sm tabular-nums">
                     {money(detail()?.taxAmount ?? 0, dec)}
                   </Text>
                 </View>
                 <View class="flex-row justify-between gap-3">
-                  <Text class={"text-sm " + look.text.secondary}>Discount</Text>
-                  <Text class={"text-sm tabular-nums " + look.text.primary}>
+                  <Text class="text-sm text-text-secondary">Discount</Text>
+                  <Text class="text-sm tabular-nums">
                     {money(detail()?.discountAmount ?? 0, dec)}
                   </Text>
                 </View>
@@ -564,7 +564,7 @@ export function Orders() {
                 detail()?.bill?.status !== "refunded"
               }>
                 <View class={"gap-3 p-4 " + look.card}>
-                  <Text class={"text-base font-semibold " + look.text.primary}>Take payment</Text>
+                  <Text class="text-base font-semibold">Take payment</Text>
                   <View class="flex-row flex-wrap gap-2">
                     <Each of={paymentMethods()} key={(m: any) => m.key}>
                       {(m: any) => (
@@ -600,7 +600,7 @@ export function Orders() {
                 detail()?.bill?.status !== "refunded"
               }>
                 <View class={"gap-3 p-4 " + look.card}>
-                  <Text class={"text-base font-semibold " + look.text.primary}>Order discount</Text>
+                  <Text class="text-base font-semibold">Order discount</Text>
                   <If when={!!detail()?.couponCode}>
                     <View class={"rounded-lg p-3 " + look.warning.box}>
                       <Text testID="order-discount-coupon" class={"text-sm " + look.warning.text}>
@@ -669,7 +669,7 @@ export function Orders() {
         closeTestID="cancel-order-close"
       >
         <View testID="cancel-order-panel" class="gap-3">
-          <Text class={"text-base " + look.text.secondary}>The order totals stay on record.</Text>
+          <Text class="text-base text-text-secondary">The order totals stay on record.</Text>
           <Field
             label="Cancellation reason"
             testID="cancel-order-reason"
@@ -737,7 +737,7 @@ export function Orders() {
             onChange={({ value }: any) => refundReason.set(value)}
           />
           <If when={approvers().length > 1}>
-            <Text class={"text-sm font-medium " + look.text.secondary}>Approver</Text>
+            <Text class="text-sm font-medium text-text-secondary">Approver</Text>
             <Select
               style={{ height: 44, fontSize: 16 } as any}
               accessibilityLabel="Approver"
@@ -748,7 +748,7 @@ export function Orders() {
             />
           </If>
           <If when={approvers().length === 1}>
-            <Text testID="refund-approver-name" class={"text-base " + look.text.secondary}>
+            <Text testID="refund-approver-name" class="text-base text-text-secondary">
               {"Approver: " + approvers()[0].name}
             </Text>
           </If>
@@ -771,8 +771,8 @@ export function Orders() {
           <Each of={detail()?.refunds || []} key={(r: any) => r.id}>
             {(r: any) => (
               <View class="flex-row justify-between gap-3">
-                <Text class={"text-sm " + look.text.secondary}>{r().method + " · " + (r().reason || "refund")}</Text>
-                <Text testID={"refund-row-" + r().id} class={"text-sm tabular-nums " + look.text.primary}>{money(r().amount, dec)}</Text>
+                <Text class="text-sm text-text-secondary">{r().method + " · " + (r().reason || "refund")}</Text>
+                <Text testID={"refund-row-" + r().id} class="text-sm tabular-nums">{money(r().amount, dec)}</Text>
               </View>
             )}
           </Each>

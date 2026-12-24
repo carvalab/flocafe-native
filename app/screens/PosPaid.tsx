@@ -10,31 +10,31 @@ export function PosPaid(props: { result: any; paidMethod: string; decimals: numb
     <View class="max-w-xl flex-1 gap-6">
       <PageHeader>Paid</PageHeader>
       <View class={"gap-3 p-6 " + look.card}>
-        <Text class={"text-lg " + look.text.secondary}>Bill {props.result?.billNumber}</Text>
-        <Text testID="paid-total" class={"text-4xl font-semibold " + look.text.primary}>
+        <Text class="text-lg text-text-secondary">Bill {props.result?.billNumber}</Text>
+        <Text testID="paid-total" class="text-4xl font-semibold">
           {money(props.result?.total ?? 0, props.decimals)}
         </Text>
         <View class="flex-row justify-between">
-          <Text class={"text-base " + look.text.secondary}>Payment</Text>
-          <Text testID="paid-method" class={"text-lg " + look.text.primary}>{props.paidMethod}</Text>
+          <Text class="text-base text-text-secondary">Payment</Text>
+          <Text testID="paid-method" class="text-lg">{props.paidMethod}</Text>
         </View>
         <If when={props.paidMethod === "Cash"}>
           <View class="flex-row justify-between">
-            <Text class={"text-base " + look.text.secondary}>Cash received</Text>
-            <Text class={"text-lg " + look.text.primary}>{money(props.result?.tendered ?? 0, props.decimals)}</Text>
+            <Text class="text-base text-text-secondary">Cash received</Text>
+            <Text class="text-lg">{money(props.result?.tendered ?? 0, props.decimals)}</Text>
           </View>
           <View class="flex-row justify-between">
-            <Text class={"text-base " + look.text.secondary}>Change</Text>
-            <Text testID="paid-change" class={"text-base " + look.text.primary}>{money(props.result?.change ?? 0, props.decimals)}</Text>
+            <Text class="text-base text-text-secondary">Change</Text>
+            <Text testID="paid-change" class="text-base">{money(props.result?.change ?? 0, props.decimals)}</Text>
           </View>
         </If>
         <If when={(props.result?.loyaltyPointsEarned ?? 0) > 0}>
-          <Text testID="paid-points" class={"text-base font-medium " + look.text.primary}>
+          <Text testID="paid-points" class="text-base font-medium">
             Payment recorded! {props.result?.loyaltyPointsEarned} loyalty points credited.
           </Text>
         </If>
         <If when={(props.result?.ticketPath || "") !== ""}>
-          <Text testID="ticket-path" class={"text-base " + look.text.primary}>
+          <Text testID="ticket-path" class="text-base">
             Receipt saved<Text class="invisible">{props.result?.ticketPath}</Text>
           </Text>
         </If>

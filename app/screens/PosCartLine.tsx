@@ -13,12 +13,12 @@ export function PosCartLine(props: {
   return (
     <View class={"flex-row items-center justify-between gap-2 px-2 py-2 " + look.row}>
       <View class="flex-1">
-        <Text class={"text-base font-medium " + look.text.primary}>
+        <Text class="text-base font-medium">
           {props.name}{item().variantName ? " (" + item().variantName + ")" : ""}
         </Text>
         <Each of={item().addons || []} key={(a: any) => a.id}>
           {(a: any) => (
-            <Text class={"text-sm " + look.text.secondary}>
+            <Text class="text-sm text-text-secondary">
               + {a().name}{a().quantity > 1 ? " x" + a().quantity : ""}
             </Text>
           )}
@@ -32,7 +32,7 @@ export function PosCartLine(props: {
         >
           −
         </Chip>
-        <Text testID={"qty-" + item().key} class={"w-8 text-center text-lg " + look.text.primary}>{item().quantity}</Text>
+        <Text testID={"qty-" + item().key} class="w-8 text-center text-lg">{item().quantity}</Text>
         <Chip
           testID={"plus-" + item().key}
           accessibilityLabel="Increase quantity"

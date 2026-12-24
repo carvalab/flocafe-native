@@ -52,8 +52,8 @@ same frame and never waits for a transition.
 1. Compose token strings, do not replace them: `"flex-1 " + look.card`.
    Later Tailwind utilities in the string win, so a screen can add spacing or
    size after a token (`"min-h-14 " + look.button.primary`).
-2. Use `look.text.primary` for headings and body, `secondary` for supporting
-   text, `muted` for hints. Never use a soft grey for the main body on a dark
+2. Headings and body need no colour class. Use `text-text-secondary` for supporting
+   text, `text-text-muted` for hints. Never use a soft grey for the main body on a dark
    or light ground.
 3. Pressable things use a token button, chip or row. Do not invent new
    `active:` colors; the token already has the same-frame press state.
@@ -85,9 +85,9 @@ After:
 
 ```tsx
 <View class={"gap-2 p-5 " + look.card}>
-  <Text class={"text-lg " + look.text.secondary}>Choose a staff member.</Text>
+  <Text class="text-lg text-text-secondary">Choose a staff member.</Text>
   <View class={"flex-row items-center justify-between px-4 py-3 " + look.row}>
-    <Text class={"text-lg font-medium " + look.text.primary}>{u().name}</Text>
+    <Text class="text-lg font-medium">{u().name}</Text>
   </View>
 </View>
 ```
@@ -125,7 +125,7 @@ After:
 <DialogIn class={"w-full max-w-lg gap-4 p-6 " + look.dialog}>
 ```
 
-Inside a `Sheet`, put `look.sheet` on the inner panel and use `look.text.primary`
-for its title and `look.button.secondary` for the round close control
+Inside a `Sheet`, put `look.sheet` on the inner panel, leave its title without a colour
+class, and use `look.button.secondary` for the round close control
 (`PosDiscountSheet.tsx`, `Orders.tsx`, `Cash.tsx`). `DialogIn` animates the
 panel over 150 ms and at 0 ms when reduce motion is on.

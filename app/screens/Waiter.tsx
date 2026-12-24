@@ -308,7 +308,7 @@ export function Waiter(props: { onSignOut: () => void }) {
               accessibilityLabel="Back to tables"
               onPress={backToTables}
             >
-              <Text class={"text-base " + look.text.secondary}>Tables</Text>
+              <Text class="text-base text-text-secondary">Tables</Text>
             </Button>
           </If>
           <PageHeader testID="waiter-title">
@@ -351,7 +351,7 @@ export function Waiter(props: { onSignOut: () => void }) {
             <Scroll class={wide() ? "w-60" : "flex-1"}>
               <View class="gap-3 p-3">
                 <If when={!wide()}>
-                  <Text class={"text-base " + look.text.secondary}>Tap a table to open its order.</Text>
+                  <Text class="text-base text-text-secondary">Tap a table to open its order.</Text>
                 </If>
                 <View class={tableCols()}>
                   <Each of={tables()} key={(t: any) => t.id}>
@@ -363,7 +363,7 @@ export function Waiter(props: { onSignOut: () => void }) {
                         onPress={() => openTable(t())}
                       >
                         <View class="min-h-16 flex-1 justify-center gap-1">
-                          <Text class={"text-xl font-medium " + look.text.primary}>
+                          <Text class="text-xl font-medium">
                             Table {t().number}
                           </Text>
                           <If when={openForTable(t().id) !== null}>
@@ -372,7 +372,7 @@ export function Waiter(props: { onSignOut: () => void }) {
                             </Text>
                           </If>
                           <If when={openForTable(t().id) === null}>
-                            <Text testID={"waiter-table-state-" + t().number} class={"text-base " + look.text.secondary}>
+                            <Text testID={"waiter-table-state-" + t().number} class="text-base text-text-secondary">
                               Available
                             </Text>
                           </If>
@@ -392,7 +392,7 @@ export function Waiter(props: { onSignOut: () => void }) {
               <If when={currentOrder() !== null}>
                 <View testID="waiter-order" class={"gap-2 p-3 " + look.card}>
                   <View class="flex-row items-center justify-between">
-                    <Text class={"text-lg font-semibold " + look.text.primary}>
+                    <Text class="text-lg font-semibold">
                       Order {currentOrder().orderNumber}
                     </Text>
                     <Text testID="waiter-order-status" class={statusClass(currentOrder().status)}>
@@ -404,7 +404,7 @@ export function Waiter(props: { onSignOut: () => void }) {
                       <View testID={"waiter-item-" + it().id} class="gap-1">
                         <View class={look.separator} />
                         <View class="flex-row items-center justify-between gap-2">
-                          <Text class={"flex-1 text-base font-medium " + look.text.primary}>
+                          <Text class="flex-1 text-base font-medium">
                             {String(it().quantity)} × {it().productName}
                             {it().variantName ? " (" + it().variantName + ")" : ""}
                           </Text>
@@ -423,10 +423,10 @@ export function Waiter(props: { onSignOut: () => void }) {
                           </If>
                         </View>
                         <Each of={it().addons || []} key={(a: string) => a}>
-                          {(a: any) => <Text class={"text-sm " + look.text.secondary}>+ {a()}</Text>}
+                          {(a: any) => <Text class="text-sm text-text-secondary">+ {a()}</Text>}
                         </Each>
                         <If when={it().specialInstructions}>
-                          <Text testID={"waiter-item-note-" + it().id} class={"text-sm italic " + look.text.secondary}>
+                          <Text testID={"waiter-item-note-" + it().id} class="text-sm italic text-text-secondary">
                             {it().specialInstructions}
                           </Text>
                         </If>
@@ -475,8 +475,8 @@ export function Waiter(props: { onSignOut: () => void }) {
                         onPress={() => productTap(p())}
                       >
                         <View class="min-h-20 flex-1 justify-center gap-1">
-                          <Text class={"text-base font-medium " + look.text.primary}>{p().name}</Text>
-                          <Text class={"text-base " + look.text.secondary}>{money(Number(p().price || 0), decimals)}</Text>
+                          <Text class="text-base font-medium">{p().name}</Text>
+                          <Text class="text-base text-text-secondary">{money(Number(p().price || 0), decimals)}</Text>
                         </View>
                       </ListRow>
                     )}
@@ -486,18 +486,18 @@ export function Waiter(props: { onSignOut: () => void }) {
 
               <If when={draft().length > 0}>
                 <View class={"gap-2 p-3 " + look.card}>
-                  <Text class={"text-base font-semibold " + look.text.primary}>New items</Text>
+                  <Text class="text-base font-semibold">New items</Text>
                   <Each of={draft()} key={(c: Line) => c.key}>
                     {(c: any) => (
                       <View class="gap-2">
                         <View class={look.separator} />
-                        <Text class={"text-base " + look.text.primary}>
+                        <Text class="text-base">
                           {c().name}
                           {c().variantName ? " (" + c().variantName + ")" : ""}
                         </Text>
                         <Each of={c().addons || []} key={(a: CartAddon) => a.id}>
                           {(a: any) => (
-                            <Text class={"text-sm " + look.text.secondary}>
+                            <Text class="text-sm text-text-secondary">
                               + {a().name}
                               {a().quantity > 1 ? " x" + a().quantity : ""}
                             </Text>
@@ -518,9 +518,9 @@ export function Waiter(props: { onSignOut: () => void }) {
                               accessibilityLabel="Decrease quantity"
                               onPress={() => changeQty(c().key, -1)}
                             >
-                              <Text class={"text-2xl " + look.text.primary}>−</Text>
+                              <Text class="text-2xl">−</Text>
                             </Button>
-                            <Text testID={"waiter-qty-" + c().key} class={"w-8 text-center text-lg " + look.text.primary}>
+                            <Text testID={"waiter-qty-" + c().key} class="w-8 text-center text-lg">
                               {c().quantity}
                             </Text>
                             <Button
@@ -529,10 +529,10 @@ export function Waiter(props: { onSignOut: () => void }) {
                               accessibilityLabel="Increase quantity"
                               onPress={() => changeQty(c().key, 1)}
                             >
-                              <Text class={"text-2xl " + look.text.primary}>+</Text>
+                              <Text class="text-2xl">+</Text>
                             </Button>
                           </View>
-                          <Text class={"text-base font-medium " + look.text.primary}>
+                          <Text class="text-base font-medium">
                             {money(lineTotal(c()), decimals)}
                           </Text>
                           <Button
@@ -561,8 +561,8 @@ export function Waiter(props: { onSignOut: () => void }) {
           <View class={look.separator} />
           <View class="gap-2 px-3 py-3">
             <View class="flex-row items-center justify-between">
-              <Text class={"text-base " + look.text.secondary}>New items · {money(draftTotal(), decimals)}</Text>
-              <Text class={"text-base font-medium " + look.text.secondary}>Pay at the counter</Text>
+              <Text class="text-base text-text-secondary">New items · {money(draftTotal(), decimals)}</Text>
+              <Text class="text-base font-medium text-text-secondary">Pay at the counter</Text>
             </View>
             <View class="min-h-14">
               <Button

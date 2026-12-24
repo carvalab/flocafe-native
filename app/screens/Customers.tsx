@@ -9,7 +9,7 @@ import { Field } from "../ui/Field";
 import { ListRow } from "../ui/ListRow";
 import { PageHeader } from "../ui/PageHeader";
 
-const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
+const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs text-text-secondary dark:text-text-secondary";
 
 export function Customers() {
   refreshMoneyFormat();
@@ -113,7 +113,7 @@ export function Customers() {
     <View testID="customers-screen" class="flex-1 gap-4">
       <PageHeader testID="customers-title">Customers</PageHeader>
       <If when={status() !== ""}>
-        <Text testID="customers-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
+        <Text testID="customers-status" class="text-sm text-text-secondary">{status()}</Text>
       </If>
       <If when={error() !== ""}>
         <ErrorBanner testID="customers-error" text={error()} />
@@ -136,7 +136,7 @@ export function Customers() {
             </Button>
           </View>
           <If when={rows().length === 0}>
-            <Text testID="customers-empty" class={"text-base " + look.text.secondary}>No customers found.</Text>
+            <Text testID="customers-empty" class="text-base text-text-secondary">No customers found.</Text>
           </If>
           <Scroll class="flex-1">
             <If when={rows().length > 0}>
@@ -154,8 +154,8 @@ export function Customers() {
                     >
                       <View class="flex-1 gap-1">
                       <View class="flex-row items-center justify-between gap-2">
-                        <Text class={"flex-1 text-base font-medium " + look.text.primary}>{c().name}</Text>
-                        <Text class={"text-sm tabular-nums " + look.text.secondary}>{c().phone ? c().phone : c().email}</Text>
+                        <Text class="flex-1 text-base font-medium">{c().name}</Text>
+                        <Text class="text-sm tabular-nums text-text-secondary">{c().phone ? c().phone : c().email}</Text>
                       </View>
                       <View class="flex-row flex-wrap items-center gap-2 pt-1">
                         <Text class={pill}>{c().visits === 1 ? "1 visit" : c().visits + " visits"}</Text>
@@ -179,17 +179,17 @@ export function Customers() {
         <View testID="customers-detail" class={"max-w-3xl flex-1 gap-4 p-5 " + look.card}>
           <View class="flex-row items-start justify-between gap-3">
             <View class="flex-1 gap-1">
-              <Text testID="customers-detail-name" class={"text-xl font-semibold " + look.text.primary}>
+              <Text testID="customers-detail-name" class="text-xl font-semibold">
                 {detail()?.name}
               </Text>
-              <Text class={"text-sm " + look.text.secondary}>
+              <Text class="text-sm text-text-secondary">
                 {[detail()?.phone, detail()?.email].filter((v: any) => v).join(" · ")}
               </Text>
               <If when={detail()?.address !== ""}>
-                <Text class={"text-sm " + look.text.secondary}>{detail()?.address}</Text>
+                <Text class="text-sm text-text-secondary">{detail()?.address}</Text>
               </If>
               <If when={detail()?.notes !== ""}>
-                <Text class={"text-sm " + look.text.secondary}>Notes: {detail()?.notes}</Text>
+                <Text class="text-sm text-text-secondary">Notes: {detail()?.notes}</Text>
               </If>
             </View>
             <View class="flex-row gap-2">
@@ -220,9 +220,9 @@ export function Customers() {
           </View>
           <Scroll class="flex-1">
             <View class="gap-3 pb-3 pr-1">
-              <Text class={"text-base font-semibold " + look.text.primary}>Order history</Text>
+              <Text class="text-base font-semibold">Order history</Text>
               <If when={(detail()?.recentOrders || []).length === 0}>
-                <Text testID="customers-no-orders" class={"text-base " + look.text.secondary}>No orders yet.</Text>
+                <Text testID="customers-no-orders" class="text-base text-text-secondary">No orders yet.</Text>
               </If>
               <If when={(detail()?.recentOrders || []).length > 0}>
               <View class={"overflow-hidden " + look.card}>
@@ -234,10 +234,10 @@ export function Customers() {
                       </If>
                       <View class="flex-row items-center justify-between gap-2 px-4 py-3">
                         <View class="flex-1 gap-1">
-                          <Text class={"text-base font-medium " + look.text.primary}>{o().orderNumber || "#" + o().id}</Text>
-                          <Text class={"text-sm " + look.text.secondary}>{o().createdAt} · {o().status}</Text>
+                          <Text class="text-base font-medium">{o().orderNumber || "#" + o().id}</Text>
+                          <Text class="text-sm text-text-secondary">{o().createdAt} · {o().status}</Text>
                         </View>
-                        <Text class={"text-base tabular-nums " + look.text.primary}>{money(o().total)}</Text>
+                        <Text class="text-base tabular-nums">{money(o().total)}</Text>
                       </View>
                     </View>
                   )}
@@ -245,15 +245,15 @@ export function Customers() {
               </View>
               </If>
               <If when={(detail()?.loyaltyHistory || []).length > 0}>
-                <Text class={"pt-1 text-base font-semibold " + look.text.primary}>Loyalty</Text>
+                <Text class="pt-1 text-base font-semibold">Loyalty</Text>
               </If>
               <Each of={detail()?.loyaltyHistory || []} key={(e: any) => e.createdAt + e.type + String(e.amount)}>
                 {(e: any) => (
                   <View class="flex-row items-center justify-between gap-2 px-1 py-2">
-                    <Text class={"flex-1 text-sm " + look.text.secondary}>
+                    <Text class="flex-1 text-sm text-text-secondary">
                       {e().type} · {e().description || e().createdAt}
                     </Text>
-                    <Text class={"text-sm tabular-nums " + look.text.primary}>
+                    <Text class="text-sm tabular-nums">
                       {e().type === "credit" ? "+" : "-"}{e().amount} pts
                     </Text>
                   </View>
@@ -266,7 +266,7 @@ export function Customers() {
 
       <If when={mode() === "edit"}>
         <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {cID() === "" ? "New customer" : "Edit customer"}
           </Text>
           <Scroll class="flex-1">

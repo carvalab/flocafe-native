@@ -74,7 +74,7 @@ function buttonTextClass(variant: string, disabled: boolean) {
   if (variant === "link") return look.type.body + " " + weight + " underline " + currentAccent().text;
   if (variant === "primary") return look.type.body + " " + weight + " " + tokenTextClasses(currentAccent().primary);
   if (variant === "destructive") return look.type.body + " " + weight + " " + tokenTextClasses(look.button.destructive);
-  return look.type.body + " " + weight + " " + look.text.primary;
+  return look.type.body + " " + weight;
 }
 
 // The shared button: variant selects the per-OS look, the button owns the

@@ -15,7 +15,7 @@ const (
 	a11yKnownCeiling     = 40  // docs/ux/a11y.md: len(a11yKnown)
 	probeFailuresCeiling = 74  // docs/ux/layout-probe.md: failure lines
 	rawControlsCeiling   = 96  // docs/ux/raw-controls.md: total of all files
-	lookReadsCeiling     = 907 // look.* reads in screens and app roots (docs/ux/architecture.md)
+	lookReadsCeiling     = 360 // look.* reads in screens and app roots (docs/ux/architecture.md)
 )
 
 func TestKnownListsNeverGrow(t *testing.T) {

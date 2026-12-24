@@ -27,7 +27,7 @@ const roleOptions = [
   { value: "chef", label: "Chef" },
 ];
 
-const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
+const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs text-text-secondary dark:text-text-secondary";
 
 function roleLabel(role: string) {
   const found = roleOptions.find((r) => r.value === role);
@@ -269,7 +269,7 @@ export function Staff() {
     <View testID="staff-screen" class="flex-1 gap-4">
       <PageHeader testID="staff-title">Staff</PageHeader>
       <If when={status() !== ""}>
-        <Text testID="staff-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
+        <Text testID="staff-status" class="text-sm text-text-secondary">{status()}</Text>
       </If>
       <If when={error() !== ""}>
         <ErrorBanner testID="staff-error" text={error()} />
@@ -297,7 +297,7 @@ export function Staff() {
             </Button>
           </View>
           <If when={shown().length === 0}>
-            <Text testID="staff-empty" class={"text-base " + look.text.secondary}>No staff found.</Text>
+            <Text testID="staff-empty" class="text-base text-text-secondary">No staff found.</Text>
           </If>
           <Scroll class="flex-1">
             <If when={shown().length > 0}>
@@ -315,10 +315,10 @@ export function Staff() {
                     >
                       <View class="flex-1 gap-1">
                       <View class="flex-row items-center justify-between gap-2">
-                        <Text class={"flex-1 text-base font-medium " + look.text.primary}>{m().name}</Text>
-                        <Text class={"text-sm " + look.text.secondary}>{roleLabel(m().role)}</Text>
+                        <Text class="flex-1 text-base font-medium">{m().name}</Text>
+                        <Text class="text-sm text-text-secondary">{roleLabel(m().role)}</Text>
                       </View>
-                      <Text class={"text-sm " + look.text.secondary}>{m().email}</Text>
+                      <Text class="text-sm text-text-secondary">{m().email}</Text>
                       <View class="flex-row flex-wrap items-center gap-2 pt-1">
                         <If when={m().hasPIN}>
                           <Text class={pill}>PIN set</Text>
@@ -343,7 +343,7 @@ export function Staff() {
 
       <If when={mode() === "edit"}>
         <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {sID() === "" ? "New staff" : "Edit staff"}
           </Text>
           <Scroll class="flex-1">
@@ -374,7 +374,7 @@ export function Staff() {
               <If when={advanced()}>
                 <View class={"gap-3 p-4 " + look.card}>
                   <View class="gap-1">
-                    <Text class={"text-sm font-medium " + look.text.secondary}>Role</Text>
+                    <Text class="text-sm font-medium text-text-secondary">Role</Text>
                     <Select
                       style={{ height: 44, fontSize: 16 } as any}
                       accessibilityLabel="Role"
@@ -460,7 +460,7 @@ export function Staff() {
 
       <If when={mode() === "resetPin" || mode() === "resetPassword"}>
         <View class={"max-w-md gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {mode() === "resetPin" ? "Reset PIN" : "Reset password"}
           </Text>
           <Field
@@ -496,9 +496,9 @@ export function Staff() {
 
       <If when={mode() === "history"}>
         <View class={"max-w-2xl flex-1 gap-3 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>Staff history</Text>
+          <Text class="text-xl font-semibold">Staff history</Text>
           <If when={history().length === 0}>
-            <Text testID="staff-history-empty" class={"text-base " + look.text.secondary}>No history yet.</Text>
+            <Text testID="staff-history-empty" class="text-base text-text-secondary">No history yet.</Text>
           </If>
           <Scroll class="flex-1">
             <If when={history().length > 0}>
@@ -510,10 +510,10 @@ export function Staff() {
                       <View class={"mx-4 " + look.separator} />
                     </If>
                     <View class="gap-1 px-4 py-3">
-                      <Text class={"text-base font-medium " + look.text.primary}>{e.action}</Text>
-                      <Text class={"text-sm " + look.text.secondary}>{e.at + " · " + e.actor}</Text>
+                      <Text class="text-base font-medium">{e.action}</Text>
+                      <Text class="text-sm text-text-secondary">{e.at + " · " + e.actor}</Text>
                       <If when={!!e.details}>
-                        <Text class={"text-sm " + look.text.secondary}>{e.details}</Text>
+                        <Text class="text-sm text-text-secondary">{e.details}</Text>
                       </If>
                     </View>
                   </View>
@@ -558,7 +558,7 @@ export function Staff() {
               Staff exceptions
             </Chip>
             <If when={mStatus() !== ""}>
-              <Text testID="staff-roles-status" class={"text-sm " + look.text.secondary}>{mStatus()}</Text>
+              <Text testID="staff-roles-status" class="text-sm text-text-secondary">{mStatus()}</Text>
             </If>
             <Button variant="primary" testID="staff-roles-save" accessibilityLabel="Save changes" onPress={saveMatrix}>
               Save changes
@@ -601,8 +601,8 @@ export function Staff() {
                     </If>
                     <View class="flex-row items-center justify-between gap-3 px-4 py-3">
                       <View class="flex-1">
-                        <Text class={"text-base " + look.text.primary}>{p().permissionId}</Text>
-                        <Text class={"text-xs " + look.text.secondary}>
+                        <Text class="text-base">{p().permissionId}</Text>
+                        <Text class="text-xs text-text-secondary">
                           {p().area + " · " + (p().allowed ? "Allowed" : "Denied") + " · " + p().source}
                         </Text>
                       </View>

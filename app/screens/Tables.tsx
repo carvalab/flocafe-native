@@ -237,7 +237,7 @@ export function Tables() {
       </View>
       <If when={canManage && t.active}>
         <View class="flex-row items-center gap-2">
-          <Text class={"text-sm " + look.text.secondary}>Status</Text>
+          <Text class="text-sm text-text-secondary">Status</Text>
           <View class="w-40">
             <Select
               style={{ height: 44, fontSize: 14 } as any}
@@ -257,24 +257,24 @@ export function Tables() {
     <If when={t.activeOrder !== null && t.activeOrder !== undefined}>
       <View class={"gap-1 p-2 " + look.card}>
         <View class="flex-row flex-wrap items-center justify-between gap-2">
-          <Text class={"text-sm font-semibold " + look.text.primary}>
+          <Text class="text-sm font-semibold">
             #{t.activeOrder.orderNumber}
           </Text>
-          <Text class={"text-sm font-semibold " + look.text.primary}>
+          <Text class="text-sm font-semibold">
             {money(Number(t.activeOrder.total || 0))}
           </Text>
         </View>
-        <Text class={"text-xs " + look.text.secondary}>{t.activeOrder.status}</Text>
+        <Text class="text-xs text-text-secondary">{t.activeOrder.status}</Text>
         <Each of={(t.activeOrder.items || []).slice(0, 3)} key={(it: any) => String(it.id)}>
           {(it: any) => (
             <View class="flex-row items-center justify-between gap-2">
-              <Text class={"flex-1 line-clamp-2 text-xs " + look.text.primary}>{it().productName}</Text>
-              <Text class={"text-xs " + look.text.secondary}>×{it().quantity}</Text>
+              <Text class="flex-1 line-clamp-2 text-xs">{it().productName}</Text>
+              <Text class="text-xs text-text-secondary">×{it().quantity}</Text>
             </View>
           )}
         </Each>
         <If when={(t.activeOrder.items || []).length > 3}>
-          <Text class={"text-xs " + look.text.secondary}>+{(t.activeOrder.items || []).length - 3} more</Text>
+          <Text class="text-xs text-text-secondary">+{(t.activeOrder.items || []).length - 3} more</Text>
         </If>
       </View>
     </If>
@@ -287,7 +287,7 @@ export function Tables() {
         <ErrorBanner testID="tables-error" text={error()} />
       </If>
       <If when={status() !== ""}>
-        <Text testID="tables-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+        <Text testID="tables-status" class="text-base text-text-secondary">{status()}</Text>
       </If>
 
       <If when={mode() === "list"}>
@@ -327,7 +327,7 @@ export function Tables() {
 
           <If when={moving() !== null}>
             <View testID="tables-move-form" class={"max-w-xl gap-3 p-4 " + look.card}>
-              <Text class={"text-lg font-medium " + look.text.primary}>
+              <Text class="text-lg font-medium">
                 Move order from table {moving()?.number}
               </Text>
               <Select
@@ -348,7 +348,7 @@ export function Tables() {
           </If>
 
           <If when={shownTables().length === 0}>
-            <Text testID="tables-empty" class={"text-base " + look.text.secondary}>No tables yet.</Text>
+            <Text testID="tables-empty" class="text-base text-text-secondary">No tables yet.</Text>
           </If>
 
           <Scroll class="flex-1">
@@ -360,17 +360,17 @@ export function Tables() {
                     class={view() === "floor" ? card : card + " max-w-3xl"}
                   >
                     <View class="flex-row flex-wrap items-center gap-2">
-                      <Text class={"text-lg font-semibold " + look.text.primary}>
+                      <Text class="text-lg font-semibold">
                         Table {t().number}
                       </Text>
-                      <Text class={"text-sm " + look.text.secondary}>· {t().capacity} seats</Text>
+                      <Text class="text-sm text-text-secondary">· {t().capacity} seats</Text>
                       <If when={floorOf(t()) !== "" || String(t().section || "") !== ""}>
-                        <Text class={"shrink line-clamp-2 text-xs " + look.text.secondary}>
+                        <Text class="shrink line-clamp-2 text-xs text-text-secondary">
                           {[floorOf(t()), String(t().section || "")].filter(Boolean).join(" · ")}
                         </Text>
                       </If>
                       <If when={!t().active}>
-                        <Text class={"text-xs " + look.text.muted}>Archived</Text>
+                        <Text class="text-xs text-text-muted">Archived</Text>
                       </If>
                     </View>
                     {view() === "list" ? renderOrder(t()) : null}
@@ -393,7 +393,7 @@ export function Tables() {
 
       <If when={mode() === "form"}>
         <View class={"max-w-xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {tID() === "" ? "Add table" : "Edit table"}
           </Text>
           <Field label="Name" testID="table-form-name" value={tName()} onChange={({ value }: any) => tName.set(value)} />

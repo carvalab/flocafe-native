@@ -12,7 +12,7 @@ const actionLink = "min-h-11 justify-center px-3 py-3 " + look.row;
 const chipOn = look.chip.on;
 const chipOff = look.chip.off;
 const chipOnText = "text-base font-medium " + look.text.onAccent;
-const chipOffText = "text-base font-medium " + look.text.primary;
+const chipOffText = "text-base font-medium";
 const optRow = "min-h-12 flex-row items-center justify-between gap-3 px-4 py-3 " + look.row + " " + look.card;
 const linkRow = "min-h-11 justify-center self-start px-3 py-3 " + look.row;
 const field = "py-3 " + look.input;
@@ -252,10 +252,10 @@ export function TaxSection() {
   return (
     <View testID="tax-section" class={"max-w-2xl gap-4 p-5 " + look.card}>
       <View class="flex-row items-center justify-between gap-2">
-        <Text class={"text-xl font-semibold " + look.text.primary}>Tax</Text>
+        <Text class="text-xl font-semibold">Tax</Text>
         <View class="flex-row items-center gap-3">
           <If when={status() !== ""}>
-            <Text testID="tax-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+            <Text testID="tax-status" class="text-base text-text-secondary">{status()}</Text>
           </If>
           <View
             role="button"
@@ -268,7 +268,7 @@ export function TaxSection() {
           </View>
         </View>
       </View>
-      <Text class={"text-sm " + look.text.secondary}>
+      <Text class="text-sm text-text-secondary">
         Rates, groups, overrides and inclusive pricing for this store.
       </Text>
 
@@ -288,7 +288,7 @@ export function TaxSection() {
               onPress={() => confirmReplace.set(false)}
               class={"min-h-12 px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>Cancel</Text>
+              <Text class="text-base">Cancel</Text>
             </View>
             <View
               role="button"
@@ -332,7 +332,7 @@ export function TaxSection() {
           <Text class={mode() === "manual" ? chipOnText : chipOffText}>Manual</Text>
         </View>
       </View>
-      <Text testID="tax-mode-hint" class={"text-sm " + look.text.secondary}>
+      <Text testID="tax-mode-hint" class="text-sm text-text-secondary">
         {mode() === "off"
           ? "Tax is off. Prices have no tax."
           : mode() === "official"
@@ -444,7 +444,7 @@ export function TaxSection() {
 
           <View class={look.separator} />
           <View class="gap-2">
-            <Text class={"text-base font-medium " + look.text.primary}>Default group</Text>
+            <Text class="text-base font-medium">Default group</Text>
             {[
               { key: "product", label: "New products" },
               { key: "packaging", label: "Packaging charges" },
@@ -452,7 +452,7 @@ export function TaxSection() {
               { key: "serviceCharge", label: "Service charges" },
             ].map((d: any) => (
               <View class="flex-row items-center gap-2">
-                <Text class={"flex-1 text-base " + look.text.secondary}>{d.label}</Text>
+                <Text class="flex-1 text-base text-text-secondary">{d.label}</Text>
                 <View class="w-48">
                   <Select
                     style={{ height: 44, fontSize: 16, width: 192 } as any}
@@ -470,10 +470,10 @@ export function TaxSection() {
 
       <If when={mode() === "official"}>
         <View class={"gap-1 p-3 " + look.well}>
-          <Text testID="tax-pack-info" class={"text-base " + look.text.secondary}>
+          <Text testID="tax-pack-info" class="text-base text-text-secondary">
             {packID() ? "Active pack: " + packID() + " v" + packVersion() : "No active tax pack."}
           </Text>
-          <Text testID="tax-rounding-info" class={"text-sm " + look.text.secondary}>{rounding()}</Text>
+          <Text testID="tax-rounding-info" class="text-sm text-text-secondary">{rounding()}</Text>
         </View>
       </If>
 
@@ -489,11 +489,11 @@ export function TaxSection() {
 
       <If when={advanced()}>
         <View class={"gap-3 p-3 " + look.well}>
-          <Text class={"text-base font-medium " + look.text.primary}>Charge categories</Text>
+          <Text class="text-base font-medium">Charge categories</Text>
           <Each of={chargeTypes} key={(t: any) => t.key}>
             {(t: any) => (
               <View class="flex-row items-center gap-2">
-                <Text class={"flex-1 text-base " + look.text.secondary}>{t().label}</Text>
+                <Text class="flex-1 text-base text-text-secondary">{t().label}</Text>
                 <View class="w-48">
                   <Select
                     style={{ height: 44, fontSize: 16, width: 192 } as any}
@@ -507,8 +507,8 @@ export function TaxSection() {
             )}
           </Each>
 
-          <Text class={"text-base font-medium " + look.text.primary}>Overrides</Text>
-          <Text class={"text-sm " + look.text.secondary}>
+          <Text class="text-base font-medium">Overrides</Text>
+          <Text class="text-sm text-text-secondary">
             Use another tax group for one product, add-on or charge.
           </Text>
           <View class="flex-row flex-wrap items-center gap-2">
@@ -549,20 +549,20 @@ export function TaxSection() {
               onPress={addOverride}
               class={"min-h-12 px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>Add</Text>
+              <Text class="text-base">Add</Text>
             </View>
           </View>
           <If when={overrides().length === 0}>
-            <Text testID="tax-overrides-empty" class={"text-base " + look.text.secondary}>No overrides yet.</Text>
+            <Text testID="tax-overrides-empty" class="text-base text-text-secondary">No overrides yet.</Text>
           </If>
           <Each of={overrides()} key={(o: any) => o.entityType + "|" + String(o.entityId || "")}>
             {(o: any) => (
               <View class={"flex-row items-center justify-between gap-2 px-3 py-2 " + look.row + " " + look.card}>
                 <View class="flex-1">
-                  <Text class={"text-base " + look.text.primary}>
+                  <Text class="text-base">
                     {(o().entityName || o().entityType) + " → " + categoryLabel(o().categoryId)}
                   </Text>
-                  <Text class={"text-xs " + look.text.muted}>{o().entityType}</Text>
+                  <Text class="text-xs text-text-muted">{o().entityType}</Text>
                 </View>
                 <View
                   role="button"
@@ -576,9 +576,9 @@ export function TaxSection() {
               </View>
             )}
           </Each>
-          <Text testID="tax-rounding-info" class={"text-sm " + look.text.secondary}>{rounding()}</Text>
+          <Text testID="tax-rounding-info" class="text-sm text-text-secondary">{rounding()}</Text>
           <If when={publisher() !== ""}>
-            <Text class={"text-sm " + look.text.secondary}>
+            <Text class="text-sm text-text-secondary">
               {"Pack: " + packID() + " v" + packVersion() + " (" + publisher() + ")"}
             </Text>
           </If>

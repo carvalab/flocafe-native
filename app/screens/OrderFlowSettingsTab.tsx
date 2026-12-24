@@ -8,7 +8,7 @@ import { look } from "../ui/look";
 import { Switch } from "../ui/Switch";
 import { Button as KitButton } from "../ui/Button";
 
-const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const fieldLabel = "text-sm font-medium text-text-secondary";
 
 const resetPeriods = [
   { value: "daily", label: "Every day" },
@@ -105,7 +105,7 @@ export function OrderFlowSettingsTab() {
     <View testID="orderflow-section" class="max-w-2xl gap-4">
       <View class="flex-row items-center justify-end gap-3">
         <If when={status() !== ""}>
-          <Text testID="orderflow-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+          <Text testID="orderflow-status" class="text-base text-text-secondary">{status()}</Text>
         </If>
         <View
           role="button"
@@ -122,7 +122,7 @@ export function OrderFlowSettingsTab() {
       </If>
 
       <View class={card}>
-        <Text class={"text-xl font-semibold " + look.text.primary}>Order numbers</Text>
+        <Text class="text-xl font-semibold">Order numbers</Text>
         <View class="gap-2">
           <Text class={fieldLabel}>Prefix</Text>
           <Input
@@ -166,7 +166,7 @@ export function OrderFlowSettingsTab() {
 
       <If when={advanced()}>
         <View class={card}>
-          <Text class={"text-base font-semibold " + look.text.primary}>Invoice numbers</Text>
+          <Text class="text-base font-semibold">Invoice numbers</Text>
           <View class="gap-2">
             <Text class={fieldLabel}>Prefix</Text>
             <Input
@@ -230,7 +230,7 @@ export function OrderFlowSettingsTab() {
               placeholder="00:00"
               onChange={({ value }: any) => dayStart.set(value)}
             />
-            <Text class={"text-sm " + look.text.secondary}>From 00:00 to 11:59. Sales after midnight count to this day.</Text>
+            <Text class="text-sm text-text-secondary">From 00:00 to 11:59. Sales after midnight count to this day.</Text>
           </View>
         </View>
       </If>

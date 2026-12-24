@@ -8,7 +8,7 @@ import { look } from "../ui/look";
 import { Switch } from "../ui/Switch";
 const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
 
-const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const fieldLabel = "text-sm font-medium text-text-secondary";
 
 const modes = [
   { value: "percentage", label: "Percentage only" },
@@ -63,7 +63,7 @@ export function DiscountsSettingsTab() {
     <View testID="discounts-section" class="max-w-2xl gap-4">
       <View class="flex-row items-center justify-end gap-3">
         <If when={status() !== ""}>
-          <Text testID="discounts-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+          <Text testID="discounts-status" class="text-base text-text-secondary">{status()}</Text>
         </If>
         <View
           role="button"
@@ -80,7 +80,7 @@ export function DiscountsSettingsTab() {
       </If>
 
       <View class={card}>
-        <Text class={"text-xl font-semibold " + look.text.primary}>Discount limits</Text>
+        <Text class="text-xl font-semibold">Discount limits</Text>
         <View class="gap-2">
           <Text class={fieldLabel}>Discount type</Text>
           <Select
@@ -101,7 +101,7 @@ export function DiscountsSettingsTab() {
               keyboardType="decimal-pad"
               onChange={({ value }: any) => maxPct.set(value)}
             />
-            <Text class={"text-sm " + look.text.secondary}>From 1% to 100%.</Text>
+            <Text class="text-sm text-text-secondary">From 1% to 100%.</Text>
           </View>
         </If>
         <If when={mode() === "flat" || mode() === "both"}>
@@ -114,7 +114,7 @@ export function DiscountsSettingsTab() {
               keyboardType="decimal-pad"
               onChange={({ value }: any) => maxAmount.set(value)}
             />
-            <Text class={"text-sm " + look.text.secondary}>0 means no limit.</Text>
+            <Text class="text-sm text-text-secondary">0 means no limit.</Text>
           </View>
         </If>
         <If when={mode() !== "none"}>

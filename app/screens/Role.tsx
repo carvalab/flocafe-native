@@ -120,7 +120,7 @@ export function RoleGate(props: { initial: string }) {
 
         <If when={posSaved()}>
           <View testID="role-pos-saved" class={"gap-3 p-5 " + look.card}>
-            <Text class={"text-lg " + look.text.primary}>
+            <Text class="text-lg">
               POS hub selected. Restart the app to start the hub.
             </Text>
           </View>
@@ -128,7 +128,7 @@ export function RoleGate(props: { initial: string }) {
 
         <If when={role() === "" && !posSaved()}>
           <View class={"gap-3 p-5 " + look.card}>
-            <Text class={"text-lg " + look.text.secondary}>Choose this device's role.</Text>
+            <Text class="text-lg text-text-secondary">Choose this device's role.</Text>
             <Button variant="primary" testID="role-pick-pos" onPress={() => pick("pos")}>POS hub</Button>
             <Button variant="secondary" testID="role-pick-waiter" onPress={() => pick("waiter")}>Waiter</Button>
             <Button variant="secondary" testID="role-pick-kitchen" onPress={() => pick("kitchen")}>Kitchen</Button>
@@ -141,7 +141,7 @@ export function RoleGate(props: { initial: string }) {
             class={signedIn() ? "w-full flex-1" : "w-full flex-1 gap-4 p-5 " + look.card}
           >
             <If when={!signedIn()}>
-              <Text testID="role-label" class={"text-xl font-semibold " + look.text.primary}>
+              <Text testID="role-label" class="text-xl font-semibold">
                 {role() === "waiter" ? "Waiter" : "Kitchen"}
               </Text>
             </If>
@@ -166,7 +166,7 @@ export function RoleGate(props: { initial: string }) {
                 </View>
               </View>
               <If when={hub() !== null}>
-                <Text testID="role-hub-status" class={"text-base " + look.text.secondary}>
+                <Text testID="role-hub-status" class="text-base text-text-secondary">
                   {hub()?.error
                     ? hub()?.error
                     : (hub()?.base || "") + " (" + (hub()?.source || "") + ")"}
@@ -175,7 +175,7 @@ export function RoleGate(props: { initial: string }) {
 
               <If when={users().length > 0}>
                 <View class="gap-2">
-                  <Text class={"text-base " + look.text.secondary}>Who are you?</Text>
+                  <Text class="text-base text-text-secondary">Who are you?</Text>
                   {users().map((u) => (
                     <Chip
                       testID={"role-pick-user-" + u.id}
@@ -218,7 +218,7 @@ export function RoleGate(props: { initial: string }) {
                 <Waiter onSignOut={leave} />
               </If>
               <If when={role() !== "kitchen" && role() !== "waiter"}>
-                <Text testID="role-placeholder" class={"text-lg " + look.text.primary}>
+                <Text testID="role-placeholder" class="text-lg">
                   {user()?.name || user()?.id}: the {role()} screen comes in slice 2.
                 </Text>
                 <Button variant="secondary" testID="role-sign-out" onPress={leave}>Sign out</Button>

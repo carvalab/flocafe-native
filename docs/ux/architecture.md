@@ -36,6 +36,9 @@ classes (nsgo `docs/public/en/styles.md`, "Classes").
 
 A misspelt colour class fails `TestNoTSXWarnings`: NSGo logs "unknown class".
 
+A `look.*` token can carry its own `dark:text-…`, which wins in dark mode. To recolour text
+that uses one, name both: `look.chip.off + " text-text-secondary dark:text-text-secondary"`.
+
 ## Name a new theme colour
 
 Add it to `nsgoPaletteSpec` for each OS and scheme, and check it in
@@ -49,7 +52,9 @@ colour and `text-text-secondary` as a class, like NSGo's own `text-text-muted`.
 - **Copy an nsgo-dev app.** Each has its own structure and they write UI in Go. spruce has
   a kit, and its pages still read the palette 83 times: a kit with no test does not hold.
 - **A `Txt` component per text role.** The theme class does it with no new part to learn.
-- **Move every screen at once.** Large diff, same pixels. The ceiling makes it go one way.
+- **Move every control at once.** Text colours moved in one step: a script changed them and
+  every gallery text kept its colour. Buttons and fields change what people see, so they go
+  screen by screen. The ceiling makes it go one way.
 
 ## Pilot result
 

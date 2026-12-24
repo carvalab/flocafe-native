@@ -164,24 +164,24 @@ export function Cash() {
       </If>
       <If when={result() !== null}>
         <View class={"gap-1 p-4 " + look.card}>
-          <Text class={"text-base " + look.text.secondary}>Z number {result()?.zNumber}</Text>
+          <Text class="text-base text-text-secondary">Z number {result()?.zNumber}</Text>
           <View class="flex-row justify-between">
-            <Text class={"text-base " + look.text.secondary}>Expected</Text>
-            <Text testID="cash-result-expected" class={"text-base " + look.text.primary}>{money(major(result()?.expectedCashCents), dec)}</Text>
+            <Text class="text-base text-text-secondary">Expected</Text>
+            <Text testID="cash-result-expected" class="text-base">{money(major(result()?.expectedCashCents), dec)}</Text>
           </View>
           <View class="flex-row justify-between">
-            <Text class={"text-base " + look.text.secondary}>Counted</Text>
-            <Text testID="cash-result-counted" class={"text-base " + look.text.primary}>{money(major(result()?.countedCashCents), dec)}</Text>
+            <Text class="text-base text-text-secondary">Counted</Text>
+            <Text testID="cash-result-counted" class="text-base">{money(major(result()?.countedCashCents), dec)}</Text>
           </View>
           <View class="flex-row justify-between">
-            <Text class={"text-base " + look.text.secondary}>Variance</Text>
-            <Text testID="cash-result-variance" class={"text-base " + look.text.primary}>{money(major(result()?.varianceCents), dec)}</Text>
+            <Text class="text-base text-text-secondary">Variance</Text>
+            <Text testID="cash-result-variance" class="text-base">{money(major(result()?.varianceCents), dec)}</Text>
           </View>
         </View>
       </If>
       <If when={session() === null}>
         <View class={"gap-3 p-5 " + look.card}>
-          <Text class={"text-lg font-semibold " + look.text.primary}>Open shift</Text>
+          <Text class="text-lg font-semibold">Open shift</Text>
           <Field
             label="Opening float in the drawer"
             testID="cash-opening-float"
@@ -195,16 +195,16 @@ export function Cash() {
       </If>
       <If when={session() !== null}>
         <View class={"gap-3 p-5 " + look.card}>
-          <Text testID="cash-opened-by" class={"text-lg font-semibold " + look.text.primary}>
+          <Text testID="cash-opened-by" class="text-lg font-semibold">
             {session()?.openedByName} · opened {String(session()?.openedAt || "").slice(11, 16)}
           </Text>
           <View class="flex-row justify-between">
-            <Text class={"text-base " + look.text.secondary}>Opening float</Text>
-            <Text testID="cash-float" class={"text-base " + look.text.primary}>{money(major(session()?.openingFloatCents), dec)}</Text>
+            <Text class="text-base text-text-secondary">Opening float</Text>
+            <Text testID="cash-float" class="text-base">{money(major(session()?.openingFloatCents), dec)}</Text>
           </View>
           <View class="flex-row justify-between">
-            <Text class={"text-base " + look.text.secondary}>Expected cash</Text>
-            <Text testID="cash-expected" class={"text-lg font-semibold " + look.text.primary}>
+            <Text class="text-base text-text-secondary">Expected cash</Text>
+            <Text testID="cash-expected" class="text-lg font-semibold">
               {money(major(session()?.expectedCashCents), dec)}
             </Text>
           </View>
@@ -288,10 +288,10 @@ export function Cash() {
               <View testID={"cash-move-row-" + m().id} class="gap-2">
                 <View class="flex-row items-center justify-between gap-2 py-1">
                   <View class="flex-1">
-                    <Text class={"text-base " + look.text.primary}>
+                    <Text class="text-base">
                       {moveLabel(m().movement_type) + " · " + money(major(m().amount_cents), dec)}
                     </Text>
-                    <Text class={"text-sm " + look.text.secondary}>
+                    <Text class="text-sm text-text-secondary">
                       {(m().reason || "No reason") + " · " + (m().created_by_name || "") + (m().voided_at ? " · voided" : "")}
                     </Text>
                   </View>

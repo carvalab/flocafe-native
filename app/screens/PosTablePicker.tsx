@@ -28,7 +28,7 @@ export function PosTablePicker(props: {
   return (
     <View class="flex-1 gap-6">
       <PageHeader>Tables</PageHeader>
-      <Text class={"text-lg " + look.text.secondary}>Choose a table to start an order.</Text>
+      <Text class="text-lg text-text-secondary">Choose a table to start an order.</Text>
       <If when={props.holdNote !== ""}>
         <Text testID="pos-hold-note" class={"text-base " + look.accent.text}>{props.holdNote}</Text>
       </If>
@@ -42,13 +42,13 @@ export function PosTablePicker(props: {
               onPress={() => props.onTap(t())}
             >
               <View class="flex-1 gap-1 py-2">
-                <Text class={"text-2xl font-medium " + (t().status === "cleaning" ? look.text.secondary : look.text.primary)}>Table {t().number}</Text>
-                <Text class={"text-base " + look.text.secondary}>{t().capacity} seats · {props.heldFor(t().id) ? statusLabel("held") : statusLabel(props.tableStatus(t()))}</Text>
+                <Text class={"text-2xl font-medium " + (t().status === "cleaning" ? "text-text-secondary" : "")}>Table {t().number}</Text>
+                <Text class="text-base text-text-secondary">{t().capacity} seats · {props.heldFor(t().id) ? statusLabel("held") : statusLabel(props.tableStatus(t()))}</Text>
                 <If when={props.heldFor(t().id) !== undefined}>
                   <Text testID={"table-held-" + t().number} class={"text-sm font-medium " + look.accent.text}>HELD</Text>
                 </If>
                 <If when={t().activeOrder !== null && t().activeOrder !== undefined}>
-                  <Text testID={"table-order-" + t().number} class={"text-sm " + look.text.secondary}>
+                  <Text testID={"table-order-" + t().number} class="text-sm text-text-secondary">
                     #{t().activeOrder.orderNumber}
                   </Text>
                 </If>

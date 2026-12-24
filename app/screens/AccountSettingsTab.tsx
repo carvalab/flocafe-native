@@ -28,24 +28,24 @@ export function AccountSettingsTab() {
   return (
     <View testID="account-section" class="max-w-2xl gap-4">
       <View class={card}>
-        <Text class={"text-xl font-semibold " + look.text.primary}>Account</Text>
+        <Text class="text-xl font-semibold">Account</Text>
         <If when={error() !== ""}>
           <Text testID="account-error" class={"text-base " + look.text.danger}>{error()}</Text>
         </If>
         <View>
           <View class={kvRow}>
-            <Text class={"text-base " + look.text.secondary}>Name</Text>
-            <Text testID="account-name" class={"text-base " + look.text.primary}>{name()}</Text>
+            <Text class="text-base text-text-secondary">Name</Text>
+            <Text testID="account-name" class="text-base">{name()}</Text>
           </View>
           <View class={look.separator} />
           <View class={kvRow}>
-            <Text class={"text-base " + look.text.secondary}>Email</Text>
-            <Text testID="account-email" class={"text-base " + look.text.primary}>{email()}</Text>
+            <Text class="text-base text-text-secondary">Email</Text>
+            <Text testID="account-email" class="text-base">{email()}</Text>
           </View>
           <View class={look.separator} />
           <View class={kvRow}>
-            <Text class={"text-base " + look.text.secondary}>Role</Text>
-            <Text testID="account-role" class={"text-base capitalize " + look.text.primary}>{role() || "—"}</Text>
+            <Text class="text-base text-text-secondary">Role</Text>
+            <Text testID="account-role" class="text-base capitalize">{role() || "—"}</Text>
           </View>
         </View>
       </View>

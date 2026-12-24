@@ -21,7 +21,7 @@ const taxBehaviors = [
   { value: "exempt", label: "Exempt" },
 ];
 
-const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs " + look.text.secondary;
+const pill = look.chip.off + " min-h-0 px-2.5 py-0.5 text-xs text-text-secondary dark:text-text-secondary";
 
 export function Products() {
   refreshMoneyFormat();
@@ -346,7 +346,7 @@ export function Products() {
     <View testID="products-screen" class="flex-1 gap-4">
       <PageHeader testID="products-title">Products</PageHeader>
       <If when={status() !== ""}>
-        <Text testID="products-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
+        <Text testID="products-status" class="text-sm text-text-secondary">{status()}</Text>
       </If>
 
       <If when={error() !== ""}>
@@ -355,7 +355,7 @@ export function Products() {
 
       <If when={mode() === "list"}>
         <View class="gap-2">
-          <Text class={"text-sm font-medium " + look.text.secondary}>Categories</Text>
+          <Text class="text-sm font-medium text-text-secondary">Categories</Text>
           <View class="flex-row flex-wrap items-center gap-2">
             <Chip
               testID="category-row-all"
@@ -391,7 +391,7 @@ export function Products() {
           </View>
         </View>
         <View class="flex-row flex-wrap items-center justify-between gap-2">
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {selectedCategory() ? selectedCategory().name : "All products"}
           </Text>
           <View class="flex-row flex-wrap items-center gap-2">
@@ -408,7 +408,7 @@ export function Products() {
         <Scroll class="flex-1">
           <View class="max-w-4xl gap-3 pr-1 pb-4">
             <If when={productsFor().length === 0}>
-              <Text testID="products-empty" class={"text-base " + look.text.secondary}>
+              <Text testID="products-empty" class="text-base text-text-secondary">
                 No products here yet.
               </Text>
             </If>
@@ -427,11 +427,11 @@ export function Products() {
                       >
                         <View class="flex-1 gap-1">
                           <View class="flex-row items-center justify-between gap-2">
-                            <Text class={"flex-1 text-base font-medium " + look.text.primary}>{p().name}</Text>
-                            <Text class={"text-base font-medium tabular-nums " + look.text.primary}>{money(p().price)}</Text>
+                            <Text class="flex-1 text-base font-medium">{p().name}</Text>
+                            <Text class="text-base font-medium tabular-nums">{money(p().price)}</Text>
                           </View>
                           <If when={Boolean(p().taxCategoryID)}>
-                            <Text class={"text-sm " + look.text.secondary}>
+                            <Text class="text-sm text-text-secondary">
                               {"Tax: " + p().taxCategoryID}
                             </Text>
                           </If>
@@ -456,7 +456,7 @@ export function Products() {
 
       <If when={mode() === "category"}>
         <View class={"max-w-2xl gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {cID() === "" ? "New category" : "Edit category"}
           </Text>
           <Field label="Name" testID="category-name" value={cName()} onChange={({ value }: any) => cName.set(value)} />
@@ -470,12 +470,12 @@ export function Products() {
           </Chip>
           <If when={deleteOpen()}>
             <View class={"gap-3 p-4 " + look.card}>
-              <Text testID="category-delete-note" class={"text-sm " + look.text.secondary}>
+              <Text testID="category-delete-note" class="text-sm text-text-secondary">
                 This category has {String(categoryProductCount())} {plural(Number(categoryProductCount()), "product", "products")}. Move them to another category or delete them too.
               </Text>
               <If when={reassignOptions().length > 0}>
                 <View class="gap-1">
-                  <Text class={"text-sm font-medium " + look.text.secondary}>Move products to</Text>
+                  <Text class="text-sm font-medium text-text-secondary">Move products to</Text>
                   <Select
                     style={{ height: 44, fontSize: 16 } as any}
                     accessibilityLabel="Move products to"
@@ -536,7 +536,7 @@ export function Products() {
 
       <If when={mode() === "product"}>
         <View class={"max-w-2xl flex-1 gap-4 p-5 " + look.card}>
-          <Text class={"text-xl font-semibold " + look.text.primary}>
+          <Text class="text-xl font-semibold">
             {pID() === "" ? "New product" : "Edit product"}
           </Text>
           <Scroll class="flex-1">
@@ -552,7 +552,7 @@ export function Products() {
                 />
               </View>
               <View class="gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Category</Text>
+                <Text class="text-sm font-medium text-text-secondary">Category</Text>
                 <Select
                   style={{ height: 44, fontSize: 16 } as any}
                   accessibilityLabel="Category"
@@ -596,7 +596,7 @@ export function Products() {
                 <View class={"gap-3 p-4 " + look.card}>
                   <Field label="SKU" testID="product-sku" value={pSKU()} onChange={({ value }: any) => pSKU.set(value)} />
                   <View class="gap-1">
-                    <Text class={"text-sm font-medium " + look.text.secondary}>Tax category override</Text>
+                    <Text class="text-sm font-medium text-text-secondary">Tax category override</Text>
                     <Select
                       style={{ height: 44, fontSize: 16 } as any}
                       accessibilityLabel="Tax category override"
@@ -607,7 +607,7 @@ export function Products() {
                     />
                   </View>
                   <View class="gap-1">
-                    <Text class={"text-sm font-medium " + look.text.secondary}>Tax behavior</Text>
+                    <Text class="text-sm font-medium text-text-secondary">Tax behavior</Text>
                     <Select
                       style={{ height: 44, fontSize: 16 } as any}
                       accessibilityLabel="Tax behavior"
@@ -619,7 +619,7 @@ export function Products() {
                   </View>
                   <View class="gap-2">
                     <View class="flex-row items-center justify-between">
-                      <Text class={"text-sm font-medium " + look.text.secondary}>Variants</Text>
+                      <Text class="text-sm font-medium text-text-secondary">Variants</Text>
                       <Button variant="secondary" testID="variant-add" accessibilityLabel="Add variant" onPress={addVariant}>
                         Add variant
                       </Button>
@@ -654,7 +654,7 @@ export function Products() {
                       )}
                     </Each>
                     <If when={pVariants().length === 0}>
-                      <Text class={"text-base " + look.text.secondary}>One price for this product.</Text>
+                      <Text class="text-base text-text-secondary">One price for this product.</Text>
                     </If>
                   </View>
                 </View>

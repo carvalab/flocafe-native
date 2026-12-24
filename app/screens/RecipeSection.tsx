@@ -52,13 +52,13 @@ export function RecipeSection(props: Props) {
   return (
     <View testID="recipe-section" class={"gap-3 p-4 " + look.card}>
       <View class="flex-row items-center justify-between gap-2">
-        <Text class={"text-base font-semibold " + look.text.primary}>Recipe</Text>
+        <Text class="text-base font-semibold">Recipe</Text>
         <Button variant="secondary" testID="recipe-add" accessibilityLabel="Add ingredient" onPress={addRow}>
           Add ingredient
         </Button>
       </View>
       <If when={props.items().length === 0}>
-        <Text testID="recipe-empty" class={"text-base " + look.text.secondary}>
+        <Text testID="recipe-empty" class="text-base text-text-secondary">
           No ingredients. A sale takes no supply stock for this product.
         </Text>
       </If>
@@ -66,7 +66,7 @@ export function RecipeSection(props: Props) {
         {(it: any) => (
           <View class={"gap-3 p-3 " + look.card}>
             <View class="gap-1">
-              <Text class={"text-sm font-medium " + look.text.secondary}>Ingredient</Text>
+              <Text class="text-sm font-medium text-text-secondary">Ingredient</Text>
               <Select
                 accessibilityLabel="Ingredient"
                 style={{ height: 44, fontSize: 16 } as any}
@@ -87,7 +87,7 @@ export function RecipeSection(props: Props) {
                 />
               </View>
               <View class="w-32 gap-1">
-                <Text class={"text-sm font-medium " + look.text.secondary}>Unit</Text>
+                <Text class="text-sm font-medium text-text-secondary">Unit</Text>
                 <Select
                   accessibilityLabel="Unit"
                   style={{ height: 44, fontSize: 16 } as any}

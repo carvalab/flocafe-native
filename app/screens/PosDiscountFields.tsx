@@ -24,7 +24,7 @@ export function PosDiscountFields(props: Props) {
   return (
     <View class="mt-2 gap-2">
       <View class={look.separator} />
-      <Text class={"text-base " + look.text.secondary}>Discount</Text>
+      <Text class="text-base text-text-secondary">Discount</Text>
       <View class="flex-row items-end gap-2">
         <View class="flex-row gap-1">
           <Chip
@@ -67,8 +67,8 @@ export function PosDiscountFields(props: Props) {
       </View>
       <If when={props.discount > 0}>
         <View class="flex-row justify-between">
-          <Text class={"text-base " + look.text.secondary}>Discount applied</Text>
-          <Text testID="pos-discount-total" class={"text-base " + look.text.primary}>{money(props.discount, props.decimals)}</Text>
+          <Text class="text-base text-text-secondary">Discount applied</Text>
+          <Text testID="pos-discount-total" class="text-base">{money(props.discount, props.decimals)}</Text>
         </View>
       </If>
     </View>

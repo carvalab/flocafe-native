@@ -36,7 +36,7 @@ import { Switch } from "../ui/Switch";
 import { NavRow } from "../ui/NavRow";
 import { Button } from "../ui/Button";
 
-const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const fieldLabel = "text-sm font-medium text-text-secondary";
 const switchRow = "min-h-12 flex-row items-center justify-between gap-3 py-3 " + look.row;
 const optOn = "min-h-12 flex-row items-center px-4 py-3 " + look.row + " " + look.card + " " + look.accent.border + " " + look.accent.soft;
 const optOff = "min-h-12 flex-row items-center px-4 py-3 " + look.row + " " + look.card;
@@ -272,7 +272,7 @@ export function Settings(props: { section?: string } = {}) {
               <If when={savesHere()}>
                 <View class="flex-row items-center justify-end gap-3">
                   <If when={status() !== ""}>
-                    <Text testID="settings-status" class={"text-base " + look.text.secondary}>
+                    <Text testID="settings-status" class="text-base text-text-secondary">
                       {status()}
                     </Text>
                   </If>
@@ -283,7 +283,7 @@ export function Settings(props: { section?: string } = {}) {
               </If>
               <If when={section() === "business"}>
           <View class={"gap-4 p-5 " + look.card}>
-            <Text class={"text-xl font-semibold " + look.text.primary}>Business</Text>
+            <Text class="text-xl font-semibold">Business</Text>
             <View class="gap-2">
               <Text class={fieldLabel}>Business name</Text>
               <Input class={"py-3 " + look.input} testID="settings-name" value={name()} onChange={({ value }: any) => name.set(value)} />
@@ -309,7 +309,7 @@ export function Settings(props: { section?: string } = {}) {
               </If>
               <If when={section() === "kitchen"}>
           <View class={"gap-4 p-5 " + look.card}>
-            <Text class={"text-xl font-semibold " + look.text.primary}>Kitchen</Text>
+            <Text class="text-xl font-semibold">Kitchen</Text>
             <Switch
               testID="settings-kds-enabled"
               stateTestID="settings-kds-enabled-state"
@@ -346,14 +346,14 @@ export function Settings(props: { section?: string } = {}) {
                 placeholder="tcp://192.0.2.50:9100 or queue://EPSON TM-T20III"
                 onChange={({ value }: any) => target.set(value)}
               />
-              <Text class={"text-sm " + look.text.secondary}>Kitchen tickets use the default printer row.</Text>
+              <Text class="text-sm text-text-secondary">Kitchen tickets use the default printer row.</Text>
             </View>
             <View class={look.separator} />
             <View class={"flex-row items-center justify-between gap-3 py-3 " + look.row}>
               <View class="flex-1">
-                <Text class={"text-base " + look.text.primary}>Kitchen ticket preview</Text>
+                <Text class="text-base">Kitchen ticket preview</Text>
                 <If when={kotNote() !== ""}>
-                  <Text testID="kot-preview-note" class={"text-sm " + look.text.secondary}>
+                  <Text testID="kot-preview-note" class="text-sm text-text-secondary">
                     {kotNote()}
                   </Text>
                 </If>
@@ -365,7 +365,7 @@ export function Settings(props: { section?: string } = {}) {
                 onPress={previewKitchenTicket}
                 class={"min-h-12 px-4 " + look.button.secondary}
               >
-                <Text class={"text-base " + look.text.primary}>Preview</Text>
+                <Text class="text-base">Preview</Text>
               </View>
             </View>
             <If when={kotImage() !== ""}>
@@ -378,7 +378,7 @@ export function Settings(props: { section?: string } = {}) {
                   style={{ width: 220 }}
                   accessibilityLabel="Kitchen ticket preview"
                 />
-                <Text class={"text-sm " + look.text.muted}>Kitchen order ticket · {paperWidth().slice(5)} columns</Text>
+                <Text class="text-sm text-text-muted">Kitchen order ticket · {paperWidth().slice(5)} columns</Text>
               </View>
             </If>
           </View>
@@ -389,7 +389,7 @@ export function Settings(props: { section?: string } = {}) {
               <If when={section() === "printer"}>
           <View class={"gap-4 p-5 " + look.card}>
             <View class="flex-row items-center justify-between">
-              <Text class={"text-xl font-semibold " + look.text.primary}>Receipt printer</Text>
+              <Text class="text-xl font-semibold">Receipt printer</Text>
               <View
                 role="button"
                 testID="settings-test-print"
@@ -397,12 +397,12 @@ export function Settings(props: { section?: string } = {}) {
                 onPress={sendTestPrint}
                 class={"min-h-12 px-4 " + look.button.secondary}
               >
-                <Text class={"text-base " + look.text.primary}>Test print</Text>
+                <Text class="text-base">Test print</Text>
               </View>
             </View>
             <Text class={fieldLabel}>Printers found on this computer</Text>
             <If when={printers().length === 0}>
-              <Text testID="settings-no-printers" class={"text-base " + look.text.secondary}>
+              <Text testID="settings-no-printers" class="text-base text-text-secondary">
                 {printersNote() || "No OS print queues found. Set a target under Advanced."}
               </Text>
             </If>
@@ -416,18 +416,18 @@ export function Settings(props: { section?: string } = {}) {
                     onPress={() => target.set("queue://" + p())}
                     class={target() === "queue://" + p() ? optOn : optOff}
                   >
-                    <Text class={"text-base " + look.text.primary}>{p()}</Text>
+                    <Text class="text-base">{p()}</Text>
                   </View>
                 )}
               </Each>
             </View>
             <If when={printerNote() !== ""}>
-              <Text testID="printer-note" class={"text-base " + look.text.secondary}>
+              <Text testID="printer-note" class="text-base text-text-secondary">
                 {printerNote()}
               </Text>
             </If>
             <If when={printerState() !== ""}>
-              <Text testID="printer-status" class={"text-base " + look.text.secondary}>
+              <Text testID="printer-status" class="text-base text-text-secondary">
                 {printerState()}
               </Text>
             </If>
@@ -479,7 +479,7 @@ export function Settings(props: { section?: string } = {}) {
             <View class={look.separator} />
             <View class="items-center gap-1">
               <If when={preview() !== ""}>
-                <Text testID="preview-ready" class={"text-sm " + look.text.secondary}>
+                <Text testID="preview-ready" class="text-sm text-text-secondary">
                   Ticket preview · {paperWidth().slice(5)} columns · {codePage().toUpperCase()}
                 </Text>
                 <Image
@@ -492,7 +492,7 @@ export function Settings(props: { section?: string } = {}) {
                 />
               </If>
               <If when={preview() === ""}>
-                <Text class={"text-base " + look.text.secondary}>Ticket preview loads after settings are read.</Text>
+                <Text class="text-base text-text-secondary">Ticket preview loads after settings are read.</Text>
               </If>
             </View>
           </View>

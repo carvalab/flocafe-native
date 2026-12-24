@@ -17,16 +17,12 @@ type Props = {
   disabled?: boolean;
 };
 
-// look.ts has no placeholder token yet: use the secondary text colour for
-// the placeholder. The lead moves this line to look.ts later.
-const fieldPlaceholder = look.text.secondary.replace(/text-/g, "placeholder:text-");
-
 // The visible label is the field's accessible name: a screen never draws a
 // label and a raw input separately.
 export function Field(props: Props) {
   return (
     <View class="gap-1">
-      <Text class={look.type.body + " font-medium " + look.text.secondary}>{props.label}</Text>
+      <Text class={look.type.body + " font-medium text-text-secondary"}>{props.label}</Text>
       <Input
         testID={props.testID}
         accessibilityLabel={props.accessibilityLabel || props.label}
@@ -36,7 +32,7 @@ export function Field(props: Props) {
         multiline={props.multiline}
         autoFocus={props.autoFocus}
         disabled={props.disabled}
-        class={"min-h-11 py-3 " + look.input + " " + fieldPlaceholder}
+        class={"min-h-11 py-3 " + look.input + " placeholder:text-text-secondary"}
         // WinUI TextBox focus is a 2 px accent bottom border (look.input), not
         // the focus visual ring; the other OSes draw kitFocus.
         focusStyle={look.os === "windows" ? undefined : kitFocus(look.os, colorScheme() === "dark")}

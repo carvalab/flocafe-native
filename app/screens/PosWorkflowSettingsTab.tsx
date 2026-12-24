@@ -6,7 +6,7 @@ import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
 import { Switch } from "../ui/Switch";
 
-const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const fieldLabel = "text-sm font-medium text-text-secondary";
 
 const autoLockOptions = [
   { value: "0", label: "Off" },
@@ -72,9 +72,9 @@ export function PosWorkflowSettingsTab() {
       </If>
       <View class={card}>
         <View class="flex-row items-center justify-between">
-          <Text class={"text-xl font-semibold " + look.text.primary}>POS workflow</Text>
+          <Text class="text-xl font-semibold">POS workflow</Text>
           <If when={status() !== ""}>
-            <Text testID="pos-workflow-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+            <Text testID="pos-workflow-status" class="text-base text-text-secondary">{status()}</Text>
           </If>
         </View>
         <View class="gap-2">
@@ -100,8 +100,8 @@ export function PosWorkflowSettingsTab() {
       </View>
 
       <View class={card}>
-        <Text class={"text-base font-semibold " + look.text.primary}>Refunds</Text>
-        <Text class={"text-sm " + look.text.secondary}>The owner can always refund. Staff need a manager inside the window.</Text>
+        <Text class="text-base font-semibold">Refunds</Text>
+        <Text class="text-sm text-text-secondary">The owner can always refund. Staff need a manager inside the window.</Text>
         <View class={look.separator} />
         <Switch
           testID="pos-refund-manager"

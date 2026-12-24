@@ -35,7 +35,7 @@ export function Chip(props: Props) {
       focusStyle={kitFocus(look.os, colorScheme() === "dark")}
     >
       {typeof props.children === "string" ? (
-        <Text testID={props.stateTestID} class={look.type.body + " " + (props.selected === true ? "font-medium " + currentAccent().on : look.text.primary)}>
+        <Text testID={props.stateTestID} class={look.type.body + " " + (props.selected === true ? "font-medium " + currentAccent().on : "")}>
           {props.children}
         </Text>
       ) : props.children}

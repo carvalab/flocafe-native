@@ -1,6 +1,5 @@
 import { Text, View } from "nsgo";
 import { money } from "../ui/money";
-import { look } from "../ui/look";
 import { Button } from "../ui/Button";
 import { Chip } from "../ui/Chip";
 import { Field } from "../ui/Field";
@@ -27,10 +26,10 @@ export function PosCustomerPicker(props: {
           />
         </View>
         <If when={props.selected !== null}>
-          <Text testID="pos-customer-selected" class={"text-base font-medium " + look.text.primary}>
+          <Text testID="pos-customer-selected" class="text-base font-medium">
             {props.selected?.name}
           </Text>
-          <Text testID="pos-customer-points" class={"text-base " + look.text.secondary}>
+          <Text testID="pos-customer-points" class="text-base text-text-secondary">
             {props.selected?.walletBalance ?? 0} pts ({money(props.selected?.walletBalance ?? 0)})
           </Text>
           <Button
@@ -53,8 +52,8 @@ export function PosCustomerPicker(props: {
                 onPress={() => props.onSelect(c())}
               >
                 <View class="gap-0.5">
-                  <Text class={"text-base " + look.text.primary}>{c().name}</Text>
-                  <Text class={"text-sm " + look.text.secondary}>{c().walletBalance ?? 0} pts</Text>
+                  <Text class="text-base">{c().name}</Text>
+                  <Text class="text-sm text-text-secondary">{c().walletBalance ?? 0} pts</Text>
                 </View>
               </Chip>
             )}

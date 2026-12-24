@@ -31,7 +31,7 @@ const chipOn = "flex-1 min-h-12 " + look.chip.on;
 const chipOff = "flex-1 min-h-12 " + look.chip.off;
 const optOn = "gap-1 px-4 py-3 " + look.row + " " + look.card + " " + look.accent.border + " " + look.accent.soft;
 const optOff = "gap-1 px-4 py-3 " + look.row + " " + look.card;
-const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const fieldLabel = "text-sm font-medium text-text-secondary";
 
 export function AppearanceSettingsTab() {
   const themeMode = signal("system");
@@ -80,9 +80,9 @@ export function AppearanceSettingsTab() {
       </If>
       <View class={card}>
         <View class="flex-row items-center justify-between">
-          <Text class={"text-xl font-semibold " + look.text.primary}>Theme</Text>
+          <Text class="text-xl font-semibold">Theme</Text>
           <If when={status() !== ""}>
-            <Text testID="appearance-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+            <Text testID="appearance-status" class="text-base text-text-secondary">{status()}</Text>
           </If>
         </View>
         <View class="flex-row gap-3">
@@ -95,7 +95,7 @@ export function AppearanceSettingsTab() {
                 onPress={() => themeMode() !== t().value && save({ ...current(), themeMode: t().value })}
                 class={themeMode() === t().value ? chipOn : chipOff}
               >
-                <Text class={"text-base font-medium " + (themeMode() === t().value ? look.text.onAccent : look.text.primary)}>
+                <Text class={"text-base font-medium " + (themeMode() === t().value ? look.text.onAccent : "")}>
                   {t().label}
                 </Text>
               </View>
@@ -105,7 +105,7 @@ export function AppearanceSettingsTab() {
       </View>
 
       <View class={card}>
-        <Text class={"text-base font-semibold " + look.text.primary}>Orders screen</Text>
+        <Text class="text-base font-semibold">Orders screen</Text>
         <View class="gap-3">
           <Each of={layouts} key={(l: any) => l.value}>
             {(l: any) => (
@@ -116,8 +116,8 @@ export function AppearanceSettingsTab() {
                 onPress={() => ordersLayout() !== l().value && save({ ...current(), ordersLayout: l().value })}
                 class={ordersLayout() === l().value ? optOn : optOff}
               >
-                <Text class={"text-base font-medium " + look.text.primary}>{l().label}</Text>
-                <Text class={"text-sm " + look.text.secondary}>{l().hint}</Text>
+                <Text class="text-base font-medium">{l().label}</Text>
+                <Text class="text-sm text-text-secondary">{l().hint}</Text>
               </View>
             )}
           </Each>
@@ -125,7 +125,7 @@ export function AppearanceSettingsTab() {
       </View>
 
       <View class={card}>
-        <Text class={"text-base font-semibold " + look.text.primary}>POS sorting</Text>
+        <Text class="text-base font-semibold">POS sorting</Text>
         <View class="flex-row gap-3">
           <View class="flex-1 gap-1">
             <Text class={fieldLabel}>Categories</Text>

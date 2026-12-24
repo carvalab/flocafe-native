@@ -151,7 +151,7 @@ export function Split(props: { billID: number; onClose: () => void }) {
       <View class="gap-4 pb-6">
       <View class="flex-row items-center justify-between">
         <Button variant="plain" testID="split-back" accessibilityLabel="Back to payment" onPress={() => props.onClose()}>
-          <Text class={"text-base " + look.text.secondary}>Payment</Text>
+          <Text class="text-base text-text-secondary">Payment</Text>
         </Button>
         <PageHeader>Split check</PageHeader>
         <View class="w-24" />
@@ -177,27 +177,27 @@ export function Split(props: { billID: number; onClose: () => void }) {
       </View>
 
       <View class={"gap-1 p-5 " + look.card}>
-        <Text class={"text-base " + look.text.secondary}>Bill {view()?.billNumber} · Table {view()?.tableNumber}</Text>
+        <Text class="text-base text-text-secondary">Bill {view()?.billNumber} · Table {view()?.tableNumber}</Text>
         <View class="flex-row items-end justify-between">
-          <Text class={"text-lg " + look.text.secondary}>Balance due</Text>
-          <Text testID="split-balance" class={"text-4xl font-semibold " + look.text.primary}>
+          <Text class="text-lg text-text-secondary">Balance due</Text>
+          <Text testID="split-balance" class="text-4xl font-semibold">
             {fmt(balance())}
           </Text>
         </View>
-        <Text testID="split-status" class={"text-base " + look.text.secondary}>
+        <Text testID="split-status" class="text-base text-text-secondary">
           {paid() ? "Paid" : view()?.paymentStatus === "partial" ? "Part paid" : "Unpaid"}
         </Text>
       </View>
 
       <If when={receipt() !== null}>
         <View class={"gap-1 p-4 " + look.card}>
-          <Text class={"text-base " + look.text.secondary}>Last part paid {fmt(receipt()?.applied ?? 0)}</Text>
+          <Text class="text-base text-text-secondary">Last part paid {fmt(receipt()?.applied ?? 0)}</Text>
           <If when={(receipt()?.change ?? 0) > 0}>
-            <Text testID="split-change" class={"text-base " + look.text.primary}>
+            <Text testID="split-change" class="text-base">
               Change {fmt(receipt()?.change ?? 0)}
             </Text>
           </If>
-          <Text testID="split-ticket-path" class={"text-sm " + look.text.secondary}>{receipt()?.ticketPath}</Text>
+          <Text testID="split-ticket-path" class="text-sm text-text-secondary">{receipt()?.ticketPath}</Text>
         </View>
       </If>
 
@@ -231,29 +231,29 @@ export function Split(props: { billID: number; onClose: () => void }) {
 
       <If when={!isSplit() && !paid() && mode() === "equal" && !more()}>
         <View class="flex-row items-center gap-3">
-          <Text class={"text-base " + look.text.primary}>Equal parts</Text>
+          <Text class="text-base">Equal parts</Text>
           <Button variant="secondary" testID="split-count-minus" accessibilityLabel="Fewer parts" onPress={() => stepCount(-1)}>
-            <Text class={"text-2xl " + look.text.primary}>−</Text>
+            <Text class="text-2xl">−</Text>
           </Button>
-          <Text testID="split-count" class={"w-8 text-center text-lg " + look.text.primary}>{equalCount()}</Text>
+          <Text testID="split-count" class="w-8 text-center text-lg">{equalCount()}</Text>
           <Button variant="secondary" testID="split-count-plus" accessibilityLabel="More parts" onPress={() => stepCount(1)}>
-            <Text class={"text-2xl " + look.text.primary}>+</Text>
+            <Text class="text-2xl">+</Text>
           </Button>
         </View>
       </If>
 
       <If when={isSplit() && resplitID() === 0}>
         <View class="gap-3">
-          <Text class={"text-base " + look.text.secondary}>Each part is its own bill. Pay a part with the selected method to print its ticket.</Text>
+          <Text class="text-base text-text-secondary">Each part is its own bill. Pay a part with the selected method to print its ticket.</Text>
           <Each of={view()?.parts ?? []} key={(p: any) => String(p.billID)}>
             {(p: any) => (
               <View testID={"split-part-" + p().billID} class={"flex-row items-center justify-between gap-2 px-4 py-3 " + look.card}>
                 <View class="flex-1 gap-1">
-                  <Text class={"text-base font-medium " + look.text.primary}>{p().label}</Text>
-                  <Text class={"text-sm " + look.text.secondary}>Bill {p().billNumber} · {p().paymentStatus === "paid" ? "Paid" : fmt(p().balance)}</Text>
+                  <Text class="text-base font-medium">{p().label}</Text>
+                  <Text class="text-sm text-text-secondary">Bill {p().billNumber} · {p().paymentStatus === "paid" ? "Paid" : fmt(p().balance)}</Text>
                   <Each of={p().items} key={(it: any) => String(it.quantity) + "x" + it.name}>
                     {(it: any) => (
-                      <Text class={"text-sm " + look.text.secondary}>{it().quantity} × {it().name}</Text>
+                      <Text class="text-sm text-text-secondary">{it().quantity} × {it().name}</Text>
                     )}
                   </Each>
                 </View>
@@ -298,8 +298,8 @@ export function Split(props: { billID: number; onClose: () => void }) {
             {(p: any) => (
               <View class={"flex-row items-center justify-between gap-2 px-4 py-3 " + look.card}>
                 <View class="gap-1">
-                  <Text class={"text-base font-medium " + look.text.primary}>{p().label}</Text>
-                  <Text testID={"split-share-" + p().key} class={"text-lg font-semibold " + look.text.primary}>{fmt(p().amount)}</Text>
+                  <Text class="text-base font-medium">{p().label}</Text>
+                  <Text testID={"split-share-" + p().key} class="text-lg font-semibold">{fmt(p().amount)}</Text>
                 </View>
                 <Button
                   variant="primary"
@@ -318,27 +318,27 @@ export function Split(props: { billID: number; onClose: () => void }) {
       <If when={checksEnabled() && (!isSplit() || resplitID() !== 0) && !paid() && mode() === "items"}>
         <View class="gap-3">
           <If when={resplitID() !== 0}>
-            <Text testID="split-again-title" class={"text-base " + look.text.primary}>
+            <Text testID="split-again-title" class="text-base">
               Split {resplitLabel()} again into new checks
             </Text>
           </If>
           <View class="flex-row items-center gap-3">
-            <Text class={"text-base " + look.text.primary}>Parts</Text>
+            <Text class="text-base">Parts</Text>
             <Button variant="secondary" testID="split-count-minus" accessibilityLabel="Fewer parts" onPress={() => stepCount(-1)}>
-              <Text class={"text-2xl " + look.text.primary}>−</Text>
+              <Text class="text-2xl">−</Text>
             </Button>
-            <Text testID="split-count" class={"w-8 text-center text-lg " + look.text.primary}>{count()}</Text>
+            <Text testID="split-count" class="w-8 text-center text-lg">{count()}</Text>
             <Button variant="secondary" testID="split-count-plus" accessibilityLabel="More parts" onPress={() => stepCount(1)}>
-              <Text class={"text-2xl " + look.text.primary}>+</Text>
+              <Text class="text-2xl">+</Text>
             </Button>
           </View>
           <Each of={itemPlans()} key={(p: any) => p.label}>
             {(p: any) => (
               <View class={"gap-1 px-4 py-3 " + look.card}>
-                <Text class={"text-base font-medium " + look.text.primary}>{p().label}</Text>
+                <Text class="text-base font-medium">{p().label}</Text>
                 <Each of={p().items} key={(it: any) => String(it.quantity) + "x" + it.name}>
                   {(it: any) => (
-                    <Text class={"text-sm " + look.text.secondary}>{it().quantity} × {it().name}</Text>
+                    <Text class="text-sm text-text-secondary">{it().quantity} × {it().name}</Text>
                   )}
                 </Each>
               </View>
@@ -354,7 +354,7 @@ export function Split(props: { billID: number; onClose: () => void }) {
               accessibilityLabel="Cancel split again"
               onPress={() => { resplitID.set(0); resplitLabel.set(""); count.set(2); }}
             >
-              <Text class={"text-base " + look.text.secondary}>Cancel</Text>
+              <Text class="text-base text-text-secondary">Cancel</Text>
             </Button>
           </If>
         </View>
@@ -383,7 +383,7 @@ export function Split(props: { billID: number; onClose: () => void }) {
 
       <If when={isSplit() && view()?.parts?.length > 0}>
         <Button variant="plain" testID="split-done" accessibilityLabel="Back to payment" onPress={() => props.onClose()}>
-          <Text class={"text-base " + look.text.secondary}>Back to payment</Text>
+          <Text class="text-base text-text-secondary">Back to payment</Text>
         </Button>
       </If>
       </View>

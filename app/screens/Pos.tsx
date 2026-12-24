@@ -642,7 +642,7 @@ export function Pos() {
               accessibilityLabel="Back to tables"
               onPress={() => screen.set("tables")}
             >
-              <Text class={"text-base " + look.text.secondary}>Tables</Text>
+              <Text class="text-base text-text-secondary">Tables</Text>
             </Button>
             <PageHeader>Table {table()?.number}</PageHeader>
             <View class={narrow() ? "flex-1" : "w-64"}>
@@ -704,8 +704,8 @@ export function Pos() {
                         onPress={() => productTap(p())}
                       >
                         <View class="w-full gap-1">
-                          <Text class={"text-lg font-medium " + look.text.primary}>{p().name}</Text>
-                          <Text class={"text-lg " + look.text.secondary}>{money(p().price, decimals())}</Text>
+                          <Text class="text-lg font-medium">{p().name}</Text>
+                          <Text class="text-lg text-text-secondary">{money(p().price, decimals())}</Text>
                         </View>
                       </Button>
                     )}
@@ -716,7 +716,7 @@ export function Pos() {
 
           <View class={narrow() ? "w-full gap-2 self-start p-4 " + look.card : "w-80 min-h-0 gap-2 p-4 " + look.card}>
             <If when={cart().length === 0}>
-              <Text class={"text-lg " + look.text.secondary}>Tap a product to add it.</Text>
+              <Text class="text-lg text-text-secondary">Tap a product to add it.</Text>
             </If>
             {/* FloCafe scrolls the cart rows so the totals and checkout stay put
                 (frontend/src/components/pos/CartPanel.tsx:931-938), and the list
@@ -741,20 +741,20 @@ export function Pos() {
               <View class="mt-2 gap-1 pt-3">
                 <View class={look.separator + " mb-2"} />
                 <View class="flex-row justify-between">
-                  <Text class={"text-base " + look.text.secondary}>Subtotal</Text>
-                  <Text testID="subtotal" class={"text-base " + look.text.primary}>{money(quote().subtotal, quote().decimals)}</Text>
+                  <Text class="text-base text-text-secondary">Subtotal</Text>
+                  <Text testID="subtotal" class="text-base">{money(quote().subtotal, quote().decimals)}</Text>
                 </View>
                 <View class="flex-row justify-between">
-                  <Text class={"text-base " + look.text.secondary}>Tax</Text>
-                  <Text testID="tax" class={"text-base " + look.text.primary}>{money(quote().taxAmount, quote().decimals)}</Text>
+                  <Text class="text-base text-text-secondary">Tax</Text>
+                  <Text testID="tax" class="text-base">{money(quote().taxAmount, quote().decimals)}</Text>
                 </View>
                 <View class="flex-row justify-between">
-                  <Text class={"text-base " + look.text.secondary}>Charges</Text>
-                  <Text testID="charges" class={"text-base " + look.text.primary}>{money((quote().serviceCharge + quote().packagingCharge + quote().otherCharges), quote().decimals)}</Text>
+                  <Text class="text-base text-text-secondary">Charges</Text>
+                  <Text testID="charges" class="text-base">{money((quote().serviceCharge + quote().packagingCharge + quote().otherCharges), quote().decimals)}</Text>
                 </View>
                 <View class="flex-row items-center justify-between pt-2">
-                  <Text class={"text-xl font-semibold " + look.text.primary}>Total</Text>
-                  <Text testID="total" class={"text-2xl font-semibold " + look.text.primary}>{money(total(), quote().decimals)}</Text>
+                  <Text class="text-xl font-semibold">Total</Text>
+                  <Text testID="total" class="text-2xl font-semibold">{money(total(), quote().decimals)}</Text>
                 </View>
               </View>
             </If>
@@ -779,7 +779,7 @@ export function Pos() {
               </Text>
             </If>
             <If when={openOrderNumber() !== ""}>
-              <Text testID="open-order" class={"text-sm " + look.text.secondary}>
+              <Text testID="open-order" class="text-sm text-text-secondary">
                 Open order {openOrderNumber()}
               </Text>
             </If>
@@ -819,7 +819,7 @@ export function Pos() {
               disabled={!(quote() && cart().length > 0)}
               onPress={() => quote() && cart().length > 0 && goPay()}
             >
-              <Text class={quote() && cart().length > 0 ? "text-lg font-medium " + look.text.onAccent : "text-lg " + look.text.muted}>
+              <Text class={quote() && cart().length > 0 ? "text-lg font-medium " + look.text.onAccent : "text-lg text-text-muted"}>
                 Pay
               </Text>
             </Button>
@@ -833,8 +833,8 @@ export function Pos() {
           <View class="max-w-lg flex-1 gap-4">
           <PageHeader>Payment</PageHeader>
           <View class="gap-1">
-            <Text class={"text-lg " + look.text.secondary}>Amount due</Text>
-            <Text testID="due" class={"text-4xl font-semibold " + look.text.primary}>
+            <Text class="text-lg text-text-secondary">Amount due</Text>
+            <Text testID="due" class="text-4xl font-semibold">
               {money(dueTotal(), decimals())}
             </Text>
           </View>
@@ -867,19 +867,19 @@ export function Pos() {
           </If>
           <If when={methodKey() === "cash" && tenderedNumber() > 0}>
             <View class={"flex-row justify-between px-4 py-3 " + look.card}>
-              <Text class={"text-lg " + look.text.secondary}>Change</Text>
-              <Text testID="change" class={"text-lg font-medium " + look.text.primary}>
+              <Text class="text-lg text-text-secondary">Change</Text>
+              <Text testID="change" class="text-lg font-medium">
                 {money(Math.max(0, tenderedNumber() - dueTotal()), decimals())}
               </Text>
             </View>
           </If>
           <If when={methodKey() === "wallet"}>
-            <Text testID="wallet-note" class={"text-lg " + look.text.primary}>
+            <Text testID="wallet-note" class="text-lg">
               Pay {money(dueTotal(), decimals())} with {selectedCustomer()?.walletBalance ?? 0} points.
             </Text>
           </If>
           <If when={methodKey() !== "cash" && methodKey() !== "wallet"}>
-            <Text testID="charge-method" class={"text-lg " + look.text.primary}>
+            <Text testID="charge-method" class="text-lg">
               Charge the full amount by {selectedMethod().label}.
             </Text>
           </If>
@@ -900,7 +900,7 @@ export function Pos() {
               accessibilityLabel="Split check"
               onPress={startSplit}
             >
-              <Text class={"text-lg font-medium " + look.text.primary}>Split</Text>
+              <Text class="text-lg font-medium">Split</Text>
             </Button>
           </If>
           <Button
@@ -908,7 +908,7 @@ export function Pos() {
             accessibilityLabel="Back to order"
             onPress={() => screen.set("pos")}
           >
-            <Text class={"text-base " + look.text.secondary}>Back to order</Text>
+            <Text class="text-base text-text-secondary">Back to order</Text>
           </Button>
           </View>
           <If when={methodKey() === "cash"}>

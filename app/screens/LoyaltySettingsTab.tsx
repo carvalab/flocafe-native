@@ -6,7 +6,7 @@ import { ErrorBanner, errorText } from "../ui/ErrorBanner";
 import { look } from "../ui/look";
 import { Switch } from "../ui/Switch";
 
-const fieldLabel = "text-sm font-medium " + look.text.secondary;
+const fieldLabel = "text-sm font-medium text-text-secondary";
 
 const card = "gap-4 p-5 " + look.card;
 const field = "py-3 " + look.input;
@@ -70,7 +70,7 @@ export function LoyaltySettingsTab() {
     <View testID="loyalty-section" class="max-w-2xl gap-4">
       <View class="flex-row items-center justify-end gap-3">
         <If when={status() !== ""}>
-          <Text testID="loyalty-status" class={"text-base " + look.text.secondary}>{status()}</Text>
+          <Text testID="loyalty-status" class="text-base text-text-secondary">{status()}</Text>
         </If>
         <View
           role="button"
@@ -87,7 +87,7 @@ export function LoyaltySettingsTab() {
       </If>
 
       <View class={card}>
-        <Text class={"text-xl font-semibold " + look.text.primary}>Loyalty Program</Text>
+        <Text class="text-xl font-semibold">Loyalty Program</Text>
         <Switch
           testID="loyalty-enabled"
           stateTestID="loyalty-enabled-state"
@@ -110,9 +110,9 @@ export function LoyaltySettingsTab() {
                 placeholder="0"
                 onChange={({ value }: any) => percent.set(value)}
               />
-              <Text class={"text-base " + look.text.muted}>%</Text>
+              <Text class="text-base text-text-muted">%</Text>
             </View>
-            <Text class={"text-sm " + look.text.secondary}>
+            <Text class="text-sm text-text-secondary">
               Default rate applied to products that don't have a custom rate set.
             </Text>
           </View>
@@ -120,10 +120,10 @@ export function LoyaltySettingsTab() {
         <If when={enabled() && candidates() > 0}>
           <View class={look.separator} />
           <View class="gap-2">
-            <Text testID="loyalty-candidates-title" class={"text-base font-medium " + look.text.primary}>
+            <Text testID="loyalty-candidates-title" class="text-base font-medium">
               Products that currently earn nothing
             </Text>
-            <Text class={"text-sm " + look.text.secondary}>
+            <Text class="text-sm text-text-secondary">
               {candidates()} products are set to earn no loyalty, so the global rate won't apply to them. Switch them to the global rate if that wasn't deliberate. Products with a custom rate are not affected.
             </Text>
             <View
@@ -133,7 +133,7 @@ export function LoyaltySettingsTab() {
               onPress={applyRate}
               class={"min-h-12 self-start px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>{"Use global rate for these " + candidates() + " products"}</Text>
+              <Text class="text-base">{"Use global rate for these " + candidates() + " products"}</Text>
             </View>
           </View>
         </If>

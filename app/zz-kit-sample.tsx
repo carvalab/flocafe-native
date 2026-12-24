@@ -49,7 +49,7 @@ function Sample() {
           />
         </View>
       </View>
-      <Text testID="sample-category" class={"text-base " + look.text.secondary}>
+      <Text testID="sample-category" class="text-base text-text-secondary">
         {"Category " + category()}
       </Text>
       <Field
@@ -61,10 +61,10 @@ function Sample() {
       />
       <View class={"gap-2 " + look.card}>
         <ListRow testID="sample-row-1" accessibilityLabel="Open Item one" onPress={() => count.set(count() + 1)}>
-          <Text class={"text-base " + look.text.primary}>Item one</Text>
+          <Text class="text-base">Item one</Text>
         </ListRow>
         <ListRow testID="sample-row-2" onPress={() => count.set(count() + 1)}>
-          <Text class={"text-base " + look.text.primary}>Item two</Text>
+          <Text class="text-base">Item two</Text>
         </ListRow>
       </View>
       <View class="flex-row flex-wrap gap-2">
@@ -98,10 +98,10 @@ function Sample() {
           Off
         </Chip>
         <ListRow testID="sample-disabled-row" accessibilityLabel="Disabled row" disabled={true} onPress={() => blocked.set(blocked() + 100)}>
-          <Text class={"text-base " + look.text.primary}>Disabled row</Text>
+          <Text class="text-base">Disabled row</Text>
         </ListRow>
       </View>
-      <Text testID="sample-blocked" class={"text-base " + look.text.secondary}>
+      <Text testID="sample-blocked" class="text-base text-text-secondary">
         {"Blocked " + blocked()}
       </Text>
       <View class="flex-row items-center gap-3">

@@ -16,7 +16,7 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
       focusStyle={kitFocus(look.os, colorScheme() === "dark")}
       class={"min-h-16 flex-1 px-1 " + look.button.secondary}
     >
-      <Text class={"text-center text-xl font-medium " + look.text.primary}>{label}</Text>
+      <Text class="text-center text-xl font-medium">{label}</Text>
     </View>
   );
   const utility = (id: string, label: string, tall?: boolean) => (
@@ -32,9 +32,9 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
           : "min-h-16 px-1 " + look.button.secondary
       }
     >
-      <Text class={"text-center text-base font-medium " + look.text.primary}>{label}</Text>
+      <Text class="text-center text-base font-medium">{label}</Text>
       <If when={tall === true}>
-        <Text class={"text-center text-xs " + look.text.secondary}>{props.exactAmount}</Text>
+        <Text class="text-center text-xs text-text-secondary">{props.exactAmount}</Text>
       </If>
     </View>
   );
@@ -51,9 +51,9 @@ export function NumPad(props: { onKey: (key: string) => void; quick: Quick[]; ex
               focusStyle={kitFocus(look.os, colorScheme() === "dark")}
               class={look.chip.off + " min-h-12 flex-auto px-2 py-1"}
             >
-              <Text class={"text-center text-base " + look.text.primary}>{val(q).label}</Text>
+              <Text class="text-center text-base">{val(q).label}</Text>
               <If when={(val(q).caption ?? "") !== ""}>
-                <Text class={"text-center text-xs " + look.text.secondary}>{val(q).caption}</Text>
+                <Text class="text-center text-xs text-text-secondary">{val(q).caption}</Text>
               </If>
             </View>
           )}

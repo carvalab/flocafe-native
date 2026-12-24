@@ -79,8 +79,8 @@ export function QrMenuSettingsTab() {
         <ErrorBanner testID="qr-menu-error" text={error()} />
       </If>
       <View class={card}>
-        <Text class={"text-xl font-semibold " + look.text.primary}>QR menu</Text>
-        <Text class={"text-sm " + look.text.secondary}>
+        <Text class="text-xl font-semibold">QR menu</Text>
+        <Text class="text-sm text-text-secondary">
           Guests scan this code or open the link. The page is public and read-only, with menu data only.
         </Text>
         <If when={qr() !== ""}>
@@ -94,11 +94,11 @@ export function QrMenuSettingsTab() {
             />
           </View>
         </If>
-        <Text testID="qr-menu-url" class={"text-base font-mono text-wrap " + look.text.secondary}>
+        <Text testID="qr-menu-url" class="text-base font-mono text-wrap text-text-secondary">
           {url()}
         </Text>
         <If when={!hubRunning()}>
-          <Text testID="qr-menu-hub-off" class={"text-sm " + look.text.secondary}>The hub is not running.</Text>
+          <Text testID="qr-menu-hub-off" class="text-sm text-text-secondary">The hub is not running.</Text>
         </If>
         <View class="flex-row gap-2">
           <View
@@ -108,7 +108,7 @@ export function QrMenuSettingsTab() {
             onPress={() => run(() => downloadQRMenu(currentUserID()), "Saved")}
             class={"min-h-12 px-4 " + look.button.secondary}
           >
-            <Text class={"text-base " + look.text.primary}>Download QR</Text>
+            <Text class="text-base">Download QR</Text>
           </View>
           <View
             role="button"
@@ -117,19 +117,19 @@ export function QrMenuSettingsTab() {
             onPress={() => run(() => printQRMenuCard(currentUserID()), "Saved")}
             class={"min-h-12 px-4 " + look.button.secondary}
           >
-            <Text class={"text-base " + look.text.primary}>Print card</Text>
+            <Text class="text-base">Print card</Text>
           </View>
         </View>
         <If when={status() !== ""}>
-          <Text testID="qr-menu-status" class={"text-sm " + look.text.secondary}>{status()}</Text>
+          <Text testID="qr-menu-status" class="text-sm text-text-secondary">{status()}</Text>
         </If>
       </View>
 
       <View class={card}>
-        <Text class={"text-base font-semibold " + look.text.primary}>Hosted menu</Text>
-        <Text class={"text-sm " + look.text.secondary}>Publish the menu to the FloCafe cloud so guests can open it from anywhere.</Text>
+        <Text class="text-base font-semibold">Hosted menu</Text>
+        <Text class="text-sm text-text-secondary">Publish the menu to the FloCafe cloud so guests can open it from anywhere.</Text>
         <If when={cloud().published}>
-          <Text testID="qr-menu-cloud-state" class={"text-base " + look.text.secondary}>
+          <Text testID="qr-menu-cloud-state" class="text-base text-text-secondary">
             {(cloud().fileName || "menu.pdf") + (cloud().sharingEnabled ? " · shared" : " · sharing paused")}
           </Text>
           <View class="flex-row gap-2">
@@ -140,7 +140,7 @@ export function QrMenuSettingsTab() {
               onPress={toggleSharing}
               class={"min-h-12 self-start px-4 " + look.button.secondary}
             >
-              <Text class={"text-base " + look.text.primary}>{cloud().sharingEnabled ? "Pause sharing" : "Resume sharing"}</Text>
+              <Text class="text-base">{cloud().sharingEnabled ? "Pause sharing" : "Resume sharing"}</Text>
             </View>
           </View>
         </If>

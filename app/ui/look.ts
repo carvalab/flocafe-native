@@ -105,6 +105,8 @@ export type LookTokens = {
     border: string;
   };
   text: {
+    // UI code names the theme's classes (text-text-secondary, text-text-muted; primary
+    // needs none). These three are what the theme and contrast tests check against.
     primary: string;
     secondary: string;
     muted: string;

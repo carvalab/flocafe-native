@@ -34,7 +34,7 @@ export function ListRow(props: Props) {
       focusStyle={kitFocus(look.os, colorScheme() === "dark")}
     >
       {typeof props.children === "string" ? (
-        <Text class={look.type.body + " " + look.text.primary}>{props.children}</Text>
+        <Text class={look.type.body}>{props.children}</Text>
       ) : props.children}
     </View>
   );
