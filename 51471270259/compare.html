@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloCafe native: next to each OS's own apps</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:15px -apple-system,system-ui,"Segoe UI",sans-serif;background:#f4f4f5;color:#111}
+@media(prefers-color-scheme:dark){body{background:#18181b;color:#eee}figure{background:#27272a!important}}
+header{position:sticky;top:0;background:inherit;padding:10px 12px;border-bottom:1px solid #8884;z-index:1}
+h1{font-size:16px;margin:0 8px 0 0;display:inline}
+h2{font-size:15px;margin:16px 12px 0}
+h3{font-size:13px;margin:12px 12px 0;opacity:.8}
+a{color:#0a6ad6}
+main{padding:0 12px 12px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,620px),1fr));gap:12px;margin-top:8px}
+figure{margin:0;background:#fff;border-radius:10px;padding:8px}
+figcaption{font-size:13px;opacity:.8;margin-bottom:6px}
+img{width:100%;height:auto;display:block;border-radius:6px}
+.note{padding:0 12px;font-size:13px;opacity:.8}
+</style></head><body>
+<header><h1><a href="../">All iterations</a></h1> · <a href="index.html">Screens of this iteration</a> · <a href="specimen.html">Specimen sheet vs OS controls</a></header>
+<p class="note" id="info">Loading…</p>
+<main id="g"></main>
+<script>
+const $=id=>document.getElementById(id);
+window.onerror=m=>{$("info").textContent="Error: "+m};
+fetch("compare.json").then(r=>r.json()).then(c=>{
+ const esc=s=>String(s).replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));
+ $("info").textContent="Each image is ours on the left and the OS's own app on the right, in the same scheme ("+c.targets.join(", ")+"). Reference apps of each OS at 1366x768.";
+ let h="";
+ for(const o of c.oses){
+  h+=`<h2>${esc(o)}</h2>`;
+  for(const sc of ["light","dark"]){
+   const es=c.entries.filter(e=>e.os===o&&e.scheme===sc);
+   if(es.length){h+=`<h3>${esc(o)} · ${esc(sc)}</h3><div class="row">`;
+    for(const e of es)h+=`<figure><figcaption>ours ${esc(e.stem)} · ${esc(e.ref)} reference</figcaption>`+
+      `<a href="${esc(e.src)}"><img loading="lazy" src="${esc(e.src)}" alt="${esc(e.screen)} on ${esc(o)}, ${esc(sc)}: ours left, ${esc(e.ref)} right"></a></figure>`;
+    h+="</div>"}
+   const xs=c.extra.filter(e=>e.os===o&&e.scheme===sc);
+   if(xs.length){h+=`<h3>Other reference apps · ${esc(o)} · ${esc(sc)}</h3><div class="row">`;
+    for(const e of xs)h+=`<figure><figcaption>${esc(e.app)}</figcaption><img loading="lazy" src="${esc(e.src)}" alt="${esc(e.app)} on ${esc(o)}, ${esc(sc)}"></figure>`;
+    h+="</div>"}
+  }
+ }
+ if(c.missing.length)h+=`<h3>Missing in this iteration</h3><p class="note">`+
+  c.missing.map(m=>esc(m.os+" "+m.scheme+" "+m.screen+": "+m.reason)).join("<br>")+"</p>";
+ $("g").innerHTML=h;
+}).catch(e=>{$("info").textContent="Could not load: "+e});
+</script></body></html>

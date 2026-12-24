@@ -1,0 +1,92 @@
+[
+ {
+  "id": "51471270259",
+  "sha": "221dd3d7e566a7177ecdd97c9b8ccf9674ad55fe",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/51471270259",
+  "title": "refactor(ui): name theme text colours as classes on every screen",
+  "date": "2026-12-24 01:04 UTC",
+  "changed": 6,
+  "screens": 227
+ },
+ {
+  "id": "51455518986",
+  "sha": "57430c4b90d976a072c04a31c7fe1475ff07a5a5",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/51455518986",
+  "title": "refactor(ui): name theme colours as classes; pilot on PaymentMethodsSection",
+  "date": "2026-12-24 00:14 UTC",
+  "changed": 4,
+  "screens": 227
+ },
+ {
+  "id": "51439305337",
+  "sha": "1e92e0f9dfbef3d8a05e0fdac3f8d1d0d629353a",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/51439305337",
+  "title": "CI: drop the check of the deleted README script",
+  "date": "2026-12-23 21:46 UTC",
+  "changed": 1,
+  "screens": 227
+ },
+ {
+  "id": "51435808961",
+  "sha": "3626ccc2f2c6e5b2d3e7f676de2b408a8beded3f",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/51435808961",
+  "title": "FloCafe v169: open the newest databases, keep coupons right on edited orders, kitchen station routing, daily supply use",
+  "date": "2026-12-23 21:09 UTC",
+  "changed": 2,
+  "screens": 227
+ },
+ {
+  "id": "51408131862",
+  "sha": "0c520a0ee4f96229367b13f9b0416e635381d50e",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/51408131862",
+  "title": "Update to the latest NSGo, fix the kitchen device, and add a quick start for the team",
+  "date": "2026-12-23 19:12 UTC",
+  "changed": 5,
+  "screens": 227
+ },
+ {
+  "id": "50502278706",
+  "sha": "e82df4afedd51e2a356838ae9370ce018b924f53",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/50502278706",
+  "title": "Settings Save uses the kit Button: focus ring, raw buttons 116->115, a11y known 45->44",
+  "date": "2026-12-19 15:09 UTC",
+  "changed": 0,
+  "screens": 227
+ },
+ {
+  "id": "50498854906",
+  "sha": "231099a4b015f76fa14f4f800a371334cc1d0734",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/50498854906",
+  "title": "macOS focus ring: 2 px, no gap (3 px measured worse); setup-nsgo container draft",
+  "date": "2026-12-19 14:33 UTC",
+  "changed": 2,
+  "screens": 227
+ },
+ {
+  "id": "50496100602",
+  "sha": "ab6584b3755276b79d940cc84a6fff0a5ad19648",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/50496100602",
+  "title": "macOS focus ring hugs the control like AppKit (3 pt, no gap)",
+  "date": "2026-12-19 14:07 UTC",
+  "changed": 9,
+  "screens": 227
+ },
+ {
+  "id": "50491160718",
+  "sha": "f6e79ca39f6691ff292a4610dcbabb06b0a43b16",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/50491160718",
+  "title": "Fix: section and sidebar highlight now follows the selection (NavRow read its prop once); live-props guard",
+  "date": "2026-12-19 13:15 UTC",
+  "changed": 0,
+  "screens": 227
+ },
+ {
+  "id": "50489340857",
+  "sha": "0aec56e85e1b309c83992f0f54b37871a62320c5",
+  "run": "https://github.com/carvalab/flocafe-native/actions/runs/50489340857",
+  "title": "D11: real focus in macOS specimen shots, WinUI TextBox focus line, NumPad focus ring; cold test 3 notes",
+  "date": "2026-12-19 12:55 UTC",
+  "changed": 6,
+  "screens": 227
+ }
+]
